@@ -7453,3 +7453,15 @@ last one left off without needing a recap typed out.
   `a4352b5c` from 11:00:30Z (the master push's Checks run), nothing after, so
   that is the baseline: the app's copy of the policy and its what's new line
   are on phones.
+
+- TWO FACTOR, WHERE IT EXISTS, 2026-11-28. The owner could not find it in
+  Codemagic and did not know where it lives in Claude, ChatGPT or cron-job.org.
+  Looked up rather than remembered: NEITHER HAS A TWO FACTOR SWITCH of its own
+  in Codemagic (its docs say enable MFA at the OAuth provider, GitHub or
+  Google; email sign in already sends a one time code) or, as far as Anthropic's
+  help pages show, in Claude (sign in by emailed code or Google). Both are only
+  as safe as the Google or email account behind them, so that account's
+  two step verification is the highest value step left. ChatGPT: Settings,
+  Security, Multi-factor authentication. cron-job.org: Console, Settings, add
+  an MFA device (it fires the reminder emails). RevenueCat: the owner thinks
+  it is on, to confirm in the account settings.

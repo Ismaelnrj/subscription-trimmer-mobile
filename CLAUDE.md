@@ -579,8 +579,10 @@ Keep this short and current. As of 2026-11-28.
   token per session 2026-11-24 (rolling the backend back signs people out once).
 - OWNER'S DASHBOARD ITEMS, open: which Dockerfile Railway builds and its
   `/health` healthcheck; a backup restore test; PostHog "Discard client IP
-  data"; 2FA on Codemagic, Claude, ChatGPT, RevenueCat and cron-job.org
-  (Expo's is ON, owner's report 2026-11-28); disconnecting the personal YouTube channel from vidIQ; the
+  data"; 2FA on ChatGPT and cron-job.org (both have a setting), RevenueCat
+  to confirm (owner thinks on), and on the Google or email account they sign
+  in with, which is ALL that protects Codemagic and Claude: neither has a
+  switch of its own [grep: NEITHER HAS A TWO FACTOR SWITCH] (Expo's is ON); disconnecting the personal YouTube channel from vidIQ; the
   keystore move to `$HOME\trimio-keys` (unconfirmed).
 - READ DATES: Search Console guide impressions, at least 100 a week by the end
   of November; store listing conversion around 2026-12-08; by 2026-12-13 one
