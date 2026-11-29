@@ -526,7 +526,7 @@ history. It had reached 505 KB, about 126,000 tokens read into every session.
 
 ## Current state
 
-Keep this short and current. As of 2026-11-28.
+Keep this short and current. As of 2026-11-29.
 
 - PHONES run the update published `2026-11-28T11:21:22.142Z`, `Update ID:
   01a221e3-6bde-74ab-a3fa-b80c3b62817c`, read off the owner's build 42 phone
@@ -579,10 +579,10 @@ Keep this short and current. As of 2026-11-28.
   token per session 2026-11-24 (rolling the backend back signs people out once).
 - OWNER'S DASHBOARD ITEMS, open: which Dockerfile Railway builds and its
   `/health` healthcheck; a backup restore test; PostHog "Discard client IP
-  data"; 2FA on ChatGPT and cron-job.org (both have a setting), RevenueCat
-  to confirm (owner thinks on), and on the Google or email account they sign
-  in with, which is ALL that protects Codemagic and Claude: neither has a
-  switch of its own [grep: NEITHER HAS A TWO FACTOR SWITCH] (Expo's is ON); disconnecting the personal YouTube channel from vidIQ; the
+  data"; (2FA IS ON everywhere, owner's report 2026-11-29: Expo, ChatGPT,
+  cron-job.org, RevenueCat, and the Google or email account behind Codemagic
+  and Claude, which have no switch of their own [grep: NEITHER HAS A TWO
+  FACTOR SWITCH]); disconnecting the personal YouTube channel from vidIQ; the
   keystore move to `$HOME\trimio-keys` (unconfirmed).
 - READ DATES: Search Console guide impressions, at least 100 a week by the end
   of November; store listing conversion around 2026-12-08; by 2026-12-13 one

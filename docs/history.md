@@ -7465,3 +7465,10 @@ last one left off without needing a recap typed out.
   Security, Multi-factor authentication. cron-job.org: Console, Settings, add
   an MFA device (it fires the reminder emails). RevenueCat: the owner thinks
   it is on, to confirm in the account settings.
+
+- TWO FACTOR ON EVERY ACCOUNT, 2026-11-29, the owner's report ("Done all of
+  them"): ChatGPT, cron-job.org, RevenueCat confirmed, and two step
+  verification on the Google or email account that is the only protection for
+  Codemagic and Claude. With Expo's the day before, the 2FA item on the owner's
+  dashboard list is closed. Not read from here: a sandbox cannot see any of
+  these accounts.
