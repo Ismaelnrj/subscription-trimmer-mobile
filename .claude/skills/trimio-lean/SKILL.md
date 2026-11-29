@@ -57,6 +57,11 @@ Both were written for a generic repo. Here, in a conflict:
   asks, at most three at a time.
 - A third party repo: `git clone --depth 1 --filter=blob:none --no-checkout`,
   then `git show HEAD:<file>` for only what is needed.
+- An image costs about width x height / 750 tokens (a phone screenshot,
+  1,500). Read one you made with `python3 tools/read-image.py IMAGE` (its
+  text, about a tenth), check layout in the DOM where Playwright can, and when
+  eyes are needed, `--look` a crop (a few hundred). Ask the owner for shared
+  text (Build Info has a Share button) rather than a screenshot.
 - Before a paid generation (Higgsfield, vidIQ), take the cheapest path that
   keeps the quality: `tools/reels/README.md` items 21 to 37.
 - A new dated entry goes at the end of `docs/history.md`, a few lines. CLAUDE.md

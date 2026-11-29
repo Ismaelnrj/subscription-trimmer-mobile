@@ -653,6 +653,7 @@
   },
   "whatsNew": {
     "title": "What's new in Trimio",
+    "shareInfo": "Help and support can now share the app's build details, handy when you contact us",
     "privacy": "The privacy policy now names every service your data passes through",
     "screens": "Now every screen has the new look, each subscription's page included",
     "look": "A new look, from sign in to every main screen, with your totals up front",
@@ -686,6 +687,7 @@
     "upToDate": "You are on the latest version.",
     "updateCheckFailed": "Could not check for updates: {{message}}",
     "updatesDisabled": "Over the air updates are off in this build.",
+    "shareBuildInfo": "Share build info",
     "sendTestReminder": "Send a test reminder",
     "testReminderSent": "A test reminder arrives in 10 seconds. Lock the phone to see it the way a real one arrives.",
     "testReminderTitle": "Trimio test reminder",

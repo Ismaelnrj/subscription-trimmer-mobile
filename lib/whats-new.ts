@@ -28,6 +28,11 @@ export type Announcement = { id: string; date: string; items: { icon: string; ke
 
 export const ANNOUNCEMENTS: Announcement[] = [
   {
+    id: "2026-11-29-share",
+    date: "2026-11-29T13:20:00Z",
+    items: [{ icon: "share-variant-outline", key: "whatsNew.shareInfo" }],
+  },
+  {
     // The privacy policy's additions (section 17 promises to say so in the
     // app). Dated when written; the publish follows within the day.
     id: "2026-11-28-privacy",

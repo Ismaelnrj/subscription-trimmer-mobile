@@ -1,4 +1,4 @@
-import { View, Text, ScrollView, TouchableOpacity, StyleSheet, Linking, ActivityIndicator, AppState } from "react-native";
+import { View, Text, ScrollView, TouchableOpacity, StyleSheet, Linking, ActivityIndicator, AppState, Share } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { Stack } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
@@ -161,6 +161,26 @@ export default function HelpSupportScreen() {
     : reminders.channelImportance <= 2 ? "off"
     : `on (importance ${reminders.channelImportance})`;
 
+  /* The panel as text, to share instead of a screenshot (the owner,
+     2026-11-29: read it with fewer tokens). Shared text is the app's own
+     values, never a retelling, so it confirms a publish as well as a picture
+     does; tools/read-image.py --build-info - reads it. Same lines as below,
+     and __tests__/read-image.test.js fails if a label is in one only. */
+  const buildInfoText = () => [
+    `App version: ${nativeBuild().version ?? "n/a"}`,
+    `Native build: ${nativeBuild().versionCode ?? "n/a"}`,
+    `Channel: ${Updates.channel ?? "n/a"}`,
+    `Runtime version: ${Updates.runtimeVersion ?? "n/a"}`,
+    `Embedded launch (no OTA applied): ${String(Updates.isEmbeddedLaunch)}`,
+    `Update ID: ${Updates.updateId ?? "none"}`,
+    `Update published: ${Updates.createdAt?.toISOString() ?? "n/a"}`,
+    `Age signals: ${ageSharing ?? "…"}`,
+    `Notifications allowed: ${permissionLine}`,
+    `Reminder channel: ${channelLine}`,
+    `Reminders queued: ${reminders ? reminders.queued : "…"}`,
+    `Next reminder: ${reminders?.next ? `${localStamp(reminders.next.at)} ${reminders.next.title}` : reminders ? "none" : "…"}`,
+  ].join("\n");
+
   const updateStatusLine =
     updateState.kind === "checking" ? t("helpSupport.checkingForUpdates")
     : updateState.kind === "downloading" ? t("helpSupport.downloadingUpdate")
@@ -233,6 +253,14 @@ export default function HelpSupportScreen() {
                 Next reminder: {reminders?.next ? `${localStamp(reminders.next.at)} ${reminders.next.title}` : reminders ? "none" : "…"}
               </Text>
             </View>
+            <TouchableOpacity
+              style={styles.updateButton}
+              onPress={() => Share.share({ message: buildInfoText() }).catch(() => {})}
+              accessibilityRole="button"
+            >
+              <MaterialCommunityIcons name="share-variant-outline" size={20} color={c.text} />
+              <Text style={styles.updateButtonText}>{t("helpSupport.shareBuildInfo")}</Text>
+            </TouchableOpacity>
             {blocked ? (
               <>
                 <Text style={styles.updateStatus}>{t("notifPrefs.blockedBody")}</Text>

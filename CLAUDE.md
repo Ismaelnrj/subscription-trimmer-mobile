@@ -602,8 +602,8 @@ One line each; the grep phrase finds the full reasoning in `docs/history.md`.
 
 ### Release and over the air
 
-- A publish is confirmed by a screenshot of the Build Info panel, never a
-  paraphrase of it: new Update ID, later time. [grep: A REPORTED VALUE IS NOT A READ VALUE]
+- A publish is confirmed by a screenshot of the Build Info panel or its shared
+  text, never a paraphrase: new Update ID, later time. [grep: A REPORTED VALUE IS NOT A READ VALUE]
 - The channel and the phone are two checks: `eas channel:view production`,
   then the panel. [grep: A PUBLISH CAN BE LIVE ON THE SERVER AND NOT ON THE PHONE]
 - `eas update` uploads the working tree: the owner pulls and compares

@@ -7472,3 +7472,38 @@ last one left off without needing a recap typed out.
   Codemagic and Claude. With Expo's the day before, the 2FA item on the owner's
   dashboard list is closed. Not read from here: a sandbox cannot see any of
   these accounts.
+
+- SCREENSHOTS READ AS TEXT, 2026-11-29, the owner's request: read screenshots
+  "using the less amount of tokens, or even no token at all". The honest part
+  first: an image the owner attaches costs about width x height / 750 tokens
+  (a phone screenshot, about 1,500) THE MOMENT IT ARRIVES, so nothing run
+  afterwards makes it cheaper. What can be cheaper is what the owner sends and
+  what a session looks at of its own making.
+  `tools/read-image.py` does three things. `IMAGE`: Tesseract OCR, English and
+  German, two passes (dark on light and inverted, because every screen opens
+  on the navy stage) merged by position. `--build-info IMAGE|-`: the Build Info
+  fields from a screenshot or from shared text on stdin, then NEW, SAME, OLDER,
+  EMBEDDED or UNREAD against the update the Current state records, and with
+  `--baseline` the last master push before the publish time. `--look IMAGE
+  --crop L,T,R,B`: a smaller crop and what looking at it costs.
+  MEASURED on the owner's four Build Info screenshots of 2026-11-28: all four
+  ids read exactly, the verdicts right (one SAME, three OLDER), and the
+  baseline for bac906ff came out `c99c4cf9`, the answer worked out by hand.
+  The first pass read a final `f` as `T` on one; guessing letters back was
+  rejected because a wrong guess turns a SAME into a false NEW, so the id line
+  is read again with only hex characters, six ways, and kept only when four
+  agree. An id it cannot read says UNREAD, never a made up id. A preview
+  screenshot read as text cost about 69 tokens against about 1,498 as a picture;
+  a `--look` crop at 360 wide, about 168. It CANNOT read the smallest grey
+  labels on the navy stage ("Monthly"), and colour and layout are not text.
+  Tesseract is not kept between sessions: `apt-get install -y tesseract-ocr
+  tesseract-ocr-deu`.
+  THE CHEAPEST READ IS NO IMAGE AT ALL, so Help & Support got a SHARE BUILD
+  INFO button: Android's own share sheet (React Native's `Share`, no native
+  module, so it rides an update) with every line the panel shows, in order.
+  About 150 tokens instead of 1,500, and it is the app's own values rather than
+  a retelling, so the rule that a publish is confirmed by a screenshot now
+  reads "a screenshot or its shared text". `__tests__/read-image.test.js` pins
+  the verdicts, the noisy OCR cases, and that the shared lines equal the
+  panel's labels (negative tested: dropping "Reminder channel" fails it). The
+  button reaches phones with the next publish, announced in What's new.

@@ -132,6 +132,13 @@ without one.
 
 ## Confirming an update actually landed
 
+Ask the owner to tap **Share build info** in Help & Support and paste the
+text (about 150 tokens; a screenshot is about 1,500). It is the app's own
+values, not a retelling, so it confirms a publish as a screenshot does. Then
+`python3 tools/read-image.py --build-info - --baseline` (text on stdin, or a
+screenshot's path instead of `-`) prints the fields, NEW / SAME / OLDER /
+EMBEDDED against CLAUDE.md, and the master commit the publish carried.
+
 A successful publish and a delivered update are different claims. Help &
 Support has a Build Info panel:
 
