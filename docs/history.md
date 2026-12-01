@@ -7507,3 +7507,30 @@ last one left off without needing a recap typed out.
   the verdicts, the noisy OCR cases, and that the shared lines equal the
   panel's labels (negative tested: dropping "Reminder channel" fails it). The
   button reaches phones with the next publish, announced in What's new.
+
+- PART 7 ON INSTAGRAM, 2026-12-01, at the owner's "Post the part 7 on
+  Instagram please" (an earlier try the same day, on "if more, post just one",
+  was refused by the session's safety check until the owner named the reel).
+  https://www.instagram.com/reel/Dga-GlXvmPz/, media id `18031354949698933`,
+  container `18136039423814741`, `isAiGenerated: true`, the review page
+  caption verbatim; file from upload `08e0bbd0-...` downloaded back, 4,557,766
+  bytes, `1da345bb`, matching. Read through vidIQ first: Part 7 public on
+  YouTube since 2026-11-26T06:58Z, the German Amazon reel since 2026-11-28.
+  The announcement (`lgSW8rKscgk`, public) is the only reel not on Instagram.
+  A reel this file had no record of, "Eleven quiet months, then one charge"
+  (`DgVUp-iBHAo`, 2026-11-29 17:05Z), was posted by the owner through Tryholo.
+- THE REELS SEND NOBODY TO THE STORE, 2026-12-01. The owner: "just 1 download
+  after all of this so far". Instagram's own account numbers for the last 30
+  days, read through vidIQ: 2,571 views, 1,845 accounts reached, 9 profile
+  visits, 0 website link taps, 8 followers. So the leak is the first step,
+  watching to visiting (0.5%), and nothing reaches the link at all. The 13 Dec
+  bar's first half is met (Part 2 at 750 YouTube views; two Instagram shares,
+  two saves) and that is the lesson: views, shares and saves were the wrong
+  bar, the link tap half is at zero. Where the one install came from is not
+  known: Play Console's acquisition report by source answers it.
+- BACKUP RESTORE TEST WRITTEN UP, 2026-12-01, the owner will run it and wants
+  help: `docs/backup-restore-test.md`, pg_dump of the live database into a new
+  scratch Postgres service, counts compared, both deleted after. Rehearsed on a
+  local PostgreSQL 16. Railway's documentation does not resolve from a cloud
+  session, so whether the Backups tab's Restore replaces live data in place is
+  UNREAD, and the page says not to press it.

@@ -557,9 +557,10 @@ Keep this short and current. As of 2026-11-29.
   PUBLIC since 2026-11-24 19:25Z and on Instagram (`DgIvCkKmX11`, before Part 7
   at the owner's word); the friend `abof1xwBNXA` public 2026-11-25 10:00Z and
   on Instagram (`DgLPHB9hVoT`); the announcement `lgSW8rKscgk` public 14:00Z,
-  not yet on Instagram; Part 7 `sM0eh-rPY9k` private. Review page:
+  NOT YET ON INSTAGRAM (the only reel left); Part 7 `sM0eh-rPY9k` public
+  2026-11-26, on Instagram 2026-12-01 (`Dga-GlXvmPz`). Review page:
   https://claude.ai/artifact/R5vegjSzPLfYxZRsy4u6QW. The German Amazon Prime reel is on
-  YouTube PRIVATE (`0o1UXbSXcg4`) and on Instagram since 2026-11-23 13:33Z
+  YouTube (`0o1UXbSXcg4`, public 2026-11-28) and on Instagram since 2026-11-23 13:33Z
   (`DgFfz_fAGKo`, AI label on). Each step needs the owner's yes naming the platform
   (`trimio-social`). THE JANUARY SERIES (three reels) is scripted in
   `tools/reels/README.md`; generation waits for Higgsfield credits (~14 Dec).
@@ -578,7 +579,8 @@ Keep this short and current. As of 2026-11-29.
   purpose [grep: TWO OF THE FIVE WERE NOT ISSUES]. Done: RevenueCat erasure 2026-11-23, one refresh
   token per session 2026-11-24 (rolling the backend back signs people out once).
 - OWNER'S DASHBOARD ITEMS, open: which Dockerfile Railway builds and its
-  `/health` healthcheck; a backup restore test; PostHog "Discard client IP
+  `/health` healthcheck; a backup restore test (steps in
+  `docs/backup-restore-test.md`, the owner wants help); PostHog "Discard client IP
   data"; (2FA IS ON everywhere, owner's report 2026-11-29: Expo, ChatGPT,
   cron-job.org, RevenueCat, and the Google or email account behind Codemagic
   and Claude, which have no switch of their own
