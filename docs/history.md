@@ -7572,3 +7572,22 @@ last one left off without needing a recap typed out.
   vidIQ RAN OUT OF CREDITS mid keyword check: Disney+ measured (about 7,700 a
   month, competition 43), Spotify and German Netflix titles unmeasured. No paid
   vidIQ call until the owner tops up. Review page version 24.
+
+- A VIDEO MADE IN CODE, 2026-12-03, at the owner's "Yes please" to a test of
+  three.js instead of Higgsfield: `tools/reels/motion/`, a 3D phone carrying the
+  real subscription list while five real rows count the year up to €767.40.
+  16.6 s, rendered here in about a minute, no credits, no AI label. On the
+  review page (version 25), not posted. The test: beside the how-to Shorts,
+  watch percentage and views against the sketches' median (about 40 views,
+  about 55% watched) after two weeks.
+- ADVICE GIVEN THE SAME DAY, asked "how would you do it if you were me": a
+  month of no new building, used to learn whether people with the problem
+  install and pay. Week 1 the free reads (Search Console, Play Console visitors
+  and conversion, PostHog weekly return, the admin funnel, five conversations);
+  weeks 2 to 4 one intent channel (Play search, more guide pages, the how-to
+  videos) and a €100 to €150 Google App campaign in Germany, which would
+  replace the settled "boost a proven organic clip first" because no clip is
+  proven (the owner's call, not made). Day 30 bars: 10+ intent installs a
+  week, or the paid test at €2 or less a install with 1 in 15 trials paying;
+  under 10 installs in all and over €4 a install means rethink. A
+  recommendation only: nothing was decided.

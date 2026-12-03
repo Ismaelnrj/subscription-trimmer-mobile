@@ -1,0 +1,33 @@
+# Videos made in code (three.js), not generated (2026-12-03)
+
+A test, at the owner's "Do you think that we could create the videos without
+Higgsfield using three.js and python?". What code can draw: the real app's
+screens on a 3D phone, numbers that count, type that moves. What it cannot: the
+couple, or any realistic person talking. Headless Chromium here renders WebGL
+through SwiftShader, so a 16 s Short renders in about a minute, free.
+
+```
+npm i three@0.170.0 --prefix <scratch>           # outside the app: no lockfile change
+# the screen: a 1170x2532 crop of a real still (tools/reels/howto/shoot-extras.js)
+node tools/reels/motion/render.js tools/reels/motion/total.html <scratch>/node_modules/three <screen.png> <body.mp4>
+# then a make-cut spec: {"type": "clip"} the body + {"type": "endcard"}
+```
+
+`total.html` is one scene, drawn by `window.render(t)` so every frame is exact.
+The rows and prices are the demo account's, at the catalogue's checked DACH
+prices; the payoff (€767.40 a year) is the figure the app prints on the screen
+the phone shows. First render: the price rows wrapped and the payoff broke over
+two lines; fixed with nowrap and smaller type, checked on a 7 frame sheet.
+
+Post copy (check_copy clean), not posted: the owner says when.
+
+YouTube title: What do 5 subscriptions cost you in a year?
+
+What do 5 subscriptions cost you in a year? YouTube Premium, Disney+, Netflix Standard, Spotify Premium and Amazon Prime at their German prices: €63.95 a month, €767.40 a year.
+Trimio is a subscription tracker for Android: it adds up what you pay in a year and reminds you before every renewal. No bank login. Free on Google Play, link on the channel page.
+#subscriptions #savemoney #subscriptiontracker
+
+5 subscriptions, one year: €767.40. YouTube Premium, Disney+, Netflix, Spotify and Amazon Prime at their German prices.
+Trimio is a subscription tracker that adds up your year and reminds you before every renewal. No bank login. Free on Google Play, link in bio.
+What is your yearly total? Tell us in the comments.
+#subscriptions #savemoney #subscriptiontracker #moneytips #personalfinance

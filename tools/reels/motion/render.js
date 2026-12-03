@@ -1,0 +1,38 @@
+// Renders a scene from tools/reels/motion frame by frame in headless Chromium (WebGL through
+// SwiftShader is enough) and encodes it. Deterministic: window.render(t) draws frame t.
+//   node tools/reels/motion/render.js <scene.html> <three package dir> <screen still> <out.mp4>
+// three.js is installed outside the app (npm i three@0.170.0 in a scratch folder), so the app's
+// dependencies and lockfile never change for a video.
+const { chromium } = require('playwright');
+const fs = require('fs');
+const path = require('path');
+const { execFileSync } = require('child_process');
+const [html, threeDir, still, out] = process.argv.slice(2);
+const fonts = path.join(__dirname, '../../../assets/fonts');
+const type = (f) => ({ '.js': 'text/javascript', '.png': 'image/png', '.ttf': 'font/ttf', '.html': 'text/html' })[path.extname(f)] || 'application/octet-stream';
+(async () => {
+  const b = await chromium.launch();
+  const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+  const errs = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
+  await p.route('http://motion.local/**', (r) => {
+    const u = new URL(r.request().url()).pathname;
+    const f = u === '/scene.html' ? html : u === '/screen.png' ? still
+      : u.startsWith('/three/') ? path.join(threeDir, u.slice(7)) : u.startsWith('/fonts/') ? path.join(fonts, u.slice(7)) : null;
+    if (!f || !fs.existsSync(f)) return r.fulfill({ status: 404, body: '' });
+    r.fulfill({ status: 200, contentType: type(f), body: fs.readFileSync(f) });
+  });
+  await p.goto('http://motion.local/scene.html');
+  await p.waitForFunction(() => window.ready === true, null, { timeout: 30000 });
+  await p.evaluate(() => document.fonts.ready);
+  const dur = await p.evaluate(() => window.DURATION);
+  const dir = fs.mkdtempSync(path.join(path.dirname(out), 'frames-'));
+  const n = Math.round(dur * 30);
+  for (let i = 0; i < n; i++) {
+    await p.evaluate((t) => window.render(t), i / 30);
+    await p.screenshot({ path: path.join(dir, String(i).padStart(5, '0') + '.jpg'), type: 'jpeg', quality: 93 });
+  }
+  await b.close();
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', '30', '-i', path.join(dir, '%05d.jpg'),
+    '-c:v', 'libx264', '-crf', '17', '-pix_fmt', 'yuv420p', out]);
+  console.log(out, n, 'frames', dur + 's', 'errors:', errs.length ? errs.join(' | ') : 'none');
+})();
