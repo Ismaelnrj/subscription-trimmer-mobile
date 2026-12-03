@@ -7549,3 +7549,26 @@ last one left off without needing a recap typed out.
   is one service per Short, titled the way it is searched, the real guide on
   screen, no generation credits. A Short carries no tappable link, so even
   this path ends in "search Trimio on Google Play".
+
+- HOW-TO VIDEOS, 2026-12-03, at the owner's "Go, do the shorts and the long
+  video but I'll let you know when. This needs to be great", and "are you able
+  to ... create a new video using the ones that we have in order to cut
+  significantly the amount of token used?". Four made, none posted: Disney+
+  (EN Short, 25.4 s), Spotify Premium (EN Short, 24.6 s), Netflix (DE Short,
+  32.3 s) and YouTube Premium (EN, 16:9, 62.5 s, a tappable tagged Play link in
+  the description). All the real app, no generation credits, every step the
+  guide's own text read from `lib/cancellation-guides.ts`.
+  THE TOKEN ANSWER: `tools/reels/howto/` makes a Short and a long video from one
+  recording, so the next service is two commands, and the checks are text: one
+  frame a second through `tools/read-image.py` grepped for apple, iphone, app
+  store (145 frames, zero hits; negative tested on the guide still, which it
+  catches). Contact sheets at 180 px a frame for layout.
+  `make-cut.py` gained `side` (16:9, screen left, step right) and highlighted
+  stills for `reframe`; `test-make-cut.py` covers both (7 refusals, 5
+  acceptances). FOUR FIRST RENDER MISTAKES, all fixed in code before the owner
+  saw anything: the tap flow showed the guide's Apple note (now cut on the
+  press), the tap happened below the fold, German Netflix pushed its caption
+  under the platform's buttons (make-cut refused it), and a 34 s Short.
+  vidIQ RAN OUT OF CREDITS mid keyword check: Disney+ measured (about 7,700 a
+  month, competition 43), Spotify and German Netflix titles unmeasured. No paid
+  vidIQ call until the owner tops up. Review page version 24.

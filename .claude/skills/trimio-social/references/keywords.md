@@ -80,6 +80,10 @@ something the app does not do.
 | Story reel Part 8 | Part 8: she's still paying for her ex's Netflix subscription. Two years later. | netflix subscription, cancel subscriptions, subscription tracker | Made 2026-11-23, title "Still paying for your ex's Netflix subscription?"; on YouTube private `KVCpOx62eBE`, title not yet read back |
 | Story reel Part 7 | Part 7: he's still paying for Tinder. Forgotten subscriptions renew whether you remember them or not. | forgotten subscriptions, subscription tracker, cancel subscriptions | Made 2026-11-23, title "Forgotten subscriptions: he's still paying for Tinder" (every Tinder phrase is under vidIQ's floor); on YouTube private `sM0eh-rPY9k`, title not yet read back |
 | The friend | He says he has no subscriptions. A quick subscription audit says €825.96 a year. | subscription audit, subscription tracker, cancel subscriptions | Made 2026-11-23, title "Subscription audit: the friend who has no subscriptions"; on YouTube private `abof1xwBNXA`, title not yet read back |
+| How-to Short, Disney+ (EN) | How to cancel Disney Plus in 4 steps. | how to cancel disney plus (~7,700, 43, read 2026-12-03), cancel disney plus (~11,700, 46) | Made 2026-12-03 from the real app (`tools/reels/howto`), on the review page, not posted |
+| How-to Short, Spotify Premium (EN) | How to cancel Spotify Premium in 3 steps. | how to cancel spotify premium: UNREAD (vidIQ out of credits) | Made 2026-12-03, not posted |
+| How-to Short, Netflix (DE) | Netflix kündigen in 4 Schritten. | netflix kündigen: UNREAD; spotify kündigen read <750 (DE) | Made 2026-12-03, not posted |
+| How-to long video, YouTube Premium (EN, 16:9) | How to cancel YouTube Premium subscription in 4 steps | how to cancel youtube premium subscription (~4,300, 51) | Made 2026-12-03, YouTube only, tagged Play link in the description, not posted |
 
 Change "proposed" to "live" only once the title is read back off
 `vidiq_get_videos_by_ids` or the caption off the post.

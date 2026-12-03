@@ -36,6 +36,9 @@ MUST_REFUSE = [
       "lines": ["Dieser viel zu lange Satz passt niemals in das Band und soll "
                 "deshalb abgelehnt werden, weil die Plattform genau dort ihre "
                 "eigene Oberflaeche zeichnet."]}),
+    ("a side frame (the long how-to videos) naming Apple",
+     {"type": "side", "dur": 5, "src": str(ROOT / "assets" / "icon.png"),
+      "crop": [0, 0, 200, 200], "text": "Über Apple abgerechnet? Kündige dort."}),
     ("missing footage",
      {"type": "footage", "dur": 3, "src": "does/not/exist.mp4",
       "caption": "Bestätigungsmail einfügen."}),
@@ -49,6 +52,10 @@ MUST_ACCEPT = [
      {"type": "card", "dur": 3, "lines": ["Netflix Standard: 15,99 €."]}),
     ("a compound hyphen, which is spelling and not clause punctuation",
      {"type": "card", "dur": 3, "lines": ["Die Abo-Erinnerung kommt vorher."]}),
+    ("a side frame with one step highlighted",
+     {"type": "side", "dur": 5, "src": str(ROOT / "assets" / "icon.png"),
+      "crop": [0, 0, 400, 400], "highlight": [40, 40, 200, 120],
+      "kicker": "Schritt 2 von 4", "text": "Wähle oben rechts dein Profilbild."}),
     ("the end card",
      {"type": "endcard", "dur": 2.5, "cta": "Kostenlos bei Google Play"}),
 ]

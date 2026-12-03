@@ -52,6 +52,7 @@ TikTok only allows a bio link from 1,000 followers or on a business account.
 | TikTok bio, German | https://www.subtrimio.com/de?utm_source=tiktok&utm_medium=bio |
 | YouTube channel links, FIRST (Play) | https://play.google.com/store/apps/details?id=com.trimio.app&referrer=utm_source%3Dyoutube%26utm_medium%3Dbio%26utm_campaign%3Dchannel |
 | YouTube channel links, English | https://www.subtrimio.com/?utm_source=youtube&utm_medium=bio |
+| Long video description, how to cancel YouTube Premium (Play, tappable) | https://play.google.com/store/apps/details?id=com.trimio.app&referrer=utm_source%3Dyoutube%26utm_medium%3Dvideo%26utm_campaign%3Dhowto-youtube-premium |
 | YouTube channel links, German | https://www.subtrimio.com/de?utm_source=youtube&utm_medium=bio |
 
 On YouTube the FIRST channel link is the one shown on the channel header and

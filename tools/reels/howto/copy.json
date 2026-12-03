@@ -1,0 +1,13 @@
+{
+ "_why": "Lines the long videos add beyond the guide's steps, written by hand against each guide's note in lib/cancellation-guides.ts. The notes name Apple, which no caption may (make-cut refuses it), so a note is restated here, never copied. 'next' is the trial reminder, which notification-scheduler.ts sends at 9:00 the day before a trial ends.",
+ "youtube": {
+  "en": {
+   "known": "Premium continues until the end of the billing period. Billed through Google Play? Cancel it in your Google Play account instead.",
+   "next": "Starting a free trial? Add it to Trimio, and it reminds you the day before the trial ends."
+  },
+  "de": {
+   "known": "Premium läuft bis zum Ende des Abrechnungszeitraums weiter. Läuft die Abrechnung über Google Play? Dann kündigst du dort.",
+   "next": "Du startest eine Testphase? Trag sie in Trimio ein, dann erinnert es dich am Tag vor ihrem Ende."
+  }
+ }
+}

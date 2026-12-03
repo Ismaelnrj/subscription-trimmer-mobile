@@ -373,6 +373,79 @@ def render_caption_plate(scene, fmt, lang, idx):
     return img.resize((W, H), Image.LANCZOS)
 
 
+def veiled(src, highlight):
+    """A still of the app with everything but one box under a paper veil and
+    that box outlined in deep mint (4.8:1 on the ground). No highlight: the
+    still as it is."""
+    shot = Image.open(src).convert("RGBA")
+    if not highlight:
+        return shot
+    hx, hy, hw, hh = highlight
+    veil = Image.new("RGBA", shot.size, (0, 0, 0, 0))
+    vd = ImageDraw.Draw(veil)
+    vd.rectangle([0, 0, shot.width, shot.height], fill=(247, 246, 241, 165))
+    vd.rounded_rectangle([hx, hy, hx + hw, hy + hh], radius=24, fill=(0, 0, 0, 0))
+    shot = Image.alpha_composite(shot, veil)
+    ImageDraw.Draw(shot).rounded_rectangle([hx, hy, hx + hw, hy + hh], radius=24,
+                                          outline=MINT_DEEP + (255,), width=7)
+    return shot
+
+
+def render_side(scene, fmt, lang, idx):
+    """A horizontal frame: the real screen on the left, the words on the right.
+
+    Made 2026-12-03 for the long how-to videos (tools/reels/howto). A 16:9
+    viewer is following along on another device, so the step is set large and
+    held long, and the screen beside it shows that the words are the app's.
+    `highlight` (in source pixels) veils everything else in the crop, so the
+    eye lands on the step being read. The same copy, hold and contrast rules
+    as every other scene."""
+    W, H = fmt
+    where = f"scene {idx} (side)"
+    text = scene["text"]
+    check_copy(text, lang, where)
+    check_hold(text, scene["dur"], where)
+    for extra in (scene.get("title"), scene.get("kicker")):
+        if extra:
+            check_copy(extra, lang, where)
+
+    x, y, w, h = scene["crop"]
+    shot = veiled(scene["src"], scene.get("highlight")).crop((x, y, x + w, y + h))
+
+    img = ground(W * SS, H * SS).convert("RGBA")
+    box_x, box_w, box_h = W * 0.06, W * 0.42, H * 0.84
+    s = min(box_w / w, box_h / h) * SS
+    dw, dh = int(w * s), int(h * s)
+    dx, dy = int(box_x * SS + (box_w * SS - dw) / 2), int((H * SS - dh) / 2)
+    shot = shot.resize((dw, dh), Image.LANCZOS)
+    mask = Image.new("L", (dw, dh), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, dw, dh], radius=int(28 * SS), fill=255)
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([dx - 10 * SS, dy - 10 * SS, dx + dw + 10 * SS, dy + dh + 10 * SS],
+                        radius=int(34 * SS), fill=(11, 26, 38, 255))
+    img.paste(shot, (dx, dy), mask)
+
+    col_x, col_w = W * 0.54, W * 0.40
+    parts = []
+    if scene.get("title"):
+        tf, tl = typeset(d, scene["title"], "SemiBold", 40, col_w, W)
+        parts.append((tf, tl, DIM, 1.25, 26))
+    if scene.get("kicker"):
+        kf, kl = typeset(d, scene["kicker"], "Bold", 36, col_w, W)
+        parts.append((kf, kl, MINT, 1.25, 18))
+    bf, bl = typeset(d, text, "ExtraBold", scene.get("size", 64), col_w, W)
+    parts.append((bf, bl, PAPER, 1.22, 0))
+    total = sum(f.size * lh * len(ls) + gap * SS for f, ls, _, lh, gap in parts)
+    top = (H * SS - total) / 2
+    for f, ls, fill, lh, gap in parts:
+        check_contrast(fill, NAVY, where)
+        for line in ls:
+            d.text((col_x * SS, top), line, font=f, fill=fill)
+            top += f.size * lh
+        top += gap * SS
+    return img.convert("RGB").resize((W, H), Image.LANCZOS)
+
+
 # --- assembly --------------------------------------------------------------
 
 def run(args):
@@ -395,9 +468,9 @@ def build(spec_path):
     segments = []
     for i, sc in enumerate(spec["scenes"]):
         seg = work / f"{i:02d}.mp4"
-        if sc["type"] in ("card", "endcard"):
+        if sc["type"] in ("card", "endcard", "side"):
             png = work / f"{i:02d}.png"
-            draw = render_endcard if sc["type"] == "endcard" else render_card
+            draw = {"endcard": render_endcard, "side": render_side}.get(sc["type"], render_card)
             draw(sc, fmt, lang, i).save(png)
             run([FFMPEG, "-y", "-loop", "1", "-i", str(png), "-t", str(sc["dur"]),
                  "-r", str(FPS), "-c:v", "libx264", "-preset", "slow", "-crf", "17",
@@ -470,6 +543,13 @@ def build(spec_path):
             dx, dy = int(box_x + (box_w - dw) / 2), int(box_y + (box_h - dh) / 2)
             box = (dx, dy, dw, dh)
 
+            # A still (the how-to guides) is looped for the scene, after its
+            # highlight is drawn, so a step can be pointed at without a recording.
+            still = src.lower().endswith(".png")
+            if still:
+                src_png = work / f"{i:02d}-src.png"
+                veiled(src, sc.get("highlight")).convert("RGB").save(src_png)
+                src = str(src_png)
             bg = work / f"{i:02d}-bg.png"
             ch_png = work / f"{i:02d}-chrome.png"
             render_backdrop(fmt, box).save(bg)
@@ -481,8 +561,9 @@ def build(spec_path):
                 zoom = (f",zoompan=z='min(zoom+{(p-1)/fr:.6f},{p})':d=1:"
                         f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
                         f"s={dw}x{dh}:fps={FPS}")
-            run([FFMPEG, "-y", "-loop", "1", "-i", str(bg),
-                 "-ss", str(sc["in"]), "-t", str(sc["dur"]), "-i", src,
+            src_in = (["-loop", "1", "-t", str(sc["dur"]), "-i", src] if still else
+                      ["-ss", str(sc["in"]), "-t", str(sc["dur"]), "-i", src])
+            run([FFMPEG, "-y", "-loop", "1", "-i", str(bg), *src_in,
                  "-i", str(ch_png),
                  "-filter_complex",
                  f"[1:v]crop={cw}:{ch}:{cx}:{cy},scale={dw*2}:{dh*2}"

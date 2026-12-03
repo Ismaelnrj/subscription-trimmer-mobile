@@ -564,6 +564,11 @@ Keep this short and current. As of 2026-11-29.
   (`DgFfz_fAGKo`, AI label on). Each step needs the owner's yes naming the platform
   (`trimio-social`). THE JANUARY SERIES (three reels) is scripted in
   `tools/reels/README.md`; generation waits for Higgsfield credits (~14 Dec).
+- HOW-TO VIDEOS, made 2026-12-03 from the real app, no credits: Shorts for
+  Disney+ (EN), Spotify Premium (EN), Netflix (DE) and a 16:9 YouTube Premium
+  video with a tagged Play link. On the review page, NOT POSTED: the owner says
+  when. Copy in `tools/reels/howto/posts.md`; the next one is two commands
+  (`tools/reels/README.md`, "How-to videos"). vidIQ is out of credits.
 - INSTAGRAM CLEANUP is the owner's call, advised 2026-11-18: seven posts with
   invented UI and two avatar testimonials (`Deb0LEtgvBV`, `DetTd7Nj70M`) were
   still live. Do not nag.

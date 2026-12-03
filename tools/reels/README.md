@@ -644,3 +644,59 @@ Link in bio.
 
 Searched and dropped: "free trial charged", "annual subscription renewal" and
 "new year budget" all under vidIQ's <750 floor.
+
+## How-to videos: one recording, a Short and a long video (2026-12-03)
+
+Made because YouTube's search traffic, not the Shorts feed, brings the viewers
+who watch to the end, and the searches are "how to cancel X". No generation
+credits: the whole picture is the real app, and every step on screen is the
+app's own guide text (`lib/cancellation-guides.ts`), read by the scripts, so a
+video changes when the guide does and can never say more than the guide says.
+
+THE CHEAP PATH, which is the point. Once the app runs locally, a new service is
+two commands and about a minute, and the checks are text rather than pictures:
+
+```
+node tools/reels/howto/record-howto.js <dir> en "Disney+" <token file>      # still + steps measured + tap flow
+python3 tools/reels/howto/make-howto.py <dir> disneyplus en short --name "Disney+"
+python3 tools/reels/howto/make-howto.py <dir> youtube en long --name "YouTube Premium"   # also wants shoot-extras.js and copy.json
+```
+
+Setting the app up the first time (docs/history.md, "A SANDBOX CAN NOW
+INSTALL"): a scratch `git archive` copy, `pnpm install --frozen-lockfile`,
+`pnpm add react-native-web@0.20.0`, replace `ExpoSecureStore.web.js` by MOVING a
+new file over it (it is a hard link into pnpm's store: writing it in place
+changes every checkout), `CI=1 npx expo export --platform web --output-dir
+dist-web`, serve it on :8091 with a fallback to index.html. The backend:
+`npm ci` in a scratch copy, a local PostgreSQL with `ssl=on` (the pool always
+asks for TLS when DATABASE_URL is set), `DATABASE_URL`, `JWT_SECRET`, `PORT=3000`.
+Then `howto/demo-account.js en|de <token file>` and mark it verified.
+
+WHAT EACH PIECE DOES
+- `record-howto.js`: a 3x still of the guide on a 1500 px tall page with every
+  step's box measured off the DOM, and the tap flow (scroll, the row's actions,
+  the press on "How to cancel") as a screencast.
+- `make-howto.py`: writes a `make-cut.py` spec and renders it. The Short is
+  the steps card with the current step outlined and the rest veiled, the step
+  as the caption, the tap flow, the end card. The long one is 16:9 `side`
+  frames (new in make-cut): the screen left, the step large on the right.
+- `copy.json`: the long video's lines beyond the steps, written by hand against
+  each guide's note. `posts.md`: titles, descriptions, captions.
+
+FOUR THINGS THE FIRST RENDERS GOT WRONG, each now handled in code
+- EVERY VERIFIED GUIDE BUT AMAZON'S OPENS ON A NOTE NAMING APPLE. The Short
+  crops to the steps card; the tap flow is CUT ON THE PRESS of "How to
+  cancel", before the guide draws. The first cut ran 0.3 s later and showed
+  the note. Check with the scan below, not by eye.
+- The tap happened below the fold: the row is now scrolled into the upper
+  third first, and the flow caption sits at 0.33 so it does not cover the
+  actions being tapped.
+- Long steps (German Netflix) pushed the caption under the platform's buttons;
+  make-cut refused it. The Short shows a 760 px window that follows the step,
+  and drops to 40 px type over 16 words.
+- A whole card held 34 s; the hold is make-cut's own word rule plus 0.3 s.
+
+CHECK AS TEXT, NOT AS PICTURES: one frame a second through
+`tools/read-image.py`, grepped for apple, iphone, app store. A contact sheet
+at 180 px wide per frame is enough for the layout, about 700 tokens for a
+whole video, against about 1,500 for a single full frame.
