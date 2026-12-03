@@ -7591,3 +7591,18 @@ last one left off without needing a recap typed out.
   week, or the paid test at €2 or less a install with 1 in 15 trials paying;
   under 10 installs in all and over €4 a install means rethink. A
   recommendation only: nothing was decided.
+- THE ADVICE ABOVE WAS RETHOUGHT THE SAME DAY at the owner's "Rethink the plan",
+  and four parts were wrong. (1) THE PAID BAR: "€2 or less a install" is not a
+  reason to keep paying. At about 3% of installs paying about €21 a year after
+  Play's cut, an install is worth roughly €0.60 to €0.80, so ads only pay back
+  under about €0.70 a install; the paid test measures conversion, it is not a
+  channel. (2) THE PAYWALL: the free tier already carries the core job (five
+  rows, push reminders, the trial tracker, every cancel guide), so the one hard
+  reason to pay is the sixth row. The first number to read is `atFreeLimit` in
+  `/api/admin/funnel` (how many accounts hit five). Few at five means the free
+  tier caps revenue whatever the marketing does, and that is the owner's call
+  to reopen; many at five who do not pay points at the offer (Tilla's $2.99
+  lifetime). (3) ORDER: fix the store page and first session BEFORE any blog or
+  community outreach, which is usually one shot. (4) Mydealz dropped (freebie
+  hunters), English how-to Shorts kept (free now), and no pitch may say where
+  the owner is based: unknown here.
