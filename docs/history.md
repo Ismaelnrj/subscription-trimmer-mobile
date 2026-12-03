@@ -7534,3 +7534,18 @@ last one left off without needing a recap typed out.
   local PostgreSQL 16. Railway's documentation does not resolve from a cloud
   session, so whether the Backups tab's Restore replaces live data in place is
   UNREAD, and the page says not to press it.
+
+- YOUTUBE, MEASURED 2026-12-03, @gettrimio from 2026-11-14 (YouTube Analytics
+  through vidIQ). About 1,617 views, 1 subscriber gained, 0 shares. By source:
+  Shorts feed 1,037 views, 59% watched on average; YOUTUBE SEARCH 537, 81%
+  watched. The named search terms are almost all "how to cancel X": "how to
+  cancel youtube premium free trial" 31, "how to cancel youtube premium
+  subscription" 19, "cancel youtube premium" 9, "amazon prime kündigen" 6.
+  By video: Part 2 (gym) 750, YouTube Premium trial 396 (86% watched), Amazon
+  EN 112, then the story parts falling away (Part 5 70, Part 7 46, Part 8 32,
+  Part 1 20, Part 6 9, the friend 3). READING, medium confidence on so small a
+  sample: search brings the people who have the problem and they watch to the
+  end, the series loses viewers part by part. The format that matches search
+  is one service per Short, titled the way it is searched, the real guide on
+  screen, no generation credits. A Short carries no tappable link, so even
+  this path ends in "search Trimio on Google Play".
