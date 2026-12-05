@@ -572,9 +572,9 @@ Keep this short and current. As of 2026-11-29.
 - THE CODE MADE VIDEO (`tools/reels/motion`, three.js, the real app on a 3D
   phone), "What do 5 subscriptions cost you in a year?", two cuts on
   @gettrimio, both PRIVATE since 2026-12-05, no AI label (nothing generated):
-  the NORMAL POST `kJrlzJqo7zw` (to go public and be measured) and the AD CUT
-  `1YMYYqw2TTE` (kept for the paid test). The owner makes them public;
-  Instagram only after that.
+  the NORMAL POST `kJrlzJqo7zw`, made PUBLIC by the owner 2026-12-05 and on
+  Instagram the same day (`DgkUWJxoCtA`, no AI label), the one measured; the
+  AD CUT `1YMYYqw2TTE` stays PRIVATE for the paid test.
 - INSTAGRAM CLEANUP is the owner's call, advised 2026-11-18: seven posts with
   invented UI and two avatar testimonials (`Deb0LEtgvBV`, `DetTd7Nj70M`) were
   still live. Do not nag.

@@ -7629,3 +7629,14 @@ last one left off without needing a recap typed out.
   downloaded back and matching), post `7aeb8359-...`. No AI label. The normal
   cut is the one to make public and measure; the ad cut (`1YMYYqw2TTE`) stays
   private for the paid test.
+- THE NORMAL POST CUT IS PUBLIC AND ON INSTAGRAM, 2026-12-05. The owner: "I
+  just put this one (the one like a post) public!". Read before posting rather
+  than taken on report, and without paid vidIQ credits: YouTube's oEmbed
+  answers 200 for `kJrlzJqo7zw` (viewable) and 403 for the private ad cut
+  `1YMYYqw2TTE`. Instagram was the only step left and the plan said so in the
+  message before, the same reading as "the friend" on 2026-11-25.
+  https://www.instagram.com/reel/DgkUWJxoCtA/, media id `17995965624063716`,
+  container `18136623298814741`, account `29062187126774065`,
+  `isAiGenerated: false` (nothing generated), the review page caption verbatim,
+  file upload `1def4933-...` (`e89cc092`). The measure, in two weeks: the share
+  who keep watching against the sketches.
