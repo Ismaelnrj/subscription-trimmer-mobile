@@ -7679,3 +7679,15 @@ last one left off without needing a recap typed out.
   (version 29) with a Download button per slide; not posted. READ AS A
   JUDGEMENT, NOT AN OWNER RULE: "YouTube first" is about videos, so a carousel
   goes to Instagram alone.
+- THE CAROUSEL, REVIEWED AND FIXED BEFORE POSTING, 2026-12-06, at the owner's
+  "Yes, Instagram! but before, look the carrousels again". Four changes: a navy
+  cover with the hook and a swipe cue (the light cover blended into the feed,
+  and the 1 to 6 squares read as buttons); bigger type, vertically centred (the
+  slides were top heavy); the end box rewritten as an instruction, not a fake
+  button; the handle in every footer. The first re-render cut off the last
+  slide's headline, so `render.js` now fails when text leaves its space
+  (negative tested on that exact version: exit 1, slide 8 named). The posted
+  files and caption are kept in `store-assets/social/2026-12-06-cancel-checklist/`,
+  also because vidIQ's image upload host is blocked from a sandbox: the slides
+  go to vidIQ by their public raw GitHub address instead (the repository is
+  public on purpose).

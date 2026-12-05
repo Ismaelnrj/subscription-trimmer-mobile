@@ -19,6 +19,16 @@ const fonts = path.join(__dirname, '../../../assets/fonts');
   await p.evaluate(() => document.fonts.ready);
   const slides = p.locator('.slide');
   const n = await slides.count();
+  // Nothing may leave the slide or run into the source line and footer: a cut line of text is the
+  // first thing that makes a carousel look careless, and it is invisible in a small preview.
+  const bad = await p.evaluate(() => [...document.querySelectorAll('.slide')].flatMap((sl, i) => {
+    const r = sl.getBoundingClientRect();
+    const reserved = sl.querySelector('.src') ? sl.querySelector('.src').getBoundingClientRect().top : r.bottom - 150;
+    return [...sl.children].filter((c) => !c.matches('.foot,.src,.swipe')).map((c) => [c, c.getBoundingClientRect()])
+      .filter(([, b]) => b.top < r.top + 40 || b.bottom > reserved - 12)
+      .map(([c]) => `slide ${i + 1}: "${c.innerText.slice(0, 40)}" runs out of its space`);
+  }));
+  if (bad.length) { console.error(bad.join('\n')); process.exitCode = 1; }
   for (let i = 0; i < n; i++) await slides.nth(i).screenshot({ path: path.join(out, `slide-${i + 1}.png`) });
   fs.writeFileSync(path.join(out, 'text.txt'), (await p.locator('.slide').allInnerTexts()).join('\n\n'));
   console.log(n, 'slides to', out);
