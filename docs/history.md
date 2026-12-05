@@ -7606,3 +7606,13 @@ last one left off without needing a recap typed out.
   community outreach, which is usually one shot. (4) Mydealz dropped (freebie
   hunters), English how-to Shorts kept (free now), and no pitch may say where
   the owner is based: unknown here.
+
+- THE CODE MADE VIDEO ON YOUTUBE, PRIVATE, 2026-12-05, at the owner's "Yes
+  YouTube!" (after "you can post the video done with code" named no platform,
+  so the draft was shown and the platform asked for first).
+  https://www.youtube.com/watch?v=1YMYYqw2TTE, @gettrimio, Howto & Style,
+  title "What do 5 subscriptions cost you in a year?", the review page's
+  description. Upload `a6e84a2c-3009-4848-8a53-4156f74bb63d` (1,646,015 bytes,
+  `ce5cea57`, downloaded back and matching), post `1a917971-...`. No AI label:
+  nothing in it is generated. The owner makes it public; Instagram after that.
+  The owner's own read the same day: "Look more as an ad than a normal video".
