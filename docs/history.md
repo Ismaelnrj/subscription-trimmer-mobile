@@ -7640,3 +7640,14 @@ last one left off without needing a recap typed out.
   `isAiGenerated: false` (nothing generated), the review page caption verbatim,
   file upload `1def4933-...` (`e89cc092`). The measure, in two weeks: the share
   who keep watching against the sketches.
+
+- EPISODE 2 AND THE SESSION HANDOFF, 2026-12-06. The owner rejected the how-to
+  videos ("nothing to post like this ... it needs to be something different")
+  and asked for the next video as a director would: "Your free trial ends in 3
+  days" (`tools/reels/motion/trial.html`, 16.8 s), the first video's recipe with
+  tension instead of surprise. On the review page (version 27), not uploaded.
+  The same message asked for a `handoff.md` like one in an Instagram reel
+  ("do this in case we don't have it already"): we had the parts (Current
+  state, this file) but no single "where the work stands" for the next session.
+  `docs/handoff.md`, six sections, pointed at from CLAUDE.md and pinned by
+  `__tests__/handoff.test.js` (negative tested: a renamed section fails it).

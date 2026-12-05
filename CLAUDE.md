@@ -517,6 +517,12 @@ record, 224 entries) is in `docs/history.md`, moved there word for word on
 2026-11-23. Grep it, never read it whole. A "see the X entry" anywhere in this
 file means grep that file for X.
 
+SESSION HANDOFF, the owner's ask 2026-12-06: `docs/handoff.md` holds six
+sections (the goal, current state, active files, changes made, what failed and
+why, next step). Read it right after this file, check `git log` since its date
+before trusting it, and REWRITE it before a session ends. The history stays the
+append log; the handoff is only where the work stands.
+
 THE RULE THAT KEEPS THIS FILE SMALL: a new dated entry goes at the end of
 `docs/history.md`, a few lines. This file changes only when "Current state"
 changes, or when a new rule must keep holding, as ONE line in "Do not undo"

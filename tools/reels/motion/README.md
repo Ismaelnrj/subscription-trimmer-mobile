@@ -44,3 +44,14 @@ step. Render it with the query as the fifth argument:
 ```
 node tools/reels/motion/render.js tools/reels/motion/total.html <three> <screen.png> <out.mp4> v=native
 ```
+
+## Episode 2, "Your free trial ends in 3 days" (2026-12-06)
+
+`trial.html`, from `total.html`'s phone and ground: a desk calendar flips 3, 2,
+1 while the year counts to €179.88 (YouTube Premium's checked DACH price, 14.99
+x 12), then the phone rises with the real dashboard's "Trial ending soon" card.
+The screen is the top 1170x2532 of `shoot-extras.js`'s dashboard still.
+
+```
+node tools/reels/motion/render.js tools/reels/motion/trial.html <three> <dashboard crop.png> <out.mp4>
+```
