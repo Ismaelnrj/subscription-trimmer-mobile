@@ -777,7 +777,8 @@ One line each; the grep phrase finds the full reasoning in `docs/history.md`.
 - Store titles stay; one variable at a time. [grep: BOTH TITLES ARE DELIBERATELY UNCHANGED]
 - Linktree stays in the bio. [grep: LINKTREE STAYS]
 - The "17 users" line is not re-added unasked. [grep: THE 17 USERS HONESTY BLOCK IS GONE]
-- iOS waits for Android traction. [grep: Deliberately deferred, revisit later]
+- iOS is decided (owner, 2026-12-05): SDK upgrade first, TestFlight to the people
+  who asked, then the App Store; posts stay Android only until then. [grep: THE OWNER DECIDED TO BUILD FOR IPHONE]
 
 ### Verifying from a sandbox
 

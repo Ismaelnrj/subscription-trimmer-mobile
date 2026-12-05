@@ -23,9 +23,12 @@ the real app on a 3D phone), not with Higgsfield sketches.
 - Three walkthrough findings wait for the owner's call (history, "FOUND IN THE
   WALKTHROUGH"): the guess banner on the first add, the renewal date hidden
   behind "More options", the feature rows that look tappable.
-- The owner intends an iPhone version. Advice given (history, "I WILL DO
-  IMPLEMENT TRIMIO IN APPLE"): the Expo SDK upgrade first, then read YouTube
-  Studio's viewer operating system split. Nothing built yet.
+- THE OWNER DECIDED TO BUILD FOR IPHONE (history, same phrase): SDK upgrade and
+  Apple Developer enrollment first, then the iOS code (RevenueCat key and
+  product ids per platform, Sign in with Apple, the iOS Google client id), then
+  TestFlight to the people who asked, then the App Store. Nothing built yet;
+  three answers from the owner shape step one (account type, an iPhone to test
+  on, how many people asked).
 - Episode 1, "What do 5 subscriptions cost you in a year?": public on YouTube
   (`kJrlzJqo7zw`) and on Instagram (`DgkUWJxoCtA`). Its ad cut (`1YMYYqw2TTE`)
   stays private for a paid test.

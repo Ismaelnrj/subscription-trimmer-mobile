@@ -7740,3 +7740,23 @@ last one left off without needing a recap typed out.
   RevenueCat, push credentials, an iOS Google client id (`googleIosClientId` is
   empty in app.json) and its own store listing. Only `ios.bundleIdentifier`
   exists today.
+- THE OWNER DECIDED TO BUILD FOR IPHONE, 2026-12-05: "the iOS market is where
+  most of the people that are asking for it ... it will be the key point to
+  bring Trimio to the next level". New evidence against the earlier deferral
+  (which knew of demand from the owner's circle, not where it sat): the people
+  asking cannot install today. Advice moved from "not now" to "yes, in this
+  order": the Expo SDK upgrade (a native build, ask first, with the
+  runtimeVersion bump) and Apple Developer enrollment in parallel; the iOS code;
+  TestFlight to the people who asked, as the test; then the App Store. Posts
+  stay Android only until it is live.
+  WHAT THE CODE NEEDS, read 2026-12-05: `lib/iap.ts` hardcodes RevenueCat's
+  Google key (`goog_`) and Play product ids with the `:base-plan` suffix, so an
+  iPhone build as it stands cannot sell. It needs the Apple key and App Store ids
+  per platform, and those ids must contain monthly, annual or yearly, or
+  lifetime, because `getPlanTierFromProductId` matches by substring. Sign in with
+  Apple (guideline 4.8) needs a native module and a backend endpoint, and
+  deleting an account must revoke the Apple token. `googleIosClientId` is empty;
+  the new id also goes into Railway's `GOOGLE_CLIENT_IDS`. Notifications and the
+  share sheet already branch on platform; the age module loads optionally, so it
+  is absent on iOS, not broken. A sandbox has no iOS simulator: device testing is
+  the owner's or the TestFlight testers'.
