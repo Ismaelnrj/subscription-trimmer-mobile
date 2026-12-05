@@ -4699,12 +4699,22 @@ app.post('/api/trpc/reminders.sendWinBackEmails', async (req, res) => {
    cancelled_at IS NULL, compared against FREE_SUBSCRIPTION_LIMIT. It is the
    only population that has ever been shown the price, so it is the one that
    says whether the price is the blocker. A count that drifted from the gate
-   would answer a different question with the same name. */
+   would answer a different question with the same name.
+
+   GOOGLE'S TEST ROBOTS ARE NOT SIGNUPS. Play's pre-launch report runs robot
+   devices on every uploaded build, and Google's help says the crawler signs in
+   by itself when an app offers Sign in with Google; those accounts are on
+   @cloudtestlabaccounts.com. Counted, they inflate signups and drag
+   addedSubscription down, which is the number the activation work is judged
+   by. So every count below leaves them out and excludedTestLab says how many
+   were left out. The email is read for that one domain test and never leaves
+   the query. */
 async function funnelCounts(sinceValue) {
   const { rows } = await pool.query(
-    `WITH cohort AS (
+    `WITH everyone AS (
        SELECT u.google_id, u.is_verified, u.is_paid, u.bonus_premium_until,
               u.trial_started_at, u.referred_by, u.referral_rewarded, u.language,
+              (LOWER(u.email) LIKE '%@cloudtestlabaccounts.com') AS test_lab,
               COALESCE(s.total, 0)  AS subs_total,
               COALESCE(s.active, 0) AS subs_active
          FROM users u
@@ -4716,8 +4726,10 @@ async function funnelCounts(sinceValue) {
             GROUP BY user_id
          ) s ON s.user_id = u.id
         WHERE u.created_at >= $1::timestamptz
-     )
+     ),
+     cohort AS (SELECT * FROM everyone WHERE test_lab IS NOT TRUE)
      SELECT
+       (SELECT COUNT(*) FROM everyone WHERE test_lab IS TRUE)::int           AS test_lab,
        COUNT(*)::int                                                           AS signups,
        COUNT(*) FILTER (WHERE google_id IS NOT NULL)::int                      AS via_google,
        COUNT(*) FILTER (WHERE google_id IS NULL)::int                          AS via_email,
@@ -4757,6 +4769,7 @@ async function funnelCounts(sinceValue) {
     referred: r.referred,
     referralRewarded: r.referral_rewarded,
     language: { de: r.lang_de, en: r.lang_en, unknown: r.lang_unknown },
+    excludedTestLab: r.test_lab,
   };
 }
 

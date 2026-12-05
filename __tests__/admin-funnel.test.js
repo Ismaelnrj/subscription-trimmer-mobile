@@ -49,6 +49,7 @@ function build() {
         added_subscription: 6, at_free_limit: 2, paid: 1, bonus_premium: 1,
         trial_started: 3, trial_active: 2, trial_paid: 1,
         referred: 2, referral_rewarded: 1, lang_de: 5, lang_en: 3, lang_unknown: 1,
+        test_lab: 4,
       }] };
     },
   };
@@ -151,6 +152,7 @@ describe('what it answers', () => {
       addedSubscription: 6, atFreeLimit: 2, paid: 1, bonusPremium: 1,
       trial: { started: 3, active: 2, paid: 1 },
       referred: 2, referralRewarded: 1, language: { de: 5, en: 3, unknown: 1 },
+      excludedTestLab: 4,
     });
   });
 });
@@ -180,9 +182,23 @@ describe('the SQL keeps the properties the PostgreSQL run measured', () => {
     expect(sql).toContain('google_id IS NULL AND is_verified IS TRUE');
   });
 
+  /* The email is read once, inside the domain test that sets test_lab, and
+     nowhere else: take that one expression out and no mention may remain. */
   test('selects no personal column at all', () => {
-    expect(sql).not.toMatch(/\bu\.(email|name|open_id|id)\b\s*,/);
-    expect(sql).not.toMatch(/\bemail\b/);
+    const domainTest = "(LOWER(u.email) LIKE '%@cloudtestlabaccounts.com') AS test_lab";
+    expect(sql.split(domainTest)).toHaveLength(2);
+    const rest = sql.replace(domainTest, '');
+    expect(rest).not.toMatch(/\bu\.(email|name|open_id|id)\b\s*,/);
+    expect(rest).not.toMatch(/\bemail\b/i);
+  });
+
+  /* Play's pre-launch robots sign in with Google on this domain. Every count
+     must come from the filtered cohort, so the only read of the unfiltered
+     set is the one that counts the robots themselves. */
+  test("Google's test robots are left out of every count", () => {
+    expect(sql).toContain('cohort AS (SELECT * FROM everyone WHERE test_lab IS NOT TRUE)');
+    expect(sql.match(/FROM everyone/g)).toHaveLength(2);
+    expect(sql).toContain('FROM cohort`');
   });
 });
 
