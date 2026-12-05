@@ -7691,3 +7691,9 @@ last one left off without needing a recap typed out.
   also because vidIQ's image upload host is blocked from a sandbox: the slides
   go to vidIQ by their public raw GitHub address instead (the repository is
   public on purpose).
+- THE CAROUSEL IS ON INSTAGRAM, 2026-12-06: https://www.instagram.com/p/DgkbROnFj6A/,
+  media id `18121752118807813`, account `29062187126774065`, post `5fe975e8-...`,
+  8 JPEGs (quality 95) in slide order, the caption in the folder verbatim. The
+  images reached vidIQ as raw GitHub addresses of commit `17f7be33` (vidIQ's
+  own upload host answered 403 to the sandbox's proxy). No AI label: nothing
+  generated. The test: comments saying CANCEL, and the DMs they lead to.

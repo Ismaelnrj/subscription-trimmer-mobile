@@ -72,9 +72,9 @@ Each a wrong assumption, ruled out. Do not try them again without new evidence.
    euros ... Trimio checks your prices and tells you when one costs more now".
    Verify the Netflix rise against two sources before using line 1. Caption
    ends "Comment PRICE and we'll send you the app" (the DM link test).
-4. The first carousel (`tools/reels/carousel/cancel-checklist.html`, review
-   page version 29) waits for the owner's yes. Instagram only: a carousel is
-   not a YouTube format.
+4. The first carousel is LIVE on Instagram (`DgkbROnFj6A`, 2026-12-06). The
+   owner answers each CANCEL comment with the Play link by DM; count those
+   DMs, it is the test of whether DMs fix the zero link taps.
 5. The social plan the owner took on 2026-12-06, in English for now: the
    voiced money-moment series about 3 a week, comment a word for the link in a
    DM, one saveable carousel a week, one founder post a week.
