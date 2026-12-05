@@ -68,7 +68,15 @@ Each a wrong assumption, ruled out. Do not try them again without new evidence.
    caption, `isAiGenerated: false`.
 2. The funnel numbers (`atFreeLimit`) and the Play Console read on 2026-12-08.
    They decide where the work goes next.
-3. Episode 3: "Netflix went up 2 €: that's 24 € a year", from the app's own
-   price check. Verify the price change before using it.
-4. Around 2026-12-19: episodes 1 and 2 against the sketches, the share who
+3. Episode 3, voiced by the owner (recording on its way): "Netflix went up two
+   euros ... Trimio checks your prices and tells you when one costs more now".
+   Verify the Netflix rise against two sources before using line 1. Caption
+   ends "Comment PRICE and we'll send you the app" (the DM link test).
+4. The first carousel (`tools/reels/carousel/cancel-checklist.html`, review
+   page version 29) waits for the owner's yes. Instagram only: a carousel is
+   not a YouTube format.
+5. The social plan the owner took on 2026-12-06, in English for now: the
+   voiced money-moment series about 3 a week, comment a word for the link in a
+   DM, one saveable carousel a week, one founder post a week.
+6. Around 2026-12-19: episodes 1 and 2 against the sketches, the share who
    keep watching.

@@ -7663,3 +7663,19 @@ last one left off without needing a recap typed out.
   button (the `downloads` capability); the seven added since 2026-12-03 did
   not. All seven have one now (version 28), and the rule in CLAUDE.md and
   trimio-social says every review video gets one.
+
+- THE SOCIAL PLAN AND THE FIRST CAROUSEL, 2026-12-06. Asked as a social media
+  manager what to post: the voiced money-moment series (the owner records,
+  English for now), "comment a word and get the link in a DM" on every post
+  (Instagram links are tappable only in DMs: the fix for 0 link taps), one
+  saveable carousel a week and one founder post a week; stop sketches, static
+  explainers, ad polish and "link in bio" alone. Targets in 4 weeks: profile
+  visits 9 to 50+, DM links 10+, shares plus saves 20+, 3+ Instagram installs.
+  Then "can you actually create content for instagram, that doesn't look bad,
+  AI Slop": `tools/reels/carousel/`, "Before you cancel subscriptions, check
+  these 6 things", every tip from the app's own guides with its source named,
+  the real YouTube step as proof on slide 7. Tip 4 was rewritten before the
+  owner saw it ("cancel near the end" is risky advice). On the review page
+  (version 29) with a Download button per slide; not posted. READ AS A
+  JUDGEMENT, NOT AN OWNER RULE: "YouTube first" is about videos, so a carousel
+  goes to Instagram alone.
