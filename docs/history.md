@@ -7616,3 +7616,9 @@ last one left off without needing a recap typed out.
   `ce5cea57`, downloaded back and matching), post `1a917971-...`. No AI label:
   nothing in it is generated. The owner makes it public; Instagram after that.
   The owner's own read the same day: "Look more as an ad than a normal video".
+- THE NORMAL POST CUT, same day, at the owner's "Yes, make the normal-post
+  version": `total.html?v=native`, 16 s, the question alone on the first frame
+  (read back as text from frame 0), the phone only as the payoff, no end card.
+  On the review page (version 26) beside the ad cut. Not uploaded: it needs the
+  owner's yes naming the platform. Plan: the normal cut goes public and is
+  measured; the ad cut stays private for the paid test.

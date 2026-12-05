@@ -63,10 +63,21 @@ const clamp = (x) => Math.max(0, Math.min(1, x));
 const ease = (x) => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
 const lerp = (a, b, k) => a + (b - a) * k;
 const show = (el, a, b, t, fade = 0.35) => { el.style.opacity = Math.min(clamp((t - a) / fade), clamp((b - t) / fade)); };
-const T = { hook: 3.8, rowsEnd: 10.8, end: 14.4 };
+// Two cuts of one scene. "ad" (the default): the phone is in shot from the first second, made for
+// a paid placement. "native" (?v=native), for the feed: the question alone first, no phone until the
+// payoff, and a plain last line instead of the brand end card, because a post that looks like an ad
+// in its first second is swiped like one.
+const NATIVE = new URLSearchParams(location.search).get('v') === 'native';
+const T = NATIVE ? { hook: 3.6, rowsEnd: 10.8, end: 16.0 } : { hook: 3.8, rowsEnd: 10.8, end: 14.4 };
+if (NATIVE) {
+  document.getElementById('label').textContent = 'Guess before it stops.';
+  document.querySelector('#final .small').textContent = 'Trimio adds it up for you. Free on Google Play.';
+  document.getElementById('hook').style.top = '700px';   // alone on screen, so nearer the middle
+}
 window.DURATION = T.end;
 window.render = (t) => {
-  show(document.getElementById('hook'), 0, T.hook, t, 0.25);
+  // The first frame already carries the question: it is what a scrolling thumb sees.
+  document.getElementById('hook').style.opacity = Math.min(1, clamp((T.hook - t) / 0.25));
   const tally = document.getElementById('tally');
   show(tally, T.hook, T.rowsEnd + 0.1, t);
   let total = 0;
@@ -78,8 +89,9 @@ window.render = (t) => {
   document.getElementById('count').textContent = fmt(Math.round(total * 100) / 100);
   show(document.getElementById('final'), T.rowsEnd + 0.4, 99, t);
   // The phone: rises in tilted under the hook, sits low while the rows count, then turns to face you.
-  const rise = ease(t / 1.6), turn = ease((t - T.rowsEnd) / 1.3);
-  phone.position.set(lerp(0.55, 0, turn), lerp(lerp(-4.2, -1.75, rise), -0.95, turn), lerp(0, 0.35, turn));
+  const rise = NATIVE ? 0 : ease(t / 1.6), turn = ease((t - T.rowsEnd) / 1.3);
+  const startY = NATIVE ? -4.6 : lerp(-4.2, -1.75, rise);
+  phone.position.set(lerp(0.55, 0, turn), lerp(startY, -0.95, turn), lerp(0, 0.35, turn));
   phone.rotation.set(lerp(-0.28, -0.04, turn), lerp(-0.42, 0, turn) + Math.sin(t * 0.9) * 0.03 * (1 - turn), lerp(-0.08, 0, turn));
   renderer.render(scene, camera);
 };

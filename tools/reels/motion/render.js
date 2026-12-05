@@ -1,13 +1,13 @@
 // Renders a scene from tools/reels/motion frame by frame in headless Chromium (WebGL through
 // SwiftShader is enough) and encodes it. Deterministic: window.render(t) draws frame t.
-//   node tools/reels/motion/render.js <scene.html> <three package dir> <screen still> <out.mp4>
+//   node tools/reels/motion/render.js <scene.html> <three package dir> <screen still> <out.mp4> [query, e.g. v=native]
 // three.js is installed outside the app (npm i three@0.170.0 in a scratch folder), so the app's
 // dependencies and lockfile never change for a video.
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
-const [html, threeDir, still, out] = process.argv.slice(2);
+const [html, threeDir, still, out, query = ''] = process.argv.slice(2);
 const fonts = path.join(__dirname, '../../../assets/fonts');
 const type = (f) => ({ '.js': 'text/javascript', '.png': 'image/png', '.ttf': 'font/ttf', '.html': 'text/html' })[path.extname(f)] || 'application/octet-stream';
 (async () => {
@@ -21,7 +21,7 @@ const type = (f) => ({ '.js': 'text/javascript', '.png': 'image/png', '.ttf': 'f
     if (!f || !fs.existsSync(f)) return r.fulfill({ status: 404, body: '' });
     r.fulfill({ status: 200, contentType: type(f), body: fs.readFileSync(f) });
   });
-  await p.goto('http://motion.local/scene.html');
+  await p.goto('http://motion.local/scene.html' + (query ? '?' + query : ''));
   await p.waitForFunction(() => window.ready === true, null, { timeout: 30000 });
   await p.evaluate(() => document.fonts.ready);
   const dur = await p.evaluate(() => window.DURATION);

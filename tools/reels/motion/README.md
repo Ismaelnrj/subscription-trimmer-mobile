@@ -31,3 +31,16 @@ Trimio is a subscription tracker for Android: it adds up what you pay in a year 
 Trimio is a subscription tracker that adds up your year and reminds you before every renewal. No bank login. Free on Google Play, link in bio.
 What is your yearly total? Tell us in the comments.
 #subscriptions #savemoney #subscriptiontracker #moneytips #personalfinance
+
+## Two cuts of one scene (2026-12-05)
+
+The owner, on the first render: "Look more as an ad than a normal video". It
+did: the phone from the first second and the brand end card. So the scene has
+two cuts. Default, the AD CUT (kept private, for a paid placement). `v=native`,
+the NORMAL POST: the question alone on the first frame, the count, the phone
+only as the payoff, a plain last line instead of the end card, no make-cut
+step. Render it with the query as the fifth argument:
+
+```
+node tools/reels/motion/render.js tools/reels/motion/total.html <three> <screen.png> <out.mp4> v=native
+```
