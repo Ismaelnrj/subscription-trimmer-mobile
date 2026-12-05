@@ -16,8 +16,10 @@ the real app on a 3D phone), not with Higgsfield sketches.
 - Episode 1, "What do 5 subscriptions cost you in a year?": public on YouTube
   (`kJrlzJqo7zw`) and on Instagram (`DgkUWJxoCtA`) since 2026-12-05. Its ad cut
   (`1YMYYqw2TTE`) stays private for a paid test.
-- Episode 2, "Your free trial ends in 3 days": rendered, on the review page
-  (version 27), NOT uploaded. It needs the owner's yes naming the platform.
+- Episode 2, "Your free trial ends in 3 days": on YouTube PRIVATE since
+  2026-12-06 (`UF-vAfdNFFA`). The owner makes it public; then Instagram, with
+  the caption on the review page. The owner's word: "still looking like an AD,
+  but is ok".
 - The how-to videos (Disney+, Spotify, Netflix DE, the long YouTube Premium
   one): the owner rejected them ("nothing to post like this"). Do not post
   them. The template stays.
@@ -61,8 +63,9 @@ Each a wrong assumption, ruled out. Do not try them again without new evidence.
 
 ## 6. Next step
 
-1. The owner's yes, naming the platform, for episode 2. Then upload it private
-   to @gettrimio; Instagram only once it is public.
+1. When the owner says episode 2 is public, read it (YouTube oEmbed answers 200
+   only when it is viewable) and post it to Instagram with the review page's
+   caption, `isAiGenerated: false`.
 2. The funnel numbers (`atFreeLimit`) and the Play Console read on 2026-12-08.
    They decide where the work goes next.
 3. Episode 3: "Netflix went up 2 €: that's 24 € a year", from the app's own

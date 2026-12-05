@@ -580,7 +580,9 @@ Keep this short and current. As of 2026-11-29.
   @gettrimio, both PRIVATE since 2026-12-05, no AI label (nothing generated):
   the NORMAL POST `kJrlzJqo7zw`, made PUBLIC by the owner 2026-12-05 and on
   Instagram the same day (`DgkUWJxoCtA`, no AI label), the one measured; the
-  AD CUT `1YMYYqw2TTE` stays PRIVATE for the paid test.
+  AD CUT `1YMYYqw2TTE` stays PRIVATE for the paid test. EPISODE 2, "Your free
+  trial ends in 3 days" (`trial.html`), on YouTube PRIVATE since 2026-12-06,
+  `UF-vAfdNFFA`; the owner makes it public, Instagram after that.
 - INSTAGRAM CLEANUP is the owner's call, advised 2026-11-18: seven posts with
   invented UI and two avatar testimonials (`Deb0LEtgvBV`, `DetTd7Nj70M`) were
   still live. Do not nag.
@@ -763,7 +765,8 @@ One line each; the grep phrase finds the full reasoning in `docs/history.md`.
 - Never post to the owner's personal YouTube channel. [grep: NEVER POST TRIMIO THERE]
 - The vidIQ sign in link dies in minutes: make it when the owner is ready,
   send it as a code block. [grep: EXPIRES WITHIN MINUTES]
-- Videos go to the owner on a page, never as a bare MP4. [grep: THE OWNER CANNOT PLAY AN MP4 SENT AS A FILE]
+- Videos go to the owner on a page, each with a Download button, never as a
+  bare MP4. [grep: THE OWNER CANNOT PLAY AN MP4 SENT AS A FILE]
 - The English and German taglines differ on purpose. [grep: THEY DO NOT BACK TRANSLATE INTO]
 - Store titles stay; one variable at a time. [grep: BOTH TITLES ARE DELIBERATELY UNCHANGED]
 - Linktree stays in the bio. [grep: LINKTREE STAYS]

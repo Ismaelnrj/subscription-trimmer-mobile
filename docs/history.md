@@ -7651,3 +7651,15 @@ last one left off without needing a recap typed out.
   state, this file) but no single "where the work stands" for the next session.
   `docs/handoff.md`, six sections, pointed at from CLAUDE.md and pinned by
   `__tests__/handoff.test.js` (negative tested: a renamed section fails it).
+- EPISODE 2 ON YOUTUBE, PRIVATE, 2026-12-06, at the owner's "Yes YouTube! I
+  like it, but still looking like an AD, but is ok":
+  https://www.youtube.com/watch?v=UF-vAfdNFFA, @gettrimio, Howto & Style,
+  title "YouTube Premium free trial ends in 3 days? Don't pay €179.88 a year",
+  the review page's description. Upload `f012aae1-908e-4ede-adb9-71c069de9032`
+  (1,003,521 bytes, `7af06879`, downloaded back and matching), post
+  `41667e63-...`. The third vidIQ upload that day (the free plan's limit). No AI label.
+  THE SAME MESSAGE: "i need to be able to download the videos as well when you
+  send it to me to review it". The review page's older reels had a Download
+  button (the `downloads` capability); the seven added since 2026-12-03 did
+  not. All seven have one now (version 28), and the rule in CLAUDE.md and
+  trimio-social says every review video gets one.

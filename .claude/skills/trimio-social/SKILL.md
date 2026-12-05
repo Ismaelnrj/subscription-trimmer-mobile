@@ -109,7 +109,8 @@ Origin and local changes: `scripts/UPSTREAM.md`.
    or fewer, kept out of the bottom 20% and right 15% the platform covers.
 4. Footage: the method in `tools/reels/README.md`.
 5. Caption through `caption.py` and `check_copy.py`.
-6. Show the owner the video (on the review page, never as a bare MP4), the
+6. Show the owner the video (on the review page with a Download button under
+   it, never as a bare MP4), the
    caption, the platform and the AI label. Wait for the yes in step 1 of the gate.
 
 Carousels, stories, comments, replies and DMs: `references/formats.md`.
