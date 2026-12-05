@@ -7641,7 +7641,7 @@ last one left off without needing a recap typed out.
   file upload `1def4933-...` (`e89cc092`). The measure, in two weeks: the share
   who keep watching against the sketches.
 
-- EPISODE 2 AND THE SESSION HANDOFF, 2026-12-06. The owner rejected the how-to
+- EPISODE 2 AND THE SESSION HANDOFF, 2026-12-05. The owner rejected the how-to
   videos ("nothing to post like this ... it needs to be something different")
   and asked for the next video as a director would: "Your free trial ends in 3
   days" (`tools/reels/motion/trial.html`, 16.8 s), the first video's recipe with
@@ -7651,7 +7651,7 @@ last one left off without needing a recap typed out.
   state, this file) but no single "where the work stands" for the next session.
   `docs/handoff.md`, six sections, pointed at from CLAUDE.md and pinned by
   `__tests__/handoff.test.js` (negative tested: a renamed section fails it).
-- EPISODE 2 ON YOUTUBE, PRIVATE, 2026-12-06, at the owner's "Yes YouTube! I
+- EPISODE 2 ON YOUTUBE, PRIVATE, 2026-12-05, at the owner's "Yes YouTube! I
   like it, but still looking like an AD, but is ok":
   https://www.youtube.com/watch?v=UF-vAfdNFFA, @gettrimio, Howto & Style,
   title "YouTube Premium free trial ends in 3 days? Don't pay €179.88 a year",
@@ -7664,7 +7664,7 @@ last one left off without needing a recap typed out.
   not. All seven have one now (version 28), and the rule in CLAUDE.md and
   trimio-social says every review video gets one.
 
-- THE SOCIAL PLAN AND THE FIRST CAROUSEL, 2026-12-06. Asked as a social media
+- THE SOCIAL PLAN AND THE FIRST CAROUSEL, 2026-12-05. Asked as a social media
   manager what to post: the voiced money-moment series (the owner records,
   English for now), "comment a word and get the link in a DM" on every post
   (Instagram links are tappable only in DMs: the fix for 0 link taps), one
@@ -7679,7 +7679,7 @@ last one left off without needing a recap typed out.
   (version 29) with a Download button per slide; not posted. READ AS A
   JUDGEMENT, NOT AN OWNER RULE: "YouTube first" is about videos, so a carousel
   goes to Instagram alone.
-- THE CAROUSEL, REVIEWED AND FIXED BEFORE POSTING, 2026-12-06, at the owner's
+- THE CAROUSEL, REVIEWED AND FIXED BEFORE POSTING, 2026-12-05, at the owner's
   "Yes, Instagram! but before, look the carrousels again". Four changes: a navy
   cover with the hook and a swipe cue (the light cover blended into the feed,
   and the 1 to 6 squares read as buttons); bigger type, vertically centred (the
@@ -7691,9 +7691,52 @@ last one left off without needing a recap typed out.
   also because vidIQ's image upload host is blocked from a sandbox: the slides
   go to vidIQ by their public raw GitHub address instead (the repository is
   public on purpose).
-- THE CAROUSEL IS ON INSTAGRAM, 2026-12-06: https://www.instagram.com/p/DgkbROnFj6A/,
+- THE CAROUSEL IS ON INSTAGRAM, 2026-12-05: https://www.instagram.com/p/DgkbROnFj6A/,
   media id `18121752118807813`, account `29062187126774065`, post `5fe975e8-...`,
   8 JPEGs (quality 95) in slide order, the caption in the folder verbatim. The
   images reached vidIQ as raw GitHub addresses of commit `17f7be33` (vidIQ's
   own upload host answered 403 to the sandbox's proxy). No AI label: nothing
   generated. The test: comments saying CANCEL, and the DMs they lead to.
+- THE FUNNEL READING AND THE FIRST RUN WALKTHROUGH, 2026-12-05. The owner's
+  funnel paste (generatedAt 13:58Z): 41 signups all time (21 Google, 20 email),
+  8 email verified, 12 added a subscription (29%), 3 at the free limit, paid 6
+  (`is_paid`, which test purchases also set: Play Console Orders is the real
+  count), trial started 5, trial paid 0; last 7 days 1 signup. The owner asked
+  for a walkthrough of a brand new user. A fresh install in Chromium on the
+  local backend, email path: 3 slides, a guess, Get started, Continue with
+  email, Create account (7 taps); the empty dashboard shows six service tiles
+  above the fold; a tile opens the form with name and price filled (Netflix
+  Standard 19.99 USD); saving made it 9 taps from first launch. THE SCREENS ARE
+  NOT THE LEAK ON THE EMAIL PATH. The Google path cannot be driven from here.
+- GOOGLE'S PRE-LAUNCH ROBOTS WERE COUNTED AS SIGNUPS. Play's pre-launch report
+  runs robot devices on every uploaded build, and Google's help (answer 9842757)
+  says the crawler signs in by itself when an app offers Sign in with Google;
+  developers report those accounts on `@cloudtestlabaccounts.com`. The funnel
+  counted every row in `users`, so robots inflated signups and pulled the 29%
+  down by an unknown amount. Fixed in `4561239c`: every count leaves them out
+  and each window reports `excludedTestLab`. Measured on local PostgreSQL 16
+  (one robot with a subscription, three people: 3, 3, excluded 1). Readings from
+  before this deploy are NOT comparable with readings after it. If
+  `excludedTestLab` comes back near zero, the hypothesis is dead and the leak is
+  real: next suspects are the Google path and people expecting automatic
+  detection ("No bank account and no inbox access. Only what you add.").
+- FOUND IN THE WALKTHROUGH, NOT CHANGED, the owner's call (each ships over the
+  air): the guess banner fires on the FIRST add, so "4-7" reads back as "You
+  guessed 5. You actually have 1 subscription."; the renewal date sits behind
+  "More options", so a first row gets one cycle from today without the user
+  ever being asked, and the reminder, the product's one promise, can land after
+  the real charge; the three bordered feature rows on the empty dashboard look
+  like menu items and do nothing when tapped.
+- THE DATES 2026-12-06 IN THIS FILE, CLAUDE.md AND THE HANDOFF WERE WRONG, written
+  by this session for work committed on 2026-12-05 (commit times read). Corrected
+  everywhere except the folder `store-assets/social/2026-12-06-cancel-checklist/`,
+  which keeps its name because the posted raw links point at it.
+- THE OWNER SAID "I WILL DO IMPLEMENT TRIMIO IN APPLE", 2026-12-05. Advice given,
+  the decision theirs: the build after this one must be the Expo SDK upgrade
+  either way (React Native 0.79 is past support, and App Store uploads need a
+  current Xcode SDK), so do that first; read YouTube Studio's viewer operating
+  system split before paying for anything; iOS needs the Apple Developer Program,
+  Sign in with Apple beside Google (guideline 4.8), App Store products in
+  RevenueCat, push credentials, an iOS Google client id (`googleIosClientId` is
+  empty in app.json) and its own store listing. Only `ios.bundleIdentifier`
+  exists today.

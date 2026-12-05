@@ -517,7 +517,7 @@ record, 224 entries) is in `docs/history.md`, moved there word for word on
 2026-11-23. Grep it, never read it whole. A "see the X entry" anywhere in this
 file means grep that file for X.
 
-SESSION HANDOFF, the owner's ask 2026-12-06: `docs/handoff.md` holds six
+SESSION HANDOFF, the owner's ask 2026-12-05: `docs/handoff.md` holds six
 sections (the goal, current state, active files, changes made, what failed and
 why, next step). Read it right after this file, check `git log` since its date
 before trusting it, and REWRITE it before a session ends. The history stays the
@@ -581,10 +581,10 @@ Keep this short and current. As of 2026-11-29.
   the NORMAL POST `kJrlzJqo7zw`, made PUBLIC by the owner 2026-12-05 and on
   Instagram the same day (`DgkUWJxoCtA`, no AI label), the one measured; the
   AD CUT `1YMYYqw2TTE` stays PRIVATE for the paid test. EPISODE 2, "Your free
-  trial ends in 3 days" (`trial.html`), on YouTube PRIVATE since 2026-12-06,
+  trial ends in 3 days" (`trial.html`), on YouTube PRIVATE since 2026-12-05,
   `UF-vAfdNFFA`; the owner makes it public, Instagram after that. THE FIRST
   CAROUSEL, "Before you cancel subscriptions, check these 6 things", is on
-  Instagram since 2026-12-06 (`DgkbROnFj6A`), files and caption in
+  Instagram since 2026-12-05 (`DgkbROnFj6A`), files and caption in
   `store-assets/social/2026-12-06-cancel-checklist/`; the owner answers each
   CANCEL comment with the Play link by DM.
 - INSTAGRAM CLEANUP is the owner's call, advised 2026-11-18: seven posts with
@@ -700,6 +700,8 @@ One line each; the grep phrase finds the full reasoning in `docs/history.md`.
 - `DATABASE_CA_CERT` stays unset, and the private database address is not
   retried without checking the projects first. [grep: DO NOT TRY THE PRIVATE ADDRESS AGAIN]
 - Never rotate `CRON_SECRET` to get past a 401. [grep: Do NOT rotate CRON_SECRET]
+- The funnel leaves out Play's pre-launch robots (`@cloudtestlabaccounts.com`);
+  readings before 2026-12-05 are not comparable. [grep: GOOGLE'S PRE-LAUNCH ROBOTS WERE COUNTED AS SIGNUPS]
 - Audit npm with the lockfile; a root Dependabot PR is never merged from the
   button; overrides stay inside the major. [grep: NEVER MERGED FROM GITHUB'S BUTTON]
 

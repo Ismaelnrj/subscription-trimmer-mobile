@@ -1,7 +1,7 @@
 # Session handoff
 
-Written: 2026-12-06, by the Claude session on `claude/calendar-dot-4riizs`.
-Read this right after CLAUDE.md. It can be stale: check `git log --since=2026-12-06`
+Written: 2026-12-05 (afternoon), by the Claude session on `claude/calendar-dot-4riizs`.
+Read this right after CLAUDE.md. It can be stale: check `git log --since=2026-12-05`
 before trusting it, and REWRITE it (do not append) before a session ends.
 `docs/history.md` stays the append only log; this file is only "where we are".
 
@@ -13,18 +13,26 @@ the real app on a 3D phone), not with Higgsfield sketches.
 
 ## 2. Current state
 
+- ACTIVATION IS THE OPEN QUESTION. The funnel (2026-12-05 13:58Z) read 41
+  signups, 12 added a subscription (29%), 0 trial payers. A walkthrough of a
+  fresh install on the email path took 9 taps to a saved subscription, so those
+  screens are not the leak. Play's pre-launch robots sign in with Google and were
+  counted as signups: `4561239c` leaves them out and reports `excludedTestLab`.
+  The owner re-runs the funnel once that is live on Railway; numbers before it
+  are not comparable.
+- Three walkthrough findings wait for the owner's call (history, "FOUND IN THE
+  WALKTHROUGH"): the guess banner on the first add, the renewal date hidden
+  behind "More options", the feature rows that look tappable.
+- The owner intends an iPhone version. Advice given (history, "I WILL DO
+  IMPLEMENT TRIMIO IN APPLE"): the Expo SDK upgrade first, then read YouTube
+  Studio's viewer operating system split. Nothing built yet.
 - Episode 1, "What do 5 subscriptions cost you in a year?": public on YouTube
-  (`kJrlzJqo7zw`) and on Instagram (`DgkUWJxoCtA`) since 2026-12-05. Its ad cut
-  (`1YMYYqw2TTE`) stays private for a paid test.
-- Episode 2, "Your free trial ends in 3 days": on YouTube PRIVATE since
-  2026-12-06 (`UF-vAfdNFFA`). The owner makes it public; then Instagram, with
-  the caption on the review page. The owner's word: "still looking like an AD,
-  but is ok".
-- The how-to videos (Disney+, Spotify, Netflix DE, the long YouTube Premium
-  one): the owner rejected them ("nothing to post like this"). Do not post
-  them. The template stays.
-- Waiting on the owner: the funnel numbers (`/api/admin/funnel`, above all
-  `atFreeLimit`), Play Console store numbers on 2026-12-08, Search Console.
+  (`kJrlzJqo7zw`) and on Instagram (`DgkUWJxoCtA`). Its ad cut (`1YMYYqw2TTE`)
+  stays private for a paid test.
+- Episode 2, "Your free trial ends in 3 days": on YouTube PRIVATE
+  (`UF-vAfdNFFA`). The owner makes it public; then Instagram, with the caption
+  on the review page.
+- The how-to videos were rejected by the owner. Do not post them.
 - vidIQ: no credits for research; uploads to YouTube still free (3 a day).
 
 ## 3. Active files
@@ -34,6 +42,8 @@ the real app on a 3D phone), not with Higgsfield sketches.
 - `tools/reels/howto/`: the parked how-to template.
 - `tools/read-image.py`: screenshots and Build Info read as text.
 - `docs/backup-restore-test.md`: the owner wants help running it.
+- `backend/server.js` `funnelCounts` and `__tests__/admin-funnel.test.js`: the
+  robot filter.
 - Review page: https://claude.ai/artifact/R5vegjSzPLfYxZRsy4u6QW (rebuild a
   local copy with an Artifact read of `index.html`).
 
@@ -63,20 +73,18 @@ Each a wrong assumption, ruled out. Do not try them again without new evidence.
 
 ## 6. Next step
 
-1. When the owner says episode 2 is public, read it (YouTube oEmbed answers 200
-   only when it is viewable) and post it to Instagram with the review page's
-   caption, `isAiGenerated: false`.
-2. The funnel numbers (`atFreeLimit`) and the Play Console read on 2026-12-08.
-   They decide where the work goes next.
-3. Episode 3, voiced by the owner (recording on its way): "Netflix went up two
-   euros ... Trimio checks your prices and tells you when one costs more now".
-   Verify the Netflix rise against two sources before using line 1. Caption
-   ends "Comment PRICE and we'll send you the app" (the DM link test).
-4. The first carousel is LIVE on Instagram (`DgkbROnFj6A`, 2026-12-06). The
-   owner answers each CANCEL comment with the Play link by DM; count those
-   DMs, it is the test of whether DMs fix the zero link taps.
-5. The social plan the owner took on 2026-12-06, in English for now: the
-   voiced money-moment series about 3 a week, comment a word for the link in a
-   DM, one saveable carousel a week, one founder post a week.
-6. Around 2026-12-19: episodes 1 and 2 against the sketches, the share who
-   keep watching.
+1. The owner re-runs the funnel (the PowerShell command from the backup and
+   funnel notes, `x-cron-secret` header) after the Railway deploy of
+   `4561239c`. Read `excludedTestLab` and the new addedSubscription / signups.
+   Near zero robots: the leak is real, look at the Google path and at people who
+   expected automatic detection. Many robots: activation is better than 29%, and
+   the work moves to getting people in.
+2. The owner decides the three walkthrough findings; any change rides one
+   `eas update` with a What's new line (ask first).
+3. When the owner says episode 2 is public, read it (YouTube oEmbed answers 200
+   only when it is viewable) and post it to Instagram, `isAiGenerated: false`.
+4. Episode 3, voiced by the owner (recording on its way). Verify the Netflix
+   rise against two sources before using its first line. Caption ends "Comment
+   PRICE and we'll send you the app".
+5. The carousel (`DgkbROnFj6A`): count CANCEL comments and the DMs they lead to.
+6. Play Console store numbers on 2026-12-08; Play Console Orders for real payers.
