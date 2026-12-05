@@ -7622,3 +7622,10 @@ last one left off without needing a recap typed out.
   On the review page (version 26) beside the ad cut. Not uploaded: it needs the
   owner's yes naming the platform. Plan: the normal cut goes public and is
   measured; the ad cut stays private for the paid test.
+- THE NORMAL POST CUT ON YOUTUBE, PRIVATE, 2026-12-05, at the owner's "Yes
+  YouTube!": https://www.youtube.com/watch?v=kJrlzJqo7zw, @gettrimio, Howto &
+  Style, the same title and description as the ad cut. Upload
+  `1def4933-d201-46b1-9625-42afcee4b6a5` (956,645 bytes, `e89cc092`,
+  downloaded back and matching), post `7aeb8359-...`. No AI label. The normal
+  cut is the one to make public and measure; the ad cut (`1YMYYqw2TTE`) stays
+  private for the paid test.

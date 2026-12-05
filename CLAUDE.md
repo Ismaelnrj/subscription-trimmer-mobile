@@ -570,9 +570,11 @@ Keep this short and current. As of 2026-11-29.
   when. Copy in `tools/reels/howto/posts.md`; the next one is two commands
   (`tools/reels/README.md`, "How-to videos"). vidIQ is out of credits.
 - THE CODE MADE VIDEO (`tools/reels/motion`, three.js, the real app on a 3D
-  phone) is on YouTube PRIVATE since 2026-12-05, `1YMYYqw2TTE`, "What do 5
-  subscriptions cost you in a year?", @gettrimio, no AI label (nothing
-  generated). The owner makes it public; Instagram only after that.
+  phone), "What do 5 subscriptions cost you in a year?", two cuts on
+  @gettrimio, both PRIVATE since 2026-12-05, no AI label (nothing generated):
+  the NORMAL POST `kJrlzJqo7zw` (to go public and be measured) and the AD CUT
+  `1YMYYqw2TTE` (kept for the paid test). The owner makes them public;
+  Instagram only after that.
 - INSTAGRAM CLEANUP is the owner's call, advised 2026-11-18: seven posts with
   invented UI and two avatar testimonials (`Deb0LEtgvBV`, `DetTd7Nj70M`) were
   still live. Do not nag.
