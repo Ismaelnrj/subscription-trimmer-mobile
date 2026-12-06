@@ -22,3 +22,9 @@ Before you cancel subscriptions, check these 6 things. Each one comes from the s
 Trimio has step by step cancel guides for over 30 services and reminds you before every renewal. No bank login. Free on Google Play.
 Comment CANCEL and we'll send you the app.
 #cancelsubscriptions #subscriptions #savemoney #moneytips #personalfinance
+
+`find-subscriptions.html` (2026-12-06): "Found all your subscriptions? Check
+these 6 places", nine slides, the same look. Google Play, PayPal and Amazon
+paths from each service's help page; the proof on slide 8 is the real dashboard
+total (`dashboard-total.png`, cropped below the greeting so the demo name never
+shows). Render with `tools/reels/carousel` as the image dir. Ask: Comment LIST.
