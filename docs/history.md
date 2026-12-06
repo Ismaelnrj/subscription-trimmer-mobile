@@ -7760,3 +7760,15 @@ last one left off without needing a recap typed out.
   share sheet already branch on platform; the age module loads optionally, so it
   is absent on iOS, not broken. A sandbox has no iOS simulator: device testing is
   the owner's or the TestFlight testers'.
+- THE SECOND CAROUSEL IS ON INSTAGRAM, 2026-12-06, at the owner's "create
+  something like this again ... and post it on Instagram" (no CANCEL comment
+  yet on the first, under a day old) and then "Yes, Post it!" on the exact
+  draft: https://www.instagram.com/p/DgnniGSFOEW/, media id
+  `18654443917004771`, account `29062187126774065`, post `8348f3ab-...`.
+  "Found all your subscriptions? Check these 6 places": nine slides, the same
+  look, `tools/reels/carousel/find-subscriptions.html`; the Google Play, PayPal
+  and Amazon paths read that day from each service's help page; the proof is
+  the real dashboard total of the demo account (five rows at checked DACH
+  prices, €767.40 a year), cropped below the greeting so the demo name never
+  shows. Images by raw GitHub address of `61cd20c1`; no AI label. The ask is
+  Comment LIST, the second sample for the DM test beside CANCEL.

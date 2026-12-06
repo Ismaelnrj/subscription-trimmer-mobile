@@ -586,7 +586,9 @@ Keep this short and current. As of 2026-11-29.
   CAROUSEL, "Before you cancel subscriptions, check these 6 things", is on
   Instagram since 2026-12-05 (`DgkbROnFj6A`), files and caption in
   `store-assets/social/2026-12-06-cancel-checklist/`; the owner answers each
-  CANCEL comment with the Play link by DM.
+  CANCEL comment with the Play link by DM. THE SECOND, "Found all your
+  subscriptions? Check these 6 places", since 2026-12-06 (`DgnniGSFOEW`, ask
+  Comment LIST), files in `store-assets/social/2026-12-06-find-subscriptions/`.
 - INSTAGRAM CLEANUP is the owner's call, advised 2026-11-18: seven posts with
   invented UI and two avatar testimonials (`Deb0LEtgvBV`, `DetTd7Nj70M`) were
   still live. Do not nag.

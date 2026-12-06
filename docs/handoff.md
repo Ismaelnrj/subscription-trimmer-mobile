@@ -89,5 +89,6 @@ Each a wrong assumption, ruled out. Do not try them again without new evidence.
 4. Episode 3, voiced by the owner (recording on its way). Verify the Netflix
    rise against two sources before using its first line. Caption ends "Comment
    PRICE and we'll send you the app".
-5. The carousel (`DgkbROnFj6A`): count CANCEL comments and the DMs they lead to.
+5. The carousels: count CANCEL comments on `DgkbROnFj6A` and LIST comments on
+   `DgnniGSFOEW` (both posted, 2026-12-05 and 2026-12-06), and the DMs they lead to.
 6. Play Console store numbers on 2026-12-08; Play Console Orders for real payers.
