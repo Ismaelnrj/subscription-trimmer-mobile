@@ -87,9 +87,9 @@ Each a wrong assumption, ruled out. Do not try them again without new evidence.
 3. Episode 2 (`UF-vAfdNFFA`) and the ad cut stay private by the owner's choice
    (2026-12-06). Do not ask about them; if one turns public (oEmbed 200), it can
    go to Instagram with the owner's yes.
-4. Episode 3, voiced by the owner (recording on its way). Verify the Netflix
-   rise against two sources before using its first line. Caption ends "Comment
-   PRICE and we'll send you the app".
+4. Episode 3 ("Netflix went up $2 this year", `price.html`) is made and on the
+   review page, no voice. Next: the owner's yes naming YouTube, upload private
+   to @gettrimio; Instagram only once the owner makes it public.
 5. The carousels: count CANCEL comments on `DgkbROnFj6A` and LIST comments on
    `DgnniGSFOEW` (both posted, 2026-12-05 and 2026-12-06), and the DMs they lead to.
 6. Play Console store numbers on 2026-12-08; Play Console Orders for real payers.

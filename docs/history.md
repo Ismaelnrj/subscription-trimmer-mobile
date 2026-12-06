@@ -7803,3 +7803,15 @@ last one left off without needing a recap typed out.
   INSENSITIVELY. Fixed, the test now matches /showadvanced/i (it fails on
   `0c7fb66c`), and `tools/typecheck.py` ran clean in the scratch copy with every
   TypeScript file compared equal to the repo's.
+- EPISODE 3 IS MADE, 2026-12-06, at the owner's "go ahead" (no recording came,
+  so no voice): "Netflix went up $2 this year", `tools/reels/motion/price.html`,
+  18.0 s. The rise was read that day from two sources: US Netflix Standard,
+  $17.99 to $19.99 on 2026-03-26 (Tom's Guide, CBS News), and $19.99 is the
+  catalogue's checked price (verified 2026-09-16). The payoff is the REAL
+  Insights card of a USD demo account still tracking $17.99 ("Netflix Standard
+  may have gone up in price"), so the claim is only what that card does: it
+  compares the tracked price with the checked list; nothing watches Netflix.
+  The first render put the price edge to edge on the tag; 168px fixed it. On
+  the review page (version 31) with a Download button; title on "netflix
+  subscription", Instagram caption READY, ask Comment PRICE. NOT POSTED: YouTube
+  first, private, at the owner's yes naming the platform.
