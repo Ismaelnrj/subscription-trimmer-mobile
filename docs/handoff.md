@@ -32,9 +32,8 @@ the real app on a 3D phone), not with Higgsfield sketches.
 - Episode 1, "What do 5 subscriptions cost you in a year?": public on YouTube
   (`kJrlzJqo7zw`) and on Instagram (`DgkUWJxoCtA`). Its ad cut (`1YMYYqw2TTE`)
   stays private for a paid test.
-- Episode 2, "Your free trial ends in 3 days": on YouTube PRIVATE
-  (`UF-vAfdNFFA`). The owner makes it public; then Instagram, with the caption
-  on the review page.
+- Episode 2, "Your free trial ends in 3 days": on YouTube, PRIVATE by the
+  owner's choice (`UF-vAfdNFFA`). Not to be asked about.
 - The how-to videos were rejected by the owner. Do not post them.
 - vidIQ: no credits for research; uploads to YouTube still free (3 a day).
 
@@ -84,8 +83,9 @@ Each a wrong assumption, ruled out. Do not try them again without new evidence.
    the work moves to getting people in.
 2. The owner decides the three walkthrough findings; any change rides one
    `eas update` with a What's new line (ask first).
-3. When the owner says episode 2 is public, read it (YouTube oEmbed answers 200
-   only when it is viewable) and post it to Instagram, `isAiGenerated: false`.
+3. Episode 2 (`UF-vAfdNFFA`) and the ad cut stay private by the owner's choice
+   (2026-12-06). Do not ask about them; if one turns public (oEmbed 200), it can
+   go to Instagram with the owner's yes.
 4. Episode 3, voiced by the owner (recording on its way). Verify the Netflix
    rise against two sources before using its first line. Caption ends "Comment
    PRICE and we'll send you the app".

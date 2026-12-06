@@ -7772,3 +7772,9 @@ last one left off without needing a recap typed out.
   prices, €767.40 a year), cropped below the greeting so the demo name never
   shows. Images by raw GitHub address of `61cd20c1`; no AI label. The ask is
   Comment LIST, the second sample for the DM test beside CANCEL.
+- WHAT IS NOT PUBLIC IS NOT PUBLIC ON PURPOSE, the owner, 2026-12-06: "The one
+  that should be public, are public now, if there are no public, then is because
+  I chose to do it so." Read the same hour through YouTube oEmbed: episode 1
+  (`kJrlzJqo7zw`) and the announcement (`lgSW8rKscgk`) public, episode 2
+  (`UF-vAfdNFFA`) and the ad cut (`1YMYYqw2TTE`) private. So a private upload is
+  the owner's decision, not a step waiting on them: stop prompting for it.
