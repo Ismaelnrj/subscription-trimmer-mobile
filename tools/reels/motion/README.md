@@ -55,3 +55,14 @@ The screen is the top 1170x2532 of `shoot-extras.js`'s dashboard still.
 ```
 node tools/reels/motion/render.js tools/reels/motion/trial.html <three> <dashboard crop.png> <out.mp4>
 ```
+
+Episode 3, `price.html` (2026-12-06): "Netflix went up $2 this year", a price
+tag flipping $17.99 to $19.99 (US Standard, 2026-03-26, Tom's Guide and CBS
+News) while the year counts $24.00 more; the payoff is the real Insights card
+of a USD account still tracking $17.99 ("may have gone up in price"). The
+still comes from a demo account made by a script like `howto/demo-account.js`,
+in USD:
+
+```
+node tools/reels/motion/render.js tools/reels/motion/price.html <three> <insights.png> <out.mp4>
+```
