@@ -21,7 +21,7 @@ import { ScreenStage } from "../../components/ScreenStage";
 import { LogoImage } from "../../components/LogoImage";
 import { buildTips, DEFAULT_SINGLE_SUB_THRESHOLD } from "../insights";
 import { useCycleLabel } from "../../lib/cycle-label";
-import { USER_ESTIMATE_KEY } from "../onboarding";
+import { USER_ESTIMATE_KEY, estimateRange } from "../onboarding";
 import { useTranslation } from "react-i18next";
 import { OfflineNotice } from "../../components/OfflineNotice";
 import { PendingNotice } from "../../components/PendingNotice";
@@ -257,6 +257,15 @@ export default function DashboardScreen() {
     })();
   }, [subsLoading, subscriptions.length]);
 
+  /* The banner says the RANGE the person tapped, as progress rather than a
+     verdict (2026-12-06). It shows on the first add, so "You guessed 5. You
+     actually have 1" quoted a number nobody chose and read as a correction. */
+  const guessRange = estimateBanner ? estimateRange(estimateBanner.guess) : null;
+  const guessLabel = !estimateBanner ? ""
+    : !guessRange ? String(estimateBanner.guess)
+    : guessRange.high == null ? t("dashboard.guessAtLeast", { low: guessRange.low })
+    : t("dashboard.guessRange", { low: guessRange.low, high: guessRange.high });
+
   const singleSubThreshold = isPremium ? (settings?.alertThreshold ?? DEFAULT_SINGLE_SUB_THRESHOLD) : DEFAULT_SINGLE_SUB_THRESHOLD;
   const allRecoTips = subscriptions.length >= 2
     ? buildTips(subscriptions as any, fmtC, t, singleSubThreshold, { baseCurrencyCode, rates })
@@ -482,7 +491,7 @@ export default function DashboardScreen() {
           <View style={[styles.card, styles.note]}>
             <MaterialCommunityIcons name="target" size={20} color={c.textSecondary} />
             <Text style={styles.noteText}>
-              {t("dashboard.youGuessed", { guess: estimateBanner.guess, actual: estimateBanner.actual, count: estimateBanner.actual })}
+              {t("dashboard.youGuessed", { guess: guessLabel, actual: estimateBanner.actual, count: estimateBanner.actual })}
             </Text>
             <TouchableOpacity accessibilityRole="button" accessibilityLabel={t("common.a11yDismiss")} onPress={() => setEstimateBanner(null)} hitSlop={12}>
               <MaterialCommunityIcons name="close" size={18} color={c.textMuted} />

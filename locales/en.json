@@ -74,8 +74,8 @@
     "waysToSave_one": "{{count}} way to save money",
     "waysToSave_other": "{{count}} ways to save money",
     "seeRecommendations": "See recommendations",
-    "youGuessed_one": "You guessed {{guess}}. You actually have {{actual}} subscription.",
-    "youGuessed_other": "You guessed {{guess}}. You actually have {{actual}} subscriptions.",
+    "youGuessed_one": "You guessed {{guess}}. You've added {{actual}} so far.",
+    "youGuessed_other": "You guessed {{guess}}. You've added {{actual}} so far.",
     "goodMorning": "Good morning",
     "goodAfternoon": "Good afternoon",
     "goodEvening": "Good evening",
@@ -101,7 +101,9 @@
     "freePremiumUntil": "Premium is free until {{date}}",
     "freePremiumDaysLeft_one": "1 day left",
     "freePremiumDaysLeft_other": "{{count}} days left",
-    "freePremiumEndsToday": "Ends today"
+    "freePremiumEndsToday": "Ends today",
+    "guessRange": "{{low}} to {{high}}",
+    "guessAtLeast": "{{low}} or more"
   },
   "subscriptions": {
     "add": "Add",
@@ -125,8 +127,6 @@
     "tryExamples": "Try with example subscriptions",
     "pasteEmailHint": "You can also paste a purchase confirmation email and we'll fill it in for you.",
     "quickAdd": "Quick add",
-    "moreOptions": "More options",
-    "hideMoreOptions": "Hide more options",
     "browseServices": "Choose a service",
     "hideServices": "Hide service list",
     "searchServices": "Search services…",
@@ -231,7 +231,8 @@
     "nameLabel": "Name",
     "priceLabel": "Price",
     "shareCalendarTitle": "Trimio calendar export",
-    "shareExportTitle": "Trimio export"
+    "shareExportTitle": "Trimio export",
+    "nextBillingHint": "Add the real date so your reminder comes on time. If you leave it empty, Trimio counts one billing cycle from today."
   },
   "profile": {
     "premiumMember": "Premium member",
@@ -659,7 +660,8 @@
     "look": "A new look, from sign in to every main screen, with your totals up front",
     "keep": "Mark a subscription as cancelled and see what you keep each year",
     "offline": "No connection? Your list still opens, and new subscriptions are added once you are back online",
-    "gotIt": "Got it"
+    "gotIt": "Got it",
+    "renewalDate": "The next billing date is now right in the form, so your reminder comes on the right day"
   },
   "helpSupport": {
     "faq": "Frequently asked questions",

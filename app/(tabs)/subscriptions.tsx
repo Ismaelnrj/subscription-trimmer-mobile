@@ -126,7 +126,6 @@ export default function SubscriptionsScreen() {
   const [showReviewPrompt, setShowReviewPrompt] = useState(false);
   const [showTemplatePicker, setShowTemplatePicker] = useState(false);
   const [templateSearch, setTemplateSearch] = useState("");
-  const [showAdvanced, setShowAdvanced] = useState(false);
   const [primerName, setPrimerName] = useState<string | null>(null);
 
   const removedTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -1575,30 +1574,20 @@ export default function SubscriptionsScreen() {
                 </View>
               )}
 
-              <TouchableOpacity
-                style={styles.moreOptionsButton}
-                onPress={() => setShowAdvanced(!showAdvanced)}
-              >
-                <MaterialCommunityIcons name="tune-variant" size={20} color={c.textSecondary} />
-                <Text style={styles.moreOptionsButtonText}>
-                  {showAdvanced ? t("subscriptions.hideMoreOptions") : t("subscriptions.moreOptions")}
-                </Text>
-                <MaterialCommunityIcons name={showAdvanced ? "chevron-up" : "chevron-down"} size={20} color={c.textMuted} />
-              </TouchableOpacity>
-
-              {showAdvanced && (
-                <View>
-                  <Text style={styles.label}>{t("subscriptions.nextBillingDate")}</Text>
-                  <TextInput
-                    style={styles.input}
-                    accessibilityLabel={t("subscriptions.nextBillingDate")}
-                    placeholder={t("subscriptions.datePlaceholder")}
-                    placeholderTextColor={c.placeholder}
-                    value={formData.nextBillingDate}
-                    onChangeText={(t) => setFormData({ ...formData, nextBillingDate: t })}
-                  />
-                </View>
-              )}
+              {/* THE RENEWAL DATE IS IN THE MAIN FORM, not behind a toggle (2026-12-06).
+                  Left empty, the server takes one billing cycle from today, so the
+                  reminder, the app's one promise, could land after the real charge
+                  without the person ever being asked. Still optional: no extra tap. */}
+              <Text style={styles.label}>{t("subscriptions.nextBillingDate")}</Text>
+              <TextInput
+                style={styles.input}
+                accessibilityLabel={t("subscriptions.nextBillingDate")}
+                placeholder={t("subscriptions.datePlaceholder")}
+                placeholderTextColor={c.placeholder}
+                value={formData.nextBillingDate}
+                onChangeText={(t) => setFormData({ ...formData, nextBillingDate: t })}
+              />
+              <Text style={styles.priceHint}>{t("subscriptions.nextBillingHint")}</Text>
 
               <TouchableOpacity style={styles.submitButton} onPress={handleSubmit} disabled={isPending}>
                 {isPending
@@ -1747,10 +1736,6 @@ function makeStyles(c: AppColors) {
       paddingHorizontal: space.xl, paddingTop: space.m, paddingBottom: space.xxl,
     },
     modalTitle: { ...typeScale.title, color: c.text, marginBottom: space.l },
-    moreOptionsButton: {
-      flexDirection: "row", alignItems: "center", gap: space.s, minHeight: 48, marginTop: space.l,
-    },
-    moreOptionsButtonText: { flex: 1, ...typeScale.bodyStrong, color: c.text },
     input: {
       backgroundColor: c.inputBg, borderWidth: 1, borderColor: c.border, borderRadius: radius.m,
       paddingHorizontal: space.m, minHeight: 48, ...typeScale.body, color: c.text,

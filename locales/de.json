@@ -74,8 +74,8 @@
     "waysToSave_one": "{{count}} Möglichkeit zum Sparen",
     "waysToSave_other": "{{count}} Möglichkeiten zum Sparen",
     "seeRecommendations": "Empfehlungen ansehen",
-    "youGuessed_one": "Du hast {{guess}} geschätzt. Du hast tatsächlich {{actual}} laufendes Abo.",
-    "youGuessed_other": "Du hast {{guess}} geschätzt. Du hast tatsächlich {{actual}} laufende Abos.",
+    "youGuessed_one": "Du hast {{guess}} geschätzt. Bisher hast du {{actual}} hinzugefügt.",
+    "youGuessed_other": "Du hast {{guess}} geschätzt. Bisher hast du {{actual}} hinzugefügt.",
     "goodMorning": "Guten Morgen",
     "goodAfternoon": "Guten Tag",
     "goodEvening": "Guten Abend",
@@ -101,7 +101,9 @@
     "freePremiumUntil": "Premium ist bis {{date}} kostenlos",
     "freePremiumDaysLeft_one": "Noch 1 Tag",
     "freePremiumDaysLeft_other": "Noch {{count}} Tage",
-    "freePremiumEndsToday": "Endet heute"
+    "freePremiumEndsToday": "Endet heute",
+    "guessRange": "{{low}} bis {{high}}",
+    "guessAtLeast": "{{low}} oder mehr"
   },
   "subscriptions": {
     "add": "Hinzufügen",
@@ -125,8 +127,6 @@
     "tryExamples": "Mit Beispiel-Abonnements testen",
     "pasteEmailHint": "Du kannst auch eine Kaufbestätigungsmail einfügen, wir füllen es für dich aus.",
     "quickAdd": "Schnell hinzufügen",
-    "moreOptions": "Weitere Optionen",
-    "hideMoreOptions": "Weitere Optionen ausblenden",
     "browseServices": "Dienst auswählen",
     "hideServices": "Liste ausblenden",
     "searchServices": "Dienste suchen…",
@@ -231,7 +231,8 @@
     "nameLabel": "Name",
     "priceLabel": "Preis",
     "shareCalendarTitle": "Trimio-Kalenderexport",
-    "shareExportTitle": "Trimio-Export"
+    "shareExportTitle": "Trimio-Export",
+    "nextBillingHint": "Trag das echte Datum ein, damit die Erinnerung rechtzeitig kommt. Ohne Datum rechnet Trimio einen Abrechnungszeitraum ab heute."
   },
   "profile": {
     "premiumMember": "Premium-Mitglied",
@@ -659,7 +660,8 @@
     "look": "Ein neuer Look, von der Anmeldung bis zu jedem Hauptbildschirm, mit deinen Summen ganz oben",
     "keep": "Markiere ein Abo als gekündigt und sieh, was du jedes Jahr behältst",
     "offline": "Keine Verbindung? Deine Liste öffnet sich trotzdem, und neue Abos werden hinzugefügt, sobald du wieder online bist",
-    "gotIt": "Verstanden"
+    "gotIt": "Verstanden",
+    "renewalDate": "Das nächste Abrechnungsdatum steht jetzt direkt im Formular, damit deine Erinnerung am richtigen Tag kommt"
   },
   "helpSupport": {
     "faq": "Häufig gestellte Fragen",

@@ -20,11 +20,19 @@ const SLIDE_ICONS = [
 ];
 
 const ESTIMATE_OPTIONS = [
-  { label: "1-3", value: 2 },
-  { label: "4-7", value: 5 },
-  { label: "8-12", value: 10 },
-  { label: "13+", value: 15 },
+  { label: "1-3", value: 2, low: 1, high: 3 },
+  { label: "4-7", value: 5, low: 4, high: 7 },
+  { label: "8-12", value: 10, low: 8, high: 12 },
+  { label: "13+", value: 15, low: 13, high: null },
 ];
+
+/* The stored guess is one number per chip (2, 5, 10, 15), so the dashboard
+   reads the RANGE back from here: it said "You guessed 5" to somebody who had
+   tapped "4-7" (2026-12-06). Null for a value no chip stores. */
+export function estimateRange(value: number): { low: number; high: number | null } | null {
+  const o = ESTIMATE_OPTIONS.find((opt) => opt.value === value);
+  return o ? { low: o.low, high: o.high } : null;
+}
 
 export const USER_ESTIMATE_KEY = "user_subscription_estimate";
 

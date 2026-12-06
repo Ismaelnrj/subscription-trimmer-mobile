@@ -28,6 +28,11 @@ export type Announcement = { id: string; date: string; items: { icon: string; ke
 
 export const ANNOUNCEMENTS: Announcement[] = [
   {
+    id: "2026-12-06-renewal-date",
+    date: "2026-12-06T12:00:00Z",
+    items: [{ icon: "calendar-check-outline", key: "whatsNew.renewalDate" }],
+  },
+  {
     id: "2026-11-29-share",
     date: "2026-11-29T13:20:00Z",
     items: [{ icon: "share-variant-outline", key: "whatsNew.shareInfo" }],
