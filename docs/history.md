@@ -7778,3 +7778,28 @@ last one left off without needing a recap typed out.
   (`kJrlzJqo7zw`) and the announcement (`lgSW8rKscgk`) public, episode 2
   (`UF-vAfdNFFA`) and the ad cut (`1YMYYqw2TTE`) private. So a private upload is
   the owner's decision, not a step waiting on them: stop prompting for it.
+- THE IPHONE ANSWERS, the owner, 2026-12-06: an INDIVIDUAL Apple Developer
+  account (the owner's legal name shows as the seller on the App Store), the
+  owner HAS AN IPHONE to test on, and MORE THAN 50 PEOPLE asked, people the owner
+  knows. So the TestFlight gate measures use, not installs, because friends
+  install out of politeness: at least 25 of them install, at least 15 add a
+  subscription on day 1, at least 10 still open it in week 2 with 3 or more rows.
+  Under that, pause before spending on the App Store launch. Enrollment is the
+  owner's step (the Apple Developer app or developer.apple.com, the fee, then the
+  approval email); the Expo SDK upgrade is the first code step, a native build,
+  so its publish is asked first.
+- FIRST RUN FIXES, 2026-12-06, at the owner's "Do it if, after rethink it, you
+  still saying the same": the next billing date moved out of "More options" into
+  the main form with a hint (left empty, the server takes one billing cycle from
+  today), and the guess banner now names the range tapped and reads as progress
+  ("You guessed 4 to 7. You've added 1 so far."). What's new entry
+  `2026-12-06-renewal-date`; pinned by `__tests__/first-run-fixes.test.js` (its
+  five assertions fail against the previous code). They reach phones with the
+  next `eas update`, which is asked first.
+  THE FIRST PUSH FAILED CI'S TYPE CHECK (`0c7fb66c`): two `setShowAdvanced(false)`
+  resets were left behind, because the search for the removed state was
+  case sensitive and "showAdvanced" does not match "setShowAdvanced". The new
+  test had the same blind spot. A REMOVED IDENTIFIER IS SEARCHED CASE
+  INSENSITIVELY. Fixed, the test now matches /showadvanced/i (it fails on
+  `0c7fb66c`), and `tools/typecheck.py` ran clean in the scratch copy with every
+  TypeScript file compared equal to the repo's.

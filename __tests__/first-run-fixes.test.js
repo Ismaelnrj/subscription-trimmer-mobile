@@ -21,8 +21,10 @@ const de = JSON.parse(read('locales/de.json'));
 
 describe('the renewal date is in the main form', () => {
   it('no toggle hides it', () => {
-    expect(SUBS).not.toMatch(/showAdvanced/);
-    expect(SUBS).not.toMatch(/subscriptions\.(moreOptions|hideMoreOptions)/);
+    // Case-insensitive on purpose: the first version matched /showAdvanced/ and so
+    // missed two leftover setShowAdvanced(false) calls, which only the CI type check caught.
+    expect(SUBS).not.toMatch(/showadvanced/i);
+    expect(SUBS).not.toMatch(/moreoptions/i);
     expect(en.subscriptions.moreOptions).toBeUndefined();
     expect(de.subscriptions.moreOptions).toBeUndefined();
   });

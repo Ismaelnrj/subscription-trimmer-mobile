@@ -20,15 +20,16 @@ the real app on a 3D phone), not with Higgsfield sketches.
   counted as signups: `4561239c` leaves them out and reports `excludedTestLab`.
   The owner re-runs the funnel once that is live on Railway; numbers before it
   are not comparable.
-- Three walkthrough findings wait for the owner's call (history, "FOUND IN THE
-  WALKTHROUGH"): the guess banner on the first add, the renewal date hidden
-  behind "More options", the feature rows that look tappable.
+- Two walkthrough fixes are on master and wait for the next `eas update` (ask
+  first): the renewal date in the main form, the guess banner as progress. The
+  third finding (feature rows that look tappable) was left as cosmetic.
 - THE OWNER DECIDED TO BUILD FOR IPHONE (history, same phrase): SDK upgrade and
   Apple Developer enrollment first, then the iOS code (RevenueCat key and
   product ids per platform, Sign in with Apple, the iOS Google client id), then
-  TestFlight to the people who asked, then the App Store. Nothing built yet;
-  three answers from the owner shape step one (account type, an iPhone to test
-  on, how many people asked).
+  TestFlight to the people who asked, then the App Store. Nothing built yet.
+  Answered 2026-12-06: individual account, the owner has an iPhone, more than
+  50 people asked, people the owner knows (the gate: history, "THE IPHONE
+  ANSWERS").
 - Episode 1, "What do 5 subscriptions cost you in a year?": public on YouTube
   (`kJrlzJqo7zw`) and on Instagram (`DgkUWJxoCtA`). Its ad cut (`1YMYYqw2TTE`)
   stays private for a paid test.
@@ -81,8 +82,8 @@ Each a wrong assumption, ruled out. Do not try them again without new evidence.
    Near zero robots: the leak is real, look at the Google path and at people who
    expected automatic detection. Many robots: activation is better than 29%, and
    the work moves to getting people in.
-2. The owner decides the three walkthrough findings; any change rides one
-   `eas update` with a What's new line (ask first).
+2. Ask the owner to publish the next `eas update` (the two first run fixes and
+   the Build Info share button, each with its What's new line).
 3. Episode 2 (`UF-vAfdNFFA`) and the ad cut stay private by the owner's choice
    (2026-12-06). Do not ask about them; if one turns public (oEmbed 200), it can
    go to Instagram with the owner's yes.

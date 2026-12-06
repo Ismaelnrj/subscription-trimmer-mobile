@@ -445,7 +445,7 @@ export default function SubscriptionsScreen() {
   const openAdd = () => {
     if (atLimit) { router.push("/upgrade"); return; }
     setEditingId(null); setFormData(emptyForm);
-    setShowCustomInput(false); setCustomCatDraft(""); setShowAdvanced(false);
+    setShowCustomInput(false); setCustomCatDraft("");
     setShowModal(true);
   };
   // The add form with the email box already open, as the dashboard's tile does.
@@ -482,7 +482,7 @@ export default function SubscriptionsScreen() {
       trialEndDate: sub.trialEndDate ? sub.trialEndDate.slice(0, 10) : "",
       isFreeTrial: !!sub.trialEndDate,
     });
-    setShowCustomInput(false); setCustomCatDraft(""); setShowAdvanced(false);
+    setShowCustomInput(false); setCustomCatDraft("");
     setShowModal(true);
   };
 
