@@ -7896,3 +7896,24 @@ last one left off without needing a recap typed out.
   Railway's own hop, everybody shares one bucket. Both false: correct, change
   nothing. Do not change `trust proxy` from a forum answer, only from this
   reading. NOT YET READ.
+- THE PROBE'S FIRST READING, 2026-12-07 evening, from the owner's PowerShell:
+  `xffEntries` 2, `markerIndexInXff` -1, `xffPrivate` [false, false],
+  `realIpPresent` true, `realIpIsMarker` false, `realIpPrivate` false,
+  `reqIpIsMarker` false, `reqIpPrivate` false, `reqIpIsLastXff` true,
+  `reqIpEqualsRealIp` false. Railway STRIPS a caller's X-Forwarded-For and
+  OVERWRITES X-Real-IP, so neither can be spoofed. But it writes TWO public
+  hops, and req.ip (the last) is not X-Real-IP: most likely a Railway edge
+  address, so every limiter counted everybody behind that edge as ONE caller.
+  RATE LIMITS NOW KEY ON X-REAL-IP, falling back to req.ip when it is absent or
+  not an address. Measured on the real server, which locally sees every caller
+  as one address the way the edge did: ten failed logins from client A, then
+  one from client B. Old: B answered 429, locked out by a stranger. New: A 429
+  at the eleventh, B 401. `trust proxy` stays 1. The probe gained
+  `realIpIndexInXff` (0 confirms X-Real-IP is the first address Railway wrote,
+  the client) and `keyFollowsRealIp`; one more owner run reads both.
+  GETTING THE SECRET INTO POWERSHELL TOOK THREE ROUNDS, so here is what works.
+  `Read-Host` captured the clipboard's last copy: the probe command itself
+  (224 characters, the exact length of that line), then nothing (0). What
+  worked: copy the value from cron-job.org (Edit > Advanced > Headers), then
+  TYPE, not paste, `$s = (Get-Clipboard -Raw).Trim()`; `$s.Length` read 64.
+  Pasting a command from the chat replaces the clipboard, which is the trap.

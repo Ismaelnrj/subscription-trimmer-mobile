@@ -38,9 +38,9 @@ the real app on a 3D phone), not with Higgsfield sketches.
 - The how-to videos were rejected by the owner. Do not post them.
 - vidIQ: no credits for research; uploads to YouTube still free (3 a day).
 - SECURITY, 2026-12-07: an audit against 20 risks found nothing exploitable;
-  the low items are fixed (history, "THE 2026-12-07 SECURITY AUDIT"). One
-  question is open: what req.ip holds behind Railway, which every rate limit
-  keys on. The probe is deployed; the owner's reading is not in yet.
+  the low items are fixed (history, "THE 2026-12-07 SECURITY AUDIT"). The
+  probe's first reading showed req.ip was a Railway hop, not the client, so
+  rate limits now key on X-Real-IP (history, "THE PROBE'S FIRST READING").
 
 ## 3. Active files
 
@@ -86,10 +86,10 @@ Each a wrong assumption, ruled out. Do not try them again without new evidence.
 
 ## 6. Next step
 
-1. The owner runs the proxy probe (PowerShell line in the history under "WHAT
-   req.ip HOLDS BEHIND RAILWAY") and pastes the JSON. Both `reqIpIsMarker` and
-   `reqIpPrivate` false: record it, change nothing. Either true: change the
-   rate limit key as that entry says, with a test, and record it.
+1. The owner runs the proxy probe once more (how to load the secret: history,
+   "GETTING THE SECRET INTO POWERSHELL"). Expect `realIpIndexInXff` 0 and
+   `keyFollowsRealIp` true. Anything else: X-Real-IP is not the client, and
+   the key change in that entry needs revisiting.
 1b. The owner re-runs the funnel (the PowerShell command from the backup and
    funnel notes, `x-cron-secret` header) after the Railway deploy of
    `4561239c`. Read `excludedTestLab` and the new addedSubscription / signups.
