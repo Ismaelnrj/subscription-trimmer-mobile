@@ -46,6 +46,7 @@ const PUBLIC = {
   "POST /api/trpc/reminders.sendEmailReminders": "cron-job.org, CRON_SECRET compared in constant time",
   "POST /api/trpc/reminders.sendWinBackEmails": "cron-job.org, CRON_SECRET compared in constant time",
   "GET /api/admin/funnel": "owner only, CRON_SECRET compared in constant time",
+  "GET /api/admin/proxy-probe": "owner only, CRON_SECRET compared in constant time, answers booleans only",
   "GET /api/trpc/appVersion.check": "returns the minimum app version, no user data",
   "GET /unsubscribe": "the HMAC in the link is the authorisation (RFC 8058)",
   "POST /unsubscribe": "the HMAC in the link is the authorisation (RFC 8058)",
@@ -183,6 +184,8 @@ describe("access control scan of backend/server.js", () => {
     expect(ALL.find((r) => r.key === "POST /api/webhooks/revenuecat").body).toMatch(/timingSafeEqual\(/);
     const funnel = SRC.slice(SRC.indexOf("async function adminFunnel"), SRC.indexOf("app.get('/api/admin/funnel'"));
     expect(funnel).toMatch(/secretMatches\(req\.headers\['x-cron-secret'\]/);
+    const probe = SRC.slice(SRC.indexOf("function proxyProbe"), SRC.indexOf("app.get('/api/admin/proxy-probe'"));
+    expect(probe).toMatch(/secretMatches\(req\.headers\['x-cron-secret'\]/);
     // Both unsubscribe routes read the user id from the link (?u=) through
     // verifyUnsubscribe, which checks the HMAC in constant time. Only POST
     // acts, through applyUnsubscribe, and only after that check passes. GET

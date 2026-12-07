@@ -4810,6 +4810,55 @@ async function adminFunnel(req, res) {
 
 app.get('/api/admin/funnel', adminFunnel);
 
+/* ── Which address does req.ip hold behind Railway? ──────────────────────────
+   Every rate limit keys on req.ip, and `trust proxy` 1 makes that the LAST
+   X-Forwarded-For entry. That is the client only if Railway's edge appends the
+   address it saw, with no second hop behind it. Railway documents neither, and
+   its staff have answered both ways, so this asks the deployed server instead.
+   The caller sends the documentation address 203.0.113.7 (TEST-NET-3, routed
+   nowhere) in X-Forwarded-For and X-Real-IP. The answer is booleans and counts
+   only, never an address, behind the funnel's secret:
+     reqIpIsMarker true   the spoof became req.ip: every limit is bypassable
+     reqIpPrivate true    req.ip is Railway's own hop: everyone shares a bucket
+     both false           req.ip is a public address the caller did not write
+   Kept after the reading on purpose: Railway can change its edge again. */
+const PROXY_PROBE_MARKER = '203.0.113.7';
+
+function isPrivateAddress(ip) {
+  const a = String(ip || '').trim().toLowerCase().replace(/^::ffff:/, '');
+  const v4 = a.match(/^(\d+)\.(\d+)\.\d+\.\d+$/);
+  if (v4) {
+    const [p, q] = [Number(v4[1]), Number(v4[2])];
+    return p === 10 || p === 127 || (p === 172 && q >= 16 && q <= 31)
+      || (p === 192 && q === 168) || (p === 100 && q >= 64 && q <= 127)
+      || (p === 169 && q === 254);
+  }
+  return a === '::1' || /^f[cd][0-9a-f]{0,2}:/.test(a) || /^fe[89ab][0-9a-f]?:/.test(a);
+}
+
+function proxyProbe(req, res) {
+  if (!secretMatches(req.headers['x-cron-secret'], process.env.CRON_SECRET)) {
+    return res.status(401).json({ error: 'Unauthorized' });
+  }
+  const bare = (v) => String(v || '').trim().toLowerCase().replace(/^::ffff:/, '');
+  const xff = String(req.headers['x-forwarded-for'] || '').split(',').map(bare).filter(Boolean);
+  const real = bare(req.headers['x-real-ip']);
+  const ip = bare(req.ip);
+  res.json({
+    xffEntries: xff.length,
+    markerIndexInXff: xff.indexOf(PROXY_PROBE_MARKER),
+    xffPrivate: xff.map(isPrivateAddress),
+    realIpPresent: real !== '',
+    realIpIsMarker: real === PROXY_PROBE_MARKER,
+    realIpPrivate: real ? isPrivateAddress(real) : null,
+    reqIpIsMarker: ip === PROXY_PROBE_MARKER,
+    reqIpPrivate: isPrivateAddress(ip),
+    reqIpIsLastXff: xff.length > 0 && ip === xff[xff.length - 1],
+    reqIpEqualsRealIp: real !== '' && ip === real,
+  });
+}
+app.get('/api/admin/proxy-probe', proxyProbe);
+
 // ── App version check ──────────────────────────────────────────────────────
 // Lets the app nudge users still on an old native build to update from the
 // Play Store — set MIN_ANDROID_VERSION_CODE in Railway to require an update;
