@@ -7850,3 +7850,10 @@ last one left off without needing a recap typed out.
   credits and there are none, and oEmbed answers 403 for private and scheduled
   alike. The owner checks `O9zObegHVw0` in YouTube Studio: Private with no
   schedule, or it goes public beside v2.
+  V1 SET PRIVATE EXPLICITLY, 2026-12-07, once the owner had topped vidIQ up to 20
+  credits ("Now you can"): `vidiq_update_video` on `O9zObegHVw0`, privacyStatus
+  private, 5 credits. YouTube answered privacyStatus private, duration PT18S
+  (v1; v2 runs 22 s), 0 views. The answer carries no publish time, and a
+  scheduled video also reads private, so the schedule's removal is still
+  inferred, not read. Free proof after 13:30Z: oEmbed 200 for `yBEeZ5W1iGU` and
+  403 for `O9zObegHVw0`.
