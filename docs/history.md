@@ -7862,3 +7862,37 @@ last one left off without needing a recap typed out.
   13:30Z time, so its schedule really was removed; Instagram reel
   https://www.instagram.com/reel/DgpmRfWP95q/ (media id `18502755637110739`,
   publication `7c14d4f3-...` completed), no AI label.
+- THE 2026-12-07 SECURITY AUDIT, against the 20 risks in a video transcript the
+  owner uploaded, then rethought at the owner's ask: 5 not applicable, 12
+  defended, 3 open and all low. No exploitable instance of any of the 20. At the
+  owner's "Do all of the fix that needs to be done", in order:
+  `40f6c801` pnpm overrides inside the major: cross-spawn 7.1.2, ws 6.2.7 /
+  7.5.14 / 8.23.1, terser 5.51.4, node-forge 1.4.4. All build tooling, none in
+  the Hermes bundle; `expo export --platform android` from the frozen lockfile
+  built (9.74 MB); `needs_native_build.py HEAD~1`: OTA IS ENOUGH, 0 files ship.
+  `pnpm audit --prod` after: critical 0. What remains crosses a major (tar,
+  glob, image-size, fast-xml-parser, uuid, minimatch, decode-uri-component) and
+  waits for the Expo SDK upgrade; decode-uri-component 0.2 to 0.5 may be ESM
+  only, a launch crash, so no override.
+  `61c937bd` backend: minimatch 11.0.11 (low, via @sentry/bundler-plugins, not
+  called at runtime), `npm audit --omit=dev` 0; the `FROM_EMAIL` fallback moved
+  from `noreply@trimio.app` (not our domain) to `noreply@subtrimio.com` (Brevo
+  authenticated; Railway sets `SMTP_FROM`, so it never runs today); cancelled
+  totals on `Object.create(null)`, defence only, since `resolveCurrency`
+  whitelists codes (a `__proto__` row was stored as USD).
+  THE AUDIT REPORTED A GAP THAT WAS ALREADY CLOSED: "PATCH /auth/profile has no
+  name cap". `f2e5452c` added it on 2026-10-24, at the TOP of the handler; the
+  audit read the UPDATE line further down and stopped. Read the whole handler,
+  from its signature, before calling anything missing.
+- WHAT req.ip HOLDS BEHIND RAILWAY is unknown, and every rate limit keys on it.
+  `trust proxy` 1 takes the last X-Forwarded-For entry: right only if Railway's
+  edge appends the client with no hop behind it. Railway documents neither and
+  its staff have said both. `2f318b54` adds `GET /api/admin/proxy-probe`, behind
+  the funnel's `x-cron-secret`, answering booleans and counts only, never an
+  address. The owner runs, in PowerShell:
+  `Invoke-RestMethod -Uri "https://subscription-trimmer-mobile-production.up.railway.app/api/admin/proxy-probe" -Headers @{ "x-cron-secret" = "<CRON_SECRET>"; "X-Forwarded-For" = "203.0.113.7"; "X-Real-IP" = "203.0.113.7" } | ConvertTo-Json`
+  `reqIpIsMarker` true: the spoof became req.ip, every limit is bypassable, key on
+  X-Real-IP if `realIpIsMarker` is false. `reqIpPrivate` true: req.ip is
+  Railway's own hop, everybody shares one bucket. Both false: correct, change
+  nothing. Do not change `trust proxy` from a forum answer, only from this
+  reading. NOT YET READ.

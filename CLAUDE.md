@@ -607,7 +607,8 @@ Keep this short and current. As of 2026-11-29.
   11:21Z publish. Sentry "United States" and export "regardless of tier" were left on
   purpose [grep: TWO OF THE FIVE WERE NOT ISSUES]. Done: RevenueCat erasure 2026-11-23, one refresh
   token per session 2026-11-24 (rolling the backend back signs people out once).
-- OWNER'S DASHBOARD ITEMS, open: which Dockerfile Railway builds and its
+- OWNER'S DASHBOARD ITEMS, open: one PowerShell line for the proxy probe
+  [grep: WHAT req.ip HOLDS BEHIND RAILWAY]; which Dockerfile Railway builds and its
   `/health` healthcheck; a backup restore test (steps in
   `docs/backup-restore-test.md`, the owner wants help); PostHog "Discard client IP
   data"; (2FA IS ON everywhere, owner's report 2026-11-29: Expo, ChatGPT,
@@ -701,6 +702,8 @@ One line each; the grep phrase finds the full reasoning in `docs/history.md`.
 - Guess limits claim a number in the database before comparing. [grep: GUESS LIMITS DID NOT HOLD FOR A BURST]
 - The unsubscribe GET only shows a button. [grep: OPENING THE UNSUBSCRIBE LINK UNSUBSCRIBED YOU]
 - Rate limits key IPv6 on the /64. [grep: EVERY RATE LIMIT COUNTED EACH IPv6 ADDRESS ALONE]
+- `trust proxy` changes only after reading `/api/admin/proxy-probe` on Railway,
+  never from a forum answer. [grep: WHAT req.ip HOLDS BEHIND RAILWAY]
 - Sentry gets no body, query, user, IP or breadcrumbs; never pass an email or
   user id. [grep: decides what leaves]
 - `DATABASE_CA_CERT` stays unset, and the private database address is not

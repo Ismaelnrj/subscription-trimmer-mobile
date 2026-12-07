@@ -1,7 +1,7 @@
 # Session handoff
 
-Written: 2026-12-05 (afternoon), by the Claude session on `claude/calendar-dot-4riizs`.
-Read this right after CLAUDE.md. It can be stale: check `git log --since=2026-12-05`
+Written: 2026-12-07 (evening), by the Claude session on `claude/calendar-dot-4riizs`.
+Read this right after CLAUDE.md. It can be stale: check `git log --since=2026-12-07`
 before trusting it, and REWRITE it (do not append) before a session ends.
 `docs/history.md` stays the append only log; this file is only "where we are".
 
@@ -37,6 +37,10 @@ the real app on a 3D phone), not with Higgsfield sketches.
   owner's choice (`UF-vAfdNFFA`). Not to be asked about.
 - The how-to videos were rejected by the owner. Do not post them.
 - vidIQ: no credits for research; uploads to YouTube still free (3 a day).
+- SECURITY, 2026-12-07: an audit against 20 risks found nothing exploitable;
+  the low items are fixed (history, "THE 2026-12-07 SECURITY AUDIT"). One
+  question is open: what req.ip holds behind Railway, which every rate limit
+  keys on. The probe is deployed; the owner's reading is not in yet.
 
 ## 3. Active files
 
@@ -47,13 +51,17 @@ the real app on a 3D phone), not with Higgsfield sketches.
 - `docs/backup-restore-test.md`: the owner wants help running it.
 - `backend/server.js` `funnelCounts` and `__tests__/admin-funnel.test.js`: the
   robot filter.
+- `backend/server.js` `proxyProbe` and `__tests__/proxy-probe.test.js`: the
+  Railway question. Root `package.json` `pnpm.overrides`: the in-major pins.
 - Review page: https://claude.ai/artifact/R5vegjSzPLfYxZRsy4u6QW (rebuild a
   local copy with an Artifact read of `index.html`).
 
 ## 4. Changes made
 
 All on master. `tools/read-image.py` and the Build Info share button (rides
-the next `eas update`, with its What's new line); the backup restore steps; the
+the next `eas update`, with its What's new line); the 2026-12-07 security fixes
+(`40f6c801` overrides, `61c937bd` backend, `2f318b54` probe), which deploy to
+Railway and ship nothing to phones; the backup restore steps; the
 how-to template and `make-cut.py`'s side frame and highlighted stills; the two
 code made episodes; the posts recorded in CLAUDE.md and the history.
 
@@ -71,12 +79,18 @@ Each a wrong assumption, ruled out. Do not try them again without new evidence.
   to €0.80 today, so ads are for learning only.
 - "Ask for the upgrade at the savings moment": weak. The free tier already does
   the core job; the sixth subscription is the one hard reason to pay.
+- The audit called the profile name cap missing; it was added 2026-10-24. The
+  handler was read from the UPDATE line, not its signature.
 - Railway's documentation does not load from a sandbox, so whether its Backups
   "Restore" replaces live data is unknown: never press it on the live database.
 
 ## 6. Next step
 
-1. The owner re-runs the funnel (the PowerShell command from the backup and
+1. The owner runs the proxy probe (PowerShell line in the history under "WHAT
+   req.ip HOLDS BEHIND RAILWAY") and pastes the JSON. Both `reqIpIsMarker` and
+   `reqIpPrivate` false: record it, change nothing. Either true: change the
+   rate limit key as that entry says, with a test, and record it.
+1b. The owner re-runs the funnel (the PowerShell command from the backup and
    funnel notes, `x-cron-secret` header) after the Railway deploy of
    `4561239c`. Read `excludedTestLab` and the new addedSubscription / signups.
    Near zero robots: the leak is real, look at the Google path and at people who
