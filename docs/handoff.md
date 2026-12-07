@@ -87,12 +87,10 @@ Each a wrong assumption, ruled out. Do not try them again without new evidence.
 3. Episode 2 (`UF-vAfdNFFA`) and the ad cut stay private by the owner's choice
    (2026-12-06). Do not ask about them; if one turns public (oEmbed 200), it can
    go to Instagram with the owner's yes.
-4. Episode 3 v2 (the story loop) is SCHEDULED (2026-12-07): YouTube
-   `yBEeZ5W1iGU` public at 13:30Z by itself, the Instagram reel at 14:00Z (vidIQ
-   post `cfd0c40c-...`). v1 `O9zObegHVw0` must stay private (the owner checks
-   Studio). After 14:00Z read both and record the Instagram link; then count
-   PRICE comments beside CANCEL and LIST, and compare v2's watch share with
-   episode 1's: the first test of the story loop.
+4. Episode 3 v2 (the story loop) is LIVE (2026-12-07): YouTube `yBEeZ5W1iGU`,
+   Instagram `DgpmRfWP95q`; v1 `O9zObegHVw0` private. Count PRICE comments
+   beside CANCEL and LIST, and compare v2's watch share with episode 1's: the
+   first test of the story loop.
 5. The carousels: count CANCEL comments on `DgkbROnFj6A` and LIST comments on
    `DgnniGSFOEW` (both posted, 2026-12-05 and 2026-12-06), and the DMs they lead to.
 6. Play Console store numbers on 2026-12-08; Play Console Orders for real payers.

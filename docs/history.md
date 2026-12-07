@@ -7857,3 +7857,8 @@ last one left off without needing a recap typed out.
   scheduled video also reads private, so the schedule's removal is still
   inferred, not read. Free proof after 13:30Z: oEmbed 200 for `yBEeZ5W1iGU` and
   403 for `O9zObegHVw0`.
+- EPISODE 3 V2 IS LIVE, read 2026-12-07 after 15:00 Vienna: YouTube
+  `yBEeZ5W1iGU` oEmbed 200 (public), v1 `O9zObegHVw0` oEmbed 403 after its old
+  13:30Z time, so its schedule really was removed; Instagram reel
+  https://www.instagram.com/reel/DgpmRfWP95q/ (media id `18502755637110739`,
+  publication `7c14d4f3-...` completed), no AI label.
