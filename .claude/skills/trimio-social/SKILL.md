@@ -93,6 +93,7 @@ Origin and local changes: `scripts/UPSTREAM.md`.
 
 | Tool | Use it for | Measured limit |
 |---|---|---|
+| `story_loop.py` | every video script: the four beats in order, the app only in the payoff | judges structure, not truth: every claim still needs its source |
 | `caption.py` | feed window, hashtags, one ask, search terms | "hook is concrete" counts capitalised words, so it means nothing in German |
 | `beats.py` | timing a spoken script before paying for takes | English pace; German runs longer |
 | `hookscore.py` | dropping greetings, preambles and vague hooks | never use it to choose: it ranked the account's best reel last of six. English only |
@@ -103,8 +104,11 @@ Origin and local changes: `scripts/UPSTREAM.md`.
 
 1. One customer problem, told as a moment people recognise, and one true
    thing that resolves it: a real price, a real guide, a real screen.
-2. Three hooks from `hooks.json`, weak ones dropped with `hookscore.py`, the
-   pick made by judgement.
+2. THE STORY LOOP, the owner's rule since 2026-12-07: write the script as
+   STAKES, QUESTION, FAKE, REHOOK, PAYOFF (`references/story-loop.md`) and run
+   `scripts/story_loop.py` until it says READY. The hook is the STAKES line:
+   three candidates from `hooks.json`, weak ones dropped with `hookscore.py`,
+   the pick made by judgement.
 3. Script timed with `beats.py`. On screen text written separately, six words
    or fewer, kept out of the bottom 20% and right 15% the platform covers.
 4. Footage: the method in `tools/reels/README.md`.

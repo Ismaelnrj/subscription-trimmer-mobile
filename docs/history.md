@@ -7824,3 +7824,13 @@ last one left off without needing a recap typed out.
   The owner chose YouTube going public by its own schedule rather than by hand,
   so the YouTube-first rule holds by half an hour. Scheduled is not live: read
   both after 15:00 Vienna before calling it posted.
+- THE STORY LOOP IS THE RULE FOR EVERY VIDEO, the owner, 2026-12-07, from a reel
+  about storytelling: "I need the videos to have and be like this. ( Not the
+  style but what it says)". Four beats then the payoff: STAKES, QUESTION, FAKE
+  (the expected answer turns out wrong), REHOOK, PAYOFF (the only beat that may
+  name Trimio). `.claude/skills/trimio-social/references/story-loop.md` and
+  `scripts/story_loop.py`; step 2 of "A reel, in order" in the skill. Negative
+  tested: episode 3 as scheduled FAILS (no head fake, no re-hook, stakes of 19
+  words), the rewrite passes, and five scripts broken one rule each all fail.
+  The reel's "scientifically impossible to skip" is marketing: the measure stays
+  the share who keep watching, and the comment keyword DMs for installs.
