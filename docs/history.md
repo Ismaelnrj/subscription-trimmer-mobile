@@ -7834,3 +7834,19 @@ last one left off without needing a recap typed out.
   words), the rewrite passes, and five scripts broken one rule each all fail.
   The reel's "scientifically impossible to skip" is marketing: the measure stays
   the share who keep watching, and the comment keyword DMs for installs.
+- EPISODE 3 SWAPPED FOR THE STORY LOOP VERSION, 2026-12-07, at the owner's "Ok,
+  swap it ! We can see how it goes." v2 (`tools/reels/motion/price-loop.html`,
+  22.0 s, upload `e9b2aec5-...`, 1,017,322 bytes, `564ad60814093671`, equal to
+  the render): YOUTUBE https://www.youtube.com/watch?v=yBEeZ5W1iGU, private,
+  public at 13:30Z by its own schedule; INSTAGRAM reel scheduled 14:00Z (vidIQ
+  post `cfd0c40c-...`, publication `7c14d4f3-...`; the v1 slot `dacd364b-...`
+  reads cancelled). Same title, captions and tags as v1.
+  THE FIRST SWAP ATTEMPT LEFT V1 SCHEDULED: vidIQ answered "YouTube kept its
+  video's publish time, so nothing was saved for it", while it HAD already
+  cancelled the Instagram slot, so for a moment nothing was scheduled on
+  Instagram and v1 (`O9zObegHVw0`) was still due public at 13:30Z. The retry
+  went through with no issue, which by vidIQ's own description makes v1 private
+  without its publish time. NOT READ FROM YOUTUBE: the lookup costs 5 vidIQ
+  credits and there are none, and oEmbed answers 403 for private and scheduled
+  alike. The owner checks `O9zObegHVw0` in YouTube Studio: Private with no
+  schedule, or it goes public beside v2.
