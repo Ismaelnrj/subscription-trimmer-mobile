@@ -7815,3 +7815,12 @@ last one left off without needing a recap typed out.
   the review page (version 31) with a Download button; title on "netflix
   subscription", Instagram caption READY, ask Comment PRICE. NOT POSTED: YouTube
   first, private, at the owner's yes naming the platform.
+- EPISODE 3 IS SCHEDULED, 2026-12-07, at the owner's "Yes, schedule it!" on the
+  exact draft (vidIQ post `cfd0c40c-...`, upload `03062dc0-...`, the file
+  downloaded back: 1,122,584 bytes, `327dea8ea450c9dc`, equal to the render).
+  YOUTUBE: uploaded to @gettrimio as https://www.youtube.com/watch?v=O9zObegHVw0,
+  PRIVATE with a publish time of 13:30Z (14:30 Vienna), oEmbed 403 at upload.
+  INSTAGRAM: a reel scheduled in vidIQ for 14:00Z (15:00 Vienna), no AI label.
+  The owner chose YouTube going public by its own schedule rather than by hand,
+  so the YouTube-first rule holds by half an hour. Scheduled is not live: read
+  both after 15:00 Vienna before calling it posted.

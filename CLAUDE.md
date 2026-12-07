@@ -584,8 +584,10 @@ Keep this short and current. As of 2026-11-29.
   trial ends in 3 days" (`trial.html`), on YouTube PRIVATE since 2026-12-05,
   `UF-vAfdNFFA`, and it STAYS private by the owner's choice (2026-12-06: what
   is not public is not public on purpose); do not ask about it. EPISODE 3,
-  "Netflix went up $2 this year" (`price.html`), made 2026-12-06, on the
-  review page, NOT POSTED: YouTube first at the owner's yes. THE FIRST
+  "Netflix went up $2 this year" (`price.html`), made 2026-12-06, SCHEDULED
+  2026-12-07 at the owner's yes: YouTube `O9zObegHVw0` public at 13:30Z by its
+  own schedule, Instagram reel at 14:00Z (vidIQ post `cfd0c40c-...`); read both
+  before calling it live. THE FIRST
   CAROUSEL, "Before you cancel subscriptions, check these 6 things", is on
   Instagram since 2026-12-05 (`DgkbROnFj6A`), files and caption in
   `store-assets/social/2026-12-06-cancel-checklist/`; the owner answers each
