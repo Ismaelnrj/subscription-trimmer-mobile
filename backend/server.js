@@ -355,7 +355,8 @@ app.post('/unsubscribe', express.urlencoded({ extended: false }), async (req, re
    fresh Google sign in, neither of which belongs in a URL, so it explains the
    in-app path and gives an email address for anyone who cannot reach it. */
 /* NOT FROM_EMAIL. That is the SENDING address, `noreply@` by convention and
-   `noreply@trimio.app` by default, on a domain this project does not even own.
+   `noreply@subtrimio.com` by default (it was `noreply@trimio.app`, a domain
+   this project does not even own, until 2026-12-07).
    Telling somebody to email a no-reply address, on the one page whose entire
    job is to give them a way to reach us, would have published a dead end to
    Google. The support address is the one the legal documents already use in
@@ -899,7 +900,10 @@ pool.on('error', (err) => {
 });
 
 const BREVO_API_KEY = process.env.BREVO_API_KEY;
-const FROM_EMAIL = process.env.SMTP_FROM || 'noreply@trimio.app';
+// Railway sets SMTP_FROM. The fallback is on subtrimio.com, the domain Brevo
+// authenticates (DKIM, SPF), so an unset variable still sends rather than
+// signing as trimio.app, a domain this project does not own.
+const FROM_EMAIL = process.env.SMTP_FROM || 'noreply@subtrimio.com';
 console.log('BREVO_API_KEY set:', !!BREVO_API_KEY);
 console.log('FROM_EMAIL:', FROM_EMAIL);
 
@@ -4049,7 +4053,9 @@ app.get('/api/trpc/subscriptions.cancelled', authMiddleware, async (req, res) =>
       const { charges, amount } = chargesAvoidedSince(r, now);
       return { ...formatSub(r), chargesAvoided: charges, amountAvoided: amount };
     });
-    const totals = {};
+    // No prototype: a key is a currency code, and resolveCurrency already
+    // whitelists those, so this only guards a future path that does not.
+    const totals = Object.create(null);
     for (const r of rows) {
       const code = r.currency || null;
       const key = code || 'UNKNOWN';
