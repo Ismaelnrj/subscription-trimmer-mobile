@@ -1,0 +1,96 @@
+<!doctype html>
+<!-- Episode 3 on the story loop (price-loop.html), 2026-12-07: the owner's rule that every video runs
+     STAKES, QUESTION, FAKE, REHOOK, PAYOFF (trimio-social references/story-loop.md). Same scene as
+     price.html; only the words and their timing changed. Script (story_loop.py READY):
+       STAKES   Netflix now takes $24 more a year from you.      (US Standard, $17.99 to $19.99, 2026-03-26)
+       QUESTION Did anyone ask you?
+       FAKE     You'd notice a $2 change, right? But it came as one line on your next bill.
+       REHOOK   And Netflix was not the only one.                 (other streamers raised prices in 2026)
+       PAYOFF   Trimio flags a price that went up. It compares your prices with its checked list. -->
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;src:url(/fonts/Montserrat-ExtraBold.ttf);font-weight:800}
+@font-face{font-family:M;src:url(/fonts/Montserrat-SemiBold.ttf);font-weight:600}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0B1A26}
+canvas{position:absolute;inset:0}
+.layer{position:absolute;left:90px;width:828px;top:500px;font-family:M;color:#F7F6F1;opacity:0}
+#hook{font-weight:800;font-size:84px;line-height:1.08;letter-spacing:-.01em}
+#label{font-weight:600;font-size:40px;color:#A9B8C2}
+#count{font-weight:800;font-size:136px;line-height:1.05;color:#55C6A3;font-variant-numeric:tabular-nums;margin:6px 0 26px}
+.row{display:flex;justify-content:space-between;gap:24px;font-weight:600;font-size:40px;line-height:1.55;opacity:0;white-space:nowrap}
+.row span:last-child{color:#A9B8C2;font-variant-numeric:tabular-nums;font-size:36px;align-self:center}
+#final .big{font-weight:800;font-size:90px;line-height:1.05;color:#55C6A3;white-space:nowrap}
+#final .small{font-weight:600;font-size:60px;line-height:1.2;margin-top:18px}
+.cal{position:absolute;left:150px;top:880px;width:780px;height:470px;perspective:1600px;opacity:0}
+.page{position:absolute;inset:0;border-radius:36px;background:#F7F6F1;box-shadow:0 30px 60px rgba(0,0,0,.35);overflow:hidden;transform-origin:50% 0;backface-visibility:hidden}
+.page .band{height:110px;background:#55C6A3;color:#142B3A;font:600 44px/110px M;text-align:center}
+.page .num{font:800 168px/360px M;color:#142B3A;text-align:center;font-variant-numeric:tabular-nums}
+#kicker{font-weight:600;font-size:44px;color:#A9B8C2;margin-top:22px}
+.line{font-weight:600;font-size:56px;line-height:1.25}
+.line.big{font-weight:800;font-size:76px;color:#55C6A3}
+</style>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+</head><body>
+<div id="hook" class="layer" style="top:470px"><div style="font-weight:800;font-size:84px;line-height:1.08">Netflix now takes $24 more a year from you.</div><div id="kicker">Standard plan, United States</div></div>
+<div id="ask" class="layer" style="top:520px"><div style="font-weight:800;font-size:92px;line-height:1.08">Did anyone ask you?</div></div>
+<div id="fake" class="layer" style="top:470px"><div style="font-weight:800;font-size:76px;line-height:1.1">You'd notice a $2 change, right?</div><div id="fake2" style="font-weight:600;font-size:60px;line-height:1.2;margin-top:28px;color:#A9B8C2;opacity:0">But it came as one line on your next bill.</div></div>
+<div id="rehook" class="layer" style="top:520px"><div style="font-weight:800;font-size:84px;line-height:1.08">And Netflix was not the only one.</div></div>
+<div id="final" class="layer" style="top:470px"><div style="font-weight:800;font-size:76px;line-height:1.1;color:#55C6A3">Trimio flags a price that went up.</div><div style="font-weight:600;font-size:52px;margin-top:20px">It compares your prices with its checked list.</div></div>
+<div class="cal" id="cal"><div class="page" id="under"><div class="band">Netflix Standard, a month</div><div class="num" id="n2">$19.99</div></div><div class="page" id="over"><div class="band">Netflix Standard, a month</div><div class="num" id="n1">$17.99</div></div></div>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(1080, 1920);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+// The brand ground: navy at the top, deeper at the foot.
+const g = document.createElement('canvas'); g.width = 4; g.height = 512;
+const gc = g.getContext('2d'); const gr = gc.createLinearGradient(0, 0, 0, 512);
+gr.addColorStop(0, '#1A3547'); gr.addColorStop(1, '#0B1A26'); gc.fillStyle = gr; gc.fillRect(0, 0, 4, 512);
+scene.background = new THREE.CanvasTexture(g); scene.background.colorSpace = THREE.SRGBColorSpace;
+const camera = new THREE.PerspectiveCamera(30, 1080 / 1920, 0.1, 50); camera.position.set(0, 0, 6.2);
+scene.add(new THREE.AmbientLight(0xffffff, 1.1));
+const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(-2, 3, 4); scene.add(key);
+const rim = new THREE.DirectionalLight(0x55C6A3, 1.6); rim.position.set(3, -1, -2); scene.add(rim);
+
+const phone = new THREE.Group(); scene.add(phone);
+const W = 1.0, H = 2.1, D = 0.1;
+phone.add(new THREE.Mesh(new RoundedBoxGeometry(W, H, D, 6, 0.12), new THREE.MeshStandardMaterial({ color: 0x0b0f14, roughness: 0.35, metalness: 0.6 })));
+const tex = await new THREE.TextureLoader().loadAsync('/screen.png');
+tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+const sw = W - 0.07, sh = H - 0.07;
+// The texture is cropped to the screen's aspect by its UVs, from the top of the still.
+const aspectImg = tex.image.width / tex.image.height, aspectScr = sw / sh;
+tex.repeat.set(1, aspectImg / aspectScr); tex.offset.set(0, 1 - aspectImg / aspectScr);
+const screenMesh = new THREE.Mesh(new RoundedBoxGeometry(sw, sh, 0.002, 4, 0.09), new THREE.MeshBasicMaterial({ map: tex }));
+screenMesh.position.z = D / 2 + 0.002; phone.add(screenMesh);
+
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const ease = (x) => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const lerp = (a, b, k) => a + (b - a) * k;
+const fade = (id, a, b, t, f = 0.3) => { document.getElementById(id).style.opacity = Math.min(clamp((t - a) / f), clamp((b - t) / f)); };
+const T = { flip: 2.4, stakes: 3.8, ask: 6.2, fake2: 7.8, fake: 12.6, rehook: 15.4, end: 22.0 };
+window.DURATION = T.end;
+const $ = (id) => document.getElementById(id);
+window.render = (t) => {
+  // STAKES, on the first frame, while the old price flips to the new one.
+  $('hook').style.opacity = Math.min(1, clamp((T.stakes - t) / 0.25));
+  fade('ask', T.stakes, T.ask, t);                                      // QUESTION
+  fade('fake', T.ask, T.fake, t);                                       // FAKE, then its turn
+  $('fake2').style.opacity = clamp((t - T.fake2) / 0.3);
+  fade('rehook', T.fake, T.rehook, t);                                  // REHOOK
+  fade('final', T.rehook + 0.2, 99, t);                                 // PAYOFF
+  $('cal').style.opacity = Math.min(1, clamp((T.fake - 0.2 - t) / 0.4));
+  const f1 = ease((t - T.flip) / 0.45);
+  $('over').style.transform = `rotateX(${f1 * 100}deg)`;
+  $('over').style.opacity = f1 > 0.98 ? 0 : 1;
+  // The phone only at the payoff, rising to face you with the real Insights card.
+  const r = ease((t - T.rehook) / 1.4);
+  phone.position.set(0, lerp(-4.8, -0.85, r), lerp(0, 0.35, r));
+  phone.rotation.set(lerp(-0.25, -0.04, r), lerp(-0.3, 0, r), 0);
+  renderer.render(scene, camera);
+};
+window.ready = true;
+</script></body></html>
