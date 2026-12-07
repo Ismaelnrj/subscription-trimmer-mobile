@@ -33,6 +33,7 @@ function build() {
     "const PROXY_PROBE_MARKER = '203.0.113.7';\n" +
     lift('function secretMatches(') + '\n' +
     lift('function isPrivateAddress(') + '\n' +
+    lift('function rateLimitKey(') + '\n' +
     lift('function proxyProbe(') + '\n; return { proxyProbe, isPrivateAddress };'
   );
   return make(crypto);
@@ -94,6 +95,16 @@ describe('proxy probe', () => {
     expect(body.reqIpPrivate).toBe(true);
     expect(body.xffPrivate).toEqual([false, false, true]);
     expect(body.reqIpEqualsRealIp).toBe(false);
+  });
+
+  test('the first live reading: two public hops, req.ip the edge, X-Real-IP the client', () => {
+    const { body } = call(proxyProbe, req('34.1.2.3', `${CLIENT}, 34.1.2.3`, CLIENT));
+    expect(body).toMatchObject({
+      xffEntries: 2, markerIndexInXff: -1, xffPrivate: [false, false],
+      realIpIsMarker: false, reqIpIsMarker: false, reqIpPrivate: false,
+      reqIpIsLastXff: true, reqIpEqualsRealIp: false,
+      realIpIndexInXff: 0, keyFollowsRealIp: true,
+    });
   });
 
   test('never returns an address, only booleans and counts', () => {

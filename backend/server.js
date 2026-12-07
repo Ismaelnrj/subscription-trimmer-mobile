@@ -20,8 +20,22 @@ const rateLimit = (opts) => expressRateLimit({ keyGenerator: rateLimitKey, ...op
 /* IPv4, and IPv4 written inside IPv6 (::ffff:1.2.3.4), stay the address
    itself. Anything it cannot read falls back to the address too: a key
    function that threw would refuse every request it guards, sign in included. */
+/* WHICH ADDRESS IS THE CLIENT, measured 2026-12-07 with /api/admin/proxy-probe
+   on the live service: Railway puts TWO public hops in X-Forwarded-For, and
+   req.ip under `trust proxy` 1 (the last one) did NOT equal X-Real-IP. So it
+   was most likely a Railway edge address, every limiter counted everybody
+   behind that edge as one caller, and ten wrong passwords from anyone could
+   lock sign in for all of them. X-Real-IP is the client by Railway's own
+   account, and Railway overwrites any value a caller sends (the probe's
+   spoofed 203.0.113.7 never arrived), so keying on it cannot be worse than
+   req.ip was. The probe's realIpIndexInXff confirms it. Anything that is not an address falls back to
+   req.ip, which is all a local or CI server has. Holds only behind Railway's
+   edge; the probe re-checks it. */
 function rateLimitKey(req) {
-  const ip = String((req && req.ip) || '');
+  const real = String((req && req.headers && req.headers['x-real-ip']) || '').trim();
+  const ip = /^[0-9a-f.:]{2,45}$/i.test(real) && /[.:]/.test(real)
+    ? real
+    : String((req && req.ip) || '');
   try {
     if (/^::ffff:\d+\.\d+\.\d+\.\d+$/i.test(ip)) return ip.slice(7);
     if (!ip.includes(':')) return ip;
@@ -4818,9 +4832,12 @@ app.get('/api/admin/funnel', adminFunnel);
    The caller sends the documentation address 203.0.113.7 (TEST-NET-3, routed
    nowhere) in X-Forwarded-For and X-Real-IP. The answer is booleans and counts
    only, never an address, behind the funnel's secret:
-     reqIpIsMarker true   the spoof became req.ip: every limit is bypassable
-     reqIpPrivate true    req.ip is Railway's own hop: everyone shares a bucket
-     both false           req.ip is a public address the caller did not write
+     reqIpIsMarker true   the spoof became req.ip
+     realIpIsMarker true  the spoof became X-Real-IP: the limits are bypassable
+     realIpIndexInXff 0   X-Real-IP is the first address Railway recorded, the client
+     keyFollowsRealIp     the limiters key on X-Real-IP, as rateLimitKey intends
+   First reading, 2026-12-07: two public XFF entries, req.ip the last and NOT
+   X-Real-IP, neither the spoof. That is why rateLimitKey reads X-Real-IP.
    Kept after the reading on purpose: Railway can change its edge again. */
 const PROXY_PROBE_MARKER = '203.0.113.7';
 
@@ -4855,6 +4872,8 @@ function proxyProbe(req, res) {
     reqIpPrivate: isPrivateAddress(ip),
     reqIpIsLastXff: xff.length > 0 && ip === xff[xff.length - 1],
     reqIpEqualsRealIp: real !== '' && ip === real,
+    realIpIndexInXff: real === '' ? -1 : xff.indexOf(real),
+    keyFollowsRealIp: real !== '' && rateLimitKey(req) === rateLimitKey({ ip: real }),
   });
 }
 app.get('/api/admin/proxy-probe', proxyProbe);

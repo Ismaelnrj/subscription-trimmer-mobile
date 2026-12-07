@@ -61,6 +61,33 @@ describe("the rate limit key", () => {
   });
 });
 
+describe("behind Railway, the client is X-Real-IP (probe reading 2026-12-07)", () => {
+  const edge = "100.64.0.9";
+  const kr = (real, ip = edge) => key({ ip, headers: { "x-real-ip": real } });
+
+  it("keys on X-Real-IP, not on req.ip, which is Railway's edge", () => {
+    expect(kr("81.2.69.160")).toBe("81.2.69.160");
+    expect(kr("81.2.69.160", "34.1.2.3")).toBe(kr("81.2.69.160", "34.9.9.9"));
+  });
+
+  it("two clients behind one edge get two keys", () => {
+    expect(kr("81.2.69.160")).not.toBe(kr("81.2.69.161"));
+  });
+
+  it("an IPv6 X-Real-IP is still counted by its /64", () => {
+    expect(kr("2001:db8:abcd:12:1::5")).toBe("2001:db8:abcd:12::/64");
+    expect(kr("2001:db8:abcd:12:ffff::9")).toBe(kr("2001:db8:abcd:12:1::5"));
+  });
+
+  it("anything that is not an address falls back to req.ip, and never throws", () => {
+    for (const junk of ["", "  ", "unknown", "81.2.69.160, 10.0.0.1", "<script>", "x".repeat(60)]) {
+      expect(kr(junk)).toBe(edge);
+    }
+    expect(key({ ip: edge, headers: null })).toBe(edge);
+    expect(key({ ip: edge, headers: { "x-real-ip": ["1.2.3.4", "5.6.7.8"] } })).toBe(edge);
+  });
+});
+
 describe("every limiter is built through it", () => {
   it("routes the library through one wrapper that sets the key", () => {
     expect(SRC).toMatch(/const rateLimit = \(opts\) => expressRateLimit\(\{ keyGenerator: rateLimitKey, \.\.\.opts \}\);/);
