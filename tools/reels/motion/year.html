@@ -1,0 +1,162 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+/* "Your 2026 in subscriptions", a year in review card deck (2026-12-08).
+   No phone, no app screen, no end card: the December format people post
+   themselves. Prices are the catalogue's checked DACH rows (Netflix Standard
+   15.99, YouTube Premium 14.99, Spotify Premium 12.99, Disney+ 10.99, Amazon
+   Prime 8.99): 63.95 a month, 767.40 a year, 60 charges. Text stays inside
+   x 72..918 and y 160..1536, out of the parts Instagram covers. */
+@font-face { font-family: M; src: url(/fonts/Montserrat-ExtraBold.ttf); font-weight: 800; }
+@font-face { font-family: M; src: url(/fonts/Montserrat-Bold.ttf); font-weight: 700; }
+@font-face { font-family: M; src: url(/fonts/Montserrat-SemiBold.ttf); font-weight: 600; }
+@font-face { font-family: M; src: url(/fonts/Montserrat-Medium.ttf); font-weight: 500; }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #142B3A; font-family: M, sans-serif; }
+.card { position: absolute; inset: 0; overflow: hidden; }
+.navy { background: #142B3A; color: #F7F6F1; }
+.light { background: #F7F6F1; color: #142B3A; }
+.abs { position: absolute; }
+.blob { position: absolute; border-radius: 50%; }
+.chip { position: absolute; left: 72px; height: 104px; padding: 0 40px; border-radius: 52px; background: #FCFBF8; color: #142B3A;
+  font-weight: 700; font-size: 46px; line-height: 104px; white-space: nowrap; }
+.dot { position: absolute; width: 34px; height: 34px; border-radius: 50%; box-sizing: border-box; }
+.lab { position: absolute; left: 72px; font-weight: 600; font-size: 32px; color: #142B3A; white-space: nowrap; }
+.mon { position: absolute; font-weight: 600; font-size: 26px; color: #52616B; width: 34px; text-align: center; }
+</style></head><body>
+<script>
+const W = 1080, H = 1920;
+window.DURATION = 19;
+const SERVICES = ['Netflix', 'YouTube', 'Spotify', 'Disney+', 'Prime'];
+const MONTHLY = 63.95; // 15.99 + 14.99 + 12.99 + 10.99 + 8.99
+const T = { c1: 0, c2: 3.0, c3: 5.0, c4: 7.8, c5: 12.9, c6: 15.4 };
+
+const el = (tag, cls, parent, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; parent.appendChild(e); return e; };
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const prog = (t, a, d) => ease((t - a) / d);
+const eur = (v) => '€' + v.toFixed(2);
+
+// Card 1, STAKES
+const c1 = el('div', 'card navy', document.body);
+const c1blob = el('div', 'blob', c1); Object.assign(c1blob.style, { width: '760px', height: '760px', background: '#55C6A3', left: '520px', top: '-240px' });
+const c1year = el('div', 'abs', c1, '2026'); Object.assign(c1year.style, { left: '72px', top: '360px', fontWeight: 700, fontSize: '54px', color: '#B8C2C8' });
+const c1num = el('div', 'abs', c1, '60'); Object.assign(c1num.style, { left: '60px', top: '430px', fontWeight: 800, fontSize: '460px', lineHeight: '1', letterSpacing: '-12px', transformOrigin: '0 60%' });
+const c1txt = el('div', 'abs', c1, 'charges on<br>your card'); Object.assign(c1txt.style, { left: '72px', top: '930px', fontWeight: 800, fontSize: '104px', lineHeight: '1.05' });
+const c1dots = [];
+for (let i = 0; i < 60; i++) {
+  const d = el('div', 'dot', c1); const col = i % 15, row = Math.floor(i / 15);
+  Object.assign(d.style, { left: 72 + col * 56 + 'px', top: 1210 + row * 56 + 'px', width: '30px', height: '30px', border: '3px solid #52616B' });
+  c1dots.push(d);
+}
+
+// Card 2, QUESTION
+const c2 = el('div', 'card light', document.body);
+const c2blob = el('div', 'blob', c2); Object.assign(c2blob.style, { width: '520px', height: '520px', background: '#E6A34A', left: '-180px', top: '1180px' });
+const c2txt = el('div', 'abs', c2, 'Noticed<br>a single<br>one?'); Object.assign(c2txt.style, { left: '72px', top: '520px', fontWeight: 800, fontSize: '150px', lineHeight: '1.02' });
+
+// Card 3, FAKE: the objection
+const c3 = el('div', 'card navy', document.body);
+const c3txt = el('div', 'abs', c3, '“I only<br>have 5.”'); Object.assign(c3txt.style, { left: '72px', top: '300px', fontWeight: 800, fontSize: '140px', lineHeight: '1.04' });
+const c3chips = ['Netflix', 'YouTube Premium', 'Spotify', 'Disney+', 'Amazon Prime'].map((n, i) => {
+  const c = el('div', 'chip', c3, n); c.style.top = 680 + i * 136 + 'px'; return c;
+});
+
+// Card 4, FAKE: the count
+const c4 = el('div', 'card light', document.body);
+const c4head = el('div', 'abs', c4, '5 subscriptions<br>× 12 months'); Object.assign(c4head.style, { left: '72px', top: '250px', fontWeight: 800, fontSize: '84px', lineHeight: '1.08' });
+const GX = 300, GY = 640, SX = 52, SY = 74;
+'JFMAMJJASOND'.split('').forEach((m, i) => { const e = el('div', 'mon', c4, m); e.style.left = GX + i * SX + 'px'; e.style.top = GY - 58 + 'px'; });
+SERVICES.forEach((s, r) => { const e = el('div', 'lab', c4, s); e.style.top = GY + r * SY - 2 + 'px'; });
+const c4dots = [];
+for (let r = 0; r < 5; r++) for (let m = 0; m < 12; m++) {
+  const d = el('div', 'dot', c4); Object.assign(d.style, { left: GX + m * SX + 'px', top: GY + r * SY + 'px', border: '3px solid #DCDEDB' });
+  c4dots.push({ d, m });
+}
+const c4eq = el('div', 'abs', c4, '= 60 charges'); Object.assign(c4eq.style, { left: '72px', top: '1060px', fontWeight: 800, fontSize: '112px', whiteSpace: 'nowrap' });
+const c4bar = el('div', 'abs', c4); Object.assign(c4bar.style, { left: '72px', top: '1196px', height: '16px', background: '#55C6A3', borderRadius: '8px' });
+const c4tot = el('div', 'abs', c4, eur(0)); Object.assign(c4tot.style, { left: '72px', top: '1250px', fontWeight: 700, fontSize: '76px' });
+const c4note = el('div', 'abs', c4, 'German prices, checked autumn 2026'); Object.assign(c4note.style, { left: '72px', top: '1380px', fontWeight: 500, fontSize: '30px', color: '#52616B' });
+
+// Card 5, REHOOK
+const c5 = el('div', 'card navy', document.body);
+const c5txt = el('div', 'abs', c5, '1 January.'); Object.assign(c5txt.style, { left: '72px', top: '420px', fontWeight: 800, fontSize: '150px', whiteSpace: 'nowrap' });
+const c5sub = el('div', 'abs', c5, 'It starts again.'); Object.assign(c5sub.style, { left: '72px', top: '610px', fontWeight: 700, fontSize: '84px', color: '#B8C2C8', whiteSpace: 'nowrap' });
+const c5dots = [];
+for (let r = 0; r < 5; r++) for (let m = 0; m < 12; m++) {
+  const d = el('div', 'dot', c5); Object.assign(d.style, { left: 72 + m * 66 + 'px', top: 900 + r * 76 + 'px', width: '40px', height: '40px', border: '3px solid #52616B' });
+  c5dots.push({ d, r, m });
+}
+
+// Card 6, PAYOFF
+const c6 = el('div', 'card light', document.body);
+const c6blob = el('div', 'blob', c6); Object.assign(c6blob.style, { width: '620px', height: '620px', background: '#55C6A3', left: '560px', top: '1120px' });
+const c6txt = el('div', 'abs', c6, 'See every<br>one coming.'); Object.assign(c6txt.style, { left: '72px', top: '560px', fontWeight: 800, fontSize: '132px', lineHeight: '1.04' });
+const c6sub = el('div', 'abs', c6, 'Trimio reminds you<br>before each renewal.'); Object.assign(c6sub.style, { left: '72px', top: '900px', fontWeight: 600, fontSize: '58px', lineHeight: '1.25', color: '#52616B' });
+
+const cards = [[c1, T.c1], [c2, T.c2], [c3, T.c3], [c4, T.c4], [c5, T.c5], [c6, T.c6]];
+
+window.render = (t) => {
+  // each card slides up over the one before, then stays
+  cards.forEach(([c, start], i) => {
+    if (t < start) { c.style.display = 'none'; return; }
+    c.style.display = 'block';
+    const y = i === 0 ? 0 : (1 - prog(t, start, 0.38)) * H;
+    c.style.transform = `translateY(${y}px)`;
+  });
+
+  // 1: the number lands, the 60 dots fill like charges
+  c1num.style.transform = `scale(${1.1 - 0.1 * prog(t, 0, 0.5)})`;
+  c1blob.style.transform = `translate(${-40 * prog(t, 0, 3)}px, ${30 * prog(t, 0, 3)}px)`;
+  c1dots.forEach((d, i) => {
+    const on = t >= 0.3 + i * 0.035;
+    d.style.background = on ? '#55C6A3' : 'transparent';
+    d.style.borderColor = on ? '#55C6A3' : '#52616B';
+  });
+
+  // 2
+  c2txt.style.opacity = prog(t, T.c2 + 0.15, 0.3);
+  c2blob.style.transform = `scale(${0.85 + 0.15 * prog(t, T.c2, 2)})`;
+
+  // 3: the five, one by one
+  c3chips.forEach((c, i) => {
+    const p = prog(t, T.c3 + 0.45 + i * 0.22, 0.3);
+    c.style.opacity = p; c.style.transform = `translateX(${(1 - p) * -60}px)`;
+  });
+
+  // 4: month by month, five dots a column, the year counting
+  const start = T.c4 + 0.55, per = 0.3;
+  const months = clamp(Math.floor((t - start) / per) + 1, 0, 12);
+  c4dots.forEach(({ d, m }) => {
+    const on = m < months;
+    d.style.background = on ? '#55C6A3' : 'transparent';
+    d.style.borderColor = on ? '#55C6A3' : '#DCDEDB';
+  });
+  c4tot.textContent = eur(Math.round(MONTHLY * months * 100) / 100) + (months === 12 ? ' a year' : '');
+  const done = start + 12 * per;
+  c4eq.style.opacity = prog(t, done - 0.1, 0.3);
+  c4bar.style.width = 600 * prog(t, done, 0.5) + 'px';
+  c4note.style.opacity = prog(t, T.c4 + 0.6, 0.4);
+
+  // 5: the grid empties, one January dot comes back
+  c5sub.style.opacity = prog(t, T.c5 + 0.5, 0.3);
+  const fade = prog(t, T.c5 + 0.4, 0.9);
+  const pulse = 0.5 + 0.5 * Math.sin((t - T.c5) * 7);
+  c5dots.forEach(({ d, r, m }) => {
+    if (m === 0 && t > T.c5 + 1.4) {
+      d.style.background = '#55C6A3'; d.style.borderColor = '#55C6A3';
+      d.style.opacity = 0.55 + 0.45 * pulse;
+    } else {
+      d.style.background = '#55C6A3'; d.style.borderColor = '#55C6A3';
+      d.style.opacity = 1 - fade;
+    }
+  });
+
+  // 6
+  c6txt.style.opacity = prog(t, T.c6 + 0.2, 0.3);
+  c6sub.style.opacity = prog(t, T.c6 + 0.7, 0.35);
+  c6blob.style.transform = `translate(${-30 * prog(t, T.c6, 3.6)}px, ${-40 * prog(t, T.c6, 3.6)}px)`;
+};
+
+document.fonts.load('800 100px M').then(() => document.fonts.load('600 40px M')).then(() => { window.render(0); window.ready = true; });
+</script>
+</body></html>

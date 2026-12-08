@@ -7923,3 +7923,17 @@ last one left off without needing a recap typed out.
   X-Real-IP is the first address Railway writes into X-Forwarded-For, the
   client, and the limiters key on it. Question closed; the probe stays for when
   Railway changes its edge.
+- WHY THE CODE MADE VIDEOS CHANGED SHAPE, 2026-12-08, read through vidIQ (5
+  credits, 10 left) as lifetime Instagram numbers: Part 7, a story reel with the
+  generated couple, 232 views / 207 reached; since then episode 1 15 / 13, the
+  cancel carousel 14 / 4, the find carousel 5 / 1, an image post the owner
+  made (`DgpRsXBEcIB`, "The charges that come once a year", 2026-12-07) 2 / 2,
+  episode 3 v2 11 / 11. Zero comments on any of them, so the comment keyword
+  DMs have sent nobody. The 3D phone videos sit under the account's median of
+  22. The owner declined posting "The announcement" today and asked for a code
+  made post "that doesn't look like an Ad". EPISODE 4, "Your 2026 in
+  subscriptions" (`tools/reels/motion/year.html`), a year in review card deck
+  with no phone and no app screen, synthesised music, story loop READY, hook
+  77.8; on the review page (version 34), waiting for a yes. Its bar after 7 days
+  on Instagram: over 22 views, one comment with a number, half watched. Under
+  that, the next test is a person on screen, not another deck.

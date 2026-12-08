@@ -66,3 +66,21 @@ in USD:
 ```
 node tools/reels/motion/render.js tools/reels/motion/price.html <three> <insights.png> <out.mp4>
 ```
+
+## Episode 4, "Your 2026 in subscriptions" (2026-12-08)
+
+`year.html`, a year in review card deck at the owner's "doesn't look like an
+Ad": no phone, no app screen, no logo, no end card, Trimio named once on the
+last card. Six cards on the story loop (60 charges, "Noticed a single one?",
+"I only have 5.", the 5 x 12 grid counting to €767.40, "1 January. It starts
+again.", the payoff). No three.js, so the renderer's three and still arguments
+are placeholders. The first code made video with sound: `year-audio.py`
+synthesises the bed (pad per card, a tick per month, a hit on "= 60"), so
+nothing is licensed; its card times copy `year.html`'s T table.
+
+```
+node tools/reels/motion/render.js tools/reels/motion/year.html /nonexistent /nonexistent <body.mp4>
+python3 tools/reels/motion/year-audio.py <bed.wav>
+ffmpeg -i <bed.wav> -af loudnorm=I=-16:TP=-1.5:LRA=11 <bed-norm.wav>
+ffmpeg -i <body.mp4> -i <bed-norm.wav> -c:v copy -c:a aac -b:a 160k -shortest -movflags +faststart <year.mp4>
+```
