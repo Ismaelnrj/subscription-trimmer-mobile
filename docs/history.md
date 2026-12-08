@@ -7937,3 +7937,12 @@ last one left off without needing a recap typed out.
   77.8; on the review page (version 34), waiting for a yes. Its bar after 7 days
   on Instagram: over 22 views, one comment with a number, half watched. Under
   that, the next test is a person on screen, not another deck.
+- EPISODE 4 IS LIVE, 2026-12-08, at the owner's "Yes, YouTube and Instagram,
+  post it today together today !". Upload `905689ad-3fb1-48ec-9429-4bf446be80ba`
+  (1,568,378 bytes, sha256 `b9246c4fb4d8fdf0`, downloaded back and matching the
+  review page file). YOUTUBE public on @gettrimio, Howto & Style, vidIQ post
+  `8930c363-...`: https://www.youtube.com/watch?v=t4Jlq5IiLAI, oEmbed 200, author
+  Trimio, read BEFORE Instagram. INSTAGRAM after it, the approved caption
+  verbatim, no AI label (nothing generated): https://www.instagram.com/reel/DgsBFtuIyd_/,
+  media id `17904299064677704`, container `18137123647814741`. vidIQ free plan:
+  2 YouTube uploads left today.

@@ -586,7 +586,10 @@ Keep this short and current. As of 2026-11-29.
   is not public is not public on purpose); do not ask about it. EPISODE 3,
   "Netflix went up $2 this year", SWAPPED 2026-12-07 for the story loop version
   (`price-loop.html`): LIVE, YouTube `yBEeZ5W1iGU` public and Instagram
-  `DgpmRfWP95q` (both read 2026-12-07); v1 `O9zObegHVw0` stays private. THE FIRST
+  `DgpmRfWP95q` (both read 2026-12-07); v1 `O9zObegHVw0` stays private. EPISODE 4,
+  "Your 2026 in subscriptions" (`year.html`, a card deck, no phone, synthesised
+  music), LIVE 2026-12-08: YouTube `t4Jlq5IiLAI` public, Instagram `DgsBFtuIyd_`,
+  no AI label; read it 2026-12-15 against its bar [grep: WHY THE CODE MADE VIDEOS CHANGED SHAPE]. THE FIRST
   CAROUSEL, "Before you cancel subscriptions, check these 6 things", is on
   Instagram since 2026-12-05 (`DgkbROnFj6A`), files and caption in
   `store-assets/social/2026-12-06-cancel-checklist/`; the owner answers each

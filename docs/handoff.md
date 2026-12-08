@@ -87,7 +87,11 @@ Each a wrong assumption, ruled out. Do not try them again without new evidence.
 
 ## 6. Next step
 
-1. The owner re-runs the funnel (the PowerShell command from the backup and
+1. Episode 4, "Your 2026 in subscriptions", is LIVE since 2026-12-08 (YouTube
+   `t4Jlq5IiLAI`, Instagram `DgsBFtuIyd_`). Read it on 2026-12-15: over 22
+   views, one comment with a number, half watched. Under that bar, the next
+   test is a person on screen, not another card deck.
+2. The owner re-runs the funnel (the PowerShell command from the backup and
    funnel notes, `x-cron-secret` header) after the Railway deploy of
    `4561239c`. Read `excludedTestLab` and the new addedSubscription / signups.
    Near zero robots: the leak is real, look at the Google path and at people who
