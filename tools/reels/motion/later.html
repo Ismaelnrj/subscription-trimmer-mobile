@@ -1,0 +1,123 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+/* "I'll cancel it next month", episode 5 (2026-12-08, for 2026-12-09).
+   Sticky notes, not a phone: the sentence everyone says, and what each
+   "next month" costs. Netflix Standard at the catalogue's checked German price
+   (15.99, verified 2026-09-05): six renewals, 95.94. No past month is named,
+   because the price in those months was not checked. Text stays inside
+   x 72..918 and y 160..1536. */
+@font-face { font-family: M; src: url(/fonts/Montserrat-ExtraBold.ttf); font-weight: 800; }
+@font-face { font-family: M; src: url(/fonts/Montserrat-Bold.ttf); font-weight: 700; }
+@font-face { font-family: M; src: url(/fonts/Montserrat-SemiBold.ttf); font-weight: 600; }
+@font-face { font-family: M; src: url(/fonts/Montserrat-Medium.ttf); font-weight: 500; }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #F7F6F1; font-family: M, sans-serif; }
+.card { position: absolute; inset: 0; overflow: hidden; }
+.navy { background: #142B3A; color: #F7F6F1; }
+.light { background: #F7F6F1; color: #142B3A; }
+.abs { position: absolute; white-space: nowrap; }
+.note { position: absolute; background: #E6A34A; color: #142B3A; box-shadow: 0 18px 30px rgba(20, 43, 58, 0.18); border-radius: 6px; }
+.note .say { position: absolute; left: 34px; top: 30px; font-weight: 800; line-height: 1.08; }
+.stamp { position: absolute; background: #B8473D; color: #F7F6F1; font-weight: 800; border-radius: 10px; padding: 8px 18px; white-space: nowrap; }
+.blob { position: absolute; border-radius: 50%; }
+</style></head><body>
+<script>
+const H = 1920;
+window.DURATION = 19;
+const PRICE = 15.99;
+const T = { a: 0, b: 3.4, c: 5.4, d: 12.6, e: 15.0 };
+const SAY = 'I’ll cancel it<br>next month.';
+
+const el = (tag, cls, parent, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; parent.appendChild(e); return e; };
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const prog = (t, a, d) => ease((t - a) / d);
+const eur = (v) => '€' + v.toFixed(2);
+
+// A, STAKES: the sentence on one note, and what it costs
+const a = el('div', 'card light', document.body);
+const aNote = el('div', 'note', a); Object.assign(aNote.style, { left: '96px', top: '330px', width: '820px', height: '520px', transformOrigin: '50% 50%' });
+const aSay = el('div', 'say', aNote, SAY); Object.assign(aSay.style, { left: '60px', top: '120px', fontSize: '104px' });
+const aCost = el('div', 'abs', a, 'costs you'); Object.assign(aCost.style, { left: '72px', top: '960px', fontWeight: 700, fontSize: '76px' });
+const aSum = el('div', 'abs', a, '€95.94'); Object.assign(aSum.style, { left: '64px', top: '1040px', fontWeight: 800, fontSize: '210px', letterSpacing: '-4px', transformOrigin: '0 50%' });
+
+// B, QUESTION
+const b = el('div', 'card navy', document.body);
+const bTxt = el('div', 'abs', b, 'How do you<br>stop saying it?'); Object.assign(bTxt.style, { left: '72px', top: '640px', fontWeight: 800, fontSize: '118px', lineHeight: '1.06' });
+
+// C, FAKE: six "next months", each one renewed
+const c = el('div', 'card light', document.body);
+const cHead = el('div', 'abs', c, 'Just cancel it<br>next month?'); Object.assign(cHead.style, { left: '72px', top: '190px', fontWeight: 800, fontSize: '84px', lineHeight: '1.06' });
+const notes = [];
+for (let k = 0; k < 6; k++) {
+  const col = k % 2, row = Math.floor(k / 2);
+  const n = el('div', 'note', c); Object.assign(n.style, { left: 72 + col * 428 + 'px', top: 440 + row * 272 + 'px', width: '400px', height: '240px' });
+  const s = el('div', 'say', n, SAY); s.style.fontSize = '44px';
+  const st = el('div', 'stamp', n, 'Renewed · ' + eur(PRICE)); Object.assign(st.style, { left: '30px', top: '150px', fontSize: '34px', transformOrigin: '30% 50%' });
+  notes.push({ n, st, tilt: [-3, 2, 1.5, -2, -1, 3][k] });
+}
+const cTurn = el('div', 'abs', c, 'It renewed every time.'); Object.assign(cTurn.style, { left: '72px', top: '1268px', fontWeight: 700, fontSize: '60px' });
+const cSum = el('div', 'abs', c, eur(0)); Object.assign(cSum.style, { left: '64px', top: '1336px', fontWeight: 800, fontSize: '130px' });
+const cNote = el('div', 'abs', c, 'Netflix Standard, German price, checked Sept 2026'); Object.assign(cNote.style, { left: '72px', top: '1490px', fontWeight: 500, fontSize: '28px', color: '#52616B' });
+
+// D, REHOOK
+const d = el('div', 'card navy', document.body);
+const dTxt = el('div', 'abs', d, 'And January<br>is next month.'); Object.assign(dTxt.style, { left: '72px', top: '420px', fontWeight: 800, fontSize: '118px', lineHeight: '1.06' });
+const dNote = el('div', 'note', d); Object.assign(dNote.style, { left: '240px', top: '880px', width: '640px', height: '400px' });
+const dSay = el('div', 'say', dNote, SAY); Object.assign(dSay.style, { left: '50px', top: '90px', fontSize: '80px' });
+
+// E, PAYOFF
+const e = el('div', 'card light', document.body);
+const eBlob = el('div', 'blob', e); Object.assign(eBlob.style, { width: '620px', height: '620px', background: '#55C6A3', left: '560px', top: '1120px' });
+const eTxt = el('div', 'abs', e, 'Give<br>“next month”<br>a date.'); Object.assign(eTxt.style, { left: '72px', top: '480px', fontWeight: 800, fontSize: '116px', lineHeight: '1.06' });
+const eSub = el('div', 'abs', e, 'Trimio reminds you<br>before it renews.'); Object.assign(eSub.style, { left: '72px', top: '930px', fontWeight: 600, fontSize: '58px', lineHeight: '1.25', color: '#52616B' });
+
+const cards = [[a, T.a], [b, T.b], [c, T.c], [d, T.d], [e, T.e]];
+const NOTE0 = T.c + 0.8, STEP = 0.85, STAMP = 0.35;
+
+window.render = (t) => {
+  cards.forEach(([card, start], i) => {
+    if (t < start) { card.style.display = 'none'; return; }
+    card.style.display = 'block';
+    card.style.transform = `translateY(${i === 0 ? 0 : (1 - prog(t, start, 0.38)) * H}px)`;
+  });
+
+  // A: the note lands, the price follows
+  aNote.style.transform = `rotate(-3deg) scale(${1.06 - 0.06 * prog(t, 0, 0.4)})`;
+  // the price is on the first frame: it is the feed's thumbnail
+  aSum.style.transform = `scale(${1.04 - 0.04 * prog(t, 0, 0.4)})`;
+
+  // B
+  bTxt.style.opacity = prog(t, T.b + 0.15, 0.3);
+
+  // C: a note, then its renewal stamp, and the sum
+  let paid = 0;
+  notes.forEach(({ n, st, tilt }, k) => {
+    const at = NOTE0 + k * STEP;
+    const p = prog(t, at, 0.3);
+    n.style.opacity = p;
+    n.style.transform = `rotate(${tilt}deg) translateY(${(1 - p) * -40}px)`;
+    const s = clamp((t - at - STAMP) / 0.18);
+    st.style.opacity = s;
+    st.style.transform = `rotate(-6deg) scale(${1.6 - 0.6 * ease(s)})`;
+    if (t >= at + STAMP) paid += PRICE;
+  });
+  cSum.textContent = eur(Math.round(paid * 100) / 100);
+  const last = NOTE0 + 5 * STEP + STAMP;
+  cTurn.style.opacity = prog(t, last + 0.15, 0.3);
+  cNote.style.opacity = prog(t, NOTE0 + 0.3, 0.4);
+
+  // D: a seventh note slides in
+  dTxt.style.opacity = prog(t, T.d + 0.15, 0.3);
+  const dn = prog(t, T.d + 0.9, 0.5);
+  dNote.style.transform = `rotate(4deg) translate(${(1 - dn) * 420}px, ${(1 - dn) * 260}px)`;
+
+  // E
+  eTxt.style.opacity = prog(t, T.e + 0.2, 0.3);
+  eSub.style.opacity = prog(t, T.e + 0.7, 0.35);
+  eBlob.style.transform = `translate(${-30 * prog(t, T.e, 4)}px, ${-40 * prog(t, T.e, 4)}px)`;
+};
+
+document.fonts.load('800 100px M').then(() => document.fonts.load('600 40px M')).then(() => { window.render(0); window.ready = true; });
+</script>
+</body></html>

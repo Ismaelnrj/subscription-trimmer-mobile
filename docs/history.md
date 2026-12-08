@@ -7946,3 +7946,11 @@ last one left off without needing a recap typed out.
   verbatim, no AI label (nothing generated): https://www.instagram.com/reel/DgsBFtuIyd_/,
   media id `17904299064677704`, container `18137123647814741`. vidIQ free plan:
   2 YouTube uploads left today.
+- EPISODE 5 IS MADE, 2026-12-08, at the owner's "Great, make another one for
+  tomorrow": "I'll cancel it next month" (`tools/reels/motion/later.html`),
+  sticky notes, six renewals of Netflix Standard at the checked DACH price,
+  €95.94; story loop READY, hook 77.8 against 62.6 and 37.8; caption READY on
+  "cancel subscriptions". First render put the price after the first frame and
+  ran the payoff past the right edge; both fixed and re-checked. On the review
+  page (version 36), waiting for the owner's yes and time. Read with episode 4
+  on 2026-12-15 against the same bar.

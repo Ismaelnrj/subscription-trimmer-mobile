@@ -84,3 +84,18 @@ python3 tools/reels/motion/year-audio.py <bed.wav>
 ffmpeg -i <bed.wav> -af loudnorm=I=-16:TP=-1.5:LRA=11 <bed-norm.wav>
 ffmpeg -i <body.mp4> -i <bed-norm.wav> -c:v copy -c:a aac -b:a 160k -shortest -movflags +faststart <year.mp4>
 ```
+
+## Episode 5, "I'll cancel it next month" (2026-12-08, for 2026-12-09)
+
+`later.html`, the same family as episode 4 (code, music, no phone) with a
+different look, sticky notes, so the two do not read as a template. Netflix
+Standard at its checked German price, six renewals: €95.94. No past month is
+named, since the price in those months was not checked. The price is on the
+first frame, because the first frame is the feed's thumbnail. `later-audio.py`
+is `year-audio.py`'s engine with this scene's timings.
+
+```
+node tools/reels/motion/render.js tools/reels/motion/later.html /nonexistent /nonexistent <body.mp4>
+python3 tools/reels/motion/later-audio.py <bed.wav>
+```
+then the same loudnorm and mux as episode 4.
