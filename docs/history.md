@@ -7917,3 +7917,9 @@ last one left off without needing a recap typed out.
   worked: copy the value from cron-job.org (Edit > Advanced > Headers), then
   TYPE, not paste, `$s = (Get-Clipboard -Raw).Trim()`; `$s.Length` read 64.
   Pasting a command from the chat replaces the clipboard, which is the trap.
+- THE X-REAL-IP KEY IS CONFIRMED, 2026-12-08, the owner's second probe run
+  after the deploy of `b3654511` (the owner's report "it does say that", the
+  JSON itself not pasted): `realIpIndexInXff` 0 and `keyFollowsRealIp` true. So
+  X-Real-IP is the first address Railway writes into X-Forwarded-For, the
+  client, and the limiters key on it. Question closed; the probe stays for when
+  Railway changes its edge.

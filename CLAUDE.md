@@ -607,8 +607,7 @@ Keep this short and current. As of 2026-11-29.
   11:21Z publish. Sentry "United States" and export "regardless of tier" were left on
   purpose [grep: TWO OF THE FIVE WERE NOT ISSUES]. Done: RevenueCat erasure 2026-11-23, one refresh
   token per session 2026-11-24 (rolling the backend back signs people out once).
-- OWNER'S DASHBOARD ITEMS, open: one more proxy probe run to read
-  `realIpIndexInXff` [grep: GETTING THE SECRET INTO POWERSHELL]; which Dockerfile Railway builds and its
+- OWNER'S DASHBOARD ITEMS, open: which Dockerfile Railway builds and its
   `/health` healthcheck; a backup restore test (steps in
   `docs/backup-restore-test.md`, the owner wants help); PostHog "Discard client IP
   data"; (2FA IS ON everywhere, owner's report 2026-11-29: Expo, ChatGPT,

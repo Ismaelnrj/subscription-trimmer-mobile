@@ -1,6 +1,6 @@
 # Session handoff
 
-Written: 2026-12-07 (evening), by the Claude session on `claude/calendar-dot-4riizs`.
+Written: 2026-12-08, by the Claude session on `claude/calendar-dot-4riizs`.
 Read this right after CLAUDE.md. It can be stale: check `git log --since=2026-12-07`
 before trusting it, and REWRITE it (do not append) before a session ends.
 `docs/history.md` stays the append only log; this file is only "where we are".
@@ -40,7 +40,8 @@ the real app on a 3D phone), not with Higgsfield sketches.
 - SECURITY, 2026-12-07: an audit against 20 risks found nothing exploitable;
   the low items are fixed (history, "THE 2026-12-07 SECURITY AUDIT"). The
   probe's first reading showed req.ip was a Railway hop, not the client, so
-  rate limits now key on X-Real-IP (history, "THE PROBE'S FIRST READING").
+  rate limits now key on X-Real-IP, confirmed by the owner's second run on
+  2026-12-08 (history, "THE X-REAL-IP KEY IS CONFIRMED"). Nothing open.
 
 ## 3. Active files
 
@@ -86,11 +87,7 @@ Each a wrong assumption, ruled out. Do not try them again without new evidence.
 
 ## 6. Next step
 
-1. The owner runs the proxy probe once more (how to load the secret: history,
-   "GETTING THE SECRET INTO POWERSHELL"). Expect `realIpIndexInXff` 0 and
-   `keyFollowsRealIp` true. Anything else: X-Real-IP is not the client, and
-   the key change in that entry needs revisiting.
-1b. The owner re-runs the funnel (the PowerShell command from the backup and
+1. The owner re-runs the funnel (the PowerShell command from the backup and
    funnel notes, `x-cron-secret` header) after the Railway deploy of
    `4561239c`. Read `excludedTestLab` and the new addedSubscription / signups.
    Near zero robots: the leak is real, look at the Google path and at people who
