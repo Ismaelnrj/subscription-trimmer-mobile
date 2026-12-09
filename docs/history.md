@@ -7964,3 +7964,17 @@ last one left off without needing a recap typed out.
   Instagram. INSTAGRAM after it, caption verbatim, no AI label:
   https://www.instagram.com/reel/Dguf1i2hUv0/, media id `18121300883173690`,
   container `18137306971814741` (about a minute of IN_PROGRESS first).
+- EVERY VIDEO AND POST HAS MUSIC OR AUDIO, the owner, 2026-12-09: "for the
+  future, the new videos and posts, must have music or audio. Increase the
+  view or, better, the is catchy that way." Every post since 2026-12-05 was
+  silent (episode 1, both carousels, episode 3 v2) and reached 1 to 13
+  accounts; episodes 4 and 5 are the first code made ones with music, not yet
+  measured, so the reach effect is a belief to read on 2026-12-15, not a
+  result. Gate item 8 in `trimio-social` and step 4 of its reel order;
+  `scripts/has_audio.py` fails a file with no audio stream, a near silent
+  track (mean under -45 dB) or a track under 90% of the picture. Negative
+  tested: the silent render, a silent track and an 8 s track on a 19 s video
+  all FAIL; episodes 4 and 5 PASS at about -18 dB mean. Limits: an image post
+  or carousel cannot carry sound through the API (make it a reel, or the owner
+  adds a sound in the app), and Instagram's trending songs exist only in the
+  app. The parked how-to videos are silent and need a track before posting.

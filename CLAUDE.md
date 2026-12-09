@@ -779,6 +779,8 @@ One line each; the grep phrase finds the full reasoning in `docs/history.md`.
   [grep: A PRIVATE UPLOAD DOES NOT COUNT AS FIRST]
 - Every video script follows the story loop (stakes, question, head fake, re-hook,
   payoff) and passes `story_loop.py`. [grep: THE STORY LOOP IS THE RULE FOR EVERY VIDEO]
+- Every video and post has music or audio, checked with `has_audio.py`; made in
+  code when there is no track. [grep: EVERY VIDEO AND POST HAS MUSIC OR AUDIO]
 - No TikTok: do not recommend or plan for it unless the owner raises it.
   [grep: NO TIKTOK, the owner]
 - Generated video never shows the app, a screen or a wordmark; real

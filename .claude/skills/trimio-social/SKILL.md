@@ -36,6 +36,14 @@ apply to posts exactly as they apply to the app.
 6. **Nothing scheduled without asking first**, per CLAUDE.md.
 7. **After posting, write the link, the ids and the flags at the end of
    `docs/history.md`, and update "Current state" in CLAUDE.md.**
+8. **Every video and post has music or audio**, the owner's rule since
+   2026-12-09: "the new videos and posts, must have music or audio".
+   `scripts/has_audio.py <video>` passes before a video goes on the review
+   page. No track of our own? Synthesise one in code, as
+   `tools/reels/motion/year-audio.py` does, so nothing is licensed. An image
+   post or carousel cannot carry sound through the API: make it a reel (the
+   slides as a video with a track), or the owner adds a sound in the Instagram
+   app. Instagram's trending songs are only in the app, never through the API.
 
 ## What a post may show and say
 
@@ -94,6 +102,7 @@ Origin and local changes: `scripts/UPSTREAM.md`.
 | Tool | Use it for | Measured limit |
 |---|---|---|
 | `story_loop.py` | every video script: the four beats in order, the app only in the payoff | judges structure, not truth: every claim still needs its source |
+| `has_audio.py` | every video before review: an audio stream, not near silence, as long as the picture | measures that sound is there, not whether it is good: listen |
 | `caption.py` | feed window, hashtags, one ask, search terms | "hook is concrete" counts capitalised words, so it means nothing in German |
 | `beats.py` | timing a spoken script before paying for takes | English pace; German runs longer |
 | `hookscore.py` | dropping greetings, preambles and vague hooks | never use it to choose: it ranked the account's best reel last of six. English only |
@@ -111,7 +120,8 @@ Origin and local changes: `scripts/UPSTREAM.md`.
    the pick made by judgement.
 3. Script timed with `beats.py`. On screen text written separately, six words
    or fewer, kept out of the bottom 20% and right 15% the platform covers.
-4. Footage: the method in `tools/reels/README.md`.
+4. Footage and sound: the method in `tools/reels/README.md`, and music or
+   audio under all of it, checked with `scripts/has_audio.py` (gate item 8).
 5. Caption through `caption.py` and `check_copy.py`.
 6. Show the owner the video (on the review page with a Download button under
    it, never as a bare MP4), the
@@ -183,4 +193,5 @@ tool, and that section is ignored.
 | Running the humanizer or scorers on German | `check_copy.py` and a German reader |
 | A generated phone showing an app | Real recording; generated people only |
 | Calling a reel good on views alone | Median, shares, saves, link taps |
+| A silent video, or a still carousel with no sound | Music or audio on every post: `has_audio.py`, or make the carousel a reel |
 | Recommending removing a post that is doing well | Ask what the owner wants it for first |
