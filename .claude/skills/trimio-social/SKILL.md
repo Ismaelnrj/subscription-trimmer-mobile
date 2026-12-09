@@ -44,6 +44,14 @@ apply to posts exactly as they apply to the app.
    post or carousel cannot carry sound through the API: make it a reel (the
    slides as a video with a track), or the owner adds a sound in the Instagram
    app. Instagram's trending songs are only in the app, never through the API.
+   THE MUSIC MUST BE FREE TO USE, the owner, same day: "The music must free
+   licensed in order for me to be able to use it." Two kinds qualify. Music
+   made in code here (`tools/reels/motion/*-audio.py`): original, built from
+   sine waves and noise, no samples, so it is Trimio's and needs no licence.
+   Or a track whose licence allows commercial use on every platform it goes
+   to, read and written into `docs/history.md` before it is used. Never a song
+   from radio or a streaming service. AI music from a paid tool (Higgsfield,
+   vidIQ) only after reading that tool's licence for the owner's plan.
 
 ## What a post may show and say
 

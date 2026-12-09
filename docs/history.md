@@ -7978,3 +7978,13 @@ last one left off without needing a recap typed out.
   or carousel cannot carry sound through the API (make it a reel, or the owner
   adds a sound in the app), and Instagram's trending songs exist only in the
   app. The parked how-to videos are silent and need a track before posting.
+- THE MUSIC MUST BE FREE TO USE, the owner, 2026-12-09: "The music must free
+  licensed in order for me to be able to use it." Episodes 4 and 5 already
+  meet it: `year-audio.py` and `later-audio.py` build the bed from sine waves
+  and noise, no samples, so the music is original and Trimio's. From now on a
+  track is either made that way or carries a licence allowing commercial use
+  on every platform it goes to, read and written down here first; never a
+  radio or streaming song; AI music from a paid tool only after reading its
+  licence for the owner's plan. OPEN: the Amazon Prime pilot (posted
+  2026-11-14) carries an instrumental from Higgsfield's ElevenLabs model, and
+  Higgsfield's commercial terms for that plan were never read.

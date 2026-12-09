@@ -99,3 +99,11 @@ node tools/reels/motion/render.js tools/reels/motion/later.html /nonexistent /no
 python3 tools/reels/motion/later-audio.py <bed.wav>
 ```
 then the same loudnorm and mux as episode 4.
+
+## Whose music it is (2026-12-09)
+
+`year-audio.py` and `later-audio.py` write every sample from sine waves and
+filtered noise, with no samples, loops or presets from anywhere else. The
+tracks are original and Trimio's: no licence, no credit, nothing a platform's
+content matching can claim. Keep it that way: a new bed is a new script in
+this style, never an imported file.
