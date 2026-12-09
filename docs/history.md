@@ -7988,3 +7988,15 @@ last one left off without needing a recap typed out.
   licence for the owner's plan. OPEN: the Amazon Prime pilot (posted
   2026-11-14) carries an instrumental from Higgsfield's ElevenLabs model, and
   Higgsfield's commercial terms for that plan were never read.
+- THE HIGGSFIELD MUSIC LICENCE, checked 2026-12-09 at the owner's "Yes please",
+  for the 14 Nov Amazon Prime pilot's instrumental (Higgsfield's ElevenLabs
+  model). The owner is on Higgsfield PLUS (balance 0.59 credits). higgsfield.ai
+  does not resolve from a sandbox (ENOTFOUND), so the pages were NOT read
+  directly. A web search's summary of Higgsfield's own help page ("Who owns my
+  generations and can I use them commercially") says Higgsfield claims no
+  ownership of outputs, audio included, that commercial use is not restricted
+  and needs no separate licence, and that indemnity against third party claims
+  is Enterprise only. Nothing found addresses ElevenLabs' own terms on top.
+  Medium confidence the pilot is fine; the owner can confirm on that page. For
+  new Higgsfield reels the music under the voices is ours, made in code, so the
+  question never comes up again.
