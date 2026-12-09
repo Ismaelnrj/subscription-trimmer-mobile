@@ -1,6 +1,6 @@
 # Session handoff
 
-Written: 2026-12-08, by the Claude session on `claude/calendar-dot-4riizs`.
+Written: 2026-12-09, by the Claude session on `claude/calendar-dot-4riizs`.
 Read this right after CLAUDE.md. It can be stale: check `git log --since=2026-12-07`
 before trusting it, and REWRITE it (do not append) before a session ends.
 `docs/history.md` stays the append only log; this file is only "where we are".
@@ -90,7 +90,9 @@ Each a wrong assumption, ruled out. Do not try them again without new evidence.
 1. Episode 4, "Your 2026 in subscriptions", is LIVE since 2026-12-08 (YouTube
    `t4Jlq5IiLAI`, Instagram `DgsBFtuIyd_`). Read it on 2026-12-15: over 22
    views, one comment with a number, half watched. Under that bar, the next
-   test is a person on screen, not another card deck.
+   test is a person on screen, not another card deck. Episode 5, "I'll
+   cancel it next month" (sticky notes), LIVE 2026-12-09 (YouTube
+   `4r6qptKGULM`, Instagram `Dguf1i2hUv0`): read both together, same bar.
 2. The owner re-runs the funnel (the PowerShell command from the backup and
    funnel notes, `x-cron-secret` header) after the Railway deploy of
    `4561239c`. Read `excludedTestLab` and the new addedSubscription / signups.

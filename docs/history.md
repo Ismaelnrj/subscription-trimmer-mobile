@@ -7954,3 +7954,13 @@ last one left off without needing a recap typed out.
   ran the payoff past the right edge; both fixed and re-checked. On the review
   page (version 36), waiting for the owner's yes and time. Read with episode 4
   on 2026-12-15 against the same bar.
+- EPISODE 5 IS LIVE, 2026-12-09, at the owner's "Hey, morning, Post it !",
+  the second option offered the day before ("you tell me tomorrow "post it",
+  and I post both right away"), so both platforms, nothing scheduled. Upload
+  `f78bb732-5957-49f1-b996-a248a8e51728` (1,824,980 bytes, sha256
+  `05f20ef7df5d5946`, downloaded back and matching the review page file).
+  YOUTUBE public on @gettrimio, Howto & Style, vidIQ post `a99d13ed-...`:
+  https://www.youtube.com/watch?v=4r6qptKGULM, oEmbed 200 read BEFORE
+  Instagram. INSTAGRAM after it, caption verbatim, no AI label:
+  https://www.instagram.com/reel/Dguf1i2hUv0/, media id `18121300883173690`,
+  container `18137306971814741` (about a minute of IN_PROGRESS first).
