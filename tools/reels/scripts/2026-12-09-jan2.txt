@@ -1,0 +1,6 @@
+STAKES: We pay €940 a year. For what?
+QUESTION: Which ones do we actually use?
+FAKE: All of them, obviously.
+FAKE: Actually, we use six.
+REHOOK: And the gym renews tomorrow.
+PAYOFF: Trimio adds up the year and reminds you before each renewal.

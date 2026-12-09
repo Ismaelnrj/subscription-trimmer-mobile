@@ -57,7 +57,7 @@ ASKS = [
     (re.compile(r"(?i)\bteil\w* (?:das|es|den beitrag)\b"), "share this"),
     (re.compile(r"(?i)\bfolg\w* (?:mir|uns|für)\b"), "follow"),
     (re.compile(r"(?i)\bwas würdest du\b|\bwelche[nrs]? (?:davon|zuerst)\b|\bschreib (?:mir|uns)\b"), "answer a question"),
-    (re.compile(r"(?i)\btell me\b|\bwhat would you\b|\bwhich one\b"), "answer a question"),
+    (re.compile(r"(?i)\btell (?:me|us)\b|\bwhat would you\b|\bwhich one\b"), "answer a question"),
 ]
 
 FILLER_TAGS = {"#viral", "#fyp", "#explore", "#explorepage", "#foryou", "#foryoupage",

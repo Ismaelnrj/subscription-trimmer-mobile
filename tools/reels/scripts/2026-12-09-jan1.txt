@@ -1,0 +1,6 @@
+STAKES: 7 days free. On day 8, it charges.
+QUESTION: When did you start that free trial?
+FAKE: Relax, it's free for a whole week.
+FAKE: But you started it on Christmas Eve.
+REHOOK: And today is New Year's Eve.
+PAYOFF: Trimio reminds you the day before a trial ends.

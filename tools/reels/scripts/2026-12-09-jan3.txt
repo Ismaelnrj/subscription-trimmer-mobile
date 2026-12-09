@@ -1,0 +1,6 @@
+STAKES: You didn't order anything. Amazon took €89.90.
+QUESTION: Since when is Prime yearly?
+FAKE: I'm sure I pay monthly.
+FAKE: Actually, you switched to yearly last January.
+REHOOK: And it's not the only yearly one.
+PAYOFF: Trimio reminds you before the yearly ones too.

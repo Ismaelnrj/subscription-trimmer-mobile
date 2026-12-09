@@ -87,7 +87,14 @@ Each a wrong assumption, ruled out. Do not try them again without new evidence.
 
 ## 6. Next step
 
-1. Episode 4, "Your 2026 in subscriptions", is LIVE since 2026-12-08 (YouTube
+1. When Higgsfield credits land (around 2026-12-14, Plus): make "Keep or
+   cancel: Disney+" then "Spotify", then the January three on their dates.
+   Everything is scripted and checked in `tools/reels/README.md`, "The January
+   series, rethought". Still to build per reel: the real app still (a demo
+   account whose numbers match the lines) and the music bed in code. Each post
+   needs the owner's yes naming the platform; Prime's yearly price needs two
+   sources on the day.
+1b. Episode 4, "Your 2026 in subscriptions", is LIVE since 2026-12-08 (YouTube
    `t4Jlq5IiLAI`, Instagram `DgsBFtuIyd_`). Read it on 2026-12-15: over 22
    views, one comment with a number, half watched. Under that bar, the next
    test is a person on screen, not another card deck. Episode 5, "I'll

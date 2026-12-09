@@ -567,7 +567,7 @@ python3 tools/brand-video.py build/friend-captioned.mp4 --out build/friend-en.mp
     and was dropped. Next time, give a new character a voice reference of his
     own in the first call.
 
-### The January series, scripted 2026-11-26 (generation waits for credits)
+### The January series, scripted 2026-11-26 (SUPERSEDED 2026-12-09, see "Rethought" below)
 
 The owner's yes ("Yes, make the January posts") to a fresh start series: the
 customer's problem in the week people look at their money. Three reels, the
@@ -700,3 +700,123 @@ CHECK AS TEXT, NOT AS PICTURES: one frame a second through
 `tools/read-image.py`, grepped for apple, iphone, app store. A contact sheet
 at 180 px wide per frame is enough for the layout, about 700 tokens for a
 whole video, against about 1,500 for a single full frame.
+
+
+### The January series, rethought 2026-12-09, and "Keep or cancel"
+
+Rethought at the owner's ask ("rethink it and see if you remain saying the
+same"). The three ideas stand; the 26 Nov scripts did not. Written before the
+story loop rule, two FAILED `story_loop.py` (no concrete stakes, beats out of
+order, a question without "?"), and none had music. Every script below is
+READY on `story_loop.py`, every hook was scored with `hookscore.py` and picked
+by judgement, every caption is READY on `caption.py` and clean on
+`check_copy.py`.
+
+THE RULES EACH ONE CARRIES (the posting skill's gate, written out once):
+the customer's problem is the subject and Trimio is named only in the payoff;
+the couple are generated (phone screens never in shot, plain black case, no
+logo); the app is the REAL app, held as a still from the web preview with a
+demo account built so the numbers on screen match the lines; on screen text
+six words or fewer, out of the bottom 20% and right 15%; music under the
+voices made in code like `motion/year-audio.py`, checked with `has_audio.py`;
+standalone, no "Part" numbers (Parts 4 and 5 lost viewers to them);
+Instagram's AI label ON, "Uso de IA" set by the owner on YouTube; YouTube
+first, Instagram once public; the owner's yes naming the platform.
+
+1. **"The Christmas trial"** (keyword "subscription trap" ~24,900 / 47).
+   Sofa, tree lights, New Year's Eve evening.
+   HIM, pleased: "Seven days free." HER: "And on day eight, it charges." /
+   HER: "When did you start that free trial?" / HIM: "Relax, it's free for a
+   whole week." / HER: "But you started it on Christmas Eve." / HER, beat:
+   "And today is New Year's Eve." He freezes.
+   App: the dashboard's "Trials ending soon" card. Plate: "Know before day 8."
+   The service stays unnamed: trial lengths change, so none is claimed.
+   Title: Subscription trap: the free trial you started on Christmas Eve. Post: YouTube Wed 30 Dec, Instagram Thu 31 Dec.
+2. **"The January check"** (keyword "subscription audit" ~4,500 / 29).
+   Kitchen table, morning, a handwritten list.
+   HER: "We pay €940 a year. For what?" / HER: "Which ones do we actually
+   use?" / HIM: "All of them, obviously." / HER, counting: "Actually, we use
+   six." / HIM, reading on: "And the gym renews tomorrow."
+   App: the dashboard's "€940.xx a year for 11 active subscriptions" with the
+   gym due tomorrow; the demo account is tuned so the total reads €940.
+   Plate: "Keep the six." Title: Subscription audit: how to save money in January. Post: YouTube Mon 4 Jan,
+   Instagram Tue 5 Jan.
+3. **"The yearly ones"** (keyword "forgotten subscriptions" ~5,000 / 44).
+   Kitchen, morning coffee.
+   HER: "You didn't order anything. Amazon took €89.90." / HIM: "Since when
+   is Prime yearly? I'm sure I pay monthly." / HER: "Actually, you switched to
+   yearly last January." / HER: "And it's not the only yearly one."
+   App: the calendar in January with the yearly row and its reminder.
+   GATE: Prime's yearly German price against two sources on the day; the
+   catalogue holds only the monthly 8.99. Hook 80.8, the strongest of the five.
+   Title: Forgotten subscriptions: the yearly charge you didn't order. Post: YouTube Thu 7 Jan, Instagram Fri 8 Jan.
+
+THE NEW SERIES, "KEEP OR CANCEL": the couple argue about one service people
+search how to cancel, at its checked German price, and end on the question.
+The real cancel guide in Trimio is the payoff, the caption asks for a one
+word comment (KEEP or CANCEL), and the YouTube title is the search phrase.
+Why this shape: YouTube search is the only source that brought watchers with
+intent (537 views at 81% watched, nearly all "how to cancel X", read
+2026-12-03), and the couple are the only format that reached people. Only
+services with a guide in `lib/cancellation-guides.ts` and a checked price;
+guides whose note names Apple (Netflix, YouTube) are cropped to the steps.
+
+4. **"Keep or cancel: Disney+"** (keyword "how to cancel disney plus" ~7,700 /
+   43). Sofa, the TV off frame.
+   HIM: "We pay for Disney+. Nobody watches it." / HER: "When did we last
+   watch it?" / HIM: "Last week, the new series." / HER: "Actually, that was
+   on Netflix." / Both to camera: "€131.88 a year." "Keep or cancel?"
+   App: the Disney+ guide, four steps (10.99 x 12, checked 2026-09-05).
+   Title: How to cancel Disney Plus: keep or cancel?.
+5. **"Keep or cancel: Spotify"** (keyword not measured, vidIQ had no credits;
+   the caption carries "cancel subscriptions" ~10,000 / 49).
+   Two phones on the table, screens away from the camera.
+   HER: "We pay for Spotify twice." / HIM: "Do we really need two?" / HER:
+   "Obviously, we like different music." / HIM: "Actually, we play the same
+   playlist." / Both: "€311.76 a year." "Keep or cancel?"
+   App: the Spotify guide, three steps (12.99 x 2 x 12).
+   Title: How to cancel Spotify Premium: do we really need two?.
+Next in the series, same recipe: Amazon Prime monthly (8.99), YouTube
+Premium (14.99, not the trial, Part 3 did that), Xbox Game Pass Ultimate
+(20.99, checked 2026-09-16), each only with its guide and checked price.
+
+Captions, READY and clean:
+
+```
+Subscription trap: a 7 day free trial started on Christmas Eve charges on New Year's Eve.
+It was free, for seven days. Trimio reminds you the day before a free trial ends, so day 8 is never a surprise. No bank login.
+Which free trial got you? Tell us in the comments.
+#subscriptiontrap #freetrial #savemoney #subscriptions #personalfinance
+```
+```
+Subscription audit: we pay €940 a year for 11 subscriptions. We use 6.
+How to save money in January: write down every subscription, add up the year, keep what you use. Trimio adds up the year and reminds you before each renewal. No bank login.
+How many did you count? Comment your number.
+#subscriptionaudit #savemoney #subscriptions #personalfinance #budgeting
+```
+```
+Forgotten subscriptions: you didn't order anything, and Amazon took €89.90.
+Yearly plans charge once a year, so they are the easiest ones to forget. Trimio reminds you before every renewal, monthly or yearly. No bank login.
+Which yearly one did you forget? Tell us in the comments.
+#forgottensubscriptions #amazonprime #savemoney #subscriptions #personalfinance
+```
+```
+How to cancel Disney Plus, or keep it? We pay €131.88 a year and nobody watches.
+Trimio shows how to cancel Disney+ in four steps, and guides for over 30 other services. No bank login.
+Keep or cancel? Comment KEEP or CANCEL.
+#disneyplus #cancelsubscriptions #subscriptions #savemoney #subscriptiontracker
+```
+```
+Cancel subscriptions you pay twice: two Spotify Premium accounts, €311.76 a year, one playlist.
+Trimio shows how to cancel Spotify Premium in three steps, and guides for over 30 other services. No bank login.
+Keep or cancel? Comment KEEP or CANCEL.
+#spotify #cancelsubscriptions #subscriptions #savemoney #subscriptiontracker
+```
+
+COST AND ORDER. One take of 12 to 15 s each (36 to 45 credits) plus 0.5 for a
+new start picture: about 200 to 230 for all five, inside the 400 to spend
+before anything is measured. Keep or cancel first (Disney+, then Spotify, the
+week the credits land), so the new series has data before the holidays; the
+January three on their dates. Stop rule: by 31 Jan, 0 Play installs tagged
+youtube or instagram after these five and the next three means the couple
+stop and Plus pauses.

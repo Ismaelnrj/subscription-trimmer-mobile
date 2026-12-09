@@ -32,6 +32,9 @@ upstream data:
   it is `\w` now;
 - the call to action list was English only, so "Link im Profil" counted as no
   ask at all; six German patterns sit beside the English ones.
+- "tell us" was not an ask, only "tell me", so "Tell us in the comments" read
+  as a post with no call to action (2026-12-09, two January captions); the
+  question pattern takes both now.
 
 `__tests__/social-skill.test.js` fails if any of those changes is undone,
 for example by copying a newer upstream file over this one.

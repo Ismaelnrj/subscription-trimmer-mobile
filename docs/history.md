@@ -8000,3 +8000,21 @@ last one left off without needing a recap typed out.
   Medium confidence the pilot is fine; the owner can confirm on that page. For
   new Higgsfield reels the music under the voices is ours, made in code, so the
   question never comes up again.
+- THE JANUARY SERIES RETHOUGHT, AND "KEEP OR CANCEL", 2026-12-09, at the
+  owner's "prepare the January series, before doing it, rethink it ... and
+  also the new serie, how should it be?! Remember the rules". The three
+  January ideas stand (the fresh start week, a trial that charges on New
+  Year's Eve, the yearly charge, the January count); the 26 Nov scripts did
+  not: written before the story loop rule, two FAILED `story_loop.py` and none
+  had music. All five scripts are now READY (saved in `tools/reels/scripts/`),
+  hooks scored and picked by judgement ("You didn't order anything. Amazon took
+  €89.90." 80.8; "We pay for Disney+. Nobody watches it." 77.2), captions READY
+  and clean. The new series, "Keep or cancel": the couple argue about one
+  service people search how to cancel, at its checked price, the real guide as
+  the payoff, a one word comment ask, the search phrase as the YouTube title.
+  Disney+ and Spotify scripted; Amazon Prime monthly, YouTube Premium and Xbox
+  Game Pass next. All in `tools/reels/README.md`, "The January series,
+  rethought". `caption.py` read "Tell us in the comments" as no ask (it knew
+  only "tell me"); it takes "tell us" now, noted in `scripts/UPSTREAM.md`,
+  and a caption with no ask still warns. About 200 to 230 credits for all
+  five; Keep or cancel first, the January three on 30 Dec, 4 Jan, 7 Jan.

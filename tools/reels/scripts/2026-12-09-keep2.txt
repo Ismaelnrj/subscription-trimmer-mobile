@@ -1,0 +1,6 @@
+STAKES: We pay for Spotify twice.
+QUESTION: Do we really need two?
+FAKE: Obviously, we like different music.
+FAKE: Actually, we play the same playlist.
+REHOOK: €311.76 a year. Keep or cancel?
+PAYOFF: Trimio shows how to cancel Spotify Premium in three steps.
