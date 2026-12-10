@@ -97,8 +97,10 @@ resets between sessions and can lose detail even within one long session
 
 - Expo SDK ~53, React Native 0.79.6, React 19, Expo Router.
 - Package manager is **pnpm** (`packageManager: "pnpm@9.15.0"` in
-  package.json), even though a stray `package-lock.json` also exists in the
-  repo, it is not authoritative, ignore it.
+  package.json), lockfile `pnpm-lock.yaml`. The stray root `package-lock.json`
+  was deleted 2026-10-18 [grep: DONE 2026-10-18 in `1ce1ff48`].
+  `backend/package-lock.json` is different: the backend's own lockfile, which
+  its Dockerfile's `npm install` honours. Keep it.
 - Backend: `backend/server.js`, Express + PostgreSQL, deployed on Railway at
   `subscription-trimmer-mobile-production.up.railway.app`. Transactional
   email via Brevo/Sendinblue.
@@ -126,13 +128,13 @@ flag) is imprecise, don't copy it as-is.
 ### runtimeVersion is FROZEN at 1.0.1, and that is load bearing
 
 `app.json` carries `"runtimeVersion": "1.0.1"` as a hardcoded string, not a
-policy. It is deliberately NOT the same as `version` (1.0.3), and it must not
-be "tidied up" to match.
+policy. It is deliberately NOT the same as `version` (1.0.5 since build 42), and it
+must not be "tidied up" to match.
 
 EAS Update matches an update to a build by **runtimeVersion**, never by
 `version`. Build 40 has 1.0.1 baked into it, so it asks the server for
 updates tagged 1.0.1, and a publish carries the same 1.0.1. They match, so
-the update lands. Set runtimeVersion to 1.0.3 and every existing build would
+the update lands. Set runtimeVersion to 1.0.5 and every existing build would
 still ask for 1.0.1, find nothing, and silently stop receiving OTA updates
 forever. Seeing "Runtime version: 1.0.1" in the app is the mechanism working.
 
@@ -164,7 +166,8 @@ TWO SEPARATE CHECKS, and this file used to have a command for only one of them.
 channel, on the owner's machine. The Build Info panel answers whether it reached
 the phone. A publish can pass the first and fail the second, which is exactly
 what happened on 2026-09-25. There is now a CHECK FOR UPDATES button in that
-same panel which collapses the two launch wait to one tap. See the entry below.
+same panel which collapses the two launch wait to one tap
+[grep: THE APP NOW HAS A CHECK FOR UPDATES BUTTON].
 
 ## Network limits in cloud/sandbox sessions
 
@@ -178,7 +181,8 @@ It is NOT only `api.expo.dev`. The Railway backend
 (`subscription-trimmer-mobile-production.up.railway.app`), `www.subtrimio.com`
 and the bare `subtrimio.com` are all refused the same way, confirmed
 2026-09-10 by `curl` returning HTTP 000 on every path and the proxy log
-showing `403 to CONNECT (policy denial)` for all three hosts. So a sandbox
+showing `403 to CONNECT (policy denial)` for all three hosts, and still so
+for Railway on 2026-12-10. So a sandbox
 session CANNOT check whether the backend or the site is up. Getting nothing
 back here says nothing about their health: do not report them as down. Read
 the proxy's own verdict with
@@ -217,7 +221,8 @@ apply to code comments or internal docs like this file.
 
 Everything user facing is German as well as English, as of 2026-09-12:
 
-- The app (`locales/en.json` and `locales/de.json`, 562 keys each).
+- The app (`locales/en.json` and `locales/de.json`, the same keys and
+  `{{...}}` tokens in both, checked by `check_copy.py --parity`).
 - The Play Store listing (uploaded 2026-09-10).
 - The website. `/` is English, `/de` is German, generated together by
   `tools/build-landing.py` from `tools/landing-de.json` and paired with
@@ -297,7 +302,7 @@ only means the turn ended, never that it did its job. Check all three
 ## History lives in docs/history.md
 
 Everything dated (every publish, audit, incident, measurement and decision
-record, 224 entries) is in `docs/history.md`, moved there word for word on
+record) is in `docs/history.md`, moved there word for word on
 2026-11-23. Grep it, never read it whole. A "see the X entry" anywhere in this
 file means grep that file for X.
 
@@ -323,7 +328,10 @@ Keep this short and current. As of 2026-12-10.
   screenshot 2026-11-28 (1.0.5, runtime 1.0.1). Master held `a4352b5c` from
   11:00:30Z and nothing later, so that is its baseline: the navy stage on
   every screen, what's new as a list, every fix of the 2026-11-28 audit and
-  the privacy policy additions with their what's new line. Nothing is owed.
+  the privacy policy additions with their what's new line. OWED since then,
+  each with its What's new entry: the Build Info share button (2026-11-29),
+  the first run fixes and a type check fix (2026-12-06). They reach phones
+  with the owner's next `eas update`, which is asked first.
   The owner reported setting `MIN_ANDROID_VERSION_CODE=42` in Railway (not
   read from here), so builds 40 and 41 are asked to update. The next
   confirmation must show a different id and a later time.
@@ -358,10 +366,11 @@ Keep this short and current. As of 2026-12-10.
 - HOW-TO VIDEOS, made 2026-12-03 from the real app (Disney+, Spotify, Netflix
   DE, a 16:9 YouTube Premium): REJECTED by the owner 2026-12-05 ("it needs to
   be something different"). Do not post them or make more [grep: The owner rejected the how-to].
-  Files stay in `tools/reels/howto/`. vidIQ is out of credits.
+  Files stay in `tools/reels/howto/`. vidIQ had 30 credits on 2026-12-10;
+  150 renewable come back 2026-12-13.
 - THE CODE MADE VIDEO (`tools/reels/motion`, three.js, the real app on a 3D
   phone), "What do 5 subscriptions cost you in a year?", two cuts on
-  @gettrimio, both PRIVATE since 2026-12-05, no AI label (nothing generated):
+  @gettrimio, both uploaded PRIVATE 2026-12-05, no AI label (nothing generated):
   the NORMAL POST `kJrlzJqo7zw`, made PUBLIC by the owner 2026-12-05 and on
   Instagram the same day (`DgkUWJxoCtA`, no AI label), the one measured; the
   AD CUT `1YMYYqw2TTE` stays PRIVATE for the paid test. EPISODE 2, "Your free
@@ -596,5 +605,6 @@ A rule a test can enforce lives in a test, not here (pstack's no-prose): see
 
 - A sandbox can install, typecheck, run jest, render the app in Chromium and
   boot the real backend on PostgreSQL. [grep: A SANDBOX CAN NOW INSTALL, TYPECHECK, RUN JEST AND SEE THE APP]
-- The clone is shallow: unshallow before trusting any ancestry answer. [grep: THE SANDBOX CLONE IS SHALLOW]
+- The clone may be shallow: check `git rev-parse --is-shallow-repository` and
+  unshallow before trusting any ancestry answer. [grep: THE SANDBOX CLONE IS SHALLOW]
 - The web preview's traps (Switch, Alert, RefreshControl, prices). [grep: WEB PREVIEW TRAP]

@@ -8346,3 +8346,27 @@ covered by the standing rule above: ask first.
   sharper: a known gap is re-measured in the code before it is written down,
   not carried forward from an older entry.
 
+- CLAUDE.md AUDITED CLAIM BY CLAIM, 2026-12-10, the owner's "check the rest of
+  CLAUDE.md for other stale lines". About sixty facts were checked against
+  their source, not reread: every path and identifier the file names (all
+  present), versions from app.json and package.json, counts by listing, live
+  trigger state (`list_triggers`, `get_trigger`), the vidIQ balance and the
+  proxy. STALE AND FIXED: "Nothing is owed" to phones (three app commits since
+  the 2026-11-28 publish, each already in What's new); `version` 1.0.3 (it is
+  1.0.5); the stray root `package-lock.json` (deleted 2026-10-18, while
+  `backend/package-lock.json` is real and "ignore it" could have been read as
+  that one); 562 locale keys (771, so the number went and the parity check
+  stays); 224 history entries (the number went); "vidIQ is out of credits" (30
+  left, 150 back on 2026-12-13); "See the entry below" pointing at a section
+  that moved; "both PRIVATE" for a video that is public; "the clone is shallow"
+  (this one is not, so the line now says how to check).
+  CONFIRMED STILL TRUE: no scheduled task enabled and the September Routine
+  disabled; Railway refused from a sandbox (proxy 403); react-query 4.32, so
+  the `onSuccess` rule stands; no `reloadAsync`; trial default 14; free limit
+  5; 36 guides by listing (a regex count said 38 and was wrong); the guide
+  pages fail after 2027-04-12 (oldest check 2026-10-11 plus 183 days) and the
+  first checked price goes quiet 2027-03-05 (2026-09-05 plus six months).
+  THE PATTERN: every stale line was a NUMBER or a STATE written as fact with no
+  date. A count that changes goes out of the file or carries its date and the
+  command that re-reads it.
+

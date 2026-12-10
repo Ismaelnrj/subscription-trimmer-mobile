@@ -36,7 +36,8 @@ the real app on a 3D phone), not with Higgsfield sketches.
 - Episode 2, "Your free trial ends in 3 days": on YouTube, PRIVATE by the
   owner's choice (`UF-vAfdNFFA`). Not to be asked about.
 - The how-to videos were rejected by the owner. Do not post them.
-- vidIQ: no credits for research; uploads to YouTube still free (3 a day).
+- vidIQ: 30 credits on 2026-12-10, 150 renewable back on 2026-12-13; uploads
+  to YouTube still free (3 a day).
 - SECURITY, 2026-12-07: an audit against 20 risks found nothing exploitable;
   the low items are fixed (history, "THE 2026-12-07 SECURITY AUDIT"). The
   probe's first reading showed req.ip was a Railway hop, not the client, so
