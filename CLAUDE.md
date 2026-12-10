@@ -62,8 +62,8 @@ resets between sessions and can lose detail even within one long session
   2026-10-01, on being asked whether to fix a defect found mid-task: "Always fix
   what you think is important for trimio!" So a real defect found while doing
   something else is FIXED, in its own commit with its own CI run, not parked
-  waiting for permission. Judge importance by the axis the review entry below
-  sets: what sits on the path users and money travel, what can lose data, what
+  waiting for permission. Judge importance by the axis the 2026-09-29 review set
+  [grep: THE REVIEW'S PRIORITY ORDER WAS WRONG FOR THIS PRODUCT]: what sits on the path users and money travel, what can lose data, what
   can take the service down. Cosmetic tidy-ups are not that.
   IT DOES NOT WIDEN THE ASK-FIRST LIST ABOVE, it works inside it. `eas update`,
   runtimeVersion, native builds, deletes, force pushes and anything scheduled
@@ -187,95 +187,16 @@ and hand live checks to the owner (Railway dashboard, or just load the site).
 
 ## Native build notes
 
-- `fix-gradle.sh` deliberately pins Kotlin to `2.0.21` in
-  `android/build.gradle` (needed for the Compose plugin, kept low
-  intentionally). Any dependency whose prebuilt AAR needs a newer Kotlin
-  compiler will crash `compileReleaseKotlin` with "Module was compiled with
-  an incompatible version of Kotlin", check this first if a Codemagic/native
-  build fails there.
-- Native Android CI is Codemagic. It is not the EAS build service, and as of
-  2026-09-21 it is the ONLY native build path: the GitHub Actions
-  `build-android.yml` workflow that used to sit beside it is deleted, see below.
-  `codemagic.yaml` runs `expo prebuild`, then `fix-gradle.sh`, then Gradle.
-- THE OWNER'S ACTUAL RULE, stated 2026-09-20: OTA FIRST, CODEMAGIC ONLY WHEN
-  OTA CANNOT DO IT. "I do codemagic as well but just if the build cannot be
-  done with an Eas update." So a native build is an exception that
-  `needs_native_build.py` has to justify, not a routine step, and that script
-  is the thing that decides.
-- `build-android.yml` IS DELETED, 2026-09-21, with the owner's explicit
-  authorisation and on the condition that it could not take the app down. It
-  could not, and that was verified rather than asserted: a GitHub Actions
-  workflow runs on GitHub's servers when you push, so it is not in the APK, not
-  in the JS bundle and not on any phone. `app.json` and `eas.json` referenced it
-  ZERO times and nothing under app/, lib/ or components/ mentioned it at all.
-  WHY IT WENT. It was never the path Trimio ships on (Codemagic is), and it
-  failed on EVERY push: run 509 on `dc500210` died in 10 seconds at
-  `Setup Android SDK` with `sdkmanager` exiting 1 under
-  `android-actions/setup-android@v3`, and all eleven build steps after it
-  SKIPPED, so nothing ever compiled. Because it triggered on `push` to master,
-  every commit put a red X on the repo for a path nobody uses. That is the
-  CI-was-decorative entry below happening a second time: a check that is always
-  red trains everybody to stop reading red checks, and that habit is what let a
-  two line eslint bug hide the entire test suite for months.
-  IT WAS NOT A ONE LINE DELETE, which is the part worth remembering.
-  `__tests__/ci-secrets.test.js` READ the file and asserted three things about
-  it, so removing the workflow alone would have made that suite throw ENOENT and
-  turned `Checks` red: the exact problem the deletion was meant to solve, moved
-  one file over. Both halves went together, the file and the three references.
-  WHAT THOSE ASSERTIONS GUARDED, and why dropping them cost nothing: that the
-  workflow exited 1 on a missing `KEYSTORE_BASE64`, that it contained no
-  `keytool -genkey` (the fallback that once printed a private signing key into a
-  build log), and a Node version floor shared with the other CI files. All three
-  guarded a file that no longer exists. `codemagic.yaml` keeps its own copies,
-  measured at the time of deletion: 17 `CM_KEYSTORE` references and ZERO
-  `keytool -genkey`. The real build path is unchanged.
-  THE SUITE WENT 255 TO 254 PASSING, which is the one deleted test and nothing
-  else: the 35 shim-limited failures were identical before and after with no
-  per-file delta. `.github/workflows/checks.yml` is now the only GitHub
-  workflow, and it is the one that matters.
-- BUILD 41 IS PREPARED, 2026-10-31 in `d49bef03`, for the eMudhra CA
-  compromise (a PostHog email, "You should update OkHttp for your Android
-  build"). The private keys of eight eMudhra intermediate CAs were recoverable,
-  so a network attacker holding one could impersonate the Railway host to a
-  phone that still trusts them. React Native's networking runs on OkHttp.
-  THE FIX IS OKHTTP 4.12.1, VERIFIED FROM OKHTTP'S OWN `changelog_4x.md`
-  ("Version 4.12.1, 2026-10-22: Block 8 compromised eMudhra intermediate
-  certificates"), not 5.x: same 4.x line React Native uses, same dependencies
-  as 4.12.0 (okio 3.6.0, kotlin-stdlib 1.8.21, read off the pom), so the Kotlin
-  2.0.21 pin is undisturbed. `fix-gradle.sh` Fix 10 forces okhttp,
-  okhttp-urlconnection and logging-interceptor to 4.12.1; run twice on a
-  scratch build.gradle it adds once and skips once.
-  versionCode 41, version 1.0.4. RUNTIMEVERSION STAYS 1.0.1, which
-  `needs_native_build.py` objects to and which is deliberate: the rule exists
-  so JS cannot reach a build missing native code it calls, and nothing in the
-  bundle calls OkHttp or any module build 40 lacks. Bumping it would cut every
-  build 40 phone off OTA updates until it updates from Play. The owner was told
-  and the call is theirs; if they want the bump, it is one line in app.json.
-  Play Services phones were already covered by Google's own block, so this
-  protects phones without Google Play, and is not urgent.
-  CODEMAGIC BUILD 41 STARTED 2026-10-31 by the owner, from master at
-  `b88bef07`, runtimeVersion left at 1.0.1 as recommended. IT FINISHED THE
-  SAME DAY, so dependency resolution and `compileReleaseKotlin` both passed
-  with the pin in place. 1.0.4 / VERSIONCODE 41 IS LIVE ON PLAY, 2026-11-01
-  (owner's report, not a screenshot of Play Console). versionCode 41 is spent.
-  STILL NOT READ: the Fix 10 line below in the Codemagic log.
-  BUILD INFO ON A BUILD 41 PHONE WAS READ, 2026-11-04, off the owner's
-  screenshot: `App version: 1.0.4`, `Native build: 41`, `Channel: production`,
-  `Runtime version: 1.0.1`, `Embedded launch (no OTA applied): false`,
-  `Update ID: 01a19b10-41eb-7241-ad6f-ac7d4d1f070a`, `Update published:
-  2026-11-02T07:01:36.363Z`, `You are on the latest version.` So a 41 phone
-  takes updates on runtime 1.0.1 exactly like a build 40 one. THIS ENTRY HAD
-  PREDICTED `Embedded launch: true` and it was not tested by what happened: a
-  newer OTA was published (the 2026-11-02 one) before the panel was read, so
-  the phone ran that rather than its embedded copy. The prediction about the
-  2026-10-31 bundle is still unread and no longer matters.
-  Release notes drafted for 1.0.4 claim the OkHttp fix and the offline mode;
-  offline OPENING is now seen working on a phone, see the offline entry.
-  The proof the pin applied is the "Apply Gradle compatibility fixes"
-  step printing `[10/10] ... OK — OkHttp pinned to 4.12.1`; a failure there or
-  at dependency resolution names OkHttp, a failure at `compileReleaseKotlin`
-  points at the Kotlin 2.0.21 pin instead. Once uploaded, versionCode 41 is
-  spent whatever happens next.
+- `fix-gradle.sh` pins Kotlin to `2.0.21` on purpose (the Compose plugin). A
+  dependency whose AAR needs a newer Kotlin crashes `compileReleaseKotlin` with
+  "Module was compiled with an incompatible version of Kotlin": check that first.
+- Codemagic is the ONLY native build path: `codemagic.yaml` runs `expo
+  prebuild`, then `fix-gradle.sh`, then Gradle. The GitHub `build-android.yml`
+  is deleted on purpose [grep: `build-android.yml` IS DELETED].
+- OTA FIRST, CODEMAGIC ONLY WHEN OTA CANNOT DO IT, the owner's rule
+  (2026-09-20); `needs_native_build.py` decides, and a build is the exception.
+- Build 41's OkHttp 4.12.1 pin (Fix 10, the eMudhra CA compromise) shipped; the
+  proof line in the Codemagic log is still unread [grep: BUILD 41 IS PREPARED].
 
 ## Backend API convention
 
@@ -362,153 +283,11 @@ notifications ON, and that is what made this one land as an ambush rather than a
 convenience. If you are ever authorised to create one, say in the same breath
 what it will do, when it fires, and whether it will notify them.
 
-THE ONE THAT WAS SWITCHED OFF, kept on record so it is not rebuilt by accident:
-`trig_01GqW4M3kJfG4wmeF36zx7m5`, "Trimio: store listing conversion check",
-Mondays 07:00 UTC, fresh session per fire, created 2026-09-22 by a Claude
-session via `meta_mcp` and DISABLED 2026-09-28 at the owner's instruction.
-It is `enabled: false` rather than deleted, which the owner chose so it stays
-recoverable. It will not fire again unless somebody turns it back on.
-THIS PARAGRAPH FIRST SAID DELETED WHILE IT WAS STILL LIVE AND FIRING, which is
-the mistake this file exists to prevent. It was written in the same edit that
-ATTEMPTED the delete, before knowing the attempt failed: a server-side check was
-erroring on every write tool for about an hour, so the delete, the disable, git
-and the commit were all refused, and the record was drafted from the intention
-rather than the result. Never write down an outcome in the same breath as the
-action that is meant to produce it. Do the thing, read what came back, then
-write what came back.
-
-THE REASONING BEHIND IT WAS SOUND AND THE THING STILL DID NOT WORK, which is
-the part worth keeping. A `/loop` lives inside one session and the positioning
-test runs 28 days, so a loop would have died with the session that created it.
-A Routine outlives it. All true, and it earned switching off on its own merits
-before consent was even discussed:
-  - IT FIRED WITH NO REPOSITORY ATTACHED. A fresh session per fire gets an
-    empty working directory, so it could not read
-    `store-listing-positioning-test.md`, which is step one of its own prompt.
-    That was structural from the moment it was created, and its FIRST fire,
-    2026-09-28, is when anyone found out.
-  - THE RUN WAS LOGGED `SUCCEEDED` ANYWAY, because the turn completed. A green
-    run status here means the session finished, never that it did anything.
-    Same green-while-broken shape this file keeps recording.
-  - IT STORED NO MCP CONNECTORS, so a fired session had no GitHub tools, could
-    not read a CI run, and could not honestly complete its own merge step.
-  - IT COULD NOT READ PLAY CONSOLE, which is egress-blocked like everything
-    else (see "Network limits"), so its entire remaining job was asking the
-    owner for two numbers once a week. That is a phone reminder wearing a
-    container.
-`update_trigger` TAKES NO SOURCE PARAMETER, so the repository binding cannot be
-repaired in place: fixing it means delete and recreate, which is guessing at
-whether the recreation binds any better. That is why the answer was to switch
-it off rather than repair it.
-
-WHAT REPLACES IT: nothing automated. The positioning test's decision date is
-around 2026-10-20 and the owner is holding the ads budget until then anyway, so
-a single reminder near the date beats a weekly nag that cannot do its own step
-one. Ask before setting even that.
-
-## An external review, 2026-09-29, and the six findings taken from it
-
-Codex reviewed master at `9931511b` and produced twelve findings. SEVEN were
-checked against the real code before anything was changed and ALL SEVEN were
-real: zero false positives, which is a better hit rate than any review pass
-recorded in this file. Fixed in `99dcd71c` and `631e7fa5`.
-
-THE REVIEW'S PRIORITY ORDER WAS WRONG FOR THIS PRODUCT, and that is the part
-worth keeping rather than the list. It put payment reliability first. With zero
-paying customers those findings affect nobody today, while the paused-rows and
-preferences bugs were live for every actual user. THE RIGHT AXIS IS NOT USER
-COUNT, it is whether a bug sits on the path you are about to spend money driving
-people down. At zero users an acquisition-path bug is MORE urgent, not less,
-because at a thousand you would already know about it.
-
-WHAT WAS FIXED, and each was measured rather than argued:
-  - THE ALERTS SCREEN MAPPED TYPES THE SERVER HAS NEVER SENT. It switched on
-    `"expensive"` and `"renewal"` while `alerts.list` emits `renewal_alert`,
-    `trial_alert` and `expensive_alert`, so EVERY alert fell through to the
-    generic `information` icon and colour was the only thing telling them
-    apart. The severity badge beside it was a bare English JSX node, the FOURTH
-    time that class has appeared here.
-  - THE DASHBOARD SCHEDULED REMINDERS FROM INVENTED PREFERENCES, passing
-    `notifPrefs ?? {}`. `lib/language-store.ts` ALREADY carried this exact fix
-    and a long comment saying `?? {}` is the insufficient version; it was never
-    applied to the other caller. A cold start where the preferences query lost
-    the race re-enabled reminders somebody had turned off.
-  - PAUSED ROWS GENERATED PLANNED ACTIVITY ON THE PHONE. The server filters
-    `is_active = TRUE` in four places and `subscriptions.list` deliberately does
-    not, because the management screen needs paused rows. So every client
-    consumer has to filter and NONE did: the scheduler, the calendar, the weekly
-    chart, the dashboard and buildTips all read the raw list. A paused row was
-    paused on the server and live on the device.
-    `livePlanned` in `lib/recurrence.ts` is the rule, beside `isPhantomOccurrence`
-    for the same reason. `buildTips` filters INSIDE itself so a third caller
-    cannot forget, and its signature is untouched: adding a parameter there is
-    what shipped `TypeError: 50 is not a function`.
-  - A BILLING DATE THE CALENDAR DOES NOT HAVE WAS ACCEPTED. `isNaN` is not a
-    validity check, because JavaScript ROLLS OVER: `new Date("2026-02-31")` is a
-    valid Date holding 3 MARCH. The ISO branch of `normaliseDateInput` accepted
-    31 February, 31 April and 29 February in a non-leap year, while the SLASH
-    branch directly beneath it compared the month back and correctly refused
-    them. One helper right, its neighbour wrong, the same shape as `fmtIcsDate`
-    beside `nextDay`. Both client and server now compare all three components,
-    and `parseCalendarDateStrict` in server.js does it via `Date.UTC` so the
-    answer does not depend on the server's timezone. Measured across four.
-  - TOTALS ADDED RAW NUMBERS ACROSS CURRENCIES. `analytics.summary` summed a
-    10 EUR row and a 10 USD row into 20, and the dashboard then passed that to
-    `fmtC`, which by convention treats an unlabelled aggregate as ALREADY base
-    currency and converts it a second time. The server now also reports
-    `monthlyByCurrency` and introduces NO exchange rate (rates belong to the
-    client, which already fetches and validates them); `sumMixedInBase`
-    converts each part once, into BASE, which is what `fmtC` and `budgetGoal`
-    already assume, so one value drops into the old total's place and every
-    consumer becomes correct untouched. Existing fields are unchanged for
-    installed builds.
-    ONLY THE DASHBOARD SLICE WAS DONE. Exports, threshold comparisons, weekly
-    buckets and market price selection are deferred and still add raw.
-
-THE EMPTY STATE WAS SEEDING THAT MIXED TOTAL, and this one the review missed.
-`handleLoadExamples` inserted three hardcoded USD rows, so for any non-USD user
-the FIRST SCREEN AFTER ONBOARDING mixed two currencies and every total on it was
-a sum of two. Its comment claimed "these three prices are the US figures".
-THAT WAS FALSE: 15.99 is the DACH Netflix price, the US price is 19.99, and the
-catalogue puts Spotify Premium at 12.99 rather than 9.99, so two of the three
-were stale as well as mislabelled. They come from the catalogue now through
-`findTemplateByExactName(name, baseCurrencyCode)`, so a German user gets three
-EUR rows at verified DACH prices and a US user three USD rows.
-A TEST EXISTED ASSERTING THE MISLABELLING WAS CORRECT BY DESIGN, named "tags the
-sample subscriptions USD, since those are the US figures". It was REPLACED
-rather than patched, the same way the CANCELLATION test was, because a test
-whose NAME asserts a false premise tells the next reader the question is closed.
-
-I FIXED AN ASSERTION CLASS IN THE SUITE I COULD RUN AND NOT IN THE ONE I COULD
-NOT, and CI caught it. `calendar-next-up` and `calendar-phantom` both pinned a
-LITERAL dependency array for `app/(tabs)/calendar.tsx`. Filtering paused rows
-renamed that dependency, I fixed the first because it runs in a sandbox, and
-`calendar-phantom` imports a `.ts` module so it does not run here and failed in
-CI: one assertion of 683. That is this file's own parseApiDate lesson, committed
-by me, in the same session as writing about it.
-THE HABIT THAT WOULD HAVE CAUGHT IT: after changing a shared file, grep the
-WHOLE `__tests__` directory for what was changed, not just the suites that run.
-`grep -rn "\[subscriptions" __tests__/` found all three in one command.
-BOTH NOW NAME THE IDENTIFIER the memo really iterates rather than one spelling,
-so they still catch a genuinely missing dependency and stop objecting to a
-rename.
-
-`isMixedCurrency` EXISTS BECAUSE `fmtC`'s TILDE RULE IS NOT ENOUGH here. It
-marks an estimate when the BASE differs from the display currency, which misses
-the case this change created: a US reader with one euro row has base and display
-both USD, so an exact-looking figure was printed for a number that had moved
-through a rate. The dashboard total, and the over-budget and remaining amounts
-derived from it, are marked whenever any PART was priced in something else.
-
-WHAT WAS DEFERRED AND WHY, so nobody re-litigates it from the review document:
-the payment findings (the client discards the server's premium verdict, and a
-restore error is reported as "no purchase found") are real and cheap and should
-be done BEFORE the first customer rather than after, since the failure mode is
-somebody paying and not getting it. The session-race finding the review itself
-marks as NOT REPRODUCED is the most expensive to do properly and the least
-evidenced. The savings-suggestion finding is product judgement rather than a
-bug. E02, scheduling later billing cycles, expands scheduled behaviour and is
-covered by the standing rule above: ask first.
+THE ROUTINE THAT PROMPTED IT, `trig_01GqW4M3kJfG4wmeF36zx7m5` (Mondays 07:00
+UTC), is DISABLED, not deleted, at the owner's choice. Why it failed on its own
+merits, and the record once written before the delete had worked, are in the
+history [grep: THE ONE THAT WAS SWITCHED OFF]. The rule that story left: never
+write down an outcome in the same breath as the action meant to produce it.
 
 ## History lives in docs/history.md
 

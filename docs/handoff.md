@@ -1,7 +1,7 @@
 # Session handoff
 
-Written: 2026-12-09, by the Claude session on `claude/calendar-dot-4riizs`.
-Read this right after CLAUDE.md. It can be stale: check `git log --since=2026-12-07`
+Written: 2026-12-10, by the Claude session on `claude/calendar-dot-4riizs`.
+Read this right after CLAUDE.md. It can be stale: check `git log --since=2026-12-09`
 before trusting it, and REWRITE it (do not append) before a session ends.
 `docs/history.md` stays the append only log; this file is only "where we are".
 
@@ -59,12 +59,16 @@ the real app on a 3D phone), not with Higgsfield sketches.
 
 ## 4. Changes made
 
-All on master. `tools/read-image.py` and the Build Info share button (rides
+All on master. Since 2026-12-09: CLAUDE.md and the `trimio-design` skill cut to
+their rules (53 KB to 38 KB, 28 KB to 11 KB; the stories moved word for word
+into `docs/history.md` and the skill's `references/`); three Do not undo rules
+became `__tests__/do-not-undo-guards.test.js`; `trimio-verify` gained "Before a
+merge: the blast radius". None of it deploys anything to phones or changes the
+backend. Earlier: `tools/read-image.py` and the Build Info share button (ride
 the next `eas update`, with its What's new line); the 2026-12-07 security fixes
-(`40f6c801` overrides, `61c937bd` backend, `2f318b54` probe), which deploy to
-Railway and ship nothing to phones; the backup restore steps; the
-how-to template and `make-cut.py`'s side frame and highlighted stills; the two
-code made episodes; the posts recorded in CLAUDE.md and the history.
+(`40f6c801` overrides, `61c937bd` backend, `2f318b54` probe), which deployed to
+Railway and ship nothing to phones; episodes 4 and 5 and the January series
+scripts; the posts recorded in CLAUDE.md and the history.
 
 ## 5. What failed + why
 
@@ -94,27 +98,25 @@ Each a wrong assumption, ruled out. Do not try them again without new evidence.
    account whose numbers match the lines) and the music bed in code. Each post
    needs the owner's yes naming the platform; Prime's yearly price needs two
    sources on the day.
-1b. Episode 4, "Your 2026 in subscriptions", is LIVE since 2026-12-08 (YouTube
-   `t4Jlq5IiLAI`, Instagram `DgsBFtuIyd_`). Read it on 2026-12-15: over 22
-   views, one comment with a number, half watched. Under that bar, the next
-   test is a person on screen, not another card deck. Episode 5, "I'll
-   cancel it next month" (sticky notes), LIVE 2026-12-09 (YouTube
-   `4r6qptKGULM`, Instagram `Dguf1i2hUv0`): read both together, same bar.
-2. The owner re-runs the funnel (the PowerShell command from the backup and
+2. On 2026-12-15 read episodes 4 (`t4Jlq5IiLAI`, `DgsBFtuIyd_`) and 5
+   (`4r6qptKGULM`, `Dguf1i2hUv0`) together: over 22 views, one comment with a
+   number, half watched. Under that bar, the next test is a person on screen,
+   not another card deck.
+3. The owner re-runs the funnel (the PowerShell command from the backup and
    funnel notes, `x-cron-secret` header) after the Railway deploy of
    `4561239c`. Read `excludedTestLab` and the new addedSubscription / signups.
    Near zero robots: the leak is real, look at the Google path and at people who
    expected automatic detection. Many robots: activation is better than 29%, and
    the work moves to getting people in.
-2. Ask the owner to publish the next `eas update` (the two first run fixes and
+4. Ask the owner to publish the next `eas update` (the two first run fixes and
    the Build Info share button, each with its What's new line).
-3. Episode 2 (`UF-vAfdNFFA`) and the ad cut stay private by the owner's choice
+5. Episode 2 (`UF-vAfdNFFA`) and the ad cut stay private by the owner's choice
    (2026-12-06). Do not ask about them; if one turns public (oEmbed 200), it can
    go to Instagram with the owner's yes.
-4. Episode 3 v2 (the story loop) is LIVE (2026-12-07): YouTube `yBEeZ5W1iGU`,
+6. Episode 3 v2 (the story loop) is LIVE (2026-12-07): YouTube `yBEeZ5W1iGU`,
    Instagram `DgpmRfWP95q`; v1 `O9zObegHVw0` private. Count PRICE comments
    beside CANCEL and LIST, and compare v2's watch share with episode 1's: the
    first test of the story loop.
-5. The carousels: count CANCEL comments on `DgkbROnFj6A` and LIST comments on
+7. The carousels: count CANCEL comments on `DgkbROnFj6A` and LIST comments on
    `DgnniGSFOEW` (both posted, 2026-12-05 and 2026-12-06), and the DMs they lead to.
-6. Play Console store numbers on 2026-12-08; Play Console Orders for real payers.
+8. Play Console store numbers on 2026-12-08; Play Console Orders for real payers.
