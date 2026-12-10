@@ -8370,3 +8370,13 @@ covered by the standing rule above: ask first.
   date. A count that changes goes out of the file or carries its date and the
   command that re-reads it.
 
+- THE TWO PENDING WHAT'S NEW ENTRIES WERE DATED WHEN WRITTEN, caught 2026-12-10
+  before the owner's publish ("send the update"). `whatsNewFor` skips a phone
+  installed at or after an entry's date, so with 2026-11-29 and 2026-12-06 on
+  them a phone installed 2026-12-08 got NO card and one installed 2026-12-01
+  missed the share line, measured by running the real function on both
+  versions. Both now carry 2026-12-10T18:20Z, before any publish of the commit
+  can happen. THE RULE the file already stated, now followed: date an entry at
+  the publish, not at the writing. `needs_native_build.py a4352b5c`: OTA IS
+  ENOUGH (the only dependency moves are the 2026-12-07 build tool pins).
+
