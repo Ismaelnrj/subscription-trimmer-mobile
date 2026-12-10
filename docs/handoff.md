@@ -61,7 +61,8 @@ the real app on a 3D phone), not with Higgsfield sketches.
 
 All on master. Since 2026-12-09: CLAUDE.md and the `trimio-design` skill cut to
 their rules (53 KB to 38 KB, 28 KB to 11 KB; the stories moved word for word
-into `docs/history.md` and the skill's `references/`); three Do not undo rules
+into `docs/history.md` and the skill's `references/`, then audited line by
+line: nine rules put back in view, two stale lines fixed); three Do not undo rules
 became `__tests__/do-not-undo-guards.test.js`; `trimio-verify` gained "Before a
 merge: the blast radius". None of it deploys anything to phones or changes the
 backend. Earlier: `tools/read-image.py` and the Build Info share button (ride

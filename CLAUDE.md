@@ -289,6 +289,11 @@ merits, and the record once written before the delete had worked, are in the
 history [grep: THE ONE THAT WAS SWITCHED OFF]. The rule that story left: never
 write down an outcome in the same breath as the action meant to produce it.
 
+IF ONE IS EVER AUTHORISED: a fresh session per fire starts with no repository
+and no connectors unless the task stores them, and a run logged `SUCCEEDED`
+only means the turn ended, never that it did its job. Check all three
+[grep: IT FIRED WITH NO REPOSITORY ATTACHED].
+
 ## History lives in docs/history.md
 
 Everything dated (every publish, audit, incident, measurement and decision
@@ -311,7 +316,7 @@ history. It had reached 505 KB, about 126,000 tokens read into every session.
 
 ## Current state
 
-Keep this short and current. As of 2026-11-29.
+Keep this short and current. As of 2026-12-10.
 
 - PHONES run the update published `2026-11-28T11:21:22.142Z`, `Update ID:
   01a221e3-6bde-74ab-a3fa-b80c3b62817c`, read off the owner's build 42 phone
@@ -347,13 +352,13 @@ Keep this short and current. As of 2026-11-29.
   https://claude.ai/artifact/R5vegjSzPLfYxZRsy4u6QW. The German Amazon Prime reel is on
   YouTube (`0o1UXbSXcg4`, public 2026-11-28) and on Instagram since 2026-11-23 13:33Z
   (`DgFfz_fAGKo`, AI label on). Each step needs the owner's yes naming the platform
-  (`trimio-social`). THE JANUARY SERIES (three reels) is scripted in
+  (`trimio-social`). THE JANUARY SERIES (three reels) and KEEP OR
+  CANCEL (two), rethought 2026-12-09, are scripted and checked in
   `tools/reels/README.md`; generation waits for Higgsfield credits (~14 Dec).
-- HOW-TO VIDEOS, made 2026-12-03 from the real app, no credits: Shorts for
-  Disney+ (EN), Spotify Premium (EN), Netflix (DE) and a 16:9 YouTube Premium
-  video with a tagged Play link. On the review page, NOT POSTED: the owner says
-  when. Copy in `tools/reels/howto/posts.md`; the next one is two commands
-  (`tools/reels/README.md`, "How-to videos"). vidIQ is out of credits.
+- HOW-TO VIDEOS, made 2026-12-03 from the real app (Disney+, Spotify, Netflix
+  DE, a 16:9 YouTube Premium): REJECTED by the owner 2026-12-05 ("it needs to
+  be something different"). Do not post them or make more [grep: The owner rejected the how-to].
+  Files stay in `tools/reels/howto/`. vidIQ is out of credits.
 - THE CODE MADE VIDEO (`tools/reels/motion`, three.js, the real app on a 3D
   phone), "What do 5 subscriptions cost you in a year?", two cuts on
   @gettrimio, both PRIVATE since 2026-12-05, no AI label (nothing generated):
@@ -400,8 +405,9 @@ Keep this short and current. As of 2026-11-29.
   and Claude, which have no switch of their own
   [grep: NEITHER HAS A TWO FACTOR SWITCH]); disconnecting the personal YouTube channel from vidIQ; the
   keystore move to `$HOME\trimio-keys` (unconfirmed).
-- READ DATES: Search Console guide impressions, at least 100 a week by the end
-  of November; store listing conversion around 2026-12-08; by 2026-12-13 one
+- READ DATES: OVERDUE and owed by the owner (never read, as of 2026-12-10):
+  Search Console guide impressions, at least 100 a week by the end of November;
+  store listing conversion around 2026-12-08. Ahead: by 2026-12-13 one
   reel at 500+ views or one share or save, and 5+ link taps in 30 days; one
   Play install tagged `youtube` / `channel` by 2026-12-15; reverse trial, at
   least 1 in 15 started trials paid, read 30 days after signups
@@ -469,9 +475,13 @@ A rule a test can enforce lives in a test, not here (pstack's no-prose): see
 - Which day: `parseApiDate` and `daysUntil`, never `new Date()` on an API date.
   The remaining 86400000 uses are durations. [grep: DO NOT GO HUNTING FOR]
 - An update resubmitting the stored date keeps `billing_anchor_day`. [grep: THE FIX COMPARES THE CALENDAR DAY]
+- A date is valid only if day, month and year read back unchanged; `isNaN`
+  accepts 31 February. [grep: A BILLING DATE THE CALENDAR DOES NOT HAVE WAS ACCEPTED]
 - `isPhantomOccurrence` and the anchor clamp stay as they are. [grep: TO CHASE THAT CASE]
 - A row shows its own currency; totals convert in the app; the server holds no
   rates. A missing rate is not 1. [grep: A ROW SHOWS ITS OWN CURRENCY AND IS NEVER CONVERTED]
+  KNOWN GAP: only the dashboard total sums per currency; exports, thresholds
+  and weekly buckets still add raw. [grep: ONLY THE DASHBOARD SLICE WAS DONE]
 - A schema is built by running the real initDB, and a CREATE comes before
   anything touching its table. [grep: COULD NOT BUILD AN EMPTY DATABASE]
 - Count and insert run in one transaction under the per user lock, every
@@ -504,6 +514,9 @@ A rule a test can enforce lives in a test, not here (pstack's no-prose): see
   `buildTips` takes no new parameter. [grep: WITHOUT REPEATING ITS OWN CRASH]
 - Screens gate on `isLoadingError`, not `isError`. [grep: SCREENS GATE ON]
 - Every list fetch goes through `lib/subscription-list.ts`. [grep: EVERY LIST FETCH GOES THROUGH]
+- `subscriptions.list` returns paused rows on purpose; anything planned (reminders,
+  calendar, charts, tips) reads `livePlanned`, including a new screen the test's
+  file list does not name. [grep: PAUSED ROWS GENERATED PLANNED ACTIVITY ON THE PHONE]
 - AsyncStorage loads lazily inside a try. [grep: is LOADED LAZILY inside a try]
 - Hermes: no Unicode property escapes, no `TextEncoder`. [grep: a Unicode property escape Hermes cannot parse]
 - Brand marks come from the generator, never hand edited or drawn; the app

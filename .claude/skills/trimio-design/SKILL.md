@@ -39,7 +39,8 @@ python3 .claude/skills/trimio-design/scripts/check_screens.py --forms app/
 ```
 
 - **targets**: a touchable with no minHeight, height, vertical padding or
-  hitSlop. Fix with `minHeight` (48dp floor), not padding.
+  hitSlop. Fix with `minHeight` (48dp floor), not padding. A clean report
+  does not prove 48dp: a control that sets any padding is not checked.
 - **type**: `fontSize` under 12.
 - **hex**: colours written into a screen instead of taken from `lib/theme.ts`.
   Noisy, about half deliberate. A hex that MATCHES a palette token is the more
@@ -68,9 +69,12 @@ showing a screen, check it against:
    remove one accessory before calling it done.
 6. The button names the action, the toast repeats its verb, an empty state
    says what to do next.
+7. No warm cream ground (near `#F4F1EA`). Trimio's old cream was read as
+   AI made; the ground stays the grey below.
 
 Rules 1 and 2 are gated by `__tests__/redesign-tells.test.js`: add each screen
-to its `REDONE` list when its redesign lands. Numbers come from `space`,
+to its `REDONE` list when its redesign lands; the rest are judged on the
+rendered screen. Numbers come from `space`,
 `radius`, `type` and `tabular` in `lib/theme.ts`; one off that scale is a
 decision. The skills this came from, and the cream ground that was itself a
 tell: `references/screens.md`.
@@ -104,7 +108,9 @@ Every measured pairing: `references/palette.md`. Why each colour rule exists:
   progress tracks, and pills with navy on mint (7.0:1). **Never** a fill behind
   white text, running text, a heading or a caption over video.
 - Type that must read as mint is `#1F7A62`.
-- A decorative mint rule is not text; leave it.
+- Contrast floors do not apply to a mint rule or dot (it is not text), so never
+  "fix" one for contrast. Whether mint belongs there at all is the good news
+  rule above.
 
 ## lib/theme.ts: primary is for marks, not text
 
@@ -193,8 +199,17 @@ is 20 words or fewer (write the German to the limit); eyebrows are rare (two
 plain sections after one); nothing scrolls sideways at 320 or 360; every
 control, link and image has a name; one h1 and no skipped level; every focus
 stop looks different; nothing moves under reduce motion; layout shift is
-reported, never failed; the German page has no two word English string. Each
+reported, never failed (`font-display: optional` was weighed and left out on
+purpose); the German page has no two word English string. Each
 rule's reason and first measurement: `references/site.md`.
+
+## Read and declined: do not install
+
+taste-skill, Vercel's web interface guidelines skill (it fetches its rules
+unpinned on every run, in a repo that deploys on push), Awesome DESIGN.md,
+Anthropic's frontend-design and ui-ux-pro-max. The parts worth keeping are
+already rules above; why each was declined is in `references/site.md` and
+`references/screens.md`.
 
 ## Screenshots and video frames
 

@@ -8306,3 +8306,20 @@ covered by the standing rule above: ask first.
   matches with a plain includes, and the first phrase picked wrapped at a line
   break and matched nothing. Negative tested: a broken phrase fails the suite.
 
+- THE CUT AUDITED BEFORE A SESSION COULD TRIP ON IT, 2026-12-10, the owner's
+  "check yourself and find it" (rather than waiting for a later session to break
+  a moved rule). Every imperative in the moved text was read against the short
+  files. PUT BACK in CLAUDE.md: paused rows read `livePlanned` (its test pins
+  four named files, so a new screen would pass); an `isNaN` date check accepts
+  31 February; a scheduled task fires with no repository or connectors and logs
+  SUCCEEDED regardless; the known currency gap in exports, thresholds and weekly
+  buckets. PUT BACK in `trimio-design`: no cream ground, a clean targets report
+  is not proof of 48dp, contrast floors skip a mint rule but the good news rule
+  does not, the declined skill repos, `font-display: optional` left out on
+  purpose. TWO MORE STALE LINES, the same class as the payment one: Current
+  state still said the how-to videos waited for "the owner says when" though
+  the owner rejected them on 2026-12-05, and listed the Search Console and
+  store conversion reads as ahead when both were overdue and never read.
+  THE CHECK THAT FOUND THEM: compare Current state with the handoff and the
+  latest history entries, line by line, whenever either is edited.
+
