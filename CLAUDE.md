@@ -636,6 +636,8 @@ Keep this short and current. As of 2026-11-29.
 
 Rules from the history that still hold, each a past mistake or a decision.
 One line each; the grep phrase finds the full reasoning in `docs/history.md`.
+A rule a test can enforce lives in a test, not here (pstack's no-prose): see
+`__tests__/do-not-undo-guards.test.js`, whose failures name the grep phrase.
 
 ### Release and over the air
 
@@ -654,12 +656,10 @@ One line each; the grep phrase finds the full reasoning in `docs/history.md`.
 - No `Updates.reloadAsync` anywhere until expo-asset 12: it crashed a phone
   with SIGBUS. [grep: A SIGBUS IN FREETYPE]
 - The Build Info field labels stay English. [grep: THE BUILD INFO FIELD LABELS STAY ENGLISH ON PURPOSE]
-- `fallbackToCacheTimeout` stays 0. [grep: WAS CONSIDERED AND REJECTED. It would make an]
 - Raise `FREE_SUBSCRIPTION_LIMIT` only after a publish lands; lower it any time.
   It stays 5 until the owner says. [grep: IT STAYS AT 5 FOR NOW]
 - Reminders are scheduled from useQuery `onSuccess`, which react-query v5
   removes: move it before upgrading. [grep: was REMOVED from useQuery in v5]
-- Fix 9 in `fix-gradle.sh` (native Sentry) stays. [grep: only ever visible because of Fix 9]
 - The ask-first list is also a hook; change both together. [grep: THE ASK-FIRST LIST IS A HOOK NOW]
 - Every publish people can see adds a What's new entry at the top of
   `ANNOUNCEMENTS`. [grep: EVERY UPDATE IS ANNOUNCED, the owner]
@@ -766,7 +766,6 @@ One line each; the grep phrase finds the full reasoning in `docs/history.md`.
 - Rotating the database password: psql first, then the variables. [grep: THE RAILWAY PASSWORD STEP HAS ONE TRAP]
 - The repository is public on purpose; do not raise it. [grep: THE REPOSITORY IS PUBLIC ON PURPOSE]
 - The name stays Trimio; the trademark waits for the first customer. [grep: THE NAME STAYS TRIMIO]
-- Never Google Fonts on the site. [grep: NEVER GOOGLE FONTS]
 - `tools/build-landing.py` is the only editor of the landing pages. [grep: is the only thing]
 - The English legal `SECTIONS` arrays keep their shape; German comes from
   `backend/legal-de.json`. [grep: MUST KEEP ITS SHAPE]

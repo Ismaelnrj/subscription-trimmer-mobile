@@ -58,6 +58,31 @@ Assertions that pass both ways are not automatically wrong. Several here exist t
 stop a future reader improving something already correct. Say which are which
 rather than chasing a number.
 
+## Before a merge: the blast radius
+
+Taken from pstack's blast-radius (`upstream/blast-radius.md`, `UPSTREAM.md`).
+Listing callers is not the job; grep does that in a second. The job is what a
+change breaks where grep stops, and proving the ONE fact the change is safe
+because of by running code, never by a writeup that sounds right. Say how far
+that fact got: (1) asserted, (2) a real `file:line`, (3) the failure walked and
+shown not to reach, (4) a script or test calling the real code, (5) reproduced
+in the running app. Aim for 4.
+
+Where grep stops in this repo, each one has cost a red CI run or a live bug:
+- installed builds 40 to 42 read the API on runtime 1.0.1: a removed or renamed
+  server field breaks phones that cannot update; add, never take away;
+- tests that pin source text (`calendar-phantom`'s dependency array): grep the
+  WHOLE `__tests__` for what you changed, suites this sandbox cannot run too;
+- JSON shapes: every `/api/trpc/*` answer goes through `trpc()`;
+- locale strings: keys AND `{{...}}` tokens, in both languages;
+- the database: a column or table touched before `initDB` creates it;
+- native versus over the air: `needs_native_build.py` decides, not the diff;
+- Railway variables, the proxy's address headers, and Hermes's parser.
+
+Hand back: what it does (including what the diff does not spell out), the one
+fact and its proof or "unproven", the risks with `file:line`, what was cleared,
+and the cheapest test that would catch the real failure.
+
 ## Answer a behavioural question about TypeScript
 
 Node 22 strips types natively, so a real module runs here if its imports are

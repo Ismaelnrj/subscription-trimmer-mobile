@@ -8018,3 +8018,23 @@ last one left off without needing a recap typed out.
   only "tell me"); it takes "tell us" now, noted in `scripts/UPSTREAM.md`,
   and a caption with no ask still warns. About 200 to 230 credits for all
   five; Keep or cancel first, the January three on 30 Dec, 4 Jan, 7 Jan.
+- FOUR SKILL REPOS, READ AND NOT INSTALLED, 2026-12-09/10, at the owner's
+  "Install those repos and improve trimio with them" (from a reel listing
+  garrytan/gstack, cursor/plugins pstack, mattpocock/skills and Karpathy).
+  All MIT. Read at gstack `beea6d4`, cursor/plugins `86f7cde`,
+  mattpocock/skills `1fffdf0`: 178 skills, most of them repeating what Trimio
+  has (review, security, TDD, debugging, handoff, founder reviews) or built for
+  other setups (iOS devices, a signed in browser, Slack triage, agent crews).
+  Karpathy's rules were already in `trimio-lean` since its first version.
+  TAKEN: pstack's blast radius, as a section of `trimio-verify` with Trimio's
+  own places where grep stops (installed builds reading the API, tests that
+  pin source text, `trpc()`, locale tokens, initDB order, native versus OTA);
+  pstack's no-prose, applied to "Do not undo": 101 rules, three with no test
+  anywhere (`fallbackToCacheTimeout` 0, no Google Fonts on the site, Fix 9)
+  are now `__tests__/do-not-undo-guards.test.js`, each watched failing on a
+  broken copy, and their prose left CLAUDE.md. A heuristic first counted 70
+  untested; most are judgement or owner decisions a test cannot hold, and at
+  least one (tokenLimiter) was tested under another name.
+  NOT YET, worth a later look: gstack `write-skill` and Matt Pocock's
+  `writing-for-agents`, to slim `trimio-design` (4,533 words) and CLAUDE.md
+  (8,568), both read into sessions whole.
