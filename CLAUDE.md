@@ -480,8 +480,9 @@ A rule a test can enforce lives in a test, not here (pstack's no-prose): see
 - `isPhantomOccurrence` and the anchor clamp stay as they are. [grep: TO CHASE THAT CASE]
 - A row shows its own currency; totals convert in the app; the server holds no
   rates. A missing rate is not 1. [grep: A ROW SHOWS ITS OWN CURRENCY AND IS NEVER CONVERTED]
-  KNOWN GAP: only the dashboard total sums per currency; exports, thresholds
-  and weekly buckets still add raw. [grep: ONLY THE DASHBOARD SLICE WAS DONE]
+  Every total converts each row once (dashboard, Stats, calendar, weekly chart,
+  tips); the export and Cancelled show one total per currency on purpose.
+  [grep: THE CURRENCY GAP WAS ALREADY CLOSED]
 - A schema is built by running the real initDB, and a CREATE comes before
   anything touching its table. [grep: COULD NOT BUILD AN EMPTY DATABASE]
 - Count and insert run in one transaction under the per user lock, every

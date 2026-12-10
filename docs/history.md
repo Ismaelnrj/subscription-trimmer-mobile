@@ -8323,3 +8323,26 @@ covered by the standing rule above: ask first.
   THE CHECK THAT FOUND THEM: compare Current state with the handoff and the
   latest history entries, line by line, whenever either is edited.
 
+- THE CURRENCY GAP WAS ALREADY CLOSED, found 2026-12-10 when the owner said "fix
+  it". The 2026-09-29 review entry ("ONLY THE DASHBOARD SLICE WAS DONE ...
+  still add raw") and the 2026-09-22 one ("Every aggregate still adds RAW") were
+  both superseded by later work, and the audit an hour earlier copied the stale
+  claim back into CLAUDE.md without reading the code. A scan of every sum and
+  threshold, app and server, found each one converting a row once into the base
+  currency, each pinned by its own test:
+    dashboard and subscriptions total  `useMixedTotalInBase`, review-fixes
+    Stats total and categories        `categoryByCurrency`, codex-review-2026-10-18
+    weekly chart                       `buckets[weekIndex] += sumMixedInBase(`, same
+    calendar day, month, highest       `inBase(sub)`, calendar-currency
+    tips, thresholds, market price     `toBase` in `buildTips` (2026-11-07), currency-convert
+  The export and the Cancelled screen deliberately do NOT convert: they print
+  one total per currency, which never adds euros to dollars (reminder-currency,
+  export-report). The server's raw `monthlyTotal` stays as the fallback field
+  and no email carries a total. A missing rate leaves the amount unconverted,
+  the decided behaviour, and cannot fire with the nine fallback rates.
+  NO CODE WAS CHANGED: the owner's condition was that nothing may damage the
+  app, and rewriting tested money code to fix a defect that is not there is the
+  one way this task could have. THE LESSON is the stale line lesson again,
+  sharper: a known gap is re-measured in the code before it is written down,
+  not carried forward from an older entry.
+
