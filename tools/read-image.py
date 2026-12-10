@@ -43,6 +43,14 @@ UUID = r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
 STAMP = r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z"
 
 
+def stamp(text):
+    """A publish time, with the one repair its fixed shape allows: OCR drops the
+    T between the date and the time (the owner's 2026-12-10 screenshot). Every
+    digit must have been read; none is ever guessed."""
+    m = re.search(r"(\d{4}-\d{2}-\d{2})T?(\d{2}:\d{2}:\d{2}(?:\.\d+)?)Z", text)
+    return f"{m.group(1)}T{m.group(2)}Z" if m else None
+
+
 def image_tokens(width, height):
     """What the image costs as a picture: scaled to fit 1568 px on its long
     edge and about 1.15 megapixels, then width x height / 750."""
@@ -137,6 +145,33 @@ def reread_id(path):
     return None
 
 
+def reread_stamp(path):
+    """The publish time alone, read again from the line under its label. On the
+    2026-12-10 screenshot the whole pass dropped that line; read by itself it
+    came back right, in the same four of six agreement the id needs."""
+    img = prepared(path)
+    tsv = tesseract(img, "-l", "eng", "--psm", "4", "tsv")
+    for row in tsv.splitlines()[1:]:
+        cols = row.split("\t")
+        if len(cols) < 12 or not cols[11].startswith("published"):
+            continue
+        top, height = int(cols[7]), int(cols[9])
+        box = img.crop((0, top + height + 2, img.width, top + 3 * height + 12))
+        votes = {}
+        for scale in (1, 2):
+            sized = box.resize((box.width * scale, box.height * scale))
+            for psm in ("7", "8", "13"):
+                when = stamp(tesseract(sized, "-l", "eng", "--psm", psm,
+                                       "-c", "tessedit_char_whitelist=0123456789-T:.Z"))
+                if when:
+                    votes[when] = votes.get(when, 0) + 1
+        if votes:
+            best = max(votes, key=votes.get)
+            if votes[best] >= 4:
+                return best
+    return None
+
+
 def hexish(s):
     """OCR reads 0 as O and 1 as l or I inside an id; an id is hex."""
     return s.translate(str.maketrans("OoIl", "0011"))
@@ -155,9 +190,11 @@ def parse_build_info(text):
             fields["update_id"] = m.group(0)
         elif re.match(r"\s*none", window):
             fields["update_id"] = None
-    m = re.search(r"Update published:\s*(" + STAMP + ")", flat)
-    if m:
-        fields["published"] = m.group(1)
+    at = flat.find("Update published:")
+    if at >= 0:
+        when = stamp(flat[at + 17:at + 60])
+        if when:
+            fields["published"] = when
     for key, label in [("app_version", "App version"), ("native_build", "Native build"),
                        ("channel", "Channel"), ("runtime", "Runtime version")]:
         m = re.search(label + r":\s*([\w.]+)", flat)
@@ -239,6 +276,10 @@ def main(argv):
             again = reread_id(src)
             if again:
                 fields["update_id"] = again
+        if src != "-" and "published" not in fields and "Update published" in text:
+            again = reread_stamp(src)
+            if again:
+                fields["published"] = again
         for k, v in fields.items():
             print(f"{k}: {v}")
         rec_id, rec_time = recorded()

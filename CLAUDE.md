@@ -323,15 +323,13 @@ history. It had reached 505 KB, about 126,000 tokens read into every session.
 
 Keep this short and current. As of 2026-12-10.
 
-- PHONES run the update published `2026-11-28T11:21:22.142Z`, `Update ID:
-  01a221e3-6bde-74ab-a3fa-b80c3b62817c`, read off the owner's build 42 phone
-  screenshot 2026-11-28 (1.0.5, runtime 1.0.1). Master held `a4352b5c` from
-  11:00:30Z and nothing later, so that is its baseline: the navy stage on
-  every screen, what's new as a list, every fix of the 2026-11-28 audit and
-  the privacy policy additions with their what's new line. OWED since then,
-  each with its What's new entry: the Build Info share button (2026-11-29),
-  the first run fixes and a type check fix (2026-12-06). They reach phones
-  with the owner's next `eas update`, which is asked first.
+- PHONES run the update published `2026-12-10T19:21:31.715Z`, `Update ID:
+  01a26167-5543-7299-9c49-aa67eb03312b`, read off the owner's build 42 phone
+  screenshot 2026-12-10 by `tools/read-image.py` (1.0.5, runtime 1.0.1). It
+  carried master `3fb607c4`, so that is the baseline: the first run fixes
+  (the renewal date in the main form, the guess as a range), the Build Info
+  share button and their What's new card. Nothing app facing owed as of
+  2026-12-10 [grep: THE 2026-12-10 PUBLISH LANDED].
   The owner reported setting `MIN_ANDROID_VERSION_CODE=42` in Railway (not
   read from here), so builds 40 and 41 are asked to update. The next
   confirmation must show a different id and a later time.

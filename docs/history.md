@@ -8380,3 +8380,18 @@ covered by the standing rule above: ask first.
   the publish, not at the writing. `needs_native_build.py a4352b5c`: OTA IS
   ENOUGH (the only dependency moves are the 2026-12-07 build tool pins).
 
+- THE 2026-12-10 PUBLISH LANDED, read off the owner's build 42 screenshot by
+  `tools/read-image.py --build-info --baseline`, not by eye: `Update ID:
+  01a26167-5543-7299-9c49-aa67eb03312b`, `Update published:
+  2026-12-10T19:21:31.715Z`, embedded false, 1.0.5, runtime 1.0.1, NEW against
+  the previous `01a221e3-6bde-74ab-a3fa-b80c3b62817c` (2026-11-28T11:21:22Z),
+  carrying master `3fb607c4`. On phones now: the renewal date in the main form,
+  the guess as a range, the Build Info share button, and one What's new card for
+  them (dated at the publish, see the entry above).
+  THE READER MISSED THE TIME FIRST, and said UNREAD rather than guess: the whole
+  page pass dropped the line under "Update published:". `reread_stamp` now
+  crops that line and reads it six times (1x and 2x, psm 7, 8, 13), keeping a
+  time only when four agree, the id's own rule; `stamp()` repairs the one thing
+  a fixed shape allows, a dropped T, and never a digit. Tested with Tesseract's
+  real misreads of this screenshot: the dropped T now reads right (failed on the
+  old reader), the line that lost digits still reads UNREAD.

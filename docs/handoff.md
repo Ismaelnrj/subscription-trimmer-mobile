@@ -20,9 +20,10 @@ the real app on a 3D phone), not with Higgsfield sketches.
   counted as signups: `4561239c` leaves them out and reports `excludedTestLab`.
   The owner re-runs the funnel once that is live on Railway; numbers before it
   are not comparable.
-- Two walkthrough fixes are on master and wait for the next `eas update` (ask
-  first): the renewal date in the main form, the guess banner as progress. The
-  third finding (feature rows that look tappable) was left as cosmetic.
+- The two walkthrough fixes are ON PHONES since the 2026-12-10 publish (Update
+  ID `01a26167-5543-7299-9c49-aa67eb03312b`, 19:21:31Z, master `3fb607c4`),
+  with the Build Info share button and their What's new card. The third
+  finding (feature rows that look tappable) was left as cosmetic.
 - THE OWNER DECIDED TO BUILD FOR IPHONE (history, same phrase): SDK upgrade and
   Apple Developer enrollment first, then the iOS code (RevenueCat key and
   product ids per platform, Sign in with Apple, the iOS Google client id), then
@@ -110,8 +111,8 @@ Each a wrong assumption, ruled out. Do not try them again without new evidence.
    Near zero robots: the leak is real, look at the Google path and at people who
    expected automatic detection. Many robots: activation is better than 29%, and
    the work moves to getting people in.
-4. Ask the owner to publish the next `eas update` (the two first run fixes and
-   the Build Info share button, each with its What's new line).
+4. Nothing is owed to phones. The next publish is confirmed the same way:
+   Build Info screenshot through `tools/read-image.py --build-info IMG --baseline`.
 5. Episode 2 (`UF-vAfdNFFA`) and the ad cut stay private by the owner's choice
    (2026-12-06). Do not ask about them; if one turns public (oEmbed 200), it can
    go to Instagram with the owner's yes.

@@ -57,6 +57,19 @@ describe("tools/read-image.py --build-info", () => {
     expect(run(noisy)).toContain("update_id: 01a22189-acd0-7f01-a641-3a8b9277e6f6");
   });
 
+  test("reads a publish time whose T the OCR dropped, and a stray dash before it", () => {
+    // Tesseract's own read of the owner's 2026-12-10 screenshot.
+    const out = run(shared({ id: "01a2ffff-0000-7000-8000-000000000003", at: "-2026-12-1019:21:31.715Z" }));
+    expect(out).toContain("published: 2026-12-10T19:21:31.715Z");
+  });
+
+  test("never invents a time it could not read", () => {
+    // Another read of the same line, with digits lost: no repair may fill them.
+    const out = run(shared({ id: "01a2ffff-0000-7000-8000-000000000004", at: "02612-10112:2123127152" }));
+    expect(out).not.toContain("published:");
+    expect(out).toMatch(/^UNREAD:/m);
+  });
+
   test("never invents an id it could not read", () => {
     const out = run(shared({ id: "01a22189-acd0-7f01-a641-3a8b9277e6T6", at: "2026-11-28T09:43:20.528Z" }));
     expect(out).not.toContain("update_id:");
