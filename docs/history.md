@@ -8461,3 +8461,14 @@ covered by the standing rule above: ask first.
   (`tools/reels/carousel/free-trial-checklist.html`, `to-reel.py`); story loop
   READY after shortening the stakes; two orphaned words fixed after the look.
 
+- WEEK 1 SCHEDULED, NOT YET POSTED, 2026-12-12, at the owner's "Yes please !"
+  to "schedule week 1": the free trial checklist reel (upload
+  `9cf9f572-b26d-48bd-9bf2-3b3764886f95`, 1,315,023 bytes, sha256
+  `3eff6d0b0507f889`, downloaded back and matching), vidIQ post `fe95dc25-...`.
+  YOUTUBE uploaded to @gettrimio as `P1wKTSMVVDc`, private until its publish time
+  2026-12-14T18:00:00+01:00 (oEmbed 403 on 2026-12-12, as it should be).
+  INSTAGRAM scheduled 2026-12-15T17:00:00Z, caption verbatim, no AI label.
+  NOT VERIFIED: whether YouTube went public before Instagram's slot; a scheduled
+  Instagram post cannot check that. Check both at the next contact (oEmbed 200
+  for the Short, a permalink for the reel) before writing either down as live.
+
