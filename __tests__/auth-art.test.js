@@ -62,14 +62,14 @@ describe("sign in art", () => {
     // screen's title bar through StageHeader.
     // An unknown route and the instant before the first redirect are on the
     // ground too (the 2026-11-28 audit: a navy strip over +not-found).
-    expect(layout).toMatch(/const onStage = !!segments\[0\] && !\["onboarding", "forgot-password", "\+not-found"\]\.includes/);
+    expect(layout).toMatch(/const onStage = !!segments\[0\] && !\["onboarding", "forgot-password", "age-check", "\+not-found"\]\.includes/);
     expect(layout).toMatch(/onStage \? STAGE\.top/);
     expect(layout).toMatch(/header: \(props\) => <StageHeader \{\.\.\.props\} \/>/);
     // A screen that hides the bar must bring its own stage.
     const own = [...layout.matchAll(/<Stack\.Screen name="([^"]+)"( options=\{\{([^}]*)\}\})? \/>/g)]
       .filter(([, , , opts]) => !/headerShown: true/.test(opts || ""))
       .map(([, name]) => name)
-      .filter((n) => !["onboarding", "forgot-password", "login", "register", "(tabs)", "+not-found"].includes(n));
+      .filter((n) => !["onboarding", "forgot-password", "age-check", "login", "register", "(tabs)", "+not-found"].includes(n));
     expect(own).toEqual(["subscription-details"]);
     for (const f of own) expect(read(`app/${f}.tsx`)).toMatch(/<ScreenStage\b/);
     for (const f of ["app/login.tsx", "app/register.tsx"]) expect(read(f)).toMatch(/<AuthStage/);

@@ -113,11 +113,11 @@ Each a wrong assumption, ruled out. Do not try them again without new evidence.
 
 ## 6. Next step
 
--2. THE AGE POLICY, first grilling round put to the owner 2026-12-12 (AB 1043:
-   new downloads from 2027-01-01, existing installs by 2027-07-01). Build the
-   answers over the air before 2027-01-01; the 13 to 15 branch waits on reading
-   what `ageRangeSource` reports for a supervised account. Every new vertical
-   video runs `safe_zone.py` before review; the ad cut before any paid test.
+-2. THE AGE POLICY IS BUILT (history: THE AGE POLICY IS BUILT). Before the
+   owner's `eas update`: their answer on section 14's "verifiable parental
+   consent" (soften it, or block 13 to 15), then RE-DATE What's new
+   `2026-12-12-age-check` to the publish time. Every new vertical video runs
+   `safe_zone.py` before review; the ad cut before any paid test.
 -1. WEEK 1 IS SCHEDULED (vidIQ post `fe95dc25-...`): YouTube `P1wKTSMVVDc`
    public at 2026-12-14 18:00 Berlin, Instagram 2026-12-15 18:00 Berlin (the
    order no longer matters, owner 2026-12-12). Record each as live once read; then the 15 Dec read decides the week's second video (Ep 7 in code,

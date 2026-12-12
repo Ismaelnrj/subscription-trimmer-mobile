@@ -654,6 +654,7 @@
   },
   "whatsNew": {
     "title": "Neu in Trimio",
+    "ageCheck": "Wo das Gesetz es verlangt, fragt Trimio jetzt Google Play nach deiner Altersgruppe. Sie bleibt auf deinem Handy.",
     "shareInfo": "Hilfe und Support kann jetzt die Build-Details der App teilen, praktisch, wenn du uns kontaktierst",
     "privacy": "Die Datenschutzerklärung nennt jetzt jeden Dienst, über den deine Daten laufen",
     "screens": "Jetzt hat jeder Bildschirm den neuen Look, auch die Seite jedes Abos",
@@ -843,5 +844,19 @@
     "JPY": "Japanischer Yen",
     "MXN": "Mexikanischer Peso",
     "INR": "Indische Rupie"
+  },
+  "ageCheck": {
+    "checking": "Wir fragen Google Play nach deiner Altersgruppe…",
+    "parentTitle": "Trimio ist ab 16",
+    "parentBody": "Laut Google Play bist du zwischen 13 und 15. Ist ein Elternteil oder eine erziehungsberechtigte Person einverstanden, dass du Trimio nutzt?",
+    "parentYes": "Ja, ein Elternteil ist einverstanden",
+    "parentNo": "Nein",
+    "stopTitle": "Frag zuerst deine Eltern",
+    "stopBody": "Du kannst Trimio nutzen, sobald ein Elternteil oder eine erziehungsberechtigte Person einverstanden ist. Komm dann zurück und antworte noch einmal.",
+    "answerAgain": "Noch einmal antworten",
+    "under13Title": "Trimio ist auf diesem Handy nicht nutzbar",
+    "under13Body": "Laut Google Play gehört das Konto auf diesem Handy einer Person unter 13.",
+    "signedOutNote": "Du wurdest hier abgemeldet. Dein Konto bei Trimio wurde nicht gelöscht. Wenn es deins ist, kannst du es auf unserer Website löschen.",
+    "deleteLink": "Mein Konto löschen"
   }
 }

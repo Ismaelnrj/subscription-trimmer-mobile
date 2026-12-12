@@ -27,6 +27,7 @@ import { AnimatedSplash, SPLASH_BACKGROUND_COLOR } from "../components/AnimatedS
 import { UpdateAvailableModal } from "../components/UpdateAvailableModal";
 import { StageHeader } from "../components/ScreenStage";
 import i18n from "../lib/i18n";
+import { useAgeGate, ageGateOnLaunch } from "../lib/age-signals";
 
 // Sentry DSNs are write-only ingest endpoints, not secrets — anyone with it
 // can only submit error events, not read project data. Safe to ship in client code.
@@ -124,6 +125,8 @@ export default function RootLayout() {
   const c = useTheme();
   const isDark = useIsDark();
   const [onboardingDone, setOnboardingDone] = useState<boolean | null>(null);
+  // The age policy (lib/age-gate.ts): true sends launch to app/age-check.tsx.
+  const ageGate = useAgeGate((s) => s.gate);
   const [showAnimatedSplash, setShowAnimatedSplash] = useState(true);
   const [fontsLoaded] = useFonts({
     "Montserrat-Regular": require("../assets/fonts/Montserrat-Regular.ttf"),
@@ -150,6 +153,8 @@ export default function RootLayout() {
           loadCurrency(),
           SecureStore.getItemAsync("onboarding_done"),
           loadMode(),
+          // Capped at GATE_WAIT_MS; any failure lets the person in.
+          ageGateOnLaunch().then((g) => useAgeGate.getState().setGate(g), () => useAgeGate.getState().setGate(false)),
         ]);
         fetchRates();
         setOnboardingDone(done === "true");
@@ -181,6 +186,8 @@ export default function RootLayout() {
       } catch {
         setOnboardingDone(false);
       } finally {
+        // A failed launch above must not leave the splash waiting on the gate.
+        if (useAgeGate.getState().gate === null) useAgeGate.getState().setGate(false);
         /* THE RETENTION EVENT, and the only one this app has. Nothing else
            fires on a plain launch, so without it acquisition and conversion are
            measurable and coming BACK is not, which for a renewal reminder app
@@ -213,7 +220,18 @@ export default function RootLayout() {
   }, []);
 
   useEffect(() => {
-    if (isLoading || onboardingDone === null) return;
+    if (isLoading || onboardingDone === null || ageGate === null) return;
+
+    /* The age screen comes before everything, signed in or not (Q2), and is
+       left as soon as it has decided. */
+    if (ageGate) {
+      if (segments[0] !== "age-check") router.replace("/age-check");
+      return;
+    }
+    if (segments[0] === "age-check") {
+      router.replace(isAuthenticated ? "/(tabs)" : onboardingDone ? "/login" : "/onboarding");
+      return;
+    }
 
     const inAuthGroup = ["login", "register", "onboarding", "forgot-password"].includes(segments[0]);
 
@@ -224,7 +242,7 @@ export default function RootLayout() {
     } else {
       if (inAuthGroup) router.replace("/(tabs)");
     }
-  }, [isAuthenticated, isLoading, onboardingDone, segments]);
+  }, [isAuthenticated, isLoading, onboardingDone, segments, ageGate]);
 
   /* The status bar takes the colour of whatever sits under it. Nothing set it
      before 2026-11-26, so Android drew the colour baked into the native build:
@@ -233,12 +251,12 @@ export default function RootLayout() {
      on the navy stage, the same in both themes: sign in and sign up
      (components/AuthHeader.tsx), the tabs and every inner screen's title bar
      (components/ScreenStage.tsx). So the bar takes the stage's top edge and
-     light icons, except on onboarding and forgot password, which show the page
+     light icons, except on onboarding, forgot password and the age check, which show the page
      ground, and the launch screen, which brings its own. React Native sets this
      from JavaScript, so it reaches every build with an update. */
   // An unknown route (+not-found) and the instant before the first redirect
   // show the ground too.
-  const onStage = !!segments[0] && !["onboarding", "forgot-password", "+not-found"].includes(segments[0] as string);
+  const onStage = !!segments[0] && !["onboarding", "forgot-password", "age-check", "+not-found"].includes(segments[0] as string);
   const statusBar = (
     <StatusBar
       style={showAnimatedSplash || (!isDark && !onStage) ? "dark" : "light"}
@@ -263,6 +281,7 @@ export default function RootLayout() {
           <Stack.Screen name="login" />
           <Stack.Screen name="register" />
           <Stack.Screen name="forgot-password" />
+          <Stack.Screen name="age-check" />
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="notification-preferences" options={{ headerShown: true, title: t("screenTitles.notificationPreferences") }} />
           <Stack.Screen name="account-settings" options={{ headerShown: true, title: t("screenTitles.accountSettings") }} />
@@ -284,7 +303,7 @@ export default function RootLayout() {
         </Stack>
         {showAnimatedSplash ? (
           <AnimatedSplash
-            ready={!isLoading && onboardingDone !== null && fontsLoaded}
+            ready={!isLoading && onboardingDone !== null && ageGate !== null && fontsLoaded}
             onFinish={() => setShowAnimatedSplash(false)}
           />
         ) : null}

@@ -8552,3 +8552,28 @@ covered by the standing rule above: ask first.
   UNCHANGED: the five skill verdicts; Q1, Q3 (now better supported: the store
   laws put parental consent before a minor's download or purchase on the
   store), Q4; round 2 Q5 to Q9.
+- THE AGE POLICY IS BUILT, 2026-12-12, after the owner's "Yes and yes" (the
+  corrected Q2 and round 2 Q5 to Q9) and their word that the US and Brazil are
+  on Trimio's Play countries list. App only, over the air (the module has been
+  in build 42 since 2026-11-26; builds 40 and 41 never see the gate).
+  `lib/age-gate.ts` holds the decisions, `lib/age-signals.ts` the Play calls,
+  storage (`age_answer` in SecureStore) and the gate store, `app/age-check.tsx`
+  the screen, `app/_layout.tsx` routes a gated launch there before any sign in
+  route, and `lib/auth-store.ts` logout clears a declined answer and decides the
+  gate in the same tick as the sign out. LAUNCH WAITS ON PLAY AT MOST 3 s
+  (`GATE_WAIT_MS`), then lets the person in: a hung Play Store must never hold
+  the app on its splash. `__tests__/age-gate.test.js` runs the decisions and the
+  launch gate against a fake Play module; negative tested (no timeout: fails;
+  no sign out reset: fails). SEEN IN CHROMIUM through the real layout with a
+  faked Play answer, scratch copy only: 13 to 15 reaches the parent question,
+  No reaches the stop screen, under 13 signed in is signed out with the delete
+  link, EN and DE; 16 and over, a parent's yes (also after a reload), not
+  required, and declined all reach /login. Privacy policy section 14 gains the
+  age line in the app, on the website and in German, dated 12 December; the
+  website copy deploys with the push. What's new `2026-12-12-age-check`, to be
+  RE-DATED TO THE PUBLISH TIME before `eas update`. Two guards changed on
+  purpose: `auth-art.test.js` lists the age screen among those on the page
+  ground, and the delete link is a literal for `no-open-redirect.test.js`.
+  ONE MISMATCH PUT TO THE OWNER, not decided here: section 14 promises
+  "verifiable parental consent" for under 16s, and the Q5 screen is the teen's
+  own answer. Either soften that sentence or block 13 to 15 as well.

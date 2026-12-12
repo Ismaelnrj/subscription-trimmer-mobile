@@ -155,6 +155,12 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     // After the token is gone, so nothing in flight can write to the cache
     // with the old credentials still attached.
     await resetQueryCache();
+    /* The age policy (lib/age-gate.ts): a declined answer ends with the
+       session, and the age screen is decided before the sign in screen can
+       show. Capped at GATE_WAIT_MS; a failure lets the person in. */
+    const age = await import("./age-signals").catch(() => null);
+    const ageGate = age ? await age.ageGateAfterSignOut().catch(() => false) : false;
+    age?.useAgeGate.getState().setGate(ageGate);
     set({
       user: null,
       isAuthenticated: false,
