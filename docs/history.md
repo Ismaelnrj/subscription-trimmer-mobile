@@ -8533,3 +8533,22 @@ covered by the standing rule above: ask first.
   settable in Play Console). significantChangeStatus exists only for
   supervised accounts. The signal describes the Google account on the phone,
   not necessarily the Trimio account signed in there.
+- THE AGE POLICY, RETHOUGHT AT THE OWNER'S ASK, 2026-12-12 ("Rethink all of
+  that and see if you still saying the same"). THREE CORRECTIONS:
+  1. ROUND 1 CONTRADICTED ITSELF. Q2 put Play's prompt "right after sign up",
+     Q4 said an under 13 "sign up stops": after sign up the account already
+     exists. Corrected proposal: the prompt comes BEFORE an account is
+     created, so nothing is collected from an under 13. Put back to the owner.
+  2. THE DEADLINE IS NOT 2027-01-01. That is California only. Google's
+     developer support page (answer 16569691) says Texas's law is in effect
+     (the injunction stayed) with signals for Texas accounts created after
+     2026-05-28, and the API returns signals in Brazil since 2026-03-17. The
+     public Play listing for `com.trimio.app` loads with an Install button for
+     gl=US, DE and BR (weak evidence: Play Console's countries list is the
+     proof). So the policy is due now, not by New Year.
+  3. EPISODE 6 WAS OVERSTATED as covered. `safe_zone.py` uses the AD guides;
+     what the organic overlay covers is unmeasured. One phone screenshot of the
+     live reel at its first second would measure it.
+  UNCHANGED: the five skill verdicts; Q1, Q3 (now better supported: the store
+  laws put parental consent before a minor's download or purchase on the
+  store), Q4; round 2 Q5 to Q9.
