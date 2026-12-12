@@ -8518,3 +8518,18 @@ covered by the standing rule above: ask first.
   signalled range unless it has clear and convincing evidence otherwise. This
   settles the "2027-07-01" excerpt in the PLAY AGE SIGNALS entry: it is the
   deadline for existing installs, not new ones. Not legal advice.
+- THE AGE POLICY, ROUND 1 ANSWERED, 2026-12-12: the owner answered "Yes" to all
+  four (the first grilling round). Q1 Play's prompt only where
+  `ageSharingRequirement()` says "required here". Q2 new users right after sign
+  up, existing users once on their first launch after the update. Q3 declined
+  or verification required: let them in, ask again only on the next sign in.
+  Q4 under 13 (upper bound 12): a new sign up stops with a plain message, EN
+  and DE. Nothing built yet: grilling builds only once every branch is settled.
+  FACTS FOR ROUND 2, read 2026-12-12 from developer.android.com "Understand
+  age signals responses": ageRangeSource TIER_A self declared to Google, TIER_B
+  managed by a parent or guardian, TIER_C and TIER_D assessed (regulated
+  regions only); the page gives NO integers for them, so the app must not
+  branch on a tier. Default brackets 0-12, 13-15, 16-17, 18+ (custom minimums
+  settable in Play Console). significantChangeStatus exists only for
+  supervised accounts. The signal describes the Google account on the phone,
+  not necessarily the Trimio account signed in there.
