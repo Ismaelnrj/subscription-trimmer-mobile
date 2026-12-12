@@ -8417,3 +8417,22 @@ covered by the standing rule above: ask first.
   about 16,000 for six full frames). An image the owner attaches is paid for on
   arrival; shared text or one screenshot is the cheap way in.
 
+- THE SIX DESIGN FIXES AGAINST THE APP AND THE POSTS, 2026-12-12, the owner's
+  "use it for posting and the app itself in case it needs to be improved", with
+  their gg.designhub carousel (hierarchy, simplify, typography, remove what does
+  not belong, alignment and contrast, one brand system). MEASURED, not eyeballed:
+  `check_screens.py` found 1 target, 2 type sizes and 7 hard coded colours, and
+  every one is a recorded decision (the 11 px tab label that fits a 360 phone,
+  the 8 px calendar overflow, the full screen sheet backdrop, the per build
+  launch ground and the fallback screen). THE REAL FINDING WAS FIX 06, ONE BRAND
+  SYSTEM: the cream the app left on 2026-11-12 survived on the website's STICKY
+  NAV (a literal rgba the palette pass never reached, so the bar over every
+  scroll stayed cream for a month while this file said "grey throughout"), and
+  in every code made video and carousel template. `tools/build-landing.py` now
+  swaps the source's cream itself, `__tests__/landing-palette.test.js` keeps the
+  generated pages free of it (fails four ways on the old pages), and
+  `check_landing.js` passes on both. The eight templates now use `#F3F5F6`;
+  posted videos keep their cream, only reuses change. Sampled first, not
+  assumed: the page ground mid screen was already grey; sampling at the top of
+  the screen is what showed the nav.
+

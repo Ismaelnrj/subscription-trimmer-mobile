@@ -93,6 +93,10 @@ tell: `references/screens.md`.
 | Warm Amber | `#E6A34A` | Text version `#96631B` |
 | Muted Coral | `#D96B62` | Text version `#B8473D`, **not `#C4544A`** (4.12:1, 3.93:1 on `dangerLight`) |
 
+One brand system everywhere: the site, videos and carousels use this palette
+too. The cream `#F7F6F1` is retired except on the launch screen of builds 40
+and 41; `__tests__/landing-palette.test.js` keeps it off the website.
+
 Every measured pairing: `references/palette.md`. Why each colour rule exists:
 `references/colour.md`.
 

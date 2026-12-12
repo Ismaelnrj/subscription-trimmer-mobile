@@ -562,6 +562,15 @@ for label in REMOVE_LABELS:
     assert n == 1, f"label to remove not found exactly once: {label}"
 assert s.count('<meta name="theme-color" content="#F7F6F1" />') == 1
 s = s.replace('<meta name="theme-color" content="#F7F6F1" />', '<meta name="theme-color" content="#F3F5F6" />')
+# THE STICKY NAV KEPT THE CREAM, found 2026-12-12 against the owner's "one brand
+# system" design reference: it sets its colour as a literal rgba, so the palette
+# pass's --warm swap below never reached it, and the one cream left on the site
+# was the bar over every scroll. Swap the source's cream itself, both places, so
+# the generated pages carry none (__tests__/landing-palette.test.js).
+for old, new in [("--warm: #F7F6F1;", "--warm: #F3F5F6;"),
+                 ("background: rgba(247, 246, 241, .82);", "background: rgba(243, 245, 246, .82);")]:
+    assert s.count(old) == 1, f"cream to swap not found exactly once: {old}"
+    s = s.replace(old, new)
 PALETTE_PASS = """
 /* 19. palette pass, 2026-11-12, tools/build-landing.py: no cream, mint only for good news. */
 :root { --warm: #F3F5F6; --paper: #FFFFFF; }
