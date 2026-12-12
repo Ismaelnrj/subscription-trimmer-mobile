@@ -108,9 +108,8 @@ Each a wrong assumption, ruled out. Do not try them again without new evidence.
 ## 6. Next step
 
 -1. WEEK 1 IS SCHEDULED (vidIQ post `fe95dc25-...`): YouTube `P1wKTSMVVDc`
-   public at 2026-12-14 18:00 Berlin, Instagram 2026-12-15 18:00 Berlin. At the
-   next contact confirm both went out (oEmbed 200, a permalink) and record them
-   as live; then the 15 Dec read decides the week's second video (Ep 7 in code,
+   public at 2026-12-14 18:00 Berlin, Instagram 2026-12-15 18:00 Berlin (the
+   order no longer matters, owner 2026-12-12). Record each as live once read; then the 15 Dec read decides the week's second video (Ep 7 in code,
    or Keep or cancel: Disney+ if credits landed). Week 2 batch by 19 Dec.
 0. Episode 6 is live (2026-12-12). Read it with episodes 4 and 5 on
    2026-12-15, plus YouTube search views on "subscription trap".

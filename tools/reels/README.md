@@ -828,10 +828,10 @@ rest of the month", then "Yes" to this plan. HOW IT RUNS: each week Claude
 makes the batch and puts it on the review page with platform and time per post;
 the owner's "yes, schedule week N" is the consent for exactly those scheduled
 posts (CLAUDE.md's scheduling rule, per batch); Claude schedules them in vidIQ,
-YouTube first, Instagram a day later at 18:00 Berlin. A video post, carousels
-included (they go out as reels of their slides, `tools/reels/carousel/to-reel.py`,
-because an image post cannot carry sound through the API), always has the
-YouTube step. The owner keeps comments and DMs (no Instagram DM tool here),
+on both platforms at 18:00 Berlin, in any order (the owner lifted the YouTube
+first rule on 2026-12-12). A video post, carousels included (they go out as
+reels of their slides, `tools/reels/carousel/to-reel.py`, because an image post
+cannot carry sound through the API), always goes to both. The owner keeps comments and DMs (no Instagram DM tool here),
 Higgsfield spend above 120 credits, and the cleanup of old posts.
 
 | Week | Videos | Carousel as a reel |
@@ -855,4 +855,42 @@ BY 31 DEC IT WORKED IF: new posts' median views reach 45 (twice the 22
 baseline), 3+ shares or saves in total, 5+ link taps, 1 tagged install.
 HIGGSFIELD, "do it properly": one planned take per reel, start frame and script
 fixed before paying, no exploratory generations; credits were 0.59 on 2026-12-12.
+
+### How it reaches people (2026-12-12, as content director and sales director)
+
+The owner: "think as a director content creator and sales director that cares
+about the product and the people". THE TRUTH FIRST: 9 followers, a median of
+22 views, almost no shares. Followers come from a reason to follow, and reach
+from shares and saves; Trimio has neither yet. So every post now has to earn
+one of three things, and its one caption ask matches it:
+
+- SAVED: a checklist people come back to (the carousel reels). Ask: save it, or
+  a DM keyword.
+- SHARED: something true about couples, friends, households (Keep or cancel,
+  the friend, the ex's Netflix). Ask: tag the person.
+- COMMENTED: a vote or a number (Keep or cancel?, "your yearly total?"). Ask:
+  the comment.
+
+THREE NAMED SERIES, each with its own fixed look so a returning viewer knows
+it, one of each a week plus a carousel reel, four posts a week: TRIAL TRAP (free
+trials, episode 6's look), KEEP OR CANCEL? (one subscription, the viewer
+votes; Higgsfield when credits land, code until then), THEN VS NOW (a price
+across years, two sources the same day). A series is the reason to follow.
+
+THE SALES MOMENT is the DM keyword: a comment becomes a one to one conversation
+where the owner sends the Play link. Answered within hours, that is where a
+viewer becomes a user, so it matters more than any caption. Caring about people
+means the problem first and the app as the last beat, only claims the app
+backs, and no pressure: the free tier is the offer.
+
+GERMAN, one a week: the week's best post again in German (the DACH prices are
+the app's own, and "Abos kündigen" searches face less competition than the
+English ones).
+
+COUNTED WEEKLY, people not views: shares, saves, follows, comments, link taps,
+installs, against the 31 Dec bar above.
+
+THE POSTING GATE IS UNCHANGED except for the order: story loop, music made in
+code (or licensed), checked prices, no invented UI, no avatar posing as a
+customer, a keyword caption with one ask, no dashes, both platforms.
 

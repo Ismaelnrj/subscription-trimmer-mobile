@@ -8472,3 +8472,17 @@ covered by the standing rule above: ask first.
   Instagram post cannot check that. Check both at the next contact (oEmbed 200
   for the Short, a permalink for the reel) before writing either down as live.
 
+- THE YOUTUBE FIRST ORDER IS LIFTED, the owner, 2026-12-12: "If from tomorrow
+  aren't both the way they are now (first YouTube and then Instagram) doesn't
+  matter and post it anyway the order it comes. Always having a max." Every
+  video still goes to BOTH platforms; the order, and the check that YouTube is
+  public before Instagram, no longer apply. It replaces the 2026-11-23 rule
+  ("Always first YouTube and then Instagram !", A PRIVATE UPLOAD DOES NOT COUNT
+  AS FIRST). "Always having a max" read as "always give it our maximum".
+  In the same message: "think as a director content creator and sales director
+  that cares about the product and the people", so the December plan gained a
+  section on how it reaches people (`tools/reels/README.md`, "How it reaches
+  people"): three named series, each post built to be saved, shared or
+  commented on, a German version of the week's best, the DM keyword as the
+  sales moment, and weekly numbers that count people, not views.
+

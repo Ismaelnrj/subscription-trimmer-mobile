@@ -395,12 +395,12 @@ Keep this short and current. As of 2026-12-10.
   Comment LIST), files in `store-assets/social/2026-12-06-find-subscriptions/`.
 - INSTAGRAM IS RUN BY CLAUDE UNTIL 2026-12-31 (owner, 2026-12-12): a weekly
   batch on the review page, the owner's "yes, schedule week N" is the consent
-  for exactly those posts, scheduled in vidIQ, YouTube first and Instagram a
-  day later; Higgsfield up to 120 credits; comments and DMs stay the owner's.
+  for exactly those posts, scheduled in vidIQ on both platforms in any order;
+  Higgsfield up to 120 credits; comments and DMs stay the owner's.
   Plan, research and bars: `tools/reels/README.md` [grep: CLAUDE RUNS INSTAGRAM UNTIL 31 DECEMBER].
   WEEK 1 IS SCHEDULED, NOT POSTED: the free trial checklist reel, YouTube
   `P1wKTSMVVDc` public at 2026-12-14 18:00 Berlin, Instagram 2026-12-15 18:00
-  Berlin; verify both at the next contact [grep: WEEK 1 SCHEDULED, NOT YET POSTED].
+  Berlin; the order no longer matters [grep: WEEK 1 SCHEDULED, NOT YET POSTED].
 - INSTAGRAM CLEANUP is the owner's call, advised 2026-11-18: seven posts with
   invented UI and two avatar testimonials (`Deb0LEtgvBV`, `DetTd7Nj70M`) were
   still live. Do not nag.
@@ -585,8 +585,8 @@ A rule a test can enforce lives in a test, not here (pstack's no-prose): see
 
 - Content is about the customer's problem, mostly; the app is the last beat,
   never the subject. [grep: THE CUSTOMER'S PROBLEM IS THE SUBJECT]
-- Every post goes to YouTube first; Instagram only once that video is public.
-  [grep: A PRIVATE UPLOAD DOES NOT COUNT AS FIRST]
+- Every video goes to both YouTube and Instagram; the order no longer matters
+  (owner, 2026-12-12). [grep: THE YOUTUBE FIRST ORDER IS LIFTED]
 - Every video script follows the story loop (stakes, question, head fake, re-hook,
   payoff) and passes `story_loop.py`. [grep: THE STORY LOOP IS THE RULE FOR EVERY VIDEO]
 - Every video and post has music or audio, checked with `has_audio.py`; made in
