@@ -86,6 +86,12 @@ pages deploy with Railway, the nav colour only); the What's new dates fixed
 before the 2026-12-10 publish, which landed (`01a26167-...`); the screenshot
 reader now reads the publish time.
 
+2026-12-12, five skills from a leaderboard: `grilling` and `/grill-me`
+installed (one local change); HyperFrames' Reels and Shorts safe areas became
+`trimio-social/scripts/safe_zone.py` with `__tests__/safe-zone.test.js`; Find
+Skills, Agent Browser and Frontend Design declined (history: FIVE SKILLS FROM
+THE LEADERBOARD). The week 1 reel passes; Episode 6 has 8 lines outside.
+
 ## 5. What failed + why
 
 Each a wrong assumption, ruled out. Do not try them again without new evidence.
@@ -107,6 +113,11 @@ Each a wrong assumption, ruled out. Do not try them again without new evidence.
 
 ## 6. Next step
 
+-2. THE AGE POLICY, first grilling round put to the owner 2026-12-12 (AB 1043:
+   new downloads from 2027-01-01, existing installs by 2027-07-01). Build the
+   answers over the air before 2027-01-01; the 13 to 15 branch waits on reading
+   what `ageRangeSource` reports for a supervised account. Every new vertical
+   video runs `safe_zone.py` before review; the ad cut before any paid test.
 -1. WEEK 1 IS SCHEDULED (vidIQ post `fe95dc25-...`): YouTube `P1wKTSMVVDc`
    public at 2026-12-14 18:00 Berlin, Instagram 2026-12-15 18:00 Berlin (the
    order no longer matters, owner 2026-12-12). Record each as live once read; then the 15 Dec read decides the week's second video (Ep 7 in code,

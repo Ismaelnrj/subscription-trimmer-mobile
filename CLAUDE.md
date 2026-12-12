@@ -257,10 +257,13 @@ a loaded skill does not.
 | `trimio-social` | any Instagram or YouTube post, reel script, caption, comment, reply or DM, any vidIQ publish call, and any generated image or video meant for a post |
 | `trimio-founder` | a business question rather than code: pricing, positioning, competitors, unit economics, the trial or offer, a marketing, launch or business plan |
 | `trimio-lean` | writing, fixing, refactoring or reviewing code, and a long tool heavy task: the smallest complete change and the token habits |
+| `grilling` | an owner decision with several open branches (the age policy, the iPhone order, the SDK upgrade), or the owner types `/grill-me`: one round of questions, each with a recommended answer |
 
 THE REST DO NOT APPLY HERE. xlsx, pptx, docx, pdf, morning, keybindings and the
 artifact skills have nothing to do with this repo, and reaching for one is a
 sign of having misread the task.
+Read and declined 2026-12-12: Find Skills, Agent Browser, Frontend Design and
+HyperFrames, whose safe zone numbers became `safe_zone.py` [grep: FIVE SKILLS FROM THE LEADERBOARD].
 
 WHAT `trimio-design` DOES NOT COVER, learned 2026-09-22 the expensive way: it
 had no ASO check at all, so it returned CLEAN on a short description carrying

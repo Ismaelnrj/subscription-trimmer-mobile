@@ -110,6 +110,7 @@ Origin and local changes: `scripts/UPSTREAM.md`.
 |---|---|---|
 | `story_loop.py` | every video script: the four beats in order, the app only in the payoff | judges structure, not truth: every claim still needs its source |
 | `has_audio.py` | every video before review: an audio stream, not near silence, as long as the picture | measures that sound is there, not whether it is good: listen |
+| `safe_zone.py` | every vertical video before review: each line of on screen text inside the area Reels and Shorts leave clear | the AD guides, strict for an organic post; reads words only, so a word OCR misses is not checked |
 | `caption.py` | feed window, hashtags, one ask, search terms | "hook is concrete" counts capitalised words, so it means nothing in German |
 | `beats.py` | timing a spoken script before paying for takes | English pace; German runs longer |
 | `hookscore.py` | dropping greetings, preambles and vague hooks | never use it to choose: it ranked the account's best reel last of six. English only |
@@ -126,7 +127,10 @@ Origin and local changes: `scripts/UPSTREAM.md`.
    three candidates from `hooks.json`, weak ones dropped with `hookscore.py`,
    the pick made by judgement.
 3. Script timed with `beats.py`. On screen text written separately, six words
-   or fewer, kept out of the bottom 20% and right 15% the platform covers.
+   or fewer, inside 288 to 1248 px down and 65 to 888 px across on 1080x1920,
+   where Reels and Shorts both draw nothing over it. `scripts/safe_zone.py
+   <video>` passes before review. The old "bottom 20%, right 15%" was looser
+   than either platform's guide: Episode 6 met it and has eight lines outside.
 4. Footage and sound: the method in `tools/reels/README.md`, and music or
    audio under all of it, checked with `scripts/has_audio.py` (gate item 8).
 5. Caption through `caption.py` and `check_copy.py`.

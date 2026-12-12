@@ -53,3 +53,13 @@ owner's request to use each one when it is needed, as reading rather than as
 skills: `../references/ig/`, byte for byte, with `ig-profile`'s `rubric.json`.
 `../references/ig/README.md` says why, maps their script paths to this folder
 and lists where Trimio's rules win.
+
+## Written here, numbers from HyperFrames
+
+`safe_zone.py` (2026-12-12) is Trimio's own code. Its clear area is the
+intersection of two entries in heygen-com/hyperframes,
+`packages/core/src/safeAreas.ts` at commit `8c6e27f` (Apache 2.0): Instagram
+Reels 14% to 65% down and 6% to 94% across, YouTube Shorts 288 to 1248 down
+and 48 to 888 across on 1080x1920, which that file dates 2026-10-13 and sources
+to Meta's Reels ads guide and Google's Shorts ad specs. Only the numbers were
+taken; nothing of HyperFrames was installed or run.

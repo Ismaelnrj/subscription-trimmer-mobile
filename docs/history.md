@@ -8486,3 +8486,35 @@ covered by the standing rule above: ask first.
   commented on, a German version of the week's best, the DM keyword as the
   sales moment, and weekly numbers that count people, not views.
 
+- FIVE SKILLS FROM THE LEADERBOARD, 2026-12-12, at the owner's word ("install
+  and use the ones that are perfect match for trimio"). Each read as text from
+  a no-checkout clone, nothing of theirs run.
+  INSTALLED: `grilling` and its alias `grill-me` (mattpocock/skills `1fffdf0`,
+  MIT), with one change: facts looked up directly, not by a sub-agent
+  (`.claude/skills/grilling/UPSTREAM.md`). Fit: owner decisions stall, and it
+  asks every ready question at once with a recommended answer "yes" accepts.
+  TAKEN, NOT INSTALLED: HyperFrames (heygen-com/hyperframes `8c6e27f`, Apache
+  2.0). The framework duplicates `tools/reels/motion/render.js`, wants Node
+  22.19 and its own CLI, defaults to 1920x1080, and its skill sends a usage
+  note to HeyGen on start. Its Reels and Shorts safe areas (ad guides, dated
+  2026-10-13) became `.claude/skills/trimio-social/scripts/safe_zone.py`, which
+  OCRs a video every 0.5 s and fails any line of text outside 288 to 1248 down,
+  65 to 888 across. `__tests__/safe-zone.test.js`, negative tested: the old
+  "bottom 20%, right 15%" rule fails 5 of 7. FIRST READINGS: the week 1 reel
+  (`P1wKTSMVVDc`, scheduled) PASSES; Episode 6 (live) has 8 lines outside, 5 in
+  the top band at y 193 to 290, 2 at the bottom near y 1464, 2 on the right by
+  9 px. Live posts stay as they are; the next video is checked before review.
+  The AD CUT `1YMYYqw2TTE` is an ad, where this zone is exactly right: run it
+  on that file before any paid test.
+  DECLINED: Find Skills (vercel-labs/skills `d6a9216`): installs with
+  `npx skills add -g -y`, unpinned and unconfirmed, judging by install count.
+  Agent Browser (vercel-labs/agent-browser `8e9f220`): a second browser driver
+  beside the preinstalled Playwright, global npm install, and its real
+  instructions come from the CLI at run time, unpinned. Frontend Design
+  (anthropics/skills): already read 2026-11-01, its rules are in trimio-design.
+  CALIFORNIA AB 1043 DATES, read 2026-12-12 from secondary sources (Hunton,
+  Digital Policy Alert): operative 2027-01-01; apps downloaded before then must
+  request the signal by 2027-07-01; a developer treats the user as inside the
+  signalled range unless it has clear and convincing evidence otherwise. This
+  settles the "2027-07-01" excerpt in the PLAY AGE SIGNALS entry: it is the
+  deadline for existing installs, not new ones. Not legal advice.
