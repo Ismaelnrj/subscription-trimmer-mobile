@@ -8395,3 +8395,25 @@ covered by the standing rule above: ask first.
   a fixed shape allows, a dropped T, and never a digit. Tested with Tesseract's
   real misreads of this screenshot: the dropped T now reads right (failed on the
   old reader), the line that lost digits still reads UNREAD.
+
+- EPISODE 6, "FREE FOR 7 DAYS. CARD REQUIRED.", made in code 2026-12-12 at the
+  owner's "Yes please" to scripting a free trial trap episode, and built on the
+  six design fixes from the carousel the owner sent (gg.designhub: hierarchy,
+  simplify, typography, remove what does not belong, alignment and contrast,
+  one brand system). `tools/reels/motion/trap.html` and `trap-audio.py`, script
+  `tools/reels/scripts/2026-12-12-trap.txt` (story loop READY, hook 62.6). The
+  angle, distinct from episode 2 (a countdown) and the January trial reel: the
+  trap is a hierarchy trick, FREE biggest and the charge smallest. The payoff is
+  the app's own trial reminder, word for word. On the review page (version 38),
+  NOT POSTED: waiting for the owner's yes naming the platform.
+  WHAT THE LOOK CAUGHT THAT THE MEASUREMENTS DID NOT: a decorative mint circle on
+  the payoff (removed: decoration is the template look), and a ghost of FREE
+  behind the charge on the re-hook (the page now fades out entirely). The
+  measurements caught two lines past the right edge, where Instagram's buttons
+  sit. EPISODES 4 AND 5 USE THE OLD CREAM `#F7F6F1`, the ground the app left on
+  2026-11-12 for reading as AI made; new episodes use the app's `#F3F5F6`.
+  TOKENS, the owner's ask the same day: frames were checked as text and boxes
+  first and looked at once as a small contact sheet (about 700 tokens rather than
+  about 16,000 for six full frames). An image the owner attaches is paid for on
+  arrival; shared text or one screenshot is the cheap way in.
+

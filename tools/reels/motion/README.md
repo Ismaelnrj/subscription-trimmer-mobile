@@ -100,6 +100,43 @@ python3 tools/reels/motion/later-audio.py <bed.wav>
 ```
 then the same loudnorm and mux as episode 4.
 
+## Episode 6, "Free for 7 days. Card required." (2026-12-12)
+
+`trap.html`, on the subscription trap (the search phrase, about 24,900 a
+month and growing). The trap is a hierarchy trick: FREE is the biggest thing
+on the page and the charge is the smallest, so the re-hook grows the smallest
+line out of its own place into the biggest, in coral. Built on the owner's
+design references of 2026-12-12 (one thing to look at first, remove what does
+not belong, one type family, measured contrast, one brand system): the app's
+CURRENT look, ground `#F3F5F6`, white cards, navy, no decorative shapes.
+Episodes 4 and 5 still use the old cream `#F7F6F1`; new episodes do not.
+The payoff quotes the app's trial reminder word for word (`trialTitle`,
+`trialBody`: 9:00 the day before the trial end date) with Spotify Premium at
+its checked German price, 12.99. The icon is `assets/icon.png`, passed as the
+still, never redrawn. `trap-audio.py`: a key tick per typed digit, a thud as
+the charge lands, a notification chime under the payoff.
+
+```
+node tools/reels/motion/render.js tools/reels/motion/trap.html /nonexistent assets/icon.png <body.mp4>
+python3 tools/reels/motion/trap-audio.py <bed.wav>
+```
+then the same loudnorm and mux as episode 4. Checked before the owner saw it:
+every visible text box inside x 72..918 and y 160..1536 at six moments (two
+lines were too wide at first), contrast measured, frames looked at as one
+small contact sheet, the re-hook frame read as text.
+
+YouTube title: Subscription trap: why a free trial needs your card
+
+Subscription trap: free for 7 days, card required. Why does a free trial need your card? Read the smallest line on the page: €12.99 every month until you cancel. The €12.99 is Spotify Premium's German price, checked September 2026.
+Trimio is a subscription tracker for Android. Add a trial's end date and it reminds you the day before, so the charge never surprises you. No bank login. Free on Google Play, link on the channel page.
+#subscriptiontrap #freetrial #subscriptions
+
+Subscription trap: free for 7 days, card required.
+The biggest word on the page is FREE. The smallest line is the charge.
+Trimio is a subscription tracker for Android: add a trial's end date and it reminds you the day before it charges. No bank login. Free on Google Play.
+When did your last free trial turn into a charge? Tell us in the comments.
+#subscriptiontrap #freetrial #subscriptions #savemoney #subscriptiontracker
+
 ## Whose music it is (2026-12-09)
 
 `year-audio.py` and `later-audio.py` write every sample from sine waves and

@@ -1,0 +1,143 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+/* "Free for 7 days. Card required.", episode 6 (2026-12-12). The subscription
+   trap is a hierarchy trick: FREE is the biggest thing on the page and the
+   charge is the smallest. The trap page is unbranded on purpose. The payoff
+   quotes the app's own trial reminder (notifications.reminders.trialTitle and
+   trialBody, the day before the trial end date at 9:00) with Spotify Premium
+   at the catalogue's checked German price, 12.99 (verified 2026-09-05).
+   The app's current look: ground #F3F5F6, white cards, Ink Navy, coral for the
+   charge. No decorative shapes: mint is for good news only, and nothing here
+   needs it (the owner's design references, 2026-12-12: remove what does not
+   belong). The icon is the real assets/icon.png,
+   passed as the renderer's still (/screen.png), never redrawn.
+   Text stays inside x 72..918 and y 160..1536. */
+@font-face { font-family: M; src: url(/fonts/Montserrat-ExtraBold.ttf); font-weight: 800; }
+@font-face { font-family: M; src: url(/fonts/Montserrat-Bold.ttf); font-weight: 700; }
+@font-face { font-family: M; src: url(/fonts/Montserrat-SemiBold.ttf); font-weight: 600; }
+@font-face { font-family: M; src: url(/fonts/Montserrat-Medium.ttf); font-weight: 500; }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #F3F5F6; font-family: M, sans-serif; }
+.card { position: absolute; inset: 0; overflow: hidden; }
+.navy { background: #142B3A; color: #F3F5F6; }
+.light { background: #F3F5F6; color: #142B3A; }
+.abs { position: absolute; white-space: nowrap; }
+.page { position: absolute; left: 72px; width: 846px; height: 900px; background: #FFFFFF; border-radius: 32px; box-shadow: 0 24px 48px rgba(20, 43, 58, 0.10); }
+.field { position: absolute; left: 56px; top: 560px; width: 734px; height: 96px; border: 3px solid #E2E6E9; border-radius: 18px; box-sizing: border-box; }
+.field span { position: absolute; left: 28px; top: 24px; font-weight: 500; font-size: 36px; color: #52616B; letter-spacing: 1px; }
+.btn { position: absolute; left: 56px; top: 690px; width: 734px; height: 104px; border-radius: 52px; background: #142B3A; color: #FFFFFF; font-weight: 700; font-size: 40px; text-align: center; line-height: 104px; }
+.fine { position: absolute; left: 56px; top: 832px; font-weight: 500; font-size: 19px; color: #B3BCC2; white-space: nowrap; }
+</style></head><body>
+<script>
+const H = 1920;
+window.DURATION = 19;
+const T = { a: 0, b: 3.2, c: 5.2, d: 9.4, e: 14.6 };
+const FINE = 'After 7 days, €12.99 every month until you cancel.';
+const DIGITS = '4921 7730 5618 1408';
+
+const el = (tag, cls, parent, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; parent.appendChild(e); return e; };
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const prog = (t, a, d) => ease((t - a) / d);
+const mix = (c1, c2, k) => '#' + [0, 2, 4].map((i) => Math.round(parseInt(c1.slice(1 + i, 3 + i), 16) * (1 - k) + parseInt(c2.slice(1 + i, 3 + i), 16) * k).toString(16).padStart(2, '0')).join('');
+
+// The trap page: one per card that shows it, identical, so it reads as the same page.
+function page(parent, top) {
+  const p = el('div', 'page', parent); p.style.top = top + 'px';
+  const tier = el('div', 'abs', p, 'Premium'); Object.assign(tier.style, { left: '56px', top: '56px', fontWeight: 600, fontSize: '40px', color: '#52616B' });
+  const days = el('div', 'abs', p, '7 days'); Object.assign(days.style, { left: '52px', top: '130px', fontWeight: 800, fontSize: '112px', lineHeight: '1' });
+  const free = el('div', 'abs', p, 'FREE'); Object.assign(free.style, { left: '46px', top: '250px', fontWeight: 800, fontSize: '236px', lineHeight: '1', letterSpacing: '-6px' });
+  const field = el('div', 'field', p); const num = el('span', null, field, 'Card number');
+  const btn = el('div', 'btn', p, 'Start free trial');
+  const fine = el('div', 'fine', p, FINE);
+  return { p, num, btn, fine };
+}
+
+// A, STAKES: the hook and the page, both on the first frame (the feed's thumbnail)
+const a = el('div', 'card light', document.body);
+const aHook = el('div', 'abs', a, 'Free for 7 days.<br>Card required.'); Object.assign(aHook.style, { left: '72px', top: '180px', fontWeight: 800, fontSize: '100px', lineHeight: '1.08' });
+const aPage = page(a, 520);
+
+// B, QUESTION
+const b = el('div', 'card navy', document.body);
+const bTxt = el('div', 'abs', b, 'Why does free<br>need your card?'); Object.assign(bTxt.style, { left: '72px', top: '680px', fontWeight: 800, fontSize: '96px', lineHeight: '1.08' });
+
+// C, FAKE: the card goes in, the trial starts, it feels harmless
+const c = el('div', 'card light', document.body);
+const cHead = el('div', 'abs', c, 'To check you’re<br>a real person?'); Object.assign(cHead.style, { left: '72px', top: '180px', fontWeight: 800, fontSize: '92px', lineHeight: '1.08' });
+const cPage = page(c, 520);
+const cCalm = el('div', 'abs', c, 'Feels harmless.'); Object.assign(cCalm.style, { left: '72px', top: '1452px', fontWeight: 600, fontSize: '52px', color: '#52616B' });
+
+// D, REHOOK: the smallest line, made the biggest
+const d = el('div', 'card light', document.body);
+const dHead = el('div', 'abs', d, 'But read the<br>smallest line.'); Object.assign(dHead.style, { left: '72px', top: '180px', fontWeight: 800, fontSize: '92px', lineHeight: '1.08' });
+const dPage = page(d, 520);
+dPage.num.textContent = DIGITS; dPage.num.style.color = '#142B3A';
+const dBig = el('div', 'abs', d, 'After 7 days,<br>€12.99 every month<br>until you cancel.'); Object.assign(dBig.style, { left: '72px', top: '560px', fontWeight: 800, fontSize: '76px', lineHeight: '1.14', transformOrigin: '0 0' });
+const dLesson = el('div', 'abs', d, 'Big: FREE. Small: the charge.'); Object.assign(dLesson.style, { left: '72px', top: '1452px', fontWeight: 700, fontSize: '52px', color: '#52616B' });
+
+// E, PAYOFF: the app's own reminder, the day before
+const e = el('div', 'card light', document.body);
+const eHead = el('div', 'abs', e, 'Trimio makes<br>that line big.'); Object.assign(eHead.style, { left: '72px', top: '320px', fontWeight: 800, fontSize: '104px', lineHeight: '1.08' });
+const note = el('div', 'page', e); Object.assign(note.style, { top: '660px', height: '330px' });
+const icon = el('img', null, note); icon.src = '/screen.png'; Object.assign(icon.style, { position: 'absolute', left: '40px', top: '40px', width: '64px', height: '64px', borderRadius: '16px' });
+const app = el('div', 'abs', note, 'Trimio'); Object.assign(app.style, { left: '124px', top: '50px', fontWeight: 600, fontSize: '34px', color: '#52616B' });
+const when = el('div', 'abs', note, '9:00'); Object.assign(when.style, { right: '44px', top: '50px', fontWeight: 600, fontSize: '34px', color: '#52616B' });
+const nTitle = el('div', 'abs', note, 'Spotify Premium trial ends tomorrow'); Object.assign(nTitle.style, { left: '40px', top: '140px', fontWeight: 700, fontSize: '40px' });
+const nBody = el('div', 'abs', note, 'Cancel now if you do not want<br>to be charged €12.99.'); Object.assign(nBody.style, { left: '40px', top: '200px', fontWeight: 500, fontSize: '36px', lineHeight: '1.3', color: '#52616B' });
+const eSub = el('div', 'abs', e, 'The day before the trial ends.'); Object.assign(eSub.style, { left: '72px', top: '1060px', fontWeight: 600, fontSize: '54px', color: '#52616B' });
+const eSrc = el('div', 'abs', e, 'Spotify Premium, German price, checked Sept 2026'); Object.assign(eSrc.style, { left: '72px', top: '1140px', fontWeight: 500, fontSize: '28px', color: '#52616B' });
+
+const cards = [[a, T.a], [b, T.b], [c, T.c], [d, T.d], [e, T.e]];
+const TYPE0 = T.c + 0.9, TYPE = 1.6, PRESS = TYPE0 + TYPE + 0.3;
+
+window.render = (t) => {
+  cards.forEach(([card, start], i) => {
+    if (t < start) { card.style.display = 'none'; return; }
+    card.style.display = 'block';
+    card.style.transform = `translateY(${i === 0 ? 0 : (1 - prog(t, start, 0.38)) * H}px)`;
+  });
+
+  // A: everything is there from frame 0; only a settle
+  aPage.p.style.transform = `scale(${1.03 - 0.03 * prog(t, 0, 0.5)})`;
+
+  // B
+  bTxt.style.opacity = prog(t, T.b + 0.15, 0.3);
+
+  // C: the number types in, the button is pressed, the trial starts
+  cHead.style.opacity = prog(t, T.c + 0.2, 0.3);
+  const typed = Math.floor(clamp((t - TYPE0) / TYPE) * DIGITS.length);
+  cPage.num.textContent = typed > 0 ? DIGITS.slice(0, typed) : 'Card number';
+  cPage.num.style.color = typed > 0 ? '#142B3A' : '#52616B';
+  const press = clamp((t - PRESS) / 0.25);
+  cPage.btn.style.transform = `scale(${1 - 0.04 * Math.sin(Math.PI * press)})`;
+  cPage.btn.textContent = t >= PRESS + 0.12 ? 'Trial started' : 'Start free trial';
+  cCalm.style.opacity = prog(t, PRESS + 0.5, 0.35);
+
+  // D: the page dims and the smallest line grows out of its own place into the biggest
+  dHead.style.opacity = prog(t, T.d + 0.2, 0.3);
+  const grow = prog(t, T.d + 1.1, 1.1);
+  // gone entirely once the line lands: a ghost of FREE behind it was clutter
+  dPage.p.style.opacity = 1 - grow;
+  dPage.fine.style.opacity = 1 - grow;
+  // the big line starts at the small line's size and place (19 px at 72+56, 520+832)
+  const s0 = 19 / 76, x0 = 56, y0 = 520 + 832 - 560;
+  const sc = s0 + (1 - s0) * grow;
+  dBig.style.transform = `translate(${x0 * (1 - grow)}px, ${y0 * (1 - grow)}px) scale(${sc})`;
+  dBig.style.color = mix('#B3BCC2', '#B8473D', grow);
+  dBig.style.opacity = t < T.d + 1.1 ? 0 : 1;
+  dLesson.style.opacity = prog(t, T.d + 3.0, 0.35);
+
+  // E
+  eHead.style.opacity = prog(t, T.e + 0.2, 0.3);
+  const n = prog(t, T.e + 0.8, 0.45);
+  note.style.opacity = n;
+  note.style.transform = `translateY(${(1 - n) * -60}px)`;
+  eSub.style.opacity = prog(t, T.e + 1.5, 0.35);
+  eSrc.style.opacity = prog(t, T.e + 1.8, 0.4);
+};
+
+const iconLoaded = new Promise((r) => { if (icon.complete) r(); else { icon.onload = r; icon.onerror = r; } });
+document.fonts.load('800 100px M').then(() => document.fonts.load('500 19px M')).then(() => iconLoaded).then(() => { window.render(0); window.ready = true; });
+</script>
+</body></html>

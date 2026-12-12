@@ -1,0 +1,11 @@
+# Episode 6, "Free for 7 days. Card required." (code made, 2026-12-12)
+# The subscription trap is a hierarchy trick: FREE is the biggest thing on the
+# page and the charge is the smallest. The payoff quotes the app's own trial
+# reminder (notifications.reminders.trialTitle and trialBody), which fires the
+# day before the trial end date at 9:00. Spotify Premium at the catalogue's
+# checked German price, 12.99 (verified 2026-09-05).
+STAKES: Free for 7 days. Card required.
+QUESTION: Why does free need your card?
+FAKE: To check you're a real person.
+REHOOK: But read the smallest line: €12.99 every month until you cancel.
+PAYOFF: Trimio makes that line big, the day before the trial ends.
