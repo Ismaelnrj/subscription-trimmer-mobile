@@ -1,6 +1,6 @@
 # Session handoff
 
-Written: 2026-12-10, by the Claude session on `claude/calendar-dot-4riizs`.
+Written: 2026-12-12, by the Claude session on `claude/calendar-dot-4riizs`.
 Read this right after CLAUDE.md. It can be stale: check `git log --since=2026-12-09`
 before trusting it, and REWRITE it (do not append) before a session ends.
 `docs/history.md` stays the append only log; this file is only "where we are".
@@ -45,6 +45,14 @@ the real app on a 3D phone), not with Higgsfield sketches.
   rate limits now key on X-Real-IP, confirmed by the owner's second run on
   2026-12-08 (history, "THE X-REAL-IP KEY IS CONFIRMED"). Nothing open.
 
+- EPISODE 6, "Free for 7 days. Card required." (the subscription trap), made
+  in code 2026-12-12 on the owner's six design references, is on the review
+  page (version 38), NOT POSTED: waiting for the owner's yes naming the
+  platform. Source `tools/reels/motion/trap.html`, `trap-audio.py`.
+- ONE BRAND SYSTEM: the website's sticky nav and the eight post templates left
+  the old cream on 2026-12-12; `__tests__/landing-palette.test.js` guards the
+  site. Posted videos keep theirs.
+
 ## 3. Active files
 
 - `tools/reels/motion/`: `total.html` (episode 1, `?v=native` is the normal
@@ -73,6 +81,11 @@ the next `eas update`, with its What's new line); the 2026-12-07 security fixes
 Railway and ship nothing to phones; episodes 4 and 5 and the January series
 scripts; the posts recorded in CLAUDE.md and the history.
 
+Since 2026-12-10: Episode 6 and the brand system fix above (the landing
+pages deploy with Railway, the nav colour only); the What's new dates fixed
+before the 2026-12-10 publish, which landed (`01a26167-...`); the screenshot
+reader now reads the publish time.
+
 ## 5. What failed + why
 
 Each a wrong assumption, ruled out. Do not try them again without new evidence.
@@ -94,6 +107,9 @@ Each a wrong assumption, ruled out. Do not try them again without new evidence.
 
 ## 6. Next step
 
+0. Episode 6: when the owner says which platform, YouTube on @gettrimio first
+   (public, no AI label: nothing is generated), Instagram once it is public
+   there. Captions are on the review page. Read it with episodes 4 and 5.
 1. When Higgsfield credits land (around 2026-12-14, Plus): make "Keep or
    cancel: Disney+" then "Spotify", then the January three on their dates.
    Everything is scripted and checked in `tools/reels/README.md`, "The January
