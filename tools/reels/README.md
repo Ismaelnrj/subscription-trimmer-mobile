@@ -820,3 +820,39 @@ week the credits land), so the new series has data before the holidays; the
 January three on their dates. Stop rule: by 31 Jan, 0 Play installs tagged
 youtube or instagram after these five and the next three means the couple
 stop and Plus pauses.
+
+## December plan: Claude runs Instagram until 31 December (2026-12-12)
+
+The owner, 2026-12-12: "take semi full control of my trimio Instagram for the
+rest of the month", then "Yes" to this plan. HOW IT RUNS: each week Claude
+makes the batch and puts it on the review page with platform and time per post;
+the owner's "yes, schedule week N" is the consent for exactly those scheduled
+posts (CLAUDE.md's scheduling rule, per batch); Claude schedules them in vidIQ,
+YouTube first, Instagram a day later at 18:00 Berlin. A video post, carousels
+included (they go out as reels of their slides, `tools/reels/carousel/to-reel.py`,
+because an image post cannot carry sound through the API), always has the
+YouTube step. The owner keeps comments and DMs (no Instagram DM tool here),
+Higgsfield spend above 120 credits, and the cleanup of old posts.
+
+| Week | Videos | Carousel as a reel |
+|---|---|---|
+| 13 to 19 Dec | Ep 7 (code, after the 15 Dec read) or Keep or cancel: Disney+ (Higgsfield, when credits land) | 5 things before a free trial takes your card (made 2026-12-13) |
+| 20 to 26 Dec | Ep 8, a then vs now price (two sources the day) ; Keep or cancel: Spotify | Christmas trials and gifts renew in January |
+| 27 to 31 Dec | January trial reel 30 Dec ; Ep 9 year end audit | Your year end subscription audit in 6 steps |
+
+RESEARCH, 2026-12-12 (vidIQ outliers, Instagram, accounts under 200K, 30 days):
+a dated actionable reminder (cancel the Black Friday streaming deal, 521K views
+from 6.8K followers), a bold list title then a static list (2.6M from 3K), then
+vs now prices (1.4M, 210K), relatable one shot budget humour (1,243x median),
+an app budget breakdown (531K from 556 followers). Low effort looks, static,
+bold text, music; most have a person speaking, which code cannot do.
+Instagram reports no online hours below its follower threshold (9 followers):
+reach comes from the Reels feed, not followers.
+
+KILL TEST: the 15 Dec read of episodes 4, 5 and 6. All three under 22 views with
+no comment means no more code videos; week 2 moves to people on screen.
+BY 31 DEC IT WORKED IF: new posts' median views reach 45 (twice the 22
+baseline), 3+ shares or saves in total, 5+ link taps, 1 tagged install.
+HIGGSFIELD, "do it properly": one planned take per reel, start frame and script
+fixed before paying, no exploratory generations; credits were 0.59 on 2026-12-12.
+

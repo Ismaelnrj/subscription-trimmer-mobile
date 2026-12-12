@@ -8446,3 +8446,18 @@ covered by the standing rule above: ask first.
   id `18137635510894224`, container `18137824594814741`. vidIQ free plan: 2
   YouTube uploads left that day. Read with episodes 4 and 5.
 
+- CLAUDE RUNS INSTAGRAM UNTIL 31 DECEMBER, the owner's "Yes" 2026-12-12 to the
+  plan in `tools/reels/README.md` ("December plan"): weekly batches, the owner's
+  "yes, schedule week N" as consent per listed post, vidIQ scheduling, YouTube
+  first. Asked in the same message to find skills: the owner's claude.ai skills
+  had none; of the plugin catalog, only Anthropic's Marketing plugin was offered
+  (an install card); the 106 skill community pack was declined (unreviewed, and
+  that many skills compete for context) and the Windsor, Posty, Supermetrics and
+  Hyper plugins were declined (each needs its own access to the Instagram
+  account, which vidIQ already covers). Research by vidIQ outliers is in the
+  plan. Higgsfield had 0.59 credits, so its reels wait for the Plus credits.
+  First batch item, made 2026-12-13: "5 things before a free trial takes your
+  card", a carousel posted as a reel of its slides with code made music
+  (`tools/reels/carousel/free-trial-checklist.html`, `to-reel.py`); story loop
+  READY after shortening the stakes; two orphaned words fixed after the look.
+

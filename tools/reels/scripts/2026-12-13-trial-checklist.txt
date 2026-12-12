@@ -1,0 +1,11 @@
+# Carousel as a reel, "Starting a free trial? Check these 5 things first." (2026-12-13)
+# Slides: tools/reels/carousel/free-trial-checklist.html. Facts: the date and the
+# billing period are arithmetic and definition; "cancel where you started it" and
+# "deleting the app does not cancel" are in Trimio's Netflix, Disney+ and Spotify
+# guides; "a free trial cancelled early ends at once" is Spotify's, in its guide.
+# The payoff is the app's own trial reminder (the day before, 9:00).
+STAKES: A 7 day free trial charges on day 8.
+QUESTION: What should you check before you start one?
+FAKE: The price, you would think. Actually that is the easy part: the date, and monthly or yearly.
+REHOOK: But deleting the app does not cancel it, and cancelling early can end the trial at once.
+PAYOFF: Trimio reminds you the day before the trial ends.
