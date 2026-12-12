@@ -383,7 +383,10 @@ Keep this short and current. As of 2026-12-10.
   no AI label; read it 2026-12-15 against its bar [grep: WHY THE CODE MADE VIDEOS CHANGED SHAPE].
   EPISODE 5, "I'll cancel it next month" (`later.html`, sticky notes), LIVE
   2026-12-09: YouTube `4r6qptKGULM` public, Instagram `Dguf1i2hUv0`, no AI
-  label; read it with episode 4. THE FIRST
+  label; read it with episode 4. EPISODE 6, "Free for 7 days. Card required."
+  (`trap.html`, the subscription trap, the app's current look), LIVE
+  2026-12-12: YouTube `huqBntrzYmk` public, Instagram `Dg1skFvvh52`, no AI
+  label [grep: EPISODE 6 IS LIVE]. THE FIRST
   CAROUSEL, "Before you cancel subscriptions, check these 6 things", is on
   Instagram since 2026-12-05 (`DgkbROnFj6A`), files and caption in
   `store-assets/social/2026-12-06-cancel-checklist/`; the owner answers each

@@ -8436,3 +8436,13 @@ covered by the standing rule above: ask first.
   assumed: the page ground mid screen was already grey; sampling at the top of
   the screen is what showed the nav.
 
+- EPISODE 6 IS LIVE, 2026-12-12, at the owner's "Yes, do it. On both, public!".
+  Upload `2cb2708a-ddee-41f0-8bb9-040184a91893` (1,653,359 bytes, sha256
+  `50af150ca1423017`, downloaded back and matching the review page file).
+  YOUTUBE public on @gettrimio, Howto & Style, vidIQ post `009918cc-...`:
+  https://www.youtube.com/watch?v=huqBntrzYmk, oEmbed 200, author Trimio, read
+  BEFORE Instagram. INSTAGRAM after it, the approved caption verbatim, no AI
+  label (nothing generated): https://www.instagram.com/reel/Dg1skFvvh52/, media
+  id `18137635510894224`, container `18137824594814741`. vidIQ free plan: 2
+  YouTube uploads left that day. Read with episodes 4 and 5.
+

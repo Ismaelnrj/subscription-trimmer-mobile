@@ -46,9 +46,9 @@ the real app on a 3D phone), not with Higgsfield sketches.
   2026-12-08 (history, "THE X-REAL-IP KEY IS CONFIRMED"). Nothing open.
 
 - EPISODE 6, "Free for 7 days. Card required." (the subscription trap), made
-  in code 2026-12-12 on the owner's six design references, is on the review
-  page (version 38), NOT POSTED: waiting for the owner's yes naming the
-  platform. Source `tools/reels/motion/trap.html`, `trap-audio.py`.
+  in code 2026-12-12 on the owner's six design references, LIVE the same day:
+  YouTube `huqBntrzYmk` (public), Instagram `Dg1skFvvh52`, no AI label.
+  Source `tools/reels/motion/trap.html`, `trap-audio.py`.
 - ONE BRAND SYSTEM: the website's sticky nav and the eight post templates left
   the old cream on 2026-12-12; `__tests__/landing-palette.test.js` guards the
   site. Posted videos keep theirs.
@@ -107,9 +107,8 @@ Each a wrong assumption, ruled out. Do not try them again without new evidence.
 
 ## 6. Next step
 
-0. Episode 6: when the owner says which platform, YouTube on @gettrimio first
-   (public, no AI label: nothing is generated), Instagram once it is public
-   there. Captions are on the review page. Read it with episodes 4 and 5.
+0. Episode 6 is live (2026-12-12). Read it with episodes 4 and 5 on
+   2026-12-15, plus YouTube search views on "subscription trap".
 1. When Higgsfield credits land (around 2026-12-14, Plus): make "Keep or
    cancel: Disney+" then "Spotify", then the January three on their dates.
    Everything is scripted and checked in `tools/reels/README.md`, "The January
