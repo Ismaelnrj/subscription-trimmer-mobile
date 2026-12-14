@@ -15,13 +15,13 @@ import legalDe from "../backend/legal-de.json";
    The English SECTIONS below stay exactly as they are, because
    tools/check-legal-sync.py parses that array by name and compares it against
    TERMS_SECTIONS in backend/server.js. Do not restructure it. */
-const UPDATED_EN = "Last updated: October 11, 2026";
+const UPDATED_EN = "Last updated: December 14, 2026";
 const INTRO_EN = "Please read these Terms of Service carefully before using Trimio.";
 
 const SECTIONS = [
   { title: "1. Who We Are", body: "Trimio is operated by Ismael Naranjo, based in Vienna, Austria. You can reach us at Trimio@subtrimio.com. These Terms of Service govern your use of the Trimio mobile application, the Trimio website, and related services (the \"Service\")." },
   { title: "2. Acceptance", body: "By downloading the app, creating an account, or otherwise using the Service, you agree to these Terms. If you do not agree, please do not use the Service. Your use is also governed by our Privacy Policy, which explains how your information is handled." },
-  { title: "3. Eligibility", body: "You must be at least 16 years old to create a Trimio account. If you are younger, you may use the Service only with the consent and supervision of a parent or legal guardian who accepts these Terms on your behalf." },
+  { title: "3. Eligibility", body: "You must be at least 16 years old to create a Trimio account." },
   { title: "4. What Trimio Does and Does Not Do", body: "Trimio helps you keep track of subscriptions you tell it about, and reminds you before a renewal date you have entered. Trimio does not connect to your bank, does not read your transactions, does not hold or move money, and cannot cancel a subscription on your behalf. Every subscription in Trimio is one you added yourself, and every renewal date is one you provided or confirmed." },
   { title: "5. Your Account", body: "You must provide a valid email address to create an account. You are responsible for keeping your password confidential and for activity that happens under your account. Please tell us promptly at Trimio@subtrimio.com if you believe your account has been used without your permission." },
   { title: "6. Your Content", body: "The subscription details you enter remain yours. You grant us only the permission needed to store that information and show it back to you, and to operate features you have enabled, such as reminders. We do not sell your content and we do not use it for advertising." },

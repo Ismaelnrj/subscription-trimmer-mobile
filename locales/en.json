@@ -847,15 +847,8 @@
   },
   "ageCheck": {
     "checking": "Checking your age range with Google Play…",
-    "parentTitle": "Trimio is for 16 and over",
-    "parentBody": "Google Play says you are between 13 and 15. Does a parent or guardian agree to you using Trimio?",
-    "parentYes": "Yes, a parent or guardian agrees",
-    "parentNo": "No",
-    "stopTitle": "Ask a parent or guardian first",
-    "stopBody": "You can use Trimio once a parent or guardian agrees. Come back and answer again then.",
-    "answerAgain": "Answer again",
-    "under13Title": "Trimio can't be used on this phone",
-    "under13Body": "Google Play says the account on this phone belongs to someone under 13.",
+    "under16Title": "Trimio can't be used on this phone",
+    "under16Body": "Google Play says the account on this phone belongs to someone under 16. Trimio is for 16 and over.",
     "signedOutNote": "You've been signed out here. Your Trimio account was not deleted. If it's yours, you can delete it on our website.",
     "deleteLink": "Delete my account"
   }

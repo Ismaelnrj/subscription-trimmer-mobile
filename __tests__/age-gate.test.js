@@ -1,6 +1,7 @@
 /**
  * THE AGE POLICY, the owner's nine answers of 2026-12-12 (docs/history.md:
- * THE AGE POLICY, ROUND 1 ANSWERED, and the entries after it), pinned.
+ * THE AGE POLICY, ROUND 1 ANSWERED, and the entries after it), pinned, with
+ * Q5 changed on 2026-12-14: 13 to 15 are blocked like under 13.
  *
  * The decisions are run (lib/age-gate.ts). The launch gate is run against a
  * fake Play module, because the one failure that would hurt everybody is a
@@ -17,8 +18,8 @@ const code = (src) => src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, 
 
 describe("what the app does with Play's range (Q3, Q4, Q5, Q9)", () => {
   test("Play's default brackets", () => {
-    expect(outcomeFor({ ageLower: 0, ageUpper: 12 })).toBe("under13");
-    expect(outcomeFor({ ageLower: 13, ageUpper: 15 })).toBe("parent");
+    expect(outcomeFor({ ageLower: 0, ageUpper: 12 })).toBe("under16");
+    expect(outcomeFor({ ageLower: 13, ageUpper: 15 })).toBe("under16");
     expect(outcomeFor({ ageLower: 16, ageUpper: 17 })).toBe("allowed");
     expect(outcomeFor({ ageLower: 18, ageUpper: null })).toBe("allowed");
   });
@@ -33,16 +34,16 @@ describe("when launch stops at the age screen (Q1, Q2, Q3, Q6)", () => {
   test("only where Play says it is required, and only until answered", () => {
     expect(gateNeeded(null, true)).toBe(true);
     expect(gateNeeded(null, false)).toBe(false);
-    for (const a of ["allowed", "parent_ok", "declined"]) expect(gateNeeded(a, true)).toBe(false);
+    for (const a of ["allowed", "declined"]) expect(gateNeeded(a, true)).toBe(false);
   });
 
   test("a blocked phone stays blocked wherever it is", () => {
-    expect(gateNeeded("under13", false)).toBe(true);
+    expect(gateNeeded("under16", false)).toBe(true);
   });
 
   test("signing out ends a declined answer and nothing else", () => {
     expect(afterSignOut("declined")).toBe(null);
-    for (const a of ["allowed", "parent_ok", "under13"]) expect(afterSignOut(a)).toBe(a);
+    for (const a of ["allowed", "under16"]) expect(afterSignOut(a)).toBe(a);
     expect(afterSignOut(null)).toBe(null);
   });
 
@@ -93,7 +94,7 @@ describe("launch never waits on Play for long", () => {
   });
 
   test("a blocked phone is stopped without asking Play", async () => {
-    store.age_answer = "under13";
+    store.age_answer = "under16";
     native = { applicableFeatures: () => { throw new Error("must not be called"); } };
     const { ageGateOnLaunch } = require("../lib/age-signals");
     await expect(ageGateOnLaunch()).resolves.toBe(true);
@@ -138,5 +139,14 @@ describe("the wiring", () => {
     expect(read("app/privacy-policy.tsx")).toContain(en);
     expect(read("backend/server.js")).toContain(en);
     expect(read("backend/legal-de.json")).toContain("Google Play nach deiner Altersgruppe");
+  });
+
+  test("no copy offers a parental consent route the app does not have (Q5, 2026-12-14)", () => {
+    // A teen's own tap verifies nothing, so the policy and the Terms say 16, full stop.
+    for (const f of ["app/privacy-policy.tsx", "app/terms-of-service.tsx", "backend/server.js"]) {
+      expect(read(f)).not.toMatch(/verifiable parental consent|If you are younger/);
+    }
+    expect(read("backend/legal-de.json")).not.toMatch(/nachprüfbare Einwilligung|Bist du jünger/);
+    expect(read("app/age-check.tsx")).not.toMatch(/parent/i);
   });
 });
