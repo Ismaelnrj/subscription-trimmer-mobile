@@ -342,7 +342,8 @@ Keep this short and current. As of 2026-12-10.
   Signals 0.0.6 in `modules/trimio-age-signals` with no prompt anywhere yet (see
   BUILD 42 IS LIVE ON PLAY in the history). Build Info read off a phone
   2026-11-26, the age module answering. Release notes: `store-assets/release-notes/`. The age policy is DECIDED
-  and BUILT (2026-12-12), waiting for `eas update` [grep: THE AGE POLICY IS BUILT]. The build after it, ask first: Expo SDK upgrade (React
+  and BUILT, 13 to 15 blocked like under 13 since 2026-12-14, waiting for the
+  owner's `eas update` [grep: THE AGE POLICY, 13 TO 15 BLOCKED]. The build after it, ask first: Expo SDK upgrade (React
   Native 0.79 is past support) with the runtimeVersion bump, Credential
   Manager, EAS update code signing. Play has 1.0.5 / versionCode 42.
 - PRICES: Premium 3.99 a month, 24.99 a year, lifetime in Play Console. Every
@@ -409,8 +410,11 @@ Keep this short and current. As of 2026-12-10.
   2026-12-14, VOICED the same day at the owner's ask and RECAST with British
   voices (ElevenLabs through vidIQ, `committee/voices/VOICES.md`); then B and C
   SPLIT (the owner: almost the same): B told backwards and whispered by Lily, C
-  the money math with George saying the total. On the review page, NOT POSTED;
-  AI label on for all three [grep: E01 B AND C SPLIT, B TOLD BACKWARDS].
+  the money math with George saying the total. AI label on for all three
+  [grep: E01 B AND C SPLIT, B TOLD BACKWARDS]. POSTING, the owner's order A, C,
+  then B once they have watched it: A on Instagram 2026-12-14 (`Dg7_AMLty_R`,
+  AI label on), on YouTube PRIVATE `qp_v_CiL8hs` until the owner ticks Uso de
+  IA and makes it public [grep: E01 POSTING STARTED, A FIRST].
 - INSTAGRAM CLEANUP is the owner's call, advised 2026-11-18: seven posts with
   invented UI and two avatar testimonials (`Deb0LEtgvBV`, `DetTd7Nj70M`) were
   still live. Do not nag.

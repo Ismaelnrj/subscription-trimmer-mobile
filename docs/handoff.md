@@ -122,13 +122,14 @@ Each a wrong assumption, ruled out. Do not try them again without new evidence.
    yes naming the platform; the plan suggests one every other day at 18:00
    Berlin, Instagram as a Trial Reel if the account allows. Read 7 days after
    the last post against `tools/reels/experiments/E01-free-trial/experiment.md`.
-   The age policy: the owner asked for a recommendation; given 2026-12-14
-   (block 13 to 15 where Play reports it, drop Terms section 3's "if you are
-   younger" sentence), waiting for their yes to build.
--2. THE AGE POLICY IS BUILT (history: THE AGE POLICY IS BUILT). Before the
-   owner's `eas update`: their answer on section 14's "verifiable parental
-   consent" (soften it, or block 13 to 15), then RE-DATE What's new
-   `2026-12-12-age-check` to the publish time. Every new vertical video runs
+   POSTING (history: E01 POSTING STARTED, A FIRST): A is on Instagram
+   (`Dg7_AMLty_R`) and private on YouTube (`qp_v_CiL8hs`, the owner ticks Uso
+   de IA and makes it public). Then C, then B once the owner says B is fine.
+   An AI labelled Instagram reel is published live, never scheduled.
+-2. THE AGE POLICY IS BUILT AND FINISHED (history: THE AGE POLICY, 13 TO 15
+   BLOCKED): waiting only for the owner's `eas update`. What's new
+   `2026-12-12-age-check` is dated 2026-12-14; re-date it if the publish is
+   more than a day later. Every new vertical video runs
    `safe_zone.py` before review; the ad cut before any paid test.
 -1. WEEK 1 IS SCHEDULED (vidIQ post `fe95dc25-...`): YouTube `P1wKTSMVVDc`
    public at 2026-12-14 18:00 Berlin, Instagram 2026-12-15 18:00 Berlin (the

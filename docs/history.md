@@ -8731,3 +8731,52 @@ covered by the standing rule above: ask first.
   under it; a whisper needed B's rewind and ripple beds pulled down to get
   there. Story loop READY for both scripts after the check caught a 20 word
   stakes line. NOT HEARD by this session: the owner's ear is the check.
+
+## 2026-12-14: THE AGE POLICY, 13 TO 15 BLOCKED
+
+- The owner, on the open Q5 mismatch: "About the age one, do what you think is
+  the right move." Decided: 13 to 15, where Google Play reports that range, are
+  blocked exactly like under 13 (the stop screen; signed out if signed in, the
+  account kept, the delete link shown). The parent question is gone. Why: the
+  privacy policy promised "verifiable parental consent" for under 16s, and a
+  teen's own tap on "a parent agrees" verifies nothing. Blocking is the only
+  version the app can actually keep, and it costs almost nobody: a paid
+  subscription tracker is not a 13 to 15 product.
+- COPY, in all three homes (app, website, German): Terms section 3 is now one
+  sentence, 16 to create an account, the "if you are younger" parental route
+  removed; privacy section 14 drops "without verifiable parental consent" and
+  "without appropriate consent", and its age line ends "if Google Play reports
+  that you are under 16, Trimio cannot be used on that phone." Both dated 14
+  December. (A first draft wrote "can't" inside the website's single quoted
+  string; `node --check` caught it before anything ran.)
+- CODE: `lib/age-gate.ts` has three answers (allowed, declined, under16) and
+  three outcomes; `app/age-check.tsx` lost the two parent screens; the locale
+  files lost seven strings and gained under16Title/under16Body. Nothing was
+  ever stored under the old names: no phone has run the age check yet.
+- CHECKED: `age-gate.test.js` 16/16, negative tested (4 fail on the old code,
+  one of them the new test that no copy offers a parental consent route); full
+  jest 156 suites, 1756 tests; tsc exit 0 with the changed files in its list;
+  locale parity and copy clean; `needs_native_build.py 3fb607c4`: OTA IS
+  ENOUGH. NOT re-rendered in Chromium: the stop screen's layout is the one
+  seen on 2026-12-12, only its words changed. What's new
+  `2026-12-12-age-check` dated 2026-12-14T17:29:55Z; re-date it if the publish
+  is more than a day later.
+
+## 2026-12-14: E01 POSTING STARTED, A FIRST
+
+- The owner: "please first the mafia, then the C and then B if everything is ok
+  with the new video!" Every video goes to both platforms (2026-12-12 rule).
+- THE AI LABEL DECIDES THE MECHANICS: vidIQ's scheduler cannot set
+  Instagram's AI label, so an AI labelled reel goes out live through
+  `vidiq_instagram_publish_reel`, never scheduled; and no vidIQ tool sets
+  YouTube's altered content flag, so YouTube uploads private and the owner
+  ticks "Uso de IA" and makes it public.
+- A, "Seven Days": upload `e2c81759-aaa0-4e9f-ba6f-4b27df7dffa7` (60,595,871
+  bytes, sha256 `aba4409697a19a8a`, downloaded back and matching). INSTAGRAM
+  regular Reel, AI label on, caption verbatim from `e001-caption.txt`:
+  https://www.instagram.com/reel/Dg7_AMLty_R/ (media 18347202091272184),
+  PUBLISHED 2026-12-14 about 17:25Z. YOUTUBE @gettrimio `qp_v_CiL8hs`, PRIVATE
+  (vidIQ post `3362ed62-021f-4f36-bc3e-aa713beee037`), waiting for the owner's
+  Uso de IA tick. Regular, not a Trial Reel: the owner's order is only visible
+  on the grid, which a Trial Reel does not reach.
+- NEXT: C, then B once the owner has watched the new B and says it is fine.
