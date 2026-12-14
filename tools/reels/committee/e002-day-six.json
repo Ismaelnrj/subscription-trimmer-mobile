@@ -1,0 +1,252 @@
+{
+ "id": "E002",
+ "series": "The Renewal Committee",
+ "title": "Day Six",
+ "duration": 20.0,
+ "fps": 12,
+ "note": "Episode 2, the answer to episode 1: a new free trial moves in the same way, but the bell rings on day 6, before the renewal. The first two shots are episode 1's, unchanged. Fictional example: illustrative €19.99, no service named.",
+ "caption_file": "e002-caption.txt",
+ "score": "committee",
+ "score_thin": [
+  5.6,
+  12.9
+ ],
+ "score_hold": [
+  0,
+  0
+ ],
+ "score_hits": [],
+ "score_resolve": 15.2,
+ "shots": [
+  {
+   "id": "S1",
+   "start": 0.0,
+   "end": 2.6
+  },
+  {
+   "id": "S2",
+   "start": 2.6,
+   "end": 5.6
+  },
+  {
+   "id": "G",
+   "start": 5.6,
+   "end": 7.6
+  },
+  {
+   "id": "W",
+   "start": 7.6,
+   "end": 10.6
+  },
+  {
+   "id": "T",
+   "start": 10.6,
+   "end": 12.9
+  },
+  {
+   "id": "R",
+   "start": 12.9,
+   "end": 13.45
+  },
+  {
+   "id": "N",
+   "start": 13.45,
+   "end": 15.2
+  },
+  {
+   "id": "P",
+   "start": 15.2,
+   "end": 17.8
+  },
+  {
+   "id": "S9",
+   "start": 17.8,
+   "end": 20.0
+  }
+ ],
+ "lines": [
+  {
+   "who": "trial",
+   "start": 0.1,
+   "end": 2.85,
+   "syllables": 6,
+   "text": "Just seven days. Promise.",
+   "voice": "e2-trial-promise.wav",
+   "voice_len": 2.5,
+   "hi": "seven days"
+  },
+  {
+   "who": "gym",
+   "start": 5.8,
+   "end": 7.64,
+   "syllables": 5,
+   "text": "That's how I moved in.",
+   "voice": "e2-gym-moved-in.wav",
+   "voice_len": 1.59,
+   "hi": "moved in"
+  },
+  {
+   "who": "wallet",
+   "start": 7.75,
+   "end": 10.73,
+   "syllables": 10,
+   "text": "Tomorrow you cost €19.99.",
+   "voice": "e2-wallet-tomorrow.wav",
+   "voice_len": 2.73,
+   "hi": "€19.99"
+  },
+  {
+   "who": "trial",
+   "start": 10.75,
+   "end": 12.94,
+   "syllables": 8,
+   "text": "Tomorrow is ages away.",
+   "voice": "e2-trial-ages.wav",
+   "voice_len": 1.94,
+   "hi": "ages away"
+  },
+  {
+   "who": "wallet",
+   "start": 13.7,
+   "end": 15.12,
+   "syllables": 3,
+   "text": "Not this time.",
+   "voice": "e2-wallet-not-this-time.wav",
+   "voice_len": 1.17,
+   "hi": "Not this time."
+  }
+ ],
+ "murmurs": [
+  {
+   "who": "wallet",
+   "t": 2.75,
+   "kind": "hmm",
+   "voice": "a-wallet-hmm.wav",
+   "text": "Hmm…",
+   "show": 1.1
+  },
+  {
+   "who": "trial",
+   "t": 5.2,
+   "kind": "tada",
+   "voice": "a-trial-tada.wav",
+   "text": "Ta-da!",
+   "show": 1.0
+  }
+ ],
+ "labels": [
+  {
+   "start": 0.0,
+   "end": 2.6,
+   "text": "DAY 1",
+   "x": 300
+  },
+  {
+   "start": 4.3,
+   "end": 5.6,
+   "text": "DAY 6"
+  },
+  {
+   "start": 8.2,
+   "end": 10.5,
+   "text": "€19.99 tomorrow",
+   "small": "FICTIONAL EXAMPLE"
+  },
+  {
+   "start": 16.2,
+   "end": 17.8,
+   "text": "€0.00 charged",
+   "small": "LEFT ON DAY 6"
+  }
+ ],
+ "events": [
+  {
+   "t": 0.33,
+   "kind": "land"
+  },
+  {
+   "t": 0.36,
+   "kind": "stamp"
+  },
+  {
+   "t": 1.25,
+   "kind": "rustle"
+  },
+  {
+   "t": 2.75,
+   "kind": "flip"
+  },
+  {
+   "t": 3.03,
+   "kind": "flip"
+  },
+  {
+   "t": 3.31,
+   "kind": "flip"
+  },
+  {
+   "t": 3.59,
+   "kind": "flip"
+  },
+  {
+   "t": 3.87,
+   "kind": "flip"
+  },
+  {
+   "t": 4.35,
+   "kind": "clasp"
+  },
+  {
+   "t": 4.45,
+   "kind": "lid"
+  },
+  {
+   "t": 4.72,
+   "kind": "pop"
+  },
+  {
+   "t": 4.97,
+   "kind": "pop"
+  },
+  {
+   "t": 5.22,
+   "kind": "pop"
+  },
+  {
+   "t": 12.95,
+   "kind": "bell"
+  },
+  {
+   "t": 15.3,
+   "kind": "pop"
+  },
+  {
+   "t": 15.5,
+   "kind": "pop"
+  },
+  {
+   "t": 15.7,
+   "kind": "pop"
+  },
+  {
+   "t": 16.1,
+   "kind": "lid"
+  },
+  {
+   "t": 16.4,
+   "kind": "scrape",
+   "dur": 1.0
+  },
+  {
+   "t": 17.8,
+   "kind": "end"
+  }
+ ],
+ "voiceovers": [
+  {
+   "t": 18.05,
+   "voice": "n7-know-before.wav",
+   "text": "Know before you pay."
+  }
+ ]
+}

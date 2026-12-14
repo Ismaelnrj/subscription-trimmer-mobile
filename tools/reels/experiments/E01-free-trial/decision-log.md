@@ -78,6 +78,10 @@ Newest last. Internal doc. Each entry: what was decided, by whom, and why.
   word is drawn in code, since a model misspells text. Lily narrates in her normal voice (14 vidIQ
   credits). Still no generated people, so that constant holds. Also decided by the owner the same
   message: the age policy (blocked 13 to 15) and the posting order, A, then C, then B once watched.
+- **Owner, on Codex's cut of A:** keep its gains, make the next one, improve the others, with few
+  tokens. B's and C's supers became 60 px bold with the key words lit, as A's subtitles in the
+  committee code. A on Instagram keeps its old subtitles: a known difference, smaller than the
+  formats themselves. The end card stays the shared one, since A is live with it.
 
 ## Open
 

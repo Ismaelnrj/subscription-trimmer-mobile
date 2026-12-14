@@ -1,0 +1,36 @@
+1
+00:00:00,100 --> 00:00:02,850
+THE TRIAL: Just seven days. Promise.
+
+2
+00:00:02,850 --> 00:00:03,850
+THE WALLET: Hmm…
+
+3
+00:00:05,200 --> 00:00:06,200
+THE TRIAL: Ta-da!
+
+4
+00:00:05,800 --> 00:00:07,640
+THE GYM: That's how I moved in.
+
+5
+00:00:07,750 --> 00:00:10,730
+THE WALLET: Tomorrow you cost €19.99.
+(Fictional example)
+
+6
+00:00:10,750 --> 00:00:12,940
+THE TRIAL: Tomorrow is ages away.
+
+7
+00:00:13,700 --> 00:00:15,120
+THE WALLET: Not this time.
+
+8
+00:00:16,200 --> 00:00:17,800
+€0.00 charged. Left on day 6.
+
+9
+00:00:17,800 --> 00:00:20,000
+Know before you pay. Trimio, subscription tracker for Android.

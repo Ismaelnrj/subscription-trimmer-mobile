@@ -1,0 +1,9 @@
+# The Renewal Committee, episode 2, "Day Six" (three.js on the committee's set, 2026-12-14).
+# The answer to episode 1: a new free trial moves in the same way, but this time the bell rings on
+# day 6, before the renewal, and it has to pack. Built with the Codex pass (big lit subtitles, the
+# camera on whoever speaks, murmurs subtitled). Fictional example, illustrative €19.99.
+STAKES: A new free trial. Just 7 days. Promise.
+QUESTION: Will this one leave before day 7?
+FAKE: It unpacks again. The Gym: that's how I moved in. Not leaving, then.
+REHOOK: Tomorrow you cost €19.99. Tomorrow is ages away. Then the bell rings, on day 6.
+PAYOFF: Not this time. It packs. €0.00 charged. Know before you pay. Trimio.

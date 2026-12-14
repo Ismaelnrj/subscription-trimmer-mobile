@@ -144,27 +144,32 @@
   {
    "start": 0.25,
    "end": 2.55,
-   "text": "Free trial. €0.00 today."
+   "text": "Free trial. €0.00 today.",
+   "hi": "€0.00"
   },
   {
    "start": 2.7,
    "end": 4.9,
-   "text": "So what happens on day 7?"
+   "text": "So what happens on day 7?",
+   "hi": "day 7"
   },
   {
    "start": 5.5,
    "end": 6.95,
-   "text": "One charge. Not so bad."
+   "text": "One charge. Not so bad.",
+   "hi": "Not so bad."
   },
   {
    "start": 7.2,
    "end": 9.2,
-   "text": "It didn't stop."
+   "text": "It didn't stop.",
+   "hi": "didn't stop"
   },
   {
    "start": 14.45,
    "end": 16.05,
-   "text": "Decide before the trial ends."
+   "text": "Decide before the trial ends.",
+   "hi": "before the trial ends"
   }
  ],
  "crosses": [

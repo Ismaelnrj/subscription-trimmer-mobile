@@ -13,10 +13,14 @@ html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; backgro
   background: url(assets/paper.jpg) center / 600px; font: 700 84px "EB Garamond"; color: #171D1B; letter-spacing: 5px; white-space: nowrap;
   box-shadow: 0 12px 34px rgba(0,0,0,.5); opacity: 0; }
 .slip small { display: block; font: 700 22px M; letter-spacing: 6px; color: #7A3A33; text-align: center; margin: 2px 0 6px; }
-#sub { position: absolute; left: 500px; top: 1215px; transform: translate(-50%, -100%); width: max-content; max-width: 700px; padding: 18px 34px 22px;
+/* Subtitles, larger since the Codex pass of 2026-12-14 (speaker label, key words lit), the box still ending
+   above y 1248 and inside x 65 to 888, where the feed draws nothing over it (safe_zone.py). */
+#sub { position: absolute; left: 476px; top: 1225px; transform: translate(-50%, -100%); width: max-content; max-width: 780px; padding: 18px 34px 22px;
   background: rgba(23,29,27,.88); border-radius: 18px; text-align: center; opacity: 0; }
-#sub .who { font: 700 24px M; letter-spacing: 6px; margin-bottom: 8px; }
-#sub .say { font: 600 48px M; color: #F7F1E3; line-height: 1.2; }
+#sub .who { font: 700 26px M; letter-spacing: 6px; margin-bottom: 8px; }
+#sub .say { font: 700 60px M; color: #F7F1E3; line-height: 1.15; }
+#sub .say .hi { color: #7FD6BC; }
+#sub.murmur .say { font-style: italic; font-size: 52px; }
 #cover { position: absolute; left: 500px; top: 330px; transform: translateX(-50%); width: 780px; text-align: center; display: none; }
 #cover div { display: inline-block; padding: 22px 36px 16px; background: rgba(23,29,27,.88); font: 700 92px/1.04 "EB Garamond"; color: #F4EBD8; }
 #cover div em { font-style: normal; color: #E9A39C; }
@@ -201,6 +205,11 @@ function S6(t, f) { // the wallet takes stock
     walletSquash: -0.07 * arc(seg(t, 16.0, 16.8)), knob: -0.15 * close });
   seated(trial, { x: -2.15, z: 1.15, rotY: 0.85 }, t);
 }
+function S6a(t, f) { // the Streamer's line, on the Streamer: the camera goes to whoever speaks
+  world.shoot({ pos: [1.0, 4.7, 6.4], look: [2.35, 3.9, -3.6], fov: 31, aperture: 0.0018 });
+  committeeIdle(t, f, { streamerLook: -0.15, walletLook: 0.7, walletOpen: 0.8, walletLookY: 0.1 });
+  seated(trial, { x: -2.15, z: 1.15, rotY: 0.85 }, t);
+}
 function S7(t, f) { // it rings
   world.shoot({ pos: [-0.7, 2.3, -3.6], look: [1.05, 0.85, -9.0], fov: 32, aperture: 0.0024 });
   const r = seg(t, 17.25, 18.6);
@@ -217,7 +226,7 @@ function S9(t, f) { // the opening frame, held under the end card, so the loop r
   S1(0, 0); trial.label.mesh.visible = true; imprint.p = 0; entry.p = 0; renewed.p = 0;
 }
 
-const SHOTS = { S1, S2, S3, S4, S5, S6, S7, S8, S9 };
+const SHOTS = { S1, S2, S3, S4, S5, S6, S6a, S7, S8, S9 };
 function reset(t) { // every frame starts from the state at time t, so any frame renders on its own
   show([slippers, brush, portrait], false); flecks.set(-1);
   trial.label.loose.visible = false; trial.label.mesh.visible = t < 6.8; trial.label.pivot.rotation.x = 0;
@@ -255,9 +264,15 @@ window.render = (time) => {
   const endAt = EP.events.find((e) => e.kind === 'end').t;
   const endP = COVER || CAST ? 0 : sig.set(shot.id === 'S9' ? t - endAt : -1);
   world.render(f, { dim: endP * 0.3 });
-  const line = COVER ? null : lineAt(t);
+  // a spoken line, or else a murmur ("Hmm…", "Ta-da!") so it also works with the sound off
+  const line = COVER ? null : lineAt(t) || (EP.murmurs || []).find((m) => m.text && t >= m.t && t < m.t + (m.show || 1.0));
   sub.style.opacity = line && shot.id !== 'S9' ? 1 : 0;
-  if (line) { sub.querySelector('.who').textContent = WHO[line.who][0]; sub.querySelector('.who').style.color = WHO[line.who][1]; sub.querySelector('.say').textContent = line.text; }
+  if (line) {
+    sub.classList.toggle('murmur', !line.start);
+    sub.querySelector('.who').textContent = WHO[line.who][0]; sub.querySelector('.who').style.color = WHO[line.who][1];
+    const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+    sub.querySelector('.say').innerHTML = line.hi ? esc(line.text).replace(esc(line.hi), `<span class="hi">${esc(line.hi)}</span>`) : esc(line.text);
+  }
   const lab = COVER ? null : EP.labels.find((l) => t >= l.start && t < l.end);
   slip.style.opacity = lab ? 1 : 0;
   if (lab) { slip.textContent = lab.text; if (lab.small) { const s = document.createElement('small'); s.textContent = lab.small; slip.appendChild(s); } slip.style.left = (lab.x || 500) + 'px'; }

@@ -380,17 +380,24 @@ def score_committee(track, ep, gain):
     stop = next(e["t"] for e in ep["events"] if e["kind"] == "bell")
     end = next(e["t"] for e in ep["events"] if e["kind"] == "end")
     walk = [38, 45, 41, 43, 38, 36, 33, 36]  # D dorian, deadpan
+    # where the bass thins to long notes, where it waits, the low hits: episode 1's unless an episode says
+    thin_a, thin_b = ep.get("score_thin", [13.4, 17.0])
+    hold_a, hold_b = ep.get("score_hold", [5.6, 8.7])
     t, i = 0.0, 0
     while t < stop - 0.05:
-        thin = 13.4 <= t < 17.0  # under the admission: long notes only
-        hold = 5.6 <= t < 8.7    # the peel and the ledger: the bass waits
+        thin = thin_a <= t < thin_b  # under the talking: long notes only
+        hold = hold_a <= t < hold_b  # the peel and the ledger: the bass waits
         if not hold and (not thin or i % 2 == 0):
             track.add(t, pluck(walk[i % len(walk)], 0.9 if thin else 0.55), gain * (0.9 if i % 4 == 0 else 0.7), pan=-0.2)
         if not hold and not thin and 9.6 <= t and i % 2 == 1:
             track.add(t, brush(), gain * 0.25, pan=0.3)
         t += beat
         i += 1
-    track.add(8.75, pluck(26, 1.2) + pluck(38, 1.2), gain * 1.1)  # RENEWED lands
+    for hit in ep.get("score_hits", [8.75]):  # RENEWED lands
+        track.add(hit, pluck(26, 1.2) + pluck(38, 1.2), gain * 1.1)
+    if "score_resolve" in ep:  # an episode that ends well: a warm chord from there to the card
+        r = ep["score_resolve"]
+        track.add(r, pad([50, 57, 62, 66], end - r + 0.3, attack=0.5, rate=0.35), gain * 0.55)
     for j, m in enumerate([81, 86]):  # DAY 7
         track.add(4.3 + j * 0.18, celesta(m, 1.0), gain * 0.35, pan=0.25)
     signature(track, end, gain)

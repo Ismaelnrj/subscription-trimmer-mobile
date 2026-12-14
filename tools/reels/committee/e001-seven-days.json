@@ -47,6 +47,18 @@
   {
    "id": "S6",
    "start": 13.4,
+   "end": 13.7,
+   "camera": "push in on the Wallet, the dusty bell in front",
+   "action": "The Wallet looks from member to member. The Streamer admits it. The Wallet closes its eyes."
+  },
+  {
+   "id": "S6a",
+   "start": 13.7,
+   "end": 15.55
+  },
+  {
+   "id": "S6",
+   "start": 15.55,
    "end": 17.0,
    "camera": "push in on the Wallet, the dusty bell in front",
    "action": "The Wallet looks from member to member. The Streamer admits it. The Wallet closes its eyes."
@@ -92,7 +104,8 @@
     1.49,
     1.69
    ],
-   "voice_len": 1.92
+   "voice_len": 1.92,
+   "hi": "seven days"
   },
   {
    "who": "trial",
@@ -110,7 +123,8 @@
     7.78,
     8.04
    ],
-   "voice_len": 1.32
+   "voice_len": 1.32,
+   "hi": "stay"
   },
   {
    "who": "gym",
@@ -125,7 +139,8 @@
     11.34,
     11.45
    ],
-   "voice_len": 1.03
+   "voice_len": 1.03,
+   "hi": "First time?"
   },
   {
    "who": "streamer",
@@ -143,7 +158,8 @@
     14.95,
     15.12
    ],
-   "voice_len": 1.71
+   "voice_len": 1.71,
+   "hi": "seven days"
   },
   {
    "who": "wallet",
@@ -159,7 +175,8 @@
     16.72,
     16.92
    ],
-   "voice_len": 1.64
+   "voice_len": 1.64,
+   "hi": "Of course"
   }
  ],
  "murmurs": [
@@ -167,13 +184,17 @@
    "who": "wallet",
    "t": 2.3,
    "kind": "hmm",
-   "voice": "a-wallet-hmm.wav"
+   "voice": "a-wallet-hmm.wav",
+   "text": "Hmm…",
+   "show": 1.1
   },
   {
    "who": "trial",
    "t": 5.2,
    "kind": "tada",
-   "voice": "a-trial-tada.wav"
+   "voice": "a-trial-tada.wav",
+   "text": "Ta-da!",
+   "show": 1.1
   }
  ],
  "labels": [

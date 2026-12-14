@@ -23,9 +23,10 @@ html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; backgro
 #card.month .band { font-size: 24px; letter-spacing: 6px; }
 #ring { position: absolute; left: -30px; top: 40px; width: 270px; height: 210px; overflow: visible; }
 #ring ellipse { fill: none; stroke: #4FA58F; stroke-width: 11; stroke-linecap: round; }
-#sup { position: absolute; left: 476px; top: 1225px; transform: translate(-50%, -100%); width: max-content; max-width: 760px; padding: 20px 36px 24px;
+#sup { position: absolute; left: 476px; top: 1225px; transform: translate(-50%, -100%); width: max-content; max-width: 780px; padding: 20px 36px 24px;
   background: rgba(14,17,16,.88); border-radius: 18px; text-align: center; opacity: 0; }
-#sup .say { font: 600 50px/1.2 M; color: #F7F1E3; }
+#sup .say { font: 700 60px/1.15 M; color: #F7F1E3; }
+#sup .say .hi { color: #7FD6BC; } /* the key words lit, as in A and C */
 #sup .small { font: 700 22px M; letter-spacing: 5px; color: #D2B77E; margin-top: 10px; }
 #cover { position: absolute; left: 476px; top: 330px; transform: translateX(-50%); width: 800px; text-align: center; display: none; }
 #cover div { display: inline-block; padding: 22px 36px 16px; background: rgba(14,17,16,.86); font: 700 88px/1.04 "EB Garamond"; color: #F4EBD8; }
@@ -58,6 +59,8 @@ const C = EP.clip; // the generated clip: which of its seconds play when (frames
 const [cutA, cutB] = EP.silence;
 const COVER = location.search.includes('cover');
 
+const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+const lit = (s) => (s.hi ? esc(s.text).replace(esc(s.hi), `<span class="hi">${esc(s.hi)}</span>`) : esc(s.text));
 window.render = async (time) => {
   const t = COVER ? EP.cover_t : time;
   // the picture: the night still (slow push), the clip, then morning
@@ -91,7 +94,7 @@ window.render = async (time) => {
   for (const id of ['night', 'clip', 'day']) $(id).style.filter = `brightness(${(1 - 0.3 * endP) * (t >= cutA && t < cutB ? 0 : 1)})`;
   const s = COVER ? null : EP.supers.find((x) => t >= x.start && t < x.end);
   $('sup').style.opacity = s ? 1 : 0;
-  if (s) { $('sup').querySelector('.say').textContent = s.text; const sm = $('sup').querySelector('.small'); sm.textContent = s.small || ''; sm.style.display = s.small ? 'block' : 'none'; }
+  if (s) { $('sup').querySelector('.say').innerHTML = lit(s); const sm = $('sup').querySelector('.small'); sm.textContent = s.small || ''; sm.style.display = s.small ? 'block' : 'none'; }
   $('cover').style.display = COVER ? 'block' : 'none';
 };
 await window.render(0);

@@ -415,7 +415,9 @@ Keep this short and current. As of 2026-12-10.
   watch [grep: E01 B REPLACED BY THE TAP]. AI label on for all three. POSTING, the owner's order A, C,
   then B once they have watched it: A on Instagram 2026-12-14 (`Dg7_AMLty_R`,
   AI label on), on YouTube PRIVATE `qp_v_CiL8hs` until the owner ticks Uso de
-  IA and makes it public [grep: E01 POSTING STARTED, A FIRST].
+  IA and makes it public [grep: E01 POSTING STARTED, A FIRST]. Committee EPISODE 2
+  "Day Six" made with the Codex pass (big lit subtitles, the camera on the
+  speaker), B's and C's supers enlarged; NOT POSTED [grep: THE CODEX PASS AND EPISODE 2].
 - INSTAGRAM CLEANUP is the owner's call, advised 2026-11-18: seven posts with
   invented UI and two avatar testimonials (`Deb0LEtgvBV`, `DetTd7Nj70M`) were
   still live. Do not nag.

@@ -8809,3 +8809,26 @@ covered by the standing rule above: ask first.
   the sound under it (the pour first buried line 4 at 0.2 dB), caption READY,
   copy clean. On the review page, version 47. NOT POSTED: B goes out last, after
   the owner has watched it. The paper B's files stay in the repo, retired.
+
+## 2026-12-14: THE CODEX PASS AND EPISODE 2
+
+- The owner showed a cut of A that Codex had improved and asked for the gains
+  to be kept, the next one made and the others improved, with as few tokens as
+  possible. Codex's cut was not in the repo, only an MP4: measured, it had
+  bigger subtitles with the speaker's name and lit key words, a cut to the
+  Streamer for his line, subtitled murmurs and a cream end card; but 34 lines
+  outside the safe area (its subtitles at y 1250 to 1450, under the caption),
+  a Trimio logo from the first frame, and an end card unlike B's and C's.
+- KEPT, in the committee code: subtitles 60 px bold with the speaker's name and
+  the key words lit (`hi` on a line), the box ending above y 1248; murmurs
+  subtitled ("Hmm…", "Ta-da!"); the camera on whoever speaks (`S6a`, the
+  Streamer). DROPPED: the corner logo (the app comes last) and the new end card
+  (A, B and C must end alike, and A is live with the old one). B's and C's
+  supers got the same size and lit words. The live A on Instagram is unchanged.
+- EPISODE 2, "Day Six" (`e002-day-six.html`, 20 s): the answer to episode 1. A
+  new trial lands and unpacks the same way (episode 1's first two shots,
+  unchanged), the Gym admits "That's how I moved in", the Wallet says tomorrow
+  costs €19.99, the bell rings on day 6, "Not this time", and it packs and
+  leaves: €0.00 charged. One vidIQ dialogue job, 2 credits; "Hmm" and "Ta-da"
+  reused. `score_committee` reads its timings from the episode (episode 1's
+  values as defaults). Story loop READY, caption READY. NOT POSTED.
