@@ -605,7 +605,7 @@ def main(path, out):
     for e in ep["events"]:
         if e["kind"] in FOLEY:
             make, g = FOLEY[e["kind"]]
-            sfx.add(e["t"], make(e), g, pan=0.15 if e["kind"] in ("flip", "pop", "clasp") else 0)
+            sfx.add(e["t"], make(e), e.get("gain", g), pan=0.15 if e["kind"] in ("flip", "pop", "clasp") else 0)  # an event may set its own level
     SCORES[ep.get("score", "committee")](mus, ep, 0.28)
     # the music ducks under every voice (the foley a little), and the room freezes when the bell rings
     duck = np.ones(vox.n)
