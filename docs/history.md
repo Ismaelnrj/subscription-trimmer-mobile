@@ -8705,3 +8705,29 @@ covered by the standing rule above: ask first.
 - COST: 16 vidIQ credits (183 to 167). The replaced Higgsfield cast cost about 5.
 - Files and provenance: `tools/reels/committee/voices/VOICES.md`. NOT HEARD by
   this session: the owner's ear is the check.
+
+## 2026-12-14: E01 B AND C SPLIT, B TOLD BACKWARDS
+
+- The owner, on the British recast: "Now is better, but, don't you think B and
+  C are almost the same?" They were, by design: the same supers word for word,
+  the same narrator from the same recordings, the same ending (DAY 6 circled,
+  "Decide before the trial ends."). Controlling the copy turned a test of three
+  creative territories into one reel in two looks, which V2 warns against.
+- B REBUILT AS B3, the reverse opening (80 on the rubric, the best hook in the
+  pool): the finished €19.99 road first, DAY 7; the camera runs back to the free
+  ticket while the calendar flips 7 to 1; a music box a little out of tune on
+  the head fake; on day 7 a ripple runs down the road and it unfolds past MONTH
+  12; the sound drops, a blank panel freezes in mid air, the bell rings beside it
+  and a teal ring marks it ("Next renewal.", "Unless you know the date."). Lily
+  (British) whispers the five lines, 14 vidIQ credits. New cover angle so the
+  title sits in the dark room, the whole road inside the 4:5 grid crop.
+- C KEEPS ITS PICTURE and its words; George now says the total, at his natural
+  pace, and "Decide before the trial ends." stays on screen unspoken (both lines
+  would have needed 1.4x). The committed C scene was checked against the shipped
+  picture frame by frame before the remux.
+- The ending is still identical in all three: the signature and the same
+  recorded "Know before you pay."
+- MEASURED: every line at least 10.2 dB (B) and 10.1 dB (C) above what is
+  under it; a whisper needed B's rewind and ripple beds pulled down to get
+  there. Story loop READY for both scripts after the check caught a 20 word
+  stakes line. NOT HEARD by this session: the owner's ear is the check.

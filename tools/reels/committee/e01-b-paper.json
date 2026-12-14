@@ -5,269 +5,299 @@
  "duration": 18.0,
  "fps": 24,
  "score": "paper",
- "note": "One source of timing for picture (e01-b-paper.html) and sound (sound.py). Fictional example: the price is illustrative and no service is named. The supers are the same words as pilot C on purpose, so the experiment compares the format, not the copy.",
+ "note": "One source of timing for picture (e01-b-paper.html) and sound (sound.py). Fictional example: the price is illustrative and no service is named. Told backwards: the end first, then where it started. Lily whispers it; the supers are her words. B and C shared their words until 2026-12-14, when the owner said they were almost the same: B is now the nightmare, C the plain money math.",
  "beats": [
   {
    "tag": "STAKES",
    "start": 0.0,
    "end": 2.6,
-   "action": "One small ticket on the committee table: FREE TRIAL, €0.00 today. The desk calendar says DAY 1."
+   "action": "The end first: a road of €19.99 paper panels already runs the length of the committee table to the Wallet. The desk calendar says DAY 7."
   },
   {
    "tag": "QUESTION",
    "start": 2.6,
-   "end": 4.6,
-   "action": "The calendar flips to DAY 7."
+   "end": 5.6,
+   "action": "The camera runs back along the road to where it began while the calendar flips backwards, 7 to 1."
   },
   {
    "tag": "FAKE",
-   "start": 4.6,
-   "end": 7.2,
-   "action": "A second panel unfolds from the ticket: €19.99, MONTH 1. It settles. One charge. Not so bad."
+   "start": 5.6,
+   "end": 8.0,
+   "action": "One tiny ticket: FREE TRIAL, €0.00 today. A music box. Not scary at all."
   },
   {
    "tag": "REHOOK",
-   "start": 7.2,
+   "start": 8.0,
    "end": 12.05,
-   "action": "It keeps unfolding, MONTH 2 to MONTH 12, faster, a paper road down the table to the Wallet. The camera cranes up to see all of it."
+   "action": "The calendar flips 1 to 7. On day 7 a ripple runs down the whole road and it starts unfolding again past the end: MONTH 13, MONTH 14, and one more rising."
   },
   {
    "tag": "PAYOFF",
    "start": 12.05,
    "end": 18.0,
-   "action": "Silence. The next panel freezes mid-air as the bell rings: 12 paid months, €239.88. The camera runs back to the calendar, which turns back to DAY 6; a teal pen circles it. Decide before the trial ends. The signature."
+   "action": "Silence: the new panel freezes in mid-air. The bell rings beside it and a teal ring circles it: the next renewal, not printed yet. Unless you know the date. The signature."
   }
  ],
  "panels": [
   {
    "i": 1,
-   "t": 4.6,
+   "t": -10.0,
    "dur": 0.6
   },
   {
    "i": 2,
-   "t": 7.2,
+   "t": -10.0,
    "dur": 0.6
   },
   {
    "i": 3,
-   "t": 7.82,
+   "t": -10.0,
    "dur": 0.6
   },
   {
    "i": 4,
-   "t": 8.38,
+   "t": -10.0,
    "dur": 0.6
   },
   {
    "i": 5,
-   "t": 8.88,
+   "t": -10.0,
    "dur": 0.6
   },
   {
    "i": 6,
-   "t": 9.33,
+   "t": -10.0,
    "dur": 0.6
   },
   {
    "i": 7,
-   "t": 9.73,
-   "dur": 0.54
+   "t": -10.0,
+   "dur": 0.6
   },
   {
    "i": 8,
-   "t": 10.09,
-   "dur": 0.495
+   "t": -10.0,
+   "dur": 0.6
   },
   {
    "i": 9,
-   "t": 10.42,
-   "dur": 0.45
+   "t": -10.0,
+   "dur": 0.6
   },
   {
    "i": 10,
-   "t": 10.72,
-   "dur": 0.42
+   "t": -10.0,
+   "dur": 0.6
   },
   {
    "i": 11,
-   "t": 11.0,
-   "dur": 0.39
+   "t": -10.0,
+   "dur": 0.6
   },
   {
    "i": 12,
-   "t": 11.26,
-   "dur": 0.375
+   "t": -10.0,
+   "dur": 0.6
   },
   {
    "i": 13,
-   "t": 11.51,
+   "t": 10.5,
+   "dur": 0.45
+  },
+  {
+   "i": 14,
+   "t": 10.95,
+   "dur": 0.42
+  },
+  {
+   "i": 15,
+   "t": 11.4,
    "dur": 1.0,
    "blank": true
   }
  ],
  "freeze": 12.05,
+ "wave": {
+  "t": 9.0,
+  "speed": 8.0,
+  "height": 0.7,
+  "width": 0.9
+ },
  "supers": [
   {
    "start": 0.3,
    "end": 2.55,
-   "text": "Free trial. €0.00 today."
+   "text": "It was only 7 days."
   },
   {
-   "start": 2.7,
-   "end": 4.55,
-   "text": "So what happens on day 7?"
+   "start": 2.75,
+   "end": 4.9,
+   "text": "So where did it start?"
   },
   {
-   "start": 5.9,
-   "end": 7.15,
-   "text": "One charge. Not so bad."
+   "start": 5.85,
+   "end": 7.9,
+   "text": "Just a free trial."
   },
   {
-   "start": 7.4,
-   "end": 9.3,
-   "text": "It didn't stop."
+   "start": 9.8,
+   "end": 11.95,
+   "text": "It's still going."
   },
   {
-   "start": 12.45,
-   "end": 13.85,
-   "text": "12 paid months. €239.88.",
+   "start": 12.6,
+   "end": 14.0,
+   "text": "Next renewal.",
    "small": "Fictional example"
   },
   {
-   "start": 14.6,
-   "end": 16.05,
-   "text": "Decide before the trial ends."
+   "start": 14.15,
+   "end": 16.0,
+   "text": "Unless you know the date."
   }
  ],
  "events": [
   {
-   "t": 2.7,
-   "kind": "flip"
+   "t": 2.65,
+   "kind": "rewind",
+   "dur": 2.9
   },
   {
-   "t": 2.95,
-   "kind": "flip"
+   "t": 4.3,
+   "kind": "flip",
+   "dir": -1
   },
   {
-   "t": 3.2,
-   "kind": "flip"
+   "t": 4.48,
+   "kind": "flip",
+   "dir": -1
   },
   {
-   "t": 3.45,
-   "kind": "flip"
+   "t": 4.66,
+   "kind": "flip",
+   "dir": -1
   },
   {
-   "t": 3.7,
-   "kind": "flip"
+   "t": 4.84,
+   "kind": "flip",
+   "dir": -1
   },
   {
-   "t": 3.95,
-   "kind": "flip"
-  },
-  {
-   "t": 4.6,
-   "kind": "rise"
+   "t": 5.02,
+   "kind": "flip",
+   "dir": -1
   },
   {
    "t": 5.2,
-   "kind": "flap"
+   "kind": "flip",
+   "dir": -1
   },
   {
-   "t": 5.75,
-   "kind": "stop"
+   "t": 8.0,
+   "kind": "flip",
+   "dir": 1
   },
   {
-   "t": 7.2,
-   "kind": "rise"
+   "t": 8.14,
+   "kind": "flip",
+   "dir": 1
   },
   {
-   "t": 7.8,
-   "kind": "flap"
-  },
-  {
-   "t": 7.82,
-   "kind": "rise"
-  },
-  {
-   "t": 8.38,
-   "kind": "rise"
+   "t": 8.28,
+   "kind": "flip",
+   "dir": 1
   },
   {
    "t": 8.42,
-   "kind": "flap"
+   "kind": "flip",
+   "dir": 1
   },
   {
-   "t": 8.88,
+   "t": 8.56,
+   "kind": "flip",
+   "dir": 1
+  },
+  {
+   "t": 8.7,
+   "kind": "flip",
+   "dir": 1
+  },
+  {
+   "t": 9.0,
+   "kind": "jolt"
+  },
+  {
+   "t": 9.05,
+   "kind": "whoosh",
+   "dur": 0.9
+  },
+  {
+   "t": 9.062,
+   "kind": "ripple"
+  },
+  {
+   "t": 9.188,
+   "kind": "ripple"
+  },
+  {
+   "t": 9.312,
+   "kind": "ripple"
+  },
+  {
+   "t": 9.438,
+   "kind": "ripple"
+  },
+  {
+   "t": 9.562,
+   "kind": "ripple"
+  },
+  {
+   "t": 9.688,
+   "kind": "ripple"
+  },
+  {
+   "t": 9.812,
+   "kind": "ripple"
+  },
+  {
+   "t": 9.938,
+   "kind": "ripple"
+  },
+  {
+   "t": 10.062,
+   "kind": "ripple"
+  },
+  {
+   "t": 10.188,
+   "kind": "ripple"
+  },
+  {
+   "t": 10.312,
+   "kind": "ripple"
+  },
+  {
+   "t": 10.438,
+   "kind": "ripple"
+  },
+  {
+   "t": 10.5,
    "kind": "rise"
   },
   {
-   "t": 8.98,
+   "t": 10.95,
    "kind": "flap"
   },
   {
-   "t": 9.33,
+   "t": 10.95,
    "kind": "rise"
   },
   {
-   "t": 9.48,
+   "t": 11.37,
    "kind": "flap"
   },
   {
-   "t": 9.73,
+   "t": 11.4,
    "kind": "rise"
-  },
-  {
-   "t": 9.93,
-   "kind": "flap"
-  },
-  {
-   "t": 10.09,
-   "kind": "rise"
-  },
-  {
-   "t": 10.27,
-   "kind": "flap"
-  },
-  {
-   "t": 10.42,
-   "kind": "rise"
-  },
-  {
-   "t": 10.585,
-   "kind": "flap"
-  },
-  {
-   "t": 10.72,
-   "kind": "rise"
-  },
-  {
-   "t": 10.87,
-   "kind": "flap"
-  },
-  {
-   "t": 11.0,
-   "kind": "rise"
-  },
-  {
-   "t": 11.14,
-   "kind": "flap"
-  },
-  {
-   "t": 11.26,
-   "kind": "rise"
-  },
-  {
-   "t": 11.39,
-   "kind": "flap"
-  },
-  {
-   "t": 11.51,
-   "kind": "rise"
-  },
-  {
-   "t": 11.635,
-   "kind": "flap"
   },
   {
    "t": 12.05,
@@ -275,21 +305,12 @@
   },
   {
    "t": 12.3,
-   "kind": "bell_soft"
+   "kind": "bell"
   },
   {
-   "t": 13.9,
-   "kind": "whoosh",
-   "dur": 0.6
-  },
-  {
-   "t": 14.5,
-   "kind": "flip"
-  },
-  {
-   "t": 14.62,
+   "t": 12.55,
    "kind": "marker",
-   "dur": 0.55
+   "dur": 0.6
   },
   {
    "t": 16.1,
@@ -303,29 +324,29 @@
  ],
  "voiceovers": [
   {
-   "t": 0.3,
-   "voice": "n1-free-trial.wav",
-   "text": "Free trial. Zero euros today."
+   "t": 0.35,
+   "voice": "b1-only-seven.wav",
+   "text": "It was only seven days."
   },
   {
-   "t": 2.75,
-   "voice": "n2-what-happens.wav",
-   "text": "So what happens on day seven?"
+   "t": 2.8,
+   "voice": "b2-where-start.wav",
+   "text": "So where did it start?"
   },
   {
-   "t": 5.3,
-   "voice": "n3-one-charge.wav",
-   "text": "One charge. Not so bad."
+   "t": 5.95,
+   "voice": "b3-just-free.wav",
+   "text": "Just a free trial."
   },
   {
-   "t": 7.45,
-   "voice": "n4-didnt-stop.wav",
-   "text": "It didn't stop."
+   "t": 9.9,
+   "voice": "b4-still-going.wav",
+   "text": "It's still going."
   },
   {
-   "t": 14.15,
-   "voice": "n6-decide.wav",
-   "text": "Decide before the trial ends."
+   "t": 14.2,
+   "voice": "b5-unless-date.wav",
+   "text": "Unless you know the date."
   },
   {
    "t": 16.35,

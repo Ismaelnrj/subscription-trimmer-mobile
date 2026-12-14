@@ -71,7 +71,7 @@ voice made through vidIQ (A's lines as one acted dialogue, the narrator as one j
 cleaned and fitted to its slot by `voice_clean.py`; provenance, job ids, the provider's accent
 labels and the first, replaced cast are in `voices/VOICES.md`. A line in the episode JSON names its file
 (`"voice"`), and its `beats` are the syllables read from that recording, which is what makes the
-speaker bob in time. The narrator of B and C and the shared closing line are `voiceovers`: sound
+speaker bob in time. B's whisper (Lily), C's narrator (George) and the shared closing line are `voiceovers`: sound
 only, no subtitle, because the supers and the card already carry the words. The instrument voices
 remain in `sound.py` for any line without a file (a German cut, or a quick draft).
 
@@ -122,7 +122,8 @@ card sits over the opening frame so the loop restarts the cycle.
 
 The owner's Creative OS V2 compares three formats on one free trial: A is
 episode 1 above, B is `e01-b-paper.html` (the committee's set, no
-characters: a free ticket unfolds into a paper road of monthly charges) and C
+characters, told backwards: a paper road of monthly charges, then the free
+ticket it grew from, then the road coming alive again) and C
 is `e01-c-receipt.html` (typography: a receipt that keeps printing). They live
 in this folder because `render.js` serves a scene only from its own folder.
 B renders at `FPS=24`, C at the default 30. The plan, the scores and the

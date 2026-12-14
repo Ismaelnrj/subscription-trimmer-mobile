@@ -1,7 +1,8 @@
 <!doctype html><html><head><meta charset="utf-8">
-<!-- EXPERIMENT E01, pilot B, "The Paper Takeover": one free ticket unfolds, panel by panel, into a
-     paper road of monthly charges down the committee table. The Renewal Committee's set and props
-     (world.js), no characters: the Wallet is a plain object here. Rendered by
+<!-- EXPERIMENT E01, pilot B, "The Paper Takeover", told backwards: it opens on the end, a road of
+     €19.99 paper panels the length of the committee table, runs back to the one free ticket it grew
+     from, then on day 7 the road comes alive and keeps unfolding past its end. The Renewal Committee's
+     set and props (world.js), no characters: the Wallet is a plain object here. Rendered by
      tools/reels/motion/render.js at FPS=24. Timing lives in e01-b-paper.json, shared with sound.py.
      ?cover renders the cover. -->
 <style>
@@ -16,7 +17,7 @@ html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; backgro
   background: rgba(23,29,27,.9); border-radius: 18px; text-align: center; opacity: 0; }
 #sup .say { font: 600 50px/1.2 M; color: #F7F1E3; }
 #sup .small { font: 700 22px M; letter-spacing: 5px; color: #D2B77E; margin-top: 10px; text-transform: none; }
-#cover { position: absolute; left: 476px; top: 330px; transform: translateX(-50%); width: 780px; text-align: center; display: none; }
+#cover { position: absolute; left: 476px; top: 300px; transform: translateX(-50%); width: 780px; text-align: center; display: none; }
 #cover div { display: inline-block; padding: 22px 36px 16px; background: rgba(23,29,27,.88); font: 700 92px/1.04 "EB Garamond"; color: #F4EBD8; }
 #cover div em { font-style: normal; color: #E9A39C; }
 </style></head><body>
@@ -27,7 +28,7 @@ html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; backgro
 <script type="module">
 import * as THREE from 'three';
 import { createWorld, loadAssets, images, canvasTex, ground, inkText, stamp, roundRect, makeWallet, makeBell, makeCalendar, makeCoins,
-  clamp, lerp, seg, ease, easeOut, easeIn, keys, boil, INK, RED, TEAL, PAPER, SERIF, SANS } from './world.js';
+  clamp, lerp, seg, ease, easeOut, easeIn, keys, boil, RED, TEAL, SERIF, SANS } from './world.js';
 import { mountSignature } from './signature.js';
 
 const EP = await (await fetch('e01-b-paper.json')).json();
@@ -39,10 +40,14 @@ const sig = mountSignature(); await sig.ready;
 const world = createWorld(document.getElementById('stage'));
 const { scene } = world;
 const ev = (k) => EP.events.filter((e) => e.kind === k);
+const at = (k) => ev(k)[0];
 
 // ---------- the paper: a chain of panels, each hinged on the far edge of the one before ----------
 const PW = 2.4, PL = 1.4, PT = 0.035, Z0 = 6.2; // panel width, length along the table, thickness; the ticket's near edge
+const LAST = EP.panels.at(-1).i;
+const FLAT = EP.panels.filter((p) => p.t < 0).length; // panels already lying on the table when the film opens
 const perforate = (ctx, w, h) => { ctx.fillStyle = 'rgba(23,29,27,.35)'; for (let x = 14; x < w; x += 18) { ctx.beginPath(); ctx.arc(x, 7, 3, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(x, h - 7, 3, 0, 7); ctx.fill(); } };
+let ringP = 0; // the teal ring a pen draws round the blank panel, drawn progressively
 const face = (i, blank) => (ctx, w, h) => {
   ground(ctx, images.paper, w, h, i === 0 ? 'rgba(255,250,236,.25)' : null);
   if (i === 0) { // the ticket: FREE TRIAL, €0.00 today, a 7 DAYS stamp
@@ -54,13 +59,20 @@ const face = (i, blank) => (ctx, w, h) => {
     return;
   }
   perforate(ctx, w, h);
-  if (blank) return;
+  if (blank) { // not printed yet: the one renewal that can still be stopped
+    if (ringP <= 0) return;
+    ctx.strokeStyle = TEAL; ctx.lineWidth = 14; ctx.lineCap = 'round'; ctx.beginPath();
+    const n = Math.max(2, Math.round(80 * ringP));
+    for (let k = 0; k <= n; k++) { const a = -2.3 + (k / 80) * Math.PI * 2.2; const r = 1 + k * 0.0012 + Math.sin(k * 0.7) * 0.008;
+      const x = w / 2 + Math.cos(a) * 200 * r, y = h / 2 + Math.sin(a) * 104 * r; k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+    ctx.stroke(); return;
+  }
   inkText(ctx, `MONTH ${i}`, w / 2, h * 0.24, { size: 30, font: SANS, weight: 600, spacing: 6, alpha: 0.75 });
   inkText(ctx, '€19.99', w / 2, h * 0.62, { size: 112 });
 };
 const panels = [];
 let parent = scene;
-for (let i = 0; i <= 13; i++) {
+for (let i = 0; i <= LAST; i++) {
   const spec = EP.panels.find((p) => p.i === i) || { i: 0, t: -1, dur: 0 };
   const hinge = new THREE.Group(); // the hinge sits on the far edge of the panel before (the ticket's own sits on the table)
   if (i === 0) hinge.position.set(0, 0.002, Z0); else hinge.position.set(0, PT, -PL);
@@ -74,26 +86,31 @@ for (let i = 0; i <= 13; i++) {
   const mesh = new THREE.Mesh(geo, [edge, edge, top, back, edge, edge]);
   mesh.castShadow = mesh.receiveShadow = true; grow.add(mesh);
   // while a panel is only a sliver its print would be squashed flat, so it shows plain perforated paper
-  const plain = i === 1 ? canvasTex(512, Math.round(512 * PL / PW), face(i, true)).tex : ct.tex;
-  panels.push({ ...spec, i, hinge, grow, mesh, top, full: ct.tex, plain });
+  const plain = canvasTex(512, Math.round(512 * PL / PW), face(i, true)).tex;
+  panels.push({ ...spec, i, hinge, grow, mesh, top, ct, full: ct.tex, plain });
   parent = mesh; // the next hinge rides on this panel's far edge
 }
+const blankPanel = panels.find((p) => p.blank);
 const FREEZE = EP.freeze;
 // angle above the table: stands up out of the hinge (first 35%), then tips away and lands with a small bounce
 function panelPose(p, t) {
   if (p.i === 0) { p.hinge.rotation.x = 0; p.grow.scale.set(1, 1, 1); p.hinge.visible = true; return; }
   const tt = Math.min(t, FREEZE), q = (tt - p.t) / p.dur;
-  if (p.i === 1 && q <= 0) { // already beginning to unfold: a sliver peeks up from the ticket's far edge and twitches on every calendar flip
-    const kick = Math.max(0, ...ev('flip').slice(0, 6).map((fl) => (t >= fl.t ? Math.exp(-(t - fl.t) * 8) : 0)));
-    p.hinge.visible = true; p.hinge.rotation.x = Math.PI / 2 - 0.12 + kick * 0.1; p.grow.scale.set(1, 1, 0.14 + kick * 0.1);
-    p.top.map = p.plain; return;
-  }
   p.hinge.visible = q > 0; p.top.map = q < 0.2 ? p.plain : p.full;
   if (q <= 0) return;
   const rise = easeOut(clamp(q / 0.35)), tip = clamp((q - 0.35) / 0.65);
   const land = tip >= 1 ? Math.max(0, Math.sin(clamp((tt - p.t - p.dur) / 0.16) * Math.PI)) * 0.06 : 0;
   p.hinge.rotation.x = Math.PI / 2 * (1 - easeIn(tip)) + land;
-  p.grow.scale.set(1, 1, lerp(p.i === 1 ? 0.14 : 0.08, 1, rise));
+  p.grow.scale.set(1, 1, lerp(0.08, 1, rise));
+}
+// day 7: a ripple runs down the road from the ticket. Heights at each hinge follow a moving bump; each
+// panel tilts to join its two edges, and its hinge turns by the difference from the panel before.
+const W = EP.wave;
+function ripple(t) {
+  const s = (t - W.t) * W.speed;
+  if (s < 0 || s > FLAT + 4) return null;
+  const h = (j) => (j === 0 ? 0 : W.height * Math.exp(-((j - s) ** 2) / (2 * W.width ** 2))); // the ticket's near edge stays down
+  return Array.from({ length: FLAT + 1 }, (_, j) => Math.atan2(h(j + 1) - h(j), PL));
 }
 
 // ---------- the set ----------
@@ -101,57 +118,55 @@ const calendar = makeCalendar(); calendar.group.scale.setScalar(0.62); scene.add
 const CAL = { x: -2.3, z: 3.6, rotY: 0.42 }; // behind and left of the ticket, clear of the paper's path
 const bell = makeBell(); bell.group.scale.setScalar(0.9); scene.add(bell.group);
 const wallet = makeWallet(); wallet.eyes.mesh.visible = false; scene.add(wallet.group); // a plain object in this pilot: no face
-const coins = makeCoins(5, 11); coins.position.set(-2.6, 0, -13.4); scene.add(coins);
-// the teal ring a pen draws on the calendar page, drawn progressively
-let ringP = 0;
-const ring = canvasTex(512, 512, (ctx, w, h) => {
-  if (ringP <= 0) return;
-  ctx.strokeStyle = TEAL; ctx.lineWidth = 24; ctx.lineCap = 'round'; ctx.beginPath();
-  const n = Math.max(2, Math.round(80 * ringP));
-  for (let k = 0; k <= n; k++) { const a = -2.3 + (k / 80) * Math.PI * 2.2; const r = 1 + k * 0.0012 + Math.sin(k * 0.7) * 0.006;
-    const x = w / 2 + Math.cos(a) * 190 * r, y = h / 2 + Math.sin(a) * 214 * r; k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
-  ctx.stroke();
-});
-const ringMesh = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 2.5), new THREE.MeshStandardMaterial({ map: ring.tex, transparent: true, roughness: 0.8, depthWrite: false }));
-// on the page's digit: the page hangs from a hinge at (0, 4.05, -0.12) tipped back 0.3 rad (world.js makeCalendar)
-ringMesh.position.set(0, 2.04, 0.53); ringMesh.rotation.x = -0.3; calendar.group.add(ringMesh);
+const coins = makeCoins(5, 11); coins.position.set(-2.7, 0, -15.6); scene.add(coins);
 
 // ---------- shots ----------
+// the whole road, ticket to Wallet, inside the band the feed leaves clear (the ticket above its caption)
+const WIDE0 = { pos: [3.4, 27.0, 23.5], look: [0.2, 0, -4.4], fov: 42, aperture: 0.0004 };
+const WIDE = { ...WIDE0, fov: 40.5 }; // a slow push that keeps the ticket clear of the caption
 const CLOSE = { pos: [1.0, 9.8, 21.0], look: [-0.5, 0.5, 6.4], fov: 35, aperture: 0.0009 }; // ticket ends at x 852, inside the clear area
-const WIDE = { pos: [3.2, 24.5, 21.5], look: [0.2, 0, -6.4], fov: 34, aperture: 0.0004 };
-const CALSHOT = { pos: [-0.2, 3.34, 13.32], look: [-2.2, 0.84, 3.85], fov: 28, aperture: 0.0012 }; // the circled 6 sits above the super
+const FAR = { pos: [3.0, 15.5, 5.5], look: [0.4, 0.6, -10.8], fov: 36, aperture: 0.0005 }; // the far end: the new panels, the bell, the Wallet
+const COVERSHOT = { pos: [3.0, 17.5, 28.0], look: [0.2, 1.4, -6.3], fov: 39, aperture: 0.0004 }; // lower: dark room above the table for the title
+const BELL = { pos: [1.0, 9.4, -1.2], look: [0.7, 0.9, -14.6], fov: 34, aperture: 0.0008 }; // the ringed blank panel and the bell, the Wallet behind
 const mixShot = (a, b, p) => ({ pos: a.pos.map((v, k) => lerp(v, b.pos[k], p)), look: a.look.map((v, k) => lerp(v, b.look[k], p)),
   fov: lerp(a.fov, b.fov, p), aperture: lerp(a.aperture, b.aperture, p) });
-const whoosh = ev('whoosh')[0], back = ev('flip').at(-1), marker = ev('marker')[0], bellT = ev('bell_soft')[0].t, endAt = ev('end')[0].t;
+const rewind = at('rewind'), crane = at('whoosh'), marker = at('marker'), bellT = at('bell').t, endAt = at('end').t;
+const backFlips = ev('flip').filter((e) => e.dir < 0), fwdFlips = ev('flip').filter((e) => e.dir > 0);
 
 const sup = document.getElementById('sup');
 const COVER = location.search.includes('cover');
 window.render = (time) => {
-  const t = COVER ? 11.9 : time;
+  const t = COVER ? 11.95 : time;
   const f12 = Math.floor(t * 12); // the set still boils at 12 a second, as the committee's world does
   const still = t >= FREEZE; // the sound drops and everything holds dead still
   const b = (id, amt) => (still ? 0 : boil(id, f12, amt));
   for (const p of panels) panelPose(p, t);
+  const th = ripple(t);
+  if (th) {
+    panels[0].hinge.rotation.x = th[0];
+    for (let j = 1; j <= FLAT; j++) panels[j].hinge.rotation.x += th[j] - th[j - 1];
+    panels[FLAT + 1].hinge.rotation.x -= th[FLAT]; // the panels still unfolding keep their own angle
+  }
   panels[0].hinge.position.x = b(1, 0.01);
-  // the calendar: DAY 1, flips to 7, later turns back to 6
-  const flips = ev('flip').slice(0, 6);
-  let day = 1, fp = 0;
-  for (let k = 0; k < flips.length; k++) { if (t >= flips[k].t + 0.22) day = k + 2; else if (t >= flips[k].t) { day = k + 1; fp = seg(t, flips[k].t, flips[k].t + 0.22); } }
-  if (t >= back.t) { day = 6; fp = 1 - seg(t, back.t, back.t + 0.25); }
+  if (blankPanel) { const r = t >= marker.t ? seg(t, marker.t, marker.t + marker.dur) : 0; if (r !== ringP) { ringP = r; blankPanel.ct.redraw(); } }
+  // the calendar: DAY 7 at the end of the story, back to 1 as the camera runs back, then 1 to 7 again
+  let day = 7, fp = 0;
+  backFlips.forEach((f, k) => { if (t >= f.t) { day = 6 - k; fp = 1 - seg(t, f.t, f.t + 0.16); } });
+  fwdFlips.forEach((f, k) => { if (t >= f.t) { day = k + 1; fp = seg(t, f.t, f.t + 0.12); if (fp >= 1) { day = k + 2; fp = 0; } } });
   calendar.pose({ ...CAL, day, p: fp });
   calendar.group.rotation.z = b(2, 0.006);
-  ringP = t >= marker.t ? seg(t, marker.t, marker.t + marker.dur) : 0; ring.redraw();
-  // the far end: the Wallet and the bell
+  // the far end: the Wallet, its coins and the bell beside the newest panel
   const rung = t >= bellT;
-  wallet.pose({ x: 0.3, z: -16.4, rotY: -0.08, squash: 1 + b(3, 0.01), lean: b(4, 0.01) });
-  bell.pose({ x: 2.75, z: -13.0, rotY: -0.4, press: rung ? keys(t - bellT, [[0, 1], [0.12, 0]]) : 0, ring: rung ? Math.exp(-(t - bellT) * 0.9) : 0,
+  wallet.pose({ x: 0.3, z: -17.4, rotY: -0.08, squash: 1 + b(3, 0.01), lean: b(4, 0.01) });
+  bell.pose({ x: 2.6, z: -14.6, rotY: -0.4, press: rung ? keys(t - bellT, [[0, 1], [0.12, 0]]) : 0, ring: rung ? Math.exp(-(t - bellT) * 0.9) : 0,
     dusty: rung ? 1 - seg(t, bellT, bellT + 0.4) : 1, burst: rung ? seg(t, bellT, bellT + 0.9) : -1 });
-  // the camera: close on the ticket, a crane up and back as the paper runs, a fast return to the calendar
+  // the camera: the whole road, back along it to the ticket, hold, a crane after the ripple, a slow push to the bell
   let shot;
-  if (COVER) shot = mixShot(CLOSE, WIDE, 0.62);
-  else if (t < 7.2) shot = CLOSE;
-  else if (t < whoosh.t) shot = mixShot(CLOSE, WIDE, ease(seg(t, 7.4, 11.9)));
-  else shot = mixShot(WIDE, CALSHOT, ease(seg(t, whoosh.t, whoosh.t + whoosh.dur)));
+  if (COVER) shot = COVERSHOT;
+  else if (t < rewind.t) shot = mixShot(WIDE0, WIDE, ease(seg(t, 0, rewind.t)));
+  else if (t < crane.t) shot = mixShot(WIDE, CLOSE, ease(seg(t, rewind.t, rewind.t + rewind.dur)));
+  else if (t < bellT) shot = mixShot(CLOSE, FAR, ease(seg(t, crane.t, crane.t + 1.3)));
+  else shot = mixShot(FAR, BELL, ease(seg(t, bellT, endAt - 0.2)));
   const drift = still ? 0 : boil(9, f12, 0.02);
   world.shoot({ ...shot, pos: [shot.pos[0] + drift, shot.pos[1], shot.pos[2]] });
   const endP = COVER ? 0 : sig.set(t - endAt);

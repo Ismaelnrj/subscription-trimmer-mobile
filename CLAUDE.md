@@ -407,8 +407,10 @@ Keep this short and current. As of 2026-12-10.
   in `tools/reels/experiments/E01-free-trial/`): one free trial three ways, A
   (episode 1, re-rendered with brows and the new sound), B and C, made
   2026-12-14, VOICED the same day at the owner's ask and RECAST with British
-  voices (ElevenLabs through vidIQ, `committee/voices/VOICES.md`), on the review
-  page, NOT POSTED; AI label on for all three [grep: E01 RECAST WITH BRITISH VOICES].
+  voices (ElevenLabs through vidIQ, `committee/voices/VOICES.md`); then B and C
+  SPLIT (the owner: almost the same): B told backwards and whispered by Lily, C
+  the money math with George saying the total. On the review page, NOT POSTED;
+  AI label on for all three [grep: E01 B AND C SPLIT, B TOLD BACKWARDS].
 - INSTAGRAM CLEANUP is the owner's call, advised 2026-11-18: seven posts with
   invented UI and two avatar testimonials (`Deb0LEtgvBV`, `DetTd7Nj70M`) were
   still live. Do not nag.

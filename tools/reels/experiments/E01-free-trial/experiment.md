@@ -20,15 +20,18 @@ assuming the price never changes. The trial itself is not a paid month.
 **Held constant:** the scenario and the price, English, 18 to 20 seconds, vertical 1080 × 1920
 at 30 fps, the identical closing signature (`signature.js` for the picture, `signature()` in
 `sound.py` for the sound), no product demonstration, no generated people, no paid promotion, the
-same caption structure, hashtags and search phrase ("subscription trap"). B and C carry the same
-on screen words, word for word, so those two compare on format and not on copy. Since the owner's
-note of 2026-12-14 ("they should talk"), all three are voiced: A's characters speak their lines, B
-and C share one British narrator (George) reading the same words from the same recordings, and
-the same recorded "Know before you pay." closes all three. The narrator leaves the total unsaid in
-both: the picture carries it.
+same caption structure, hashtags and search phrase ("subscription trap"). Since the owner's note
+of 2026-12-14 ("they should talk"), all three are voiced, in British voices: A's characters speak
+their lines, B is whispered by Lily, C is narrated by George, who says the total, and the same
+recorded "Know before you pay." (George) closes all three.
 
-**The treatment, allowed to differ:** format, pacing, sound, and who speaks (A's characters talk to
-each other, with subtitles; B and C have a narrator over supers).
+**The treatment, allowed to differ:** format, copy, pacing, sound, and who speaks (A's characters
+talk to each other, with subtitles; B and C have one voice over supers). B and C first carried the
+same words, word for word, to compare format alone. The owner saw what that cost ("don't you
+think B and C are almost the same?", 2026-12-14): one reel in two looks, where V2 asks for three
+creative territories with different jobs and warns against near identical posts. So B is now the
+nightmare, told backwards (concept B3), and C the plain money math. A winner now tells us which
+territory works, words included, not which look.
 
 **Hypothesis:** the three creative languages differ in how often a reached account shares or saves
 the same subscription problem, and in what each costs to make again.
@@ -53,7 +56,9 @@ Only A1 (81) and B3 (80, B's alternative opening) clear the 80 gate. B1 scores 7
 held back by share motivation (3 of 5): they are striking or useful, but less obviously something a
 specific person sends to a specific person. They were built because the owner asked for pilots B
 and C exactly as V2 specifies them, and V2 itself prescribes three comparable pilots. The gate is
-recorded, not lowered. The scores are editorial judgements, not predictions.
+recorded, not lowered. The scores are editorial judgements, not predictions. Later on 2026-12-14
+pilot B was rebuilt as B3 (see the treatment above), so A and B now clear the gate and C1 (78) is
+the one pilot below it.
 
 ## Dissent pass: the strongest criticism of each, and what changed
 
@@ -61,11 +66,12 @@ recorded, not lowered. The scores are editorial judgements, not predictions.
   legato phrases that glide between syllables (checked on a spectrogram), the room got a reverb,
   and every character got ink brows that carry the acting. "Fictional example" now shows with
   the charge, as V2 asks.
-- **B.** "The first frame is a static ticket: no curiosity gap in two seconds." The ticket now
-  already begins to unfold (V2's own direction): a sliver of paper lifts from its far edge and
-  twitches on every calendar flip. "Spectacle can eclipse the problem" (V2's named risk for B):
-  the camera ends on the decision day, DAY 6 circled, so the last image is a date, not the paper.
-  The bell marks the date; nothing shows it reversing or stopping a charge.
+- **B.** "The first frame is a static ticket: no curiosity gap in two seconds." Answered twice.
+  First a sliver of paper lifting from the ticket; then, as B3, by opening on the end itself: the
+  whole €19.99 road already reaching the Wallet, DAY 7 on the calendar. "Spectacle can eclipse the
+  problem" (V2's named risk for B): the last image is not the road but the next panel, still blank,
+  ringed in teal beside the bell, with "Next renewal." on screen: a charge that has not happened
+  yet. The bell marks the date; nothing shows it reversing or stopping a charge.
 - **C.** "Generic finance content." It got a head fake (the printer stops on a cheerful chime,
   then jolts back) and a run back up the receipt to day 6. Originality still scores 3: that is the
   honest weak point, and why C is measured on saves rather than shares.
@@ -74,8 +80,8 @@ recorded, not lowered. The scores are editorial judgements, not predictions.
 
 | Question | A | B | C |
 |---|---|---|---|
-| Problem clear in 2 s? | yes: DAY 1, "I'm only here for seven days" | yes: €0.00 today, and paper already lifting | yes: €0.00 today on a printing receipt |
-| Does the reveal reward attention? | the label peels: €19.99 was printed underneath | the paper road, the silence, the bell | it restarts, then €239.88 |
+| Problem clear in 2 s? | yes: DAY 1, "I'm only here for seven days" | yes: the whole €19.99 road and DAY 7, "It was only 7 days." | yes: €0.00 today on a printing receipt |
+| Does the reveal reward attention? | the label peels: €19.99 was printed underneath | it began as one free ticket, then the road comes alive and grows past month 12 | it restarts, then €239.88, said aloud |
 | Who sends it, and why? | to the friend whose trial moved in | weaker: it is striking more than personal | weaker: a save more than a send |
 | Works muted? | yes, every line subtitled | yes, every beat on screen | yes, every beat on screen |
 | Works without other episodes? | yes | yes | yes |

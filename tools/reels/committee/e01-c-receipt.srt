@@ -19,7 +19,7 @@ It didn't stop.
 MONTH 1 to MONTH 12: €19.99 each.
 
 6
-00:00:12,000 --> 00:00:13,600
+00:00:12,000 --> 00:00:14,400
 TOTAL €239.88
 Illustrative price. 12 paid months after the trial, assuming no price change.
 

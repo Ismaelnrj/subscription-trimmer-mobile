@@ -8,10 +8,10 @@ voice is the provider's own label from `vidiq_voiceover_list_voices`, not a gues
 | Role | Voice (vidIQ voice id) | Provider's label | Direction given |
 |---|---|---|---|
 | The Trial | Alice `Xb7hH8MSUJpSbSDYk0k2` | British, female, "clear, engaging educator" | [cheerfully], [proudly], [sweetly] |
-| The Wallet | Lily `pFZP5JQG7iQjIQuC4Bku` | British, female, "velvety actress" | [suspicious], [sighs] |
+| The Wallet (A), and B's whisper | Lily `pFZP5JQG7iQjIQuC4Bku` | British, female, "velvety actress" | [suspicious], [sighs]; [whispers], [softly] in B |
 | The Streamer | Daniel `onwK4e9ZLuTAKqWW03F9` | British, male, "steady broadcaster" | [dryly] |
 | The Gym | Brian `nPczCjzI2devNBz1zQrb` | American, male, "deep, resonant" | [tired] |
-| The narrator (B, C, and the closing line of all three) | George `JBFqnCBsd6RMkjVDRZzb` | British, male, "warm, captivating storyteller" | [relieved], [deadpan] on two lines |
+| The narrator (C, and the closing line of all three) | George `JBFqnCBsd6RMkjVDRZzb` | British, male, "warm, captivating storyteller" | [relieved], [deadpan] on two lines |
 
 Only four voices in the list are labelled British (George, Daniel, Alice, Lily). A needs four
 characters plus the narrator's closing line, so the Gym is the one American: a gym card is the
@@ -23,7 +23,9 @@ take; vidIQ returns each turn's start and length, and each turn was cut out at t
 turn can begin with the last syllable of the turn before it (0.08 to 0.24 s): that blip is cut.
 The narrator's lines were made as one job with a file per line (job
 `job_d46ab647-c796-4841-99fe-e01934992db2`, voiceover `369304cb-6359-45f9-b997-78096c6f8b2f`, 14
-credits). Total: 16 vidIQ credits.
+credits). B's whispered lines, added when B was rebuilt backwards, were one more job with a file per
+line (job `job_a64b5a48-e530-499d-88f6-24c7e541d592`, voiceover
+`8168d500-1de5-4dbe-b1d4-f26b389ef5d6`, 14 credits). Total: 30 vidIQ credits.
 
 | File | Words | Stretch |
 |---|---|---|
@@ -38,20 +40,28 @@ credits). Total: 16 vidIQ credits.
 | n2-what-happens.wav | So what happens on day seven? | none |
 | n3-one-charge.wav | [relieved] One charge. Not so bad. | 1.20x |
 | n4-didnt-stop.wav | [deadpan] It didn't stop. | none |
-| n6-decide.wav | Decide before the trial ends. | 1.14x |
+| n5-total.wav | Two hundred and thirty-nine euros, eighty-eight. | 1.05x |
+| n6-decide.wav | Decide before the trial ends. (spare: no pilot speaks it since B and C were split) | 1.14x |
 | n7-know-before.wav | Know before you pay. | 1.06x |
+| b1-only-seven.wav | [whispers] It was only seven days. | none |
+| b2-where-start.wav | [whispers] So where did it start? | none |
+| b3-just-free.wav | [softly] Just a free trial. | none |
+| b4-still-going.wav | [whispers] It's still going. | none |
+| b5-unless-date.wav | [whispers] Unless you know the date. | none |
 
-The narrator does not say the total. George's natural pace cannot fit "Two hundred and
-thirty-nine euros, eighty-eight" into B's payoff beside the decision line and the closing line,
-and the words must be the same in B and C, so in both the number is the picture's: B's bell
-rings over a silent super, C's total prints with its own hit.
+C's narrator says the total, as it prints. It could not while B and C had to share their words:
+George's natural pace cannot fit "Two hundred and thirty-nine euros, eighty-eight" into B's payoff.
+Once the owner had B and C split (they were almost the same), C took the total and gave up speaking
+"Decide before the trial ends.", which stays on screen: the two lines together would have needed
+1.4x. B no longer names the total at all; it is whispered, and its words are its own.
 
 `voice_clean.py` cuts each take to its words (lead in, tail, a closing click, the noise bed between
 words, pauses over a cap), then ffmpeg's `atempo` (time stretch, pitch kept) fits a line to its
 slot, never past 1.2x. `sound.py` levels every voice to the same speech loudness, puts the
 characters in the room and the narrator close and dry, and ducks the music to 30% and the foley to
 55% under every voice. Measured on the final mixes, the weakest line in each pilot sits this far
-above everything under it: A 10.9 dB, B 10.2 dB, C 8.7 dB.
+above everything under it: A 10.9 dB, B 10.2 dB, C 10.1 dB (B and C as rebuilt; a whisper is
+breathier than speech, so B's beds were pulled down until every line cleared 10 dB).
 
 ## The first pass, replaced the same day
 

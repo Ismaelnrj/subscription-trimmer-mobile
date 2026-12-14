@@ -1,27 +1,27 @@
 1
 00:00:00,300 --> 00:00:02,550
-Free trial. €0.00 today.
+It was only 7 days.
 
 2
-00:00:02,700 --> 00:00:04,550
-So what happens on day 7?
+00:00:02,750 --> 00:00:04,900
+So where did it start?
 
 3
-00:00:05,900 --> 00:00:07,150
-One charge. Not so bad.
+00:00:05,850 --> 00:00:07,900
+Just a free trial.
 
 4
-00:00:07,400 --> 00:00:09,300
-It didn't stop.
+00:00:09,800 --> 00:00:11,950
+It's still going.
 
 5
-00:00:12,450 --> 00:00:13,850
-12 paid months. €239.88.
+00:00:12,600 --> 00:00:14,000
+Next renewal.
 (Fictional example)
 
 6
-00:00:14,600 --> 00:00:16,050
-Decide before the trial ends.
+00:00:14,150 --> 00:00:16,000
+Unless you know the date.
 
 7
 00:00:16,200 --> 00:00:18,000

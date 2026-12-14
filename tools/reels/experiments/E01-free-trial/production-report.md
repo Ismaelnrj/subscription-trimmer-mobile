@@ -28,8 +28,9 @@ the backend, the website or billing was touched. Nothing was posted or scheduled
   the AI label on, the same condition across the comparison.
 - Sound: every note and noise synthesised in `tools/reels/committee/sound.py`. Nothing sampled,
   nothing licensed, so it is Trimio's to use anywhere.
-- Voices: ElevenLabs voices through vidIQ, 16 vidIQ credits (A as one acted dialogue for 2, the
-  narrator for 14); provenance, accents, job ids and fitting in `tools/reels/committee/voices/VOICES.md`.
+- Voices: ElevenLabs voices through vidIQ, 30 vidIQ credits (A as one acted dialogue for 2, the
+  narrator for 14, Lily's whispered B for 14); provenance, accents, job ids and fitting in
+  `tools/reels/committee/voices/VOICES.md`.
   A first cast on Higgsfield (Seed Audio, about 5 credits) was replaced after the owner heard an
   Indian English narrator: Higgsfield's voice list states no accent.
 - Spend this run: B and C, nothing for picture; about 5 credits for every voice in all three. A's
@@ -39,9 +40,12 @@ the backend, the website or billing was touched. Nothing was posted or scheduled
 
 Twelve premises in `concepts.csv`, internally generated hypotheses (no fresh audience research).
 Clearing V2's gate of 80 (with hook and relevance at least 4): A1 "Seven Days" 81, and B3, B's
-reverse opening, 80 (parked: V2 says test one opening until the format is feasible). Built below
-the gate at the owner's request: B1 "The Paper Takeover" 76 and C1 "The Calendar Receipt" 78, both
-held back by share motivation. Rejected: A4 (duplicates episode 6), B2 and B4 (new sets, weak
+reverse opening, 80 (first parked: V2 says test one opening until the format is feasible; then
+built as B, below). Built below the gate at the owner's request: B1 "The Paper Takeover" 76 and C1
+"The Calendar Receipt" 78, both held back by share motivation. B1 was replaced by B3 the same day,
+when the owner said B and C were almost the same: they shared their words, their narrator and their
+ending. B is now told backwards and whispered (Lily); C keeps its picture and has George say the
+total. Rejected: A4 (duplicates episode 6), B2 and B4 (new sets, weak
 relevance), C4 (overlaps the two live carousels). Merged: A2, V2's "New Tenant", into A1.
 
 ## Experiment hypothesis and comparison limits
@@ -100,7 +104,8 @@ with sound, is still owed: the owner's.
 
 ## Actual cost and founder effort; estimates labelled separately
 
-- Money: €0. Credits: 16 vidIQ for the voices that shipped (183 before, 167 after); about 5
+- Money: €0. Credits: 30 vidIQ for the voices that shipped (183 before the recast, 167 after it; 14
+  more for Lily's B lines, 187 before them as the renewable credits came back); about 5
   Higgsfield for the replaced first cast and 8 for A's plates earlier the same day.
 - Founder effort so far: reading and two answers. Estimate, not measured: 15 minutes to watch
   three 20 second videos twice and say yes or no per platform.

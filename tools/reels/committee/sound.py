@@ -425,30 +425,38 @@ def score_receipt(track, ep, gain):
 
 
 def score_paper(track, ep, gain):
-    """E01 pilot B, The Paper Takeover: the committee's pizzicato while the calendar turns, a clock on
-    the head fake, one rising pluck per panel on the rehook, then nothing at all until the bell."""
-    ev = {e["kind"]: e["t"] for e in ep["events"]}
-    panels = ep["panels"]
-    walk = [38, 45, 41, 43, 38, 36, 33, 36]
-    t, i = 0.0, 0
-    while t < ev["stop"] - 0.05:
-        track.add(t, pluck(walk[i % 8], 0.55), gain * (1.4 if i % 4 == 0 else 1.1), pan=-0.2)
-        track.add(t + 0.3, marimba([62, 69, 65, 72][i % 4], 0.4), gain * 0.35, pan=0.25)
-        if i % 2 == 1:
-            track.add(t, brush(), gain * 0.35, pan=0.3)
-        t += 0.6
-        i += 1
-    for j, m in enumerate([81, 86]):  # DAY 7
-        track.add(ev["flip"] + 1.5 + j * 0.18, celesta(m, 1.0), gain * 0.35, pan=0.25)
-    for k in range(3):  # the head fake's quiet: a clock
-        track.add(5.95 + k * 0.5, clicks((0,), (1900, 3100, 4600)), gain * 0.5, pan=0.3)
-    for j, p in enumerate([p for p in panels if p["t"] >= 7.0 and not p.get("blank")]):
-        track.add(p["t"], mix(pluck(50 + j, 0.5), 0.5 * pluck(62 + j, 0.4)), gain * (0.6 + 0.03 * j), pan=-0.1)
-        track.add(p["t"], pluck(26, 0.4), gain * 0.5)
-    blank = next(p for p in panels if p.get("blank"))
-    track.add(blank["t"], pluck(62, 0.5), gain * 0.9)  # cut off by the silence: the sound drops mid-note
-    track.add(ev["marker"], pad([50, 57, 62, 66], ev["end"] - ev["marker"] + 0.2, attack=0.5, rate=0.4), gain * 0.55)
-    signature(track, ev["end"], gain)
+    """E01 pilot B, The Paper Takeover, told backwards: a low drone under the finished road, notes played
+    backwards as the camera runs back to the ticket, a music box a little out of tune on the head fake,
+    a pulse that quickens as the road comes alive on day 7, then nothing at all until the bell."""
+    first = {}
+    for e in ep["events"]:
+        first.setdefault(e["kind"], e)
+    fake = next(b for b in ep["beats"] if b["tag"] == "FAKE")
+    rw, jolt, freeze = first["rewind"], first["jolt"]["t"], ep["freeze"]
+    # the end of the story, shown first: D with a minor second rubbing against it, breathing slowly
+    track.add(0.0, pad([38, 50, 51], fake["start"] + 0.3, attack=0.5, rate=0.12), gain * 1.1)
+    for k in range(4):  # a slow, heavy heartbeat under it
+        track.add(0.2 + k * 0.62, mix(pluck(26, 0.8), 0.5 * pluck(38, 0.6)), gain * 0.55)
+    # the rewind: four notes played backwards, swelling into the ticket
+    for j, m in enumerate([74, 69, 65, 62]):
+        track.add(rw["t"] + 0.15 + j * 0.62, celesta(m, 0.9)[::-1].copy(), gain * 0.32, pan=0.2 - j * 0.12)
+    # the head fake: a music box, sweet and slightly wrong (two notes a fifth of a semitone sharp)
+    tune = [79, 83, 86, 83.2, 79, 81, 83, 79.2]
+    for j, m in enumerate(tune):
+        track.add(fake["start"] + 0.12 + j * 0.27, celesta(m, 1.1), gain * 0.4, pan=0.25)
+    # day 7: the jolt, then a pulse that speeds up until the sound drops
+    track.add(jolt, mix(pluck(26, 1.2), pluck(38, 1.0)), gain * 1.2)
+    t, gap = jolt + 0.5, 0.42
+    while t < freeze - 0.05:
+        track.add(t, mix(pluck(26, 0.45), 0.6 * pluck(38, 0.35)), gain * (0.7 + 0.3 * (t - jolt) / (freeze - jolt)))
+        t += gap
+        gap = max(0.14, gap * 0.86)
+    swell = whoosh(freeze - jolt - 0.4)[::-1].copy()  # the air rising under it, cut off by the silence
+    track.add(jolt + 0.4, swell, gain * 0.38)
+    for j, p in enumerate([p for p in ep["panels"] if p["t"] >= 0]):  # each new panel a semitone higher
+        track.add(p["t"], mix(pluck(50 + j, 0.5), 0.5 * pluck(62 + j, 0.4)), gain * (0.75 + 0.1 * j), pan=-0.1)
+    track.add(first["marker"]["t"], pad([50, 57, 62, 66], first["end"]["t"] - first["marker"]["t"] + 0.2, attack=0.5, rate=0.4), gain * 0.55)
+    signature(track, first["end"]["t"], gain)
 
 
 SCORES = {"committee": score_committee, "receipt": score_receipt, "paper": score_paper}
@@ -466,6 +474,7 @@ FOLEY = {
     "tick": (lambda e: scribble(0.09), 0.35), "jolt": (lambda e: mix(thud(0.9, 70), 0.5 * wood()), 0.6),
     "whoosh": (lambda e: whoosh(e.get("dur", 0.6)), 0.5), "flap": (lambda e: flap(), 0.45),
     "rise": (lambda e: mix(slide(0.22), 0.5 * paper(0.15, 2000, 8000)), 0.3),
+    "rewind": (lambda e: whoosh(e.get("dur", 1.0))[::-1].copy(), 0.25), "ripple": (lambda e: flap(), 0.22),
 }
 
 

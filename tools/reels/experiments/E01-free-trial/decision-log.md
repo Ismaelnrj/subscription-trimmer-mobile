@@ -20,7 +20,7 @@ Newest last. Internal doc. Each entry: what was decided, by whom, and why.
   same two rising notes and D major chord. V2 requires an identical closing; it also stops the
   ending from deciding the comparison.
 - **B and C share their supers word for word**, so they differ by format only. A keeps its
-  dialogue: the characters speaking is the treatment.
+  dialogue: the characters speaking is the treatment. (Reversed later the same day, below.)
 - **Covers use the owner's lines from V2:** B "Small trial. Long receipt.", C "€0 to €239.88?".
   The owner's taste is kept wherever no measured rule forbids it. Captions start from V2's
   captions, with the search phrase and the Trimio line added.
@@ -30,7 +30,8 @@ Newest last. Internal doc. Each entry: what was decided, by whom, and why.
 - **Score gate recorded, not lowered:** only A1 and B3 clear 80; B1 (76) and C1 (78) were built
   at the owner's request. See `experiment.md`.
 - **B3, the reverse opening (paper already running off the table), is parked** as B's second
-  opening. V2: do not test both openings until the format is feasible.
+  opening. V2: do not test both openings until the format is feasible. (Built as B later the same
+  day, below.)
 - **C's printer slot moved up** from y 1240 to 1222 after `safe_zone.py` caught the newest printed
   line touching the bottom edge of the clear area.
 
@@ -52,6 +53,20 @@ Newest last. Internal doc. Each entry: what was decided, by whom, and why.
   list has only four British voices. A's lines were acted as one dialogue with directions
   ([cheerfully], [tired], [dryly], [sighs]). 16 vidIQ credits. The narrator no longer says the
   total: at George's pace it cannot fit B's payoff, and B and C keep the same words.
+- **Owner, on the recast:** "Now is better, but don't you think B and C are almost the same?" Yes,
+  and it was the controlled copy that did it: the same words, the same narrator, the same ending
+  (DAY 6 circled, "Decide before the trial ends."). V2 compares creative territories with different
+  jobs and warns against near identical posts, so the copy now differs too. **B is rebuilt as B3,
+  told backwards:** the finished road first ("It was only 7 days."), the camera runs back along it
+  to the free ticket as the calendar flips 7 to 1 ("So where did it start?", "Just a free trial.",
+  over a music box a little out of tune), then on day 7 a ripple runs down the road and it keeps
+  unfolding past MONTH 12 ("It's still going."). The sound drops, a blank panel freezes in mid air,
+  the bell rings beside it and a teal ring marks it: "Next renewal.", "Unless you know the date."
+  Lily (British) whispers B's five lines, 14 vidIQ credits. **C keeps its picture and its words, and
+  George now says the total** at his natural pace; "Decide before the trial ends." stays on screen
+  unspoken, because two action lines back to back said one thing twice and the total could not fit
+  beside it under 1.4x. A is unchanged. The ending stays identical in all three: the same
+  signature and the same recorded "Know before you pay."
 
 ## Open
 

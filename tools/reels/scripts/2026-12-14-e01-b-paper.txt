@@ -1,8 +1,9 @@
 # Experiment E01, pilot B, "The Paper Takeover" (three.js on the committee's set, 2026-12-14).
-# The owner's Creative OS V2 pilot B. Fictional example, illustrative €19.99, no service named.
-# The supers are word for word pilot C's, so the two compare on format, not copy.
-STAKES: Free trial. €0.00 today.
-QUESTION: So what happens on day 7?
-FAKE: One panel unfolds: €19.99. One charge, not so bad.
-REHOOK: It didn't stop. Month 2, month 3… a paper road to the wallet.
-PAYOFF: Silence, a bell: 12 paid months, €239.88. Decide before the trial ends. Know before you pay. Trimio.
+# The owner's Creative OS V2 pilot B, rebuilt the same day as B3, the reverse opening, after the
+# owner said B and C were almost the same. Told backwards, whispered by Lily (British).
+# Fictional example, illustrative €19.99, no service named.
+STAKES: €19.99 slips, end to end. Only 7 days.
+QUESTION: So where did it start?
+FAKE: Just a free trial. A music box. Harmless, but not for long.
+REHOOK: Day 7: the road comes alive. It's still going.
+PAYOFF: Silence. A bell: next renewal. Unless you know the date. Know before you pay. Trimio.

@@ -113,10 +113,12 @@ Each a wrong assumption, ruled out. Do not try them again without new evidence.
 
 ## 6. Next step
 
--3. EXPERIMENT E01 IS MADE AND VOICED (history: E01 RECAST WITH BRITISH VOICES):
-   A, B and C on the review page (version 45), NOT POSTED. Voices are ElevenLabs
-   through vidIQ, accents from the provider's list (George narrates B and C);
-   the owner may ask to change a line or a voice. Each post needs the owner's
+-3. EXPERIMENT E01 IS MADE AND VOICED (history: E01 B AND C SPLIT, B TOLD
+   BACKWARDS): A, B and C on the review page, NOT POSTED. Voices are ElevenLabs
+   through vidIQ, accents from the provider's list. B and C no longer share words
+   (the owner said they were almost the same): B is told backwards and whispered
+   by Lily, C is the money math with George saying the total. The owner may ask
+   to change a line or a voice. Each post needs the owner's
    yes naming the platform; the plan suggests one every other day at 18:00
    Berlin, Instagram as a Trial Reel if the account allows. Read 7 days after
    the last post against `tools/reels/experiments/E01-free-trial/experiment.md`.

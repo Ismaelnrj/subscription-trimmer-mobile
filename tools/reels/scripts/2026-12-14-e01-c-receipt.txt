@@ -1,8 +1,10 @@
 # Experiment E01, pilot C, "The Calendar Receipt" (typography made in code, 2026-12-14).
 # The same insight as pilots A and B, told by a receipt that will not stop printing.
 # Illustrative €19.99, no service named. Silent friendly: every beat is on screen.
+# Narrated by George (British), who says the total. Its words are its own since the owner said B and C
+# were almost the same (2026-12-14): C is the plain money math.
 STAKES: Free trial. €0.00 today.
 QUESTION: So what happens on day 7?
 FAKE: The printer stops. One charge, not so bad.
 REHOOK: It starts again. Month 1, month 2… month 12.
-PAYOFF: Total €239.88. Decide before the trial ends. Know before you pay. Trimio.
+PAYOFF: Total €239.88, said aloud. Decide before the trial ends. Know before you pay. Trimio.
