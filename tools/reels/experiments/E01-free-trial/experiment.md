@@ -21,10 +21,13 @@ assuming the price never changes. The trial itself is not a paid month.
 at 30 fps, the identical closing signature (`signature.js` for the picture, `signature()` in
 `sound.py` for the sound), no product demonstration, no generated people, no paid promotion, the
 same caption structure, hashtags and search phrase ("subscription trap"). B and C carry the same
-on screen words, word for word, so those two compare on format and not on copy.
+on screen words, word for word, so those two compare on format and not on copy. Since the owner's
+note of 2026-12-14 ("they should talk"), all three are voiced: A's characters speak their lines, B
+and C share one narrator reading the same words from the same recordings, and the same recorded
+"Know before you pay." closes all three.
 
-**The treatment, allowed to differ:** format, pacing, sound, and dialogue (A speaks through
-instrument voices and subtitles; B and C through supers).
+**The treatment, allowed to differ:** format, pacing, sound, and who speaks (A's characters talk to
+each other, with subtitles; B and C have a narrator over supers).
 
 **Hypothesis:** the three creative languages differ in how often a reached account shares or saves
 the same subscription problem, and in what each costs to make again.

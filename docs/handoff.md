@@ -115,7 +115,8 @@ Each a wrong assumption, ruled out. Do not try them again without new evidence.
 
 -3. EXPERIMENT E01 IS MADE (history: E01, ONE FREE TRIAL THREE WAYS, MADE): A
    (the Renewal Committee pilot with the owner's notes applied), B and C on the
-   review page (version 43), NOT POSTED. Each needs the owner's yes naming the
+   review page (version 44), VOICED at the owner's ask (history: E01 VOICED),
+   NOT POSTED. The owner may swap a voice by name from the casting strip. Each needs the owner's yes naming the
    platform; the plan suggests one every other day at 18:00 Berlin, Instagram as
    a Trial Reel if the account allows (unknown until the first call). Read 7 days
    after the last post, against `tools/reels/experiments/E01-free-trial/experiment.md`,

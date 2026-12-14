@@ -85,9 +85,14 @@ chairGym.pose({ ...P.gym, z: P.gym.z - 0.35 }); chairStreamer.pose({ ...P.stream
 
 const lineAt = (t) => EP.lines.find((l) => t >= l.start && t < l.end);
 // The speaker moves on each syllable: in stop motion that is how you know who is talking.
+// With a recorded voice the beats are its syllables, read from the recording; where the recording is
+// too smooth to show them, the syllables are spread evenly over the time it actually speaks.
 function talk(who, t) {
-  const l = EP.lines.find((l) => l.who === who && t >= l.start - 0.05 && t < l.end + 0.05); if (!l) return 0;
-  let b = 0; for (let i = 0; i < l.syllables; i++) { const ts = l.start + (i + 0.5) * (l.end - l.start) / l.syllables; b = Math.max(b, Math.exp(-(((t - ts) / 0.07) ** 2))); }
+  const l = EP.lines.find((l) => l.who === who && t >= l.start - 0.05 && t < Math.max(l.end, l.start + (l.voice_len || 0)) + 0.05); if (!l) return 0;
+  const span = l.voice_len || l.end - l.start;
+  const beats = l.beats && l.beats.length >= l.syllables - 1 ? l.beats
+    : Array.from({ length: l.syllables }, (_, i) => l.start + (i + 0.5) * span / l.syllables);
+  let b = 0; for (const ts of beats) b = Math.max(b, Math.exp(-(((t - ts) / 0.07) ** 2)));
   return b;
 }
 const seated = (c, p, t, extra = {}) => c.pose({ x: p.x, y: SEAT, z: p.z, rotY: p.rotY, ...extra });
@@ -97,7 +102,8 @@ function committeeIdle(t, f, opts = {}) {
   gym.eyes.set({ open: 0.55 * blink(t, [3.1, 8.4, 12.1, 15.2]), tilt: -0.22, lookX: opts.gymLook ?? 0.2, lookY: 0.1, brow: -0.15 + gb * 0.4, browTilt: -0.32 });
   seated(streamer, P.streamer, t, { bend: -0.05 + boil(13, f, 0.012) + sb * 0.05, y: SEAT + sb * 0.05, lean: boil(14, f, 0.01) + (opts.streamerLean || 0) });
   streamer.eyes.set({ open: 0.62 * blink(t, [4.4, 11.2, 16.4]), tilt: 0.05, lookX: opts.streamerLook ?? -0.3, lookY: 0, brow: 0, browR: 0.55 + sb * 0.3, browTilt: 0.05 });
-  wallet.pose({ ...P.wallet, squash: 1 + boil(15, f, 0.006) + (opts.walletSquash || 0), knob: boil(16, f, 0.02) + (opts.knob || 0) });
+  const wb = talk('wallet', t); // the Wallet talks through its kiss lock: the knobs part on each syllable
+  wallet.pose({ ...P.wallet, squash: 1 + boil(15, f, 0.006) + (opts.walletSquash || 0) + wb * 0.025, knob: boil(16, f, 0.02) + (opts.knob || 0) + wb * 0.35 });
   wallet.eyes.set({ open: opts.walletOpen ?? 1, tilt: opts.walletTilt ?? 0, lookX: opts.walletLook ?? 0, lookY: opts.walletLookY ?? 0,
     brow: opts.walletBrow ?? 0, browTilt: opts.walletBrowTilt ?? 0.08 });
   bell.pose({ ...P.bell, dusty: opts.dusty ?? 1, ring: opts.ring || 0, press: opts.press || 0, burst: opts.burst ?? -1 });

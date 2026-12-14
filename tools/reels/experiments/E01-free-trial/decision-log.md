@@ -34,6 +34,16 @@ Newest last. Internal doc. Each entry: what was decided, by whom, and why.
 - **C's printer slot moved up** from y 1240 to 1222 after `safe_zone.py` caught the newest printed
   line touching the bottom edge of the clear area.
 
+- **Owner, later the same day:** B and C liked; A should be done with voices ("they should talk"),
+  and the other ones too. Done with generated voices (Seed Audio 1.0 on Higgsfield, about 5
+  credits). Cast by measurement, since this session cannot hear and the voice previews are blocked
+  from the sandbox: each role's line in three voices, measured for pitch and length, the pick the
+  one that fits its slot and stands furthest from its neighbours. The candidates are on the review
+  page so the owner can swap any by ear. The Wallet gained one line, "Of course you did.", as its
+  eyes close after the Streamer's admission; its brass clasp moves like a mouth. Its wordless sigh
+  went. The narrator reads B and C's supers from the same recordings in both, and the same
+  "Know before you pay." take closes all three, so the ending stays identical.
+
 ## Open
 
 - Trial Reels eligibility on the Instagram account: unknown until the first publish call.

@@ -28,8 +28,10 @@ the backend, the website or billing was touched. Nothing was posted or scheduled
   the AI label on, the same condition across the comparison.
 - Sound: every note and noise synthesised in `tools/reels/committee/sound.py`. Nothing sampled,
   nothing licensed, so it is Trimio's to use anywhere.
-- Spend this run: B and C, nothing. A's plates, 8 Higgsfield credits earlier the same day, inside
-  the owner's December allowance of 120.
+- Voices: generated on Higgsfield (Seed Audio 1.0, preset voices), 27 takes at 0.2 credits, about
+  5 credits; provenance, job ids and the fitting of each file in `tools/reels/committee/voices/VOICES.md`.
+- Spend this run: B and C, nothing for picture; about 5 credits for every voice in all three. A's
+  plates, 8 Higgsfield credits earlier the same day. Both inside the owner's December allowance of 120.
 
 ## Concept scores and rejected concepts
 
@@ -90,12 +92,14 @@ bottom edge, so the printer slot moved up 18 px. One real bug was found and fixe
 teal rule showed in cover and cast stills, because those modes never call `set()`.
 
 Visual QA: frames inspected by Claude as still images at every beat and transition. The sound was
-measured (levels every 0.5 s, a spectrogram of the voices), not heard. A human watch on a phone,
+measured (levels every 0.5 s, a spectrogram of the voices; with the voices in, every line sits at
+least 10 dB above the music and foley under it), not heard. A human watch on a phone,
 with sound, is still owed: the owner's.
 
 ## Actual cost and founder effort; estimates labelled separately
 
-- Money: €0. Credits: 0 this run (8 Higgsfield credits earlier the same day for A's plates).
+- Money: €0. Credits: about 5 for the voices (balance 992 before, 987.3 after), 8 earlier the same
+  day for A's plates.
 - Founder effort so far: reading and two answers. Estimate, not measured: 15 minutes to watch
   three 20 second videos twice and say yes or no per platform.
 

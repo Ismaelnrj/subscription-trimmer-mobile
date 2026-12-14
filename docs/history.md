@@ -8648,3 +8648,33 @@ covered by the standing rule above: ask first.
   went up as `v/e01-a-*` because the old `v/committee-e001-*` paths read as
   unread after a worker restart; the old files stay, unreferenced.
 
+
+## 2026-12-14: E01 VOICED: THE CHARACTERS TALK
+
+- The owner: B and C liked; "the A one could be done with voice, I mean they
+  should talk! And the other ones actually too!" Done the same day: A's four
+  characters speak their lines, B and C share one narrator reading the same
+  words from the same recordings, and one recorded "Know before you pay." closes
+  all three, so the ending stays identical. Review page version 44.
+- MADE WITH generated voices: Seed Audio 1.0 on Higgsfield, preset voices, 0.2
+  credits a line, 27 takes, about 5 credits (992 before, 987.3 after). Files in
+  `tools/reels/committee/voices/`, provenance and job ids in its `VOICES.md`.
+- CAST BY MEASUREMENT, said to the owner: this session cannot hear, and the
+  voices' preview host is refused by the sandbox (only the generated output's
+  host is allowed). Each role's line in three voices, measured by YIN for pitch
+  and by length against its slot; picks Daisy (Trial), Barrett (Gym), Caspian
+  (Streamer), Vera (Wallet), Emily (narrator). All fifteen candidates are on the
+  review page so the owner swaps by ear.
+- RAW TAKES ARE NOT USABLE AS THEY COME: several end on a click in the last
+  frames, carry a noise bed between words, or hold a long pause ("Free trial."
+  then 1.4 s of nothing); the first "Ta-da" was sung for 1.5 s. `voice_clean.py`
+  trims, gates and caps pauses; ffmpeg `atempo` fits a line to its slot, never
+  past 1.25x.
+- FIRST MIX BURIED THE VOICES: speech no louder than the rest. Fixed by voice
+  gain, the music ducking to 30% and the foley to 55% under every voice.
+  Measured after: every line at least 10 dB above the music and foley under it.
+- THE WALLET GAINED A LINE, "Of course you did.", as its eyes close after "We
+  all said seven days."; its kiss lock parts on each syllable. A line's `beats`
+  are its syllables read from the recording, so the speakers bob in time.
+- CHECKED: has_audio PASS on all three, ffprobe 1080x1920 30 fps H.264 + AAC,
+  story loop READY with the Wallet's line, subtitles copy clean. NOT HEARD.

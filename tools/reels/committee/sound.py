@@ -16,10 +16,12 @@ import json
 import sys
 import wave
 import zlib
+from pathlib import Path
 
 import numpy as np
 
 SR = 44100
+VOICE_DIR = Path(__file__).resolve().parent / "voices"
 RNG = np.random.default_rng(20261214)
 
 
@@ -493,14 +495,41 @@ def reverb(track, wet, rt=0.85):
         setattr(track, side, x + wet * y)
 
 
+def voice(name):
+    """A spoken take from voices/ (generated, cleaned and fitted by voice_clean.py; provenance in
+    voices/VOICES.md). Mono, resampled to SR if it ever arrives at another rate, rumble cut."""
+    w = wave.open(str(VOICE_DIR / name))
+    x = np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(float).reshape(-1, w.getnchannels()).mean(1) / 32768
+    if w.getframerate() != SR:
+        x = np.interp(np.arange(0, len(x), w.getframerate() / SR), np.arange(len(x)), x)
+    return bandpass(x, 85, 15000, soft=0.05)
+
+
 def main(path, out):
     ep = json.load(open(path))
     dur = ep["duration"]
-    vox, sfx, mus = Track(dur), Track(dur), Track(dur)
+    vox, sfx, mus, nar = Track(dur), Track(dur), Track(dur), Track(dur)
+    spoken = []  # (start, end) of every voice, for the ducking
     for line in ep.get("lines", []):
-        speak(vox, line, 0.4)
+        pan = -0.15 if line["who"] == "trial" else 0.1
+        if "voice" in line:  # a real voice, in the room with the characters
+            v = voice(line["voice"])
+            vox.add(line["start"], v, 1.0, pan=pan)
+            spoken.append((line["start"], line["start"] + len(v) / SR))
+        else:
+            speak(vox, line, 0.4)
+            spoken.append((line["start"], line["end"]))
     for m in ep.get("murmurs", []):
-        murmur(vox, m, 0.45)
+        if "voice" in m:
+            v = voice(m["voice"])
+            vox.add(m["t"], v, 0.8, pan=-0.15 if m["who"] == "trial" else 0.1)
+            spoken.append((m["t"], m["t"] + len(v) / SR))
+        else:
+            murmur(vox, m, 0.45)
+    for vo in ep.get("voiceovers", []):  # the narrator: outside the story, close to the ear
+        v = voice(vo["voice"])
+        nar.add(vo["t"], v, 1.0)
+        spoken.append((vo["t"], vo["t"] + len(v) / SR))
     for p in ep.get("prints", []):  # the receipt printer runs for every block it prints
         sfx.add(p["t"], printer(p["dur"]), 0.3, pan=0.05)
     for e in ep["events"]:
@@ -508,29 +537,32 @@ def main(path, out):
             make, g = FOLEY[e["kind"]]
             sfx.add(e["t"], make(e), g, pan=0.15 if e["kind"] in ("flip", "pop", "clasp") else 0)
     SCORES[ep.get("score", "committee")](mus, ep, 0.28)
-    # the music ducks under every voice, and the room freezes when the bell rings
+    # the music ducks under every voice (the foley a little), and the room freezes when the bell rings
     duck = np.ones(vox.n)
-    for line in ep.get("lines", []):
-        a, b = int((line["start"] - 0.1) * SR), int((line["end"] + 0.15) * SR)
-        duck[max(0, a):b] = 0.45
+    for a, b in spoken:
+        duck[max(0, int((a - 0.1) * SR)):int((b + 0.15) * SR)] = 0.3
     duck = np.convolve(duck, np.ones(2205) / 2205, mode="same")
     mus.l *= duck
     mus.r *= duck
+    fduck = 1 - (1 - duck) * 0.64  # foley steps back too, less: a bell under a line still rings, it just does not cover it
+    sfx.l *= fduck
+    sfx.r *= fduck
     # one room for everything: the voices and the music sit in it, the foley stays close and dry
     reverb(vox, 0.22)
     reverb(mus, 0.26)
     reverb(sfx, 0.10)
+    reverb(nar, 0.05)
     if "silence" in ep:  # the sound drops: every bus, reverb tails included, to nothing; only the room is left
         a, b = ns(ep["silence"][0]), ns(ep["silence"][1])
         gate = np.ones(vox.n)
         gate[a:b] = 0
         gate = np.convolve(gate, np.ones(441) / 441, mode="same")
-        for bus in (vox, sfx, mus):
+        for bus in (vox, sfx, mus, nar):
             bus.l *= gate
             bus.r *= gate
     room = bandpass(noise(dur), 40, 400) * 0.006
-    L = vox.l + sfx.l + mus.l + room
-    R = vox.r + sfx.r + mus.r + room
+    L = vox.l + sfx.l + mus.l + nar.l + room
+    R = vox.r + sfx.r + mus.r + nar.r + room
     peak = max(np.max(np.abs(L)), np.max(np.abs(R)))
     st = np.stack([L, R], 1) / peak * 0.89
     st *= np.minimum(1, np.arange(len(st)) / ns(0.01))[:, None] * np.minimum(1, (len(st) - np.arange(len(st))) / ns(0.12))[:, None]

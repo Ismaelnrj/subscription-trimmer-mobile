@@ -240,5 +240,42 @@
    "kind": "end"
   }
  ],
- "caption_file": "e01-c-caption.txt"
+ "caption_file": "e01-c-caption.txt",
+ "voiceovers": [
+  {
+   "t": 0.25,
+   "voice": "n1-free-trial.wav",
+   "text": "Free trial. Zero euros today."
+  },
+  {
+   "t": 2.75,
+   "voice": "n2-what-happens.wav",
+   "text": "So what happens on day seven?"
+  },
+  {
+   "t": 5.5,
+   "voice": "n3-one-charge.wav",
+   "text": "One charge. Not so bad."
+  },
+  {
+   "t": 7.2,
+   "voice": "n4-didnt-stop.wav",
+   "text": "It didn't stop."
+  },
+  {
+   "t": 12.05,
+   "voice": "n5-total.wav",
+   "text": "Two hundred and thirty-nine euros, eighty-eight."
+  },
+  {
+   "t": 14.45,
+   "voice": "n6-decide.wav",
+   "text": "Decide before the trial ends."
+  },
+  {
+   "t": 16.25,
+   "voice": "n7-know-before.wav",
+   "text": "Know before you pay."
+  }
+ ]
 }

@@ -27,5 +27,9 @@ THE GYM: First time?
 THE STREAMER: We all said seven days.
 
 8
-00:00:18,100 --> 00:00:20,000
+00:00:16,000 --> 00:00:17,000
+THE WALLET: Of course you did.
+
+9
+00:00:18,250 --> 00:00:20,000
 Know before you pay. Trimio, subscription tracker for Android.
