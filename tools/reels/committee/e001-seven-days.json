@@ -30,7 +30,7 @@
   "labels": [
     { "start": 0.0, "end": 2.6, "text": "DAY 1", "x": 300 },
     { "start": 4.3, "end": 5.6, "text": "DAY 7" },
-    { "start": 8.75, "end": 9.6, "text": "€19.99 charged" }
+    { "start": 8.75, "end": 10.4, "text": "€19.99 charged", "small": "FICTIONAL EXAMPLE" }
   ],
   "events": [
     { "t": 0.33, "kind": "land" }, { "t": 0.36, "kind": "stamp" }, { "t": 1.25, "kind": "rustle" },

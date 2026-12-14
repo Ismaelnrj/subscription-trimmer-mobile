@@ -1,0 +1,32 @@
+1
+00:00:00,250 --> 00:00:02,550
+Free trial. €0.00 today.
+
+2
+00:00:02,700 --> 00:00:04,900
+So what happens on day 7?
+
+3
+00:00:05,500 --> 00:00:06,950
+One charge. Not so bad.
+
+4
+00:00:07,200 --> 00:00:09,200
+It didn't stop.
+
+5
+00:00:09,250 --> 00:00:11,050
+MONTH 1 to MONTH 12: €19.99 each.
+
+6
+00:00:12,000 --> 00:00:13,600
+TOTAL €239.88
+Illustrative price. 12 paid months after the trial, assuming no price change.
+
+7
+00:00:14,450 --> 00:00:16,050
+Decide before the trial ends.
+
+8
+00:00:16,200 --> 00:00:18,000
+Know before you pay. Trimio, subscription tracker for Android.

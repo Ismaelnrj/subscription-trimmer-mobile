@@ -1,6 +1,6 @@
 # Session handoff
 
-Written: 2026-12-12, by the Claude session on `claude/calendar-dot-4riizs`.
+Written: 2026-12-14, by the Claude session on `claude/calendar-dot-4riizs`.
 Read this right after CLAUDE.md. It can be stale: check `git log --since=2026-12-09`
 before trusting it, and REWRITE it (do not append) before a session ends.
 `docs/history.md` stays the append only log; this file is only "where we are".
@@ -113,10 +113,14 @@ Each a wrong assumption, ruled out. Do not try them again without new evidence.
 
 ## 6. Next step
 
--3. THE RENEWAL COMMITTEE pilot is on the review page for the owner's yes
-   (naming the platform). After it: read it against the playbook's bar, then
-   episode 2 from the same world (`tools/reels/committee/README.md`). The age
-   policy's Q10 (block 13 to 15, or soften section 14) is still unanswered.
+-3. EXPERIMENT E01 IS MADE (history: E01, ONE FREE TRIAL THREE WAYS, MADE): A
+   (the Renewal Committee pilot with the owner's notes applied), B and C on the
+   review page (version 43), NOT POSTED. Each needs the owner's yes naming the
+   platform; the plan suggests one every other day at 18:00 Berlin, Instagram as
+   a Trial Reel if the account allows (unknown until the first call). Read 7 days
+   after the last post, against `tools/reels/experiments/E01-free-trial/experiment.md`,
+   snapshots into its `metrics.csv`. The age policy's Q10 (block 13 to 15, or
+   soften section 14) is still unanswered.
 -2. THE AGE POLICY IS BUILT (history: THE AGE POLICY IS BUILT). Before the
    owner's `eas update`: their answer on section 14's "verifiable parental
    consent" (soften it, or block 13 to 15), then RE-DATE What's new

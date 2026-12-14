@@ -40,7 +40,7 @@ export function makeTrial() {
   const pivot = new THREE.Group(); // hinge at the label's top edge: peeling lifts it from the bottom
   const label = new THREE.Mesh(new THREE.PlaneGeometry(sw, sh), mat); label.position.y = -sh / 2; label.castShadow = true; pivot.add(label);
   const c = makeCard({ name: 'trial', w: W, h: H, face: trialFace, back: cardTex('paper'), edge: '#E8DCC2',
-    eyes: { y: 0.71, lid: '#E6D7B8', spacing: 0.25 }, attach: [{ obj: pivot, y: 0.57, z: 0.018 }] }); // label top at 57% of the height: covers price and PER MONTH, not the fine print
+    eyes: { y: 0.71, lid: '#E6D7B8', spacing: 0.25 }, attach: [{ obj: pivot, y: 0.57, z: 0.018, ext: H * 0.27 }] }); // label top at 57% of the height: covers price and PER MONTH, not the fine print
   const loose = new THREE.Mesh(new THREE.PlaneGeometry(sw, sh), mat); loose.castShadow = true; loose.visible = false;
   c.label = { pivot, mesh: label, loose, w: sw, h: sh };
   return c;
@@ -67,7 +67,7 @@ export function streamerFace(ctx, w, h) {
   inkText(ctx, 'NEXT EPISODE IN 5', w / 2, h * 0.915, { size: 24, color: '#E3CC98', spacing: 4, alpha: 0.75, weight: 400 });
 }
 export const makeStreamer = () => makeCard({ name: 'streamer', w: 1.9, h: 4.6, face: streamerFace, back: cardTex('burgundy'), edge: '#5E1F28',
-  eyes: { y: 0.64, lid: '#6A2430', spacing: 0.26 } });
+  eyes: { y: 0.64, lid: '#6A2430', spacing: 0.26, browColor: '#E3CC98' } });
 
 // THE GYM: unused charcoal membership card, yellow stripe, stooped and weary. Has not seen the owner in months.
 export function gymFace(ctx, w, h) {
@@ -78,4 +78,4 @@ export function gymFace(ctx, w, h) {
   inkText(ctx, 'LAST VISIT: MARCH', 40, h * 0.9, { size: 22, color: '#C9CCCF', spacing: 2, align: 'left', alpha: 0.6, weight: 400 });
 }
 export const makeGym = () => makeCard({ name: 'gym', w: 3.0, h: 3.4, face: gymFace, back: cardTex('charcoal'), edge: '#2B2E31',
-  eyes: { y: 0.6, lid: '#3B3F43', spacing: 0.25, bags: true } });
+  eyes: { y: 0.6, lid: '#3B3F43', spacing: 0.25, bags: true, browColor: '#C9CCCF' } });

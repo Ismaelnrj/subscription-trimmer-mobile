@@ -83,12 +83,17 @@ export function stamp(ctx, text, x, y, { size = 46, rot = -0.12, color = RED, al
 export function roundRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
 
 // ---------- eyes: cut paper whites, ink pupils, lids in the character's own material ----------
-export function makeEyes({ width, lid = PAPER, spacing = 0.27, size = 1, bags = false }) {
-  const st = { open: 1, lookX: 0, lookY: 0, tilt: 0, lower: 0, size };
+export function makeEyes({ width, lid = PAPER, spacing = 0.27, size = 1, bags = false, brows = true, browColor = INK }) {
+  // brow: raise (-1 low .. 1 high); browTilt: inner ends down (stern) when positive; browL/browR: one side only
+  const st = { open: 1, lookX: 0, lookY: 0, tilt: 0, lower: 0, size, brow: 0, browTilt: 0, browL: 0, browR: 0 };
   const ct = canvasTex(512, 256, (ctx, w, h) => {
     for (const side of [-1, 1]) {
       const cx = w / 2 + side * spacing * w, cy = h / 2, rx = 62 * st.size, ry = 74 * st.size;
       ctx.save(); ctx.translate(cx, cy);
+      if (st.open < 0.15) { // shut: a curved ink lid, not an empty outline
+        ctx.strokeStyle = INK; ctx.lineWidth = 9; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(-rx * 0.9, 0); ctx.quadraticCurveTo(0, ry * 0.42, rx * 0.9, 0); ctx.stroke();
+      } else {
       ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, 0, 7); ctx.fillStyle = '#F4EBD8'; ctx.fill();
       ctx.save(); ctx.clip();
       ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(st.lookX * rx * 0.42, st.lookY * ry * 0.38 + 6, rx * 0.46, 0, 7); ctx.fill();
@@ -103,7 +108,14 @@ export function makeEyes({ width, lid = PAPER, spacing = 0.27, size = 1, bags = 
       }
       ctx.restore();
       ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, 0, 7); ctx.stroke();
-      if (bags) { ctx.lineWidth = 5; ctx.globalAlpha = 0.6; ctx.beginPath(); ctx.ellipse(0, ry * 0.55, rx * 0.95, ry * 0.75, 0, 0.35, Math.PI - 0.35); ctx.stroke(); ctx.globalAlpha = 1; }
+      }
+      if (brows) { // ink brows: the cheapest, most readable expression a flat face can have
+        const raise = st.brow + (side < 0 ? st.browL : st.browR);
+        ctx.save(); ctx.translate(0, -ry - 24 - raise * 18); ctx.rotate(-side * st.browTilt);
+        ctx.strokeStyle = browColor; ctx.lineWidth = 11; ctx.lineCap = 'round'; // on a dark card, ink brows vanish: those pass a light colour
+        ctx.beginPath(); ctx.moveTo(-rx * 0.78, 4); ctx.quadraticCurveTo(0, -10, rx * 0.78, 4); ctx.stroke(); ctx.restore();
+      }
+      if (bags) { ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.globalAlpha = 0.6; ctx.beginPath(); ctx.ellipse(0, ry * 0.55, rx * 0.95, ry * 0.75, 0, 0.35, Math.PI - 0.35); ctx.stroke(); ctx.globalAlpha = 1; }
       ctx.restore();
     }
   });
@@ -128,8 +140,10 @@ export function makeCard({ name, w, h, d = 0.08, face, back, edge = PAPER, eyes,
   const mesh = new THREE.Mesh(geo, mats); mesh.castShadow = true; mesh.receiveShadow = true; g.add(mesh);
   const parts = []; // things stuck to the face: eyes, a label; they follow the bend
   const ey = eyes ? makeEyes({ width: w * 0.92, ...eyes }) : null;
-  if (ey) parts.push({ obj: ey.mesh, y: eyes.y * h, z: d / 2 + 0.012 });
-  for (const a of attach) parts.push({ obj: a.obj, y: a.y * h, z: d / 2 + (a.z ?? 0.02) });
+  // ext: how far a flat part reaches from where it is pinned. A curled face bulges past a flat part by
+  // k * ext^2 / 2 at that distance, so the part is lifted by that much or the paper swallows its edge.
+  if (ey) parts.push({ obj: ey.mesh, y: eyes.y * h, z: d / 2 + 0.012, ext: w * 0.92 / 4 });
+  for (const a of attach) parts.push({ obj: a.obj, y: a.y * h, z: d / 2 + (a.z ?? 0.02), ext: a.ext ?? 0 });
   for (const p of parts) g.add(p.obj);
   let lastBend = null;
   const place = (y, z, k) => { // a point on the curled face at height y, depth z
@@ -144,7 +158,7 @@ export function makeCard({ name, w, h, d = 0.08, face, back, edge = PAPER, eyes,
         const pos = geo.attributes.position.array;
         for (let i = 0; i < pos.length; i += 3) { const [ny, nz] = place(base[i + 1], base[i + 2], k); pos[i] = base[i]; pos[i + 1] = ny; pos[i + 2] = nz; }
         geo.attributes.position.needsUpdate = true; geo.computeVertexNormals(); lastBend = k;
-        for (const p of parts) { const [py, pz, th] = place(p.y, p.z, k); p.obj.position.set(0, py, pz); p.obj.rotation.set(-th, 0, 0); }
+        for (const p of parts) { const [py, pz, th] = place(p.y, p.z + Math.abs(k) * p.ext * p.ext * 0.6, k); p.obj.position.set(0, py, pz); p.obj.rotation.set(th, 0, 0); } // the face's own tilt there: R_x(th) takes +z to the face normal
       }
       g.position.set(x, y, z); g.rotation.set(tipX, rotY, lean);
       g.scale.set(1 / Math.sqrt(squash), squash, 1);

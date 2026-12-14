@@ -1,0 +1,244 @@
+{
+ "id": "E01-C",
+ "experiment": "E01 free trial",
+ "title": "The Calendar Receipt",
+ "duration": 18.0,
+ "fps": 30,
+ "score": "receipt",
+ "note": "One source of timing for picture (e01-c-receipt.html) and sound (sound.py). The price is illustrative and the service unnamed: no real brand.",
+ "beats": [
+  {
+   "tag": "STAKES",
+   "start": 0.0,
+   "end": 2.6,
+   "action": "A receipt prints: FREE TRIAL, today €0.00. A red stamp: FREE FOR 7 DAYS."
+  },
+  {
+   "tag": "QUESTION",
+   "start": 2.6,
+   "end": 5.4,
+   "action": "A row of seven days prints and gets crossed off. Day 7 is circled in red. THEN €19.99 / MONTH."
+  },
+  {
+   "tag": "FAKE",
+   "start": 5.4,
+   "end": 7.0,
+   "action": "The printer stops with a cheerful chime. One charge. Not so bad."
+  },
+  {
+   "tag": "REHOOK",
+   "start": 7.0,
+   "end": 11.1,
+   "action": "It jolts back to life: MONTH 1 to MONTH 12, faster and faster, the receipt climbing out of frame."
+  },
+  {
+   "tag": "PAYOFF",
+   "start": 11.1,
+   "end": 18.0,
+   "action": "A breath. TOTAL €239.88. The camera runs back up the receipt to the seven days; a teal pen circles day 6. Decide before the trial ends. The signature."
+  }
+ ],
+ "prints": [
+  {
+   "block": "head",
+   "t": 0.15,
+   "dur": 0.55
+  },
+  {
+   "block": "today",
+   "t": 0.75,
+   "dur": 0.4
+  },
+  {
+   "block": "gap",
+   "t": 1.2,
+   "dur": 0.3
+  },
+  {
+   "block": "days",
+   "t": 2.55,
+   "dur": 0.4
+  },
+  {
+   "block": "then",
+   "t": 4.95,
+   "dur": 0.4
+  },
+  {
+   "block": "m1",
+   "t": 7.1,
+   "dur": 0.4
+  },
+  {
+   "block": "m2",
+   "t": 7.65,
+   "dur": 0.4
+  },
+  {
+   "block": "m3",
+   "t": 8.15,
+   "dur": 0.36
+  },
+  {
+   "block": "m4",
+   "t": 8.6,
+   "dur": 0.32
+  },
+  {
+   "block": "m5",
+   "t": 9.0,
+   "dur": 0.28
+  },
+  {
+   "block": "m6",
+   "t": 9.35,
+   "dur": 0.256
+  },
+  {
+   "block": "m7",
+   "t": 9.67,
+   "dur": 0.232
+  },
+  {
+   "block": "m8",
+   "t": 9.96,
+   "dur": 0.208
+  },
+  {
+   "block": "m9",
+   "t": 10.22,
+   "dur": 0.192
+  },
+  {
+   "block": "m10",
+   "t": 10.46,
+   "dur": 0.176
+  },
+  {
+   "block": "m11",
+   "t": 10.68,
+   "dur": 0.16
+  },
+  {
+   "block": "m12",
+   "t": 10.88,
+   "dur": 0.176
+  },
+  {
+   "block": "rule",
+   "t": 11.1,
+   "dur": 0.25
+  },
+  {
+   "block": "total",
+   "t": 12.0,
+   "dur": 0.35
+  },
+  {
+   "block": "fine",
+   "t": 12.45,
+   "dur": 0.45
+  }
+ ],
+ "supers": [
+  {
+   "start": 0.25,
+   "end": 2.55,
+   "text": "Free trial. €0.00 today."
+  },
+  {
+   "start": 2.7,
+   "end": 4.9,
+   "text": "So what happens on day 7?"
+  },
+  {
+   "start": 5.5,
+   "end": 6.95,
+   "text": "One charge. Not so bad."
+  },
+  {
+   "start": 7.2,
+   "end": 9.2,
+   "text": "It didn't stop."
+  },
+  {
+   "start": 14.45,
+   "end": 16.05,
+   "text": "Decide before the trial ends."
+  }
+ ],
+ "crosses": [
+  2.95,
+  3.2,
+  3.45,
+  3.7,
+  3.95,
+  4.2
+ ],
+ "events": [
+  {
+   "t": 1.6,
+   "kind": "stamp"
+  },
+  {
+   "t": 2.95,
+   "kind": "tick"
+  },
+  {
+   "t": 3.2,
+   "kind": "tick"
+  },
+  {
+   "t": 3.45,
+   "kind": "tick"
+  },
+  {
+   "t": 3.7,
+   "kind": "tick"
+  },
+  {
+   "t": 3.95,
+   "kind": "tick"
+  },
+  {
+   "t": 4.2,
+   "kind": "tick"
+  },
+  {
+   "t": 4.45,
+   "kind": "marker",
+   "dur": 0.45
+  },
+  {
+   "t": 5.35,
+   "kind": "stop"
+  },
+  {
+   "t": 5.45,
+   "kind": "done"
+  },
+  {
+   "t": 7.0,
+   "kind": "jolt"
+  },
+  {
+   "t": 13.6,
+   "kind": "whoosh",
+   "dur": 0.75
+  },
+  {
+   "t": 14.35,
+   "kind": "bell_soft"
+  },
+  {
+   "t": 14.4,
+   "kind": "marker",
+   "dur": 0.5
+  },
+  {
+   "t": 16.1,
+   "kind": "end"
+  }
+ ],
+ "caption_file": "e01-c-caption.txt"
+}

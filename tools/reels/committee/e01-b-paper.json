@@ -1,0 +1,304 @@
+{
+ "id": "E01-B",
+ "experiment": "E01 free trial",
+ "title": "The Paper Takeover",
+ "duration": 18.0,
+ "fps": 24,
+ "score": "paper",
+ "note": "One source of timing for picture (e01-b-paper.html) and sound (sound.py). Fictional example: the price is illustrative and no service is named. The supers are the same words as pilot C on purpose, so the experiment compares the format, not the copy.",
+ "beats": [
+  {
+   "tag": "STAKES",
+   "start": 0.0,
+   "end": 2.6,
+   "action": "One small ticket on the committee table: FREE TRIAL, €0.00 today. The desk calendar says DAY 1."
+  },
+  {
+   "tag": "QUESTION",
+   "start": 2.6,
+   "end": 4.6,
+   "action": "The calendar flips to DAY 7."
+  },
+  {
+   "tag": "FAKE",
+   "start": 4.6,
+   "end": 7.2,
+   "action": "A second panel unfolds from the ticket: €19.99, MONTH 1. It settles. One charge. Not so bad."
+  },
+  {
+   "tag": "REHOOK",
+   "start": 7.2,
+   "end": 12.05,
+   "action": "It keeps unfolding, MONTH 2 to MONTH 12, faster, a paper road down the table to the Wallet. The camera cranes up to see all of it."
+  },
+  {
+   "tag": "PAYOFF",
+   "start": 12.05,
+   "end": 18.0,
+   "action": "Silence. The next panel freezes mid-air as the bell rings: 12 paid months, €239.88. The camera runs back to the calendar, which turns back to DAY 6; a teal pen circles it. Decide before the trial ends. The signature."
+  }
+ ],
+ "panels": [
+  {
+   "i": 1,
+   "t": 4.6,
+   "dur": 0.6
+  },
+  {
+   "i": 2,
+   "t": 7.2,
+   "dur": 0.6
+  },
+  {
+   "i": 3,
+   "t": 7.82,
+   "dur": 0.6
+  },
+  {
+   "i": 4,
+   "t": 8.38,
+   "dur": 0.6
+  },
+  {
+   "i": 5,
+   "t": 8.88,
+   "dur": 0.6
+  },
+  {
+   "i": 6,
+   "t": 9.33,
+   "dur": 0.6
+  },
+  {
+   "i": 7,
+   "t": 9.73,
+   "dur": 0.54
+  },
+  {
+   "i": 8,
+   "t": 10.09,
+   "dur": 0.495
+  },
+  {
+   "i": 9,
+   "t": 10.42,
+   "dur": 0.45
+  },
+  {
+   "i": 10,
+   "t": 10.72,
+   "dur": 0.42
+  },
+  {
+   "i": 11,
+   "t": 11.0,
+   "dur": 0.39
+  },
+  {
+   "i": 12,
+   "t": 11.26,
+   "dur": 0.375
+  },
+  {
+   "i": 13,
+   "t": 11.51,
+   "dur": 1.0,
+   "blank": true
+  }
+ ],
+ "freeze": 12.05,
+ "supers": [
+  {
+   "start": 0.3,
+   "end": 2.55,
+   "text": "Free trial. €0.00 today."
+  },
+  {
+   "start": 2.7,
+   "end": 4.55,
+   "text": "So what happens on day 7?"
+  },
+  {
+   "start": 5.9,
+   "end": 7.15,
+   "text": "One charge. Not so bad."
+  },
+  {
+   "start": 7.4,
+   "end": 9.3,
+   "text": "It didn't stop."
+  },
+  {
+   "start": 12.45,
+   "end": 13.85,
+   "text": "12 paid months. €239.88.",
+   "small": "Fictional example"
+  },
+  {
+   "start": 14.6,
+   "end": 16.05,
+   "text": "Decide before the trial ends."
+  }
+ ],
+ "events": [
+  {
+   "t": 2.7,
+   "kind": "flip"
+  },
+  {
+   "t": 2.95,
+   "kind": "flip"
+  },
+  {
+   "t": 3.2,
+   "kind": "flip"
+  },
+  {
+   "t": 3.45,
+   "kind": "flip"
+  },
+  {
+   "t": 3.7,
+   "kind": "flip"
+  },
+  {
+   "t": 3.95,
+   "kind": "flip"
+  },
+  {
+   "t": 4.6,
+   "kind": "rise"
+  },
+  {
+   "t": 5.2,
+   "kind": "flap"
+  },
+  {
+   "t": 5.75,
+   "kind": "stop"
+  },
+  {
+   "t": 7.2,
+   "kind": "rise"
+  },
+  {
+   "t": 7.8,
+   "kind": "flap"
+  },
+  {
+   "t": 7.82,
+   "kind": "rise"
+  },
+  {
+   "t": 8.38,
+   "kind": "rise"
+  },
+  {
+   "t": 8.42,
+   "kind": "flap"
+  },
+  {
+   "t": 8.88,
+   "kind": "rise"
+  },
+  {
+   "t": 8.98,
+   "kind": "flap"
+  },
+  {
+   "t": 9.33,
+   "kind": "rise"
+  },
+  {
+   "t": 9.48,
+   "kind": "flap"
+  },
+  {
+   "t": 9.73,
+   "kind": "rise"
+  },
+  {
+   "t": 9.93,
+   "kind": "flap"
+  },
+  {
+   "t": 10.09,
+   "kind": "rise"
+  },
+  {
+   "t": 10.27,
+   "kind": "flap"
+  },
+  {
+   "t": 10.42,
+   "kind": "rise"
+  },
+  {
+   "t": 10.585,
+   "kind": "flap"
+  },
+  {
+   "t": 10.72,
+   "kind": "rise"
+  },
+  {
+   "t": 10.87,
+   "kind": "flap"
+  },
+  {
+   "t": 11.0,
+   "kind": "rise"
+  },
+  {
+   "t": 11.14,
+   "kind": "flap"
+  },
+  {
+   "t": 11.26,
+   "kind": "rise"
+  },
+  {
+   "t": 11.39,
+   "kind": "flap"
+  },
+  {
+   "t": 11.51,
+   "kind": "rise"
+  },
+  {
+   "t": 11.635,
+   "kind": "flap"
+  },
+  {
+   "t": 12.05,
+   "kind": "freeze"
+  },
+  {
+   "t": 12.3,
+   "kind": "bell_soft"
+  },
+  {
+   "t": 13.9,
+   "kind": "whoosh",
+   "dur": 0.6
+  },
+  {
+   "t": 14.5,
+   "kind": "flip"
+  },
+  {
+   "t": 14.62,
+   "kind": "marker",
+   "dur": 0.55
+  },
+  {
+   "t": 16.1,
+   "kind": "end"
+  }
+ ],
+ "caption_file": "e01-b-caption.txt",
+ "silence": [
+  12.05,
+  12.29
+ ]
+}

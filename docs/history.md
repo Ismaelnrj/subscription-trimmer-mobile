@@ -8608,3 +8608,43 @@ covered by the standing rule above: ask first.
   cover (`?cover`, the label half off over €19.99), a cast sheet (`?cast=name`,
   `cast-sheet.jpg`), the storyboard from the final cut (`e001-storyboard.jpg`)
   and `e001-seven-days.srt`. Review page version 42.
+
+## 2026-12-14: E01, ONE FREE TRIAL THREE WAYS, MADE
+
+- The owner read the Creative OS V2 plan and answered: the characters are great,
+  improve them a little and the audio too, and start pilots B and C. Done the
+  same day in `tools/reels/committee/`; the experiment's papers (plan, twelve
+  scored premises, production report, decision log, an empty metrics.csv with
+  V2's header) are in `tools/reels/experiments/E01-free-trial/`.
+- THE SHARED UPGRADES: ink brows on every face (light ones on the dark Streamer
+  and Gym, where ink vanished), shut eyes drawn as a lid, the attached parts' tilt
+  sign fixed (it was backwards, and swallowed the top of the eyes in a bend), and
+  a lift for flat parts on a curled card. Sound: each line is now ONE legato
+  phrase that glides between syllables (a spectrogram showed the old cut as
+  separate blocks, the new one as continuous gliding harmonics), one small wood
+  room reverb on voices and music, a `score` key per episode, a `silence` window
+  that cuts every bus. ONE SIGNATURE for every pilot: `signature.js` plus
+  `signature()` in `sound.py`.
+- A BUG THE CAST SHEET CAUGHT: the signature's teal rule showed in cover and
+  cast stills, because those modes never call `set()`. The card is now hidden
+  until `set()` says otherwise, so a page that forgets cannot show it.
+- SCORES ON THE OWNER'S OWN RUBRIC, recorded not lowered: A 81 clears the 80
+  gate; B 76 and C 78 do not (share motivation 3 of 5). Built because the owner
+  asked for B and C. B's reverse opening scored 80 and is parked.
+- WHAT IS HELD CONSTANT: the scenario and €19.99, the signature, the caption
+  shape with one ask and "subscription trap", the AI label (all three carry the
+  generated plates), and B and C's supers word for word.
+- NOT HEARD: the sound was measured, never listened to. The owner's watch with
+  sound on a phone is the real check.
+- NOTHING POSTED OR SCHEDULED. Each pilot waits for the owner's yes naming the
+  platform. Trial Reels eligibility is unknown until the first publish call.
+- CHECKED on the final files: ffprobe 1080x1920 30 fps H.264 + AAC for all
+  three (A 20.0 s, B and C 18.0 s); has_audio PASS (A -19.4, B -18.6, C -19.6 dB
+  mean); story loop, caption (one ask, "subscription trap") and copy all clean;
+  safe_zone fails only on prop text in motion (A 10, B 8, C 13 lines), and its
+  one real catch, C's newest printed line on the bottom edge, was fixed by
+  raising the printer slot 18 px.
+- REVIEW PAGE version 43, section "experiment E01". A's new cover and storyboard
+  went up as `v/e01-a-*` because the old `v/committee-e001-*` paths read as
+  unread after a worker restart; the old files stay, unreferenced.
+

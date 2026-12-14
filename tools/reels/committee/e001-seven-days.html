@@ -12,18 +12,11 @@ html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; backgro
 .slip { position: absolute; left: 500px; top: 300px; transform: translateX(-50%) rotate(-2deg); padding: 16px 42px 10px;
   background: url(assets/paper.jpg) center / 600px; font: 700 84px "EB Garamond"; color: #171D1B; letter-spacing: 5px; white-space: nowrap;
   box-shadow: 0 12px 34px rgba(0,0,0,.5); opacity: 0; }
+.slip small { display: block; font: 700 22px M; letter-spacing: 6px; color: #7A3A33; text-align: center; margin: 2px 0 6px; }
 #sub { position: absolute; left: 500px; top: 1215px; transform: translate(-50%, -100%); width: max-content; max-width: 700px; padding: 18px 34px 22px;
   background: rgba(23,29,27,.88); border-radius: 18px; text-align: center; opacity: 0; }
 #sub .who { font: 700 24px M; letter-spacing: 6px; margin-bottom: 8px; }
 #sub .say { font: 600 48px M; color: #F7F1E3; line-height: 1.2; }
-#veil { position: absolute; inset: 0; background: rgba(23,29,27,.62); opacity: 0; }
-#end { position: absolute; left: 500px; top: 560px; transform: translateX(-50%); width: 760px; text-align: center; opacity: 0; }
-#end .series { font: 700 24px M; color: #D2B77E; letter-spacing: 7px; }
-#end h1 { margin: 34px 0 0; font: 700 104px/1.02 "EB Garamond"; color: #F4EBD8; }
-#end .lock { margin-top: 64px; display: inline-flex; align-items: center; gap: 22px; }
-#end .lock img { width: 104px; height: 104px; border-radius: 24px; }
-#end .lock b { font: 700 64px M; color: #F4EBD8; }
-#end .lock span { display: block; font: 600 26px M; color: #CFC6B6; margin-top: 4px; }
 #cover { position: absolute; left: 500px; top: 330px; transform: translateX(-50%); width: 780px; text-align: center; display: none; }
 #cover div { display: inline-block; padding: 22px 36px 16px; background: rgba(23,29,27,.88); font: 700 92px/1.04 "EB Garamond"; color: #F4EBD8; }
 #cover div em { font-style: normal; color: #E9A39C; }
@@ -31,9 +24,6 @@ html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; backgro
 <div id="stage"></div>
 <div class="slip" id="slip"></div>
 <div id="sub"><div class="who"></div><div class="say"></div></div>
-<div id="veil"></div>
-<div id="end"><div class="series">THE RENEWAL COMMITTEE · 1</div><h1>Know before<br>you pay.</h1>
-  <div class="lock"><img src="/screen.png" alt=""><div style="text-align:left"><b>Trimio</b><span>Subscription tracker for Android</span></div></div></div>
 <div id="cover"><div>It was only<br>a <em>free</em> trial.</div></div>
 <script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
 <script type="module">
@@ -41,12 +31,14 @@ import * as THREE from 'three';
 import { createWorld, loadAssets, makeWallet, makeBell, makeLedger, makeCalendar, makeChair, makeCup, makeSuitcase, makeSlippers, makeToothbrush,
   makePortrait, makeCoins, makeParticles, clamp, lerp, seg, ease, easeOut, easeIn, arc, keys, boil, blink, STEP } from './world.js';
 import { makeTrial, makeStreamer, makeGym, trialMini } from './cast.js';
+import { mountSignature } from './signature.js';
 
 const EP = await (await fetch('e001-seven-days.json')).json();
 window.DURATION = EP.duration;
 await loadAssets(['backdrop', 'walnut', 'paper', 'burgundy', 'charcoal', 'leather', 'ledger']);
 await document.fonts.load('700 80px "EB Garamond"'); await document.fonts.load('400 40px "EB Garamond"');
 await document.fonts.load('600 40px M'); await document.fonts.load('700 40px M');
+const sig = mountSignature(); await sig.ready; // the closing card all three E01 pilots share
 
 const world = createWorld(document.getElementById('stage'));
 const { scene } = world;
@@ -102,11 +94,12 @@ const seated = (c, p, t, extra = {}) => c.pose({ x: p.x, y: SEAT, z: p.z, rotY: 
 function committeeIdle(t, f, opts = {}) {
   const gb = talk('gym', t), sb = talk('streamer', t);
   seated(gym, P.gym, t, { bend: 0.42 + boil(11, f, 0.015) + gb * 0.06 + (opts.gymBend || 0), y: SEAT + gb * 0.05, lean: boil(12, f, 0.01) });
-  gym.eyes.set({ open: 0.55 * blink(t, [3.1, 8.4, 12.1, 15.2]), tilt: -0.22, lookX: opts.gymLook ?? 0.2, lookY: 0.1 });
+  gym.eyes.set({ open: 0.55 * blink(t, [3.1, 8.4, 12.1, 15.2]), tilt: -0.22, lookX: opts.gymLook ?? 0.2, lookY: 0.1, brow: -0.15 + gb * 0.4, browTilt: -0.32 });
   seated(streamer, P.streamer, t, { bend: -0.05 + boil(13, f, 0.012) + sb * 0.05, y: SEAT + sb * 0.05, lean: boil(14, f, 0.01) + (opts.streamerLean || 0) });
-  streamer.eyes.set({ open: 0.62 * blink(t, [4.4, 11.2, 16.4]), tilt: 0.05, lookX: opts.streamerLook ?? -0.3, lookY: 0 });
+  streamer.eyes.set({ open: 0.62 * blink(t, [4.4, 11.2, 16.4]), tilt: 0.05, lookX: opts.streamerLook ?? -0.3, lookY: 0, brow: 0, browR: 0.55 + sb * 0.3, browTilt: 0.05 });
   wallet.pose({ ...P.wallet, squash: 1 + boil(15, f, 0.006) + (opts.walletSquash || 0), knob: boil(16, f, 0.02) + (opts.knob || 0) });
-  wallet.eyes.set({ open: opts.walletOpen ?? 1, tilt: opts.walletTilt ?? 0, lookX: opts.walletLook ?? 0, lookY: opts.walletLookY ?? 0 });
+  wallet.eyes.set({ open: opts.walletOpen ?? 1, tilt: opts.walletTilt ?? 0, lookX: opts.walletLook ?? 0, lookY: opts.walletLookY ?? 0,
+    brow: opts.walletBrow ?? 0, browTilt: opts.walletBrowTilt ?? 0.08 });
   bell.pose({ ...P.bell, dusty: opts.dusty ?? 1, ring: opts.ring || 0, press: opts.press || 0, burst: opts.burst ?? -1 });
 }
 const show = (objs, on) => objs.forEach((o) => { (o.group || o).visible = on; });
@@ -120,10 +113,11 @@ function S1(t, f) { // DAY 1: the trial lands on the ledger
   trial.pose({ x, z, y: 0.2 + arc(p) * 1.0 * (air ? 1 : 0) + talk('trial', t) * 0.07, rotY: 0.08, tipX: air ? -0.12 * arc(p) : 0,
     squash: air ? 1.06 : lerp(0.8, 1, easeOut(land)), bend: keys(t, [[1.2, 0], [1.45, 0.6], [1.8, 0]]) + talk('trial', t) * 0.06 + boil(1, f, 0.012),
     lean: boil(2, f, 0.01) });
-  trial.eyes.set({ open: blink(t, [2.0]), lookX: t < 1.2 ? -0.1 : 0.1, lookY: t > 1.3 && t < 1.8 ? 0.5 : -0.1, lower: t > 1.9 ? 0.3 : 0.15 });
+  trial.eyes.set({ open: blink(t, [2.0]), lookX: t < 1.2 ? -0.1 : 0.1, lookY: t > 1.3 && t < 1.8 ? 0.5 : -0.1, lower: t > 1.9 ? 0.3 : 0.15, brow: 0.45 + talk('trial', t) * 0.25, browTilt: -0.12 });
   imprint.p = seg(t, 0.33, 0.45);
   // the wallet, far away at the head of the table, has seen this before
-  committeeIdle(t, f, { walletOpen: t > 1.2 ? 0.45 : 1, walletTilt: t > 1.2 ? 0.28 : 0, walletLook: t > 1.2 ? 0.55 : 0, walletLookY: 0.2 });
+  committeeIdle(t, f, { walletOpen: t > 1.2 ? 0.45 : 1, walletTilt: t > 1.2 ? 0.28 : 0, walletLook: t > 1.2 ? 0.55 : 0, walletLookY: 0.2,
+    walletBrow: t > 1.2 ? -0.35 : 0, walletBrowTilt: t > 1.2 ? 0.38 : 0.08 });
 }
 const FLIPS = EP.events.filter((e) => e.kind === 'flip').map((e) => e.t);
 const TRIAL_B = { x: -4.7, z: 5.8 };
@@ -145,7 +139,7 @@ function S2(t, f) { // DAY 7: the calendar runs, the trial unpacks
   const ta = talk('trial', t);
   trial.pose({ ...TRIAL_B, rotY: 0.32, bend: boil(3, f, 0.012) + (t > 5.2 ? keys(t, [[5.2, 0], [5.35, -0.18], [5.5, 0]]) : 0), lean: Math.sin(t * 9) * 0.03 * (t < 4.3 ? 1 : 0) + boil(4, f, 0.008),
     y: ta * 0.05, squash: t > 5.22 && t < 5.4 ? 1.05 : 1 });
-  trial.eyes.set({ open: blink(t, [3.3]), lookX: t < 4.3 ? 0.5 : t < 5.2 ? 0.6 : 0.1, lookY: t < 4.3 ? 0 : 0.35, lower: t > 5.25 ? 0.55 : 0.15 });
+  trial.eyes.set({ open: blink(t, [3.3]), lookX: t < 4.3 ? 0.5 : t < 5.2 ? 0.6 : 0.1, lookY: t < 4.3 ? 0 : 0.35, lower: t > 5.25 ? 0.55 : 0.15, brow: t > 5.25 ? 0.7 : 0.2 });
   committeeIdle(t, f);
 }
 function S3(t, f) { // the label comes off
@@ -160,7 +154,7 @@ function S3(t, f) { // the label comes off
     const q = clamp((t - 6.8) / 0.4);
     lo.position.set(-4.2 + q * 0.9, lerp(3.4, 0.02, easeIn(q)), 6.6 + q * 0.5); lo.rotation.set(-Math.PI / 2 * q - (1 - q) * 0.6, 0, q * 0.7);
   }
-  trial.eyes.set({ open: blink(t, [7.4]), lookX: 0.05, lookY: t > 5.75 && t < 6.85 ? 0.75 : -0.05, lower: t > 6.9 ? 0.6 : 0.2 });
+  trial.eyes.set({ open: blink(t, [7.62]), lookX: 0.05, lookY: t > 5.75 && t < 6.85 ? 0.75 : -0.05, lower: t > 6.9 ? 0.6 : 0.2, brow: t > 6.9 ? 0.75 : 0.1, browTilt: t > 6.9 ? -0.15 : 0 });
   committeeIdle(t, f);
 }
 function S4(t, f) { // the minutes: RENEWED
@@ -197,6 +191,7 @@ function S6(t, f) { // the wallet takes stock
   const look = keys(t, [[13.5, -0.7], [14.1, -0.7], [14.35, 0.7], [15.2, 0.7], [15.5, 0]]);
   const close = ease(seg(t, 16.0, 16.6));
   committeeIdle(t, f, { walletLook: look, walletOpen: lerp(0.8, 0.0, close) * blink(t, [15.7]), walletTilt: -0.15 * close + 0.1, walletLookY: 0.1,
+    walletBrow: lerp(-0.2, -0.55, close), walletBrowTilt: lerp(0.25, -0.3, close),
     walletSquash: -0.07 * arc(seg(t, 16.0, 16.8)), knob: -0.15 * close });
   seated(trial, { x: -2.15, z: 1.15, rotY: 0.85 }, t);
 }
@@ -208,9 +203,9 @@ function S7(t, f) { // it rings
 function S8(t, f) { // everyone freezes and turns to it
   world.shoot({ pos: [-0.5, 7.6, 15.65], look: [-0.35, 2.3, -4.2], fov: 43, aperture: 0.001 });
   chairTrial.pose({ x: -2.1, z: 1.1, rotY: 0.85 }); cup.pose({ x: -0.9, z: 1.7, rotY: 0.6 });
-  seated(trial, { x: -2.95, z: 0.95, rotY: 0.7 }, t); trial.eyes.set({ open: 1.0, lookX: 0.7, lookY: -0.4, lower: 0 });
-  committeeIdle(t, f, { walletOpen: 1, walletLook: 0.4, walletLookY: 0.5, gymLook: 0.7, streamerLook: -0.8, ring: 0.6, dusty: 0 });
-  gym.eyes.set({ open: 1, tilt: 0, lookX: 0.7, lookY: -0.3 }); streamer.eyes.set({ open: 1, lookX: -0.8, lookY: -0.3 });
+  seated(trial, { x: -2.15, z: 1.15, rotY: 0.7 }, t); trial.eyes.set({ open: 1.0, lookX: 0.7, lookY: -0.4, lower: 0, brow: 0.95, browTilt: 0 });
+  committeeIdle(t, f, { walletOpen: 1, walletLook: 0.4, walletLookY: 0.5, gymLook: 0.7, streamerLook: -0.8, ring: 0.6, dusty: 0, walletBrow: 0.9, walletBrowTilt: 0 });
+  gym.eyes.set({ open: 1, tilt: 0, lookX: 0.7, lookY: -0.3, brow: 0.9, browTilt: 0 }); streamer.eyes.set({ open: 1, lookX: -0.8, lookY: -0.3, brow: 0.9, browR: 0, browTilt: 0 });
 }
 function S9(t, f) { // the opening frame, held under the end card, so the loop restarts the cycle
   S1(0, 0); trial.label.mesh.visible = true; imprint.p = 0; entry.p = 0; renewed.p = 0;
@@ -226,9 +221,9 @@ function reset(t) { // every frame starts from the state at time t, so any frame
   cup.pose(t >= 12.25 ? { x: -0.9, z: 1.7, rotY: 0.6 } : { x: 1.25, z: -2.6 });
   suitcase.pose(t < 9.6 ? { x: -5.85, z: 6.9, rotY: 0.55, lid: t >= 4.68 ? 1 : 0 } : { x: -3.45, z: 2.0, rotY: 0.9 });
   if (t >= 12.85) seated(trial, { x: -2.15, z: 1.15, rotY: 0.85 }, t); else trial.pose({ x: 9, y: -30, z: 0 });
-  trial.eyes.set({ open: 1, lookX: 0, lookY: 0, lower: 0.2, tilt: 0 });
+  trial.eyes.set({ open: 1, lookX: 0, lookY: 0, lower: 0.2, tilt: 0, brow: 0.2, browTilt: 0, browL: 0, browR: 0 }); // eye state merges, so reset all of it
 }
-const sub = document.getElementById('sub'), slip = document.getElementById('slip'), end = document.getElementById('end');
+const sub = document.getElementById('sub'), slip = document.getElementById('slip');
 const WHO = { trial: ['THE TRIAL', '#EDA9A0'], gym: ['THE GYM', '#E8C55A'], streamer: ['THE STREAMER', '#E3CC98'], wallet: ['THE WALLET', '#E8B07C'] };
 const COVER = location.search.includes('cover'), CAST = location.search.includes('cast');
 window.render = (time) => {
@@ -251,14 +246,16 @@ window.render = (time) => {
     world.shoot({ pos: [-3.2, 3.1, 19.8], look: [-4.65, 3.0, 5.8], fov: 29, aperture: 0.0016 });
   } else SHOTS[shot.id](t, f);
   ledger.update();
-  const endP = shot.id === 'S9' ? ease(seg(t, 18.1, 18.6)) : 0;
-  world.render(f, { dim: endP * 0.55 });
+  const endAt = EP.events.find((e) => e.kind === 'end').t;
+  const endP = COVER || CAST ? 0 : sig.set(shot.id === 'S9' ? t - endAt : -1);
+  world.render(f, { dim: endP * 0.3 });
   const line = COVER ? null : lineAt(t);
   sub.style.opacity = line && shot.id !== 'S9' ? 1 : 0;
   if (line) { sub.querySelector('.who').textContent = WHO[line.who][0]; sub.querySelector('.who').style.color = WHO[line.who][1]; sub.querySelector('.say').textContent = line.text; }
   const lab = COVER ? null : EP.labels.find((l) => t >= l.start && t < l.end);
-  slip.style.opacity = lab ? 1 : 0; if (lab) { slip.textContent = lab.text; slip.style.left = (lab.x || 500) + 'px'; }
-  end.style.opacity = endP; document.getElementById('veil').style.opacity = endP; document.getElementById('cover').style.display = COVER ? 'block' : 'none';
+  slip.style.opacity = lab ? 1 : 0;
+  if (lab) { slip.textContent = lab.text; if (lab.small) { const s = document.createElement('small'); s.textContent = lab.small; slip.appendChild(s); } slip.style.left = (lab.x || 500) + 'px'; }
+  document.getElementById('cover').style.display = COVER ? 'block' : 'none';
   if (CAST) { sub.style.opacity = 0; slip.style.opacity = 0; }
 };
 window.render(0);

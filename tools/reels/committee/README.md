@@ -56,6 +56,22 @@ on screen, so a German cut only swaps the subtitles), paper and brass foley on
 each event, a deadpan pizzicato score that holds its breath for the reveal and
 stops dead when the bell rings, room tone under all of it.
 
+Since 2026-12-14 each line is ONE legato phrase: the pitch glides from syllable
+to syllable and the vowel morphs, where the first cut struck a note per
+syllable and sounded more like beeps than talk. One small wood room (a
+synthetic impulse response, about 0.85 s) sits under the voices and the
+music; the foley stays close and dry. The episode JSON's `score` key picks the
+score (`committee`, `paper`, `receipt`), and a `silence` window cuts every bus,
+reverb tails included, to the room tone alone.
+
+## The closing signature
+
+`signature.js` (the card) and `signature()` in `sound.py` (two notes rising a
+fifth on the headline, a D major chord on the lockup) are shared by every
+episode and every experiment pilot, so endings never decide a comparison.
+"Know before you pay.", a teal rule, the real Trimio icon and "Subscription
+tracker for Android". Plain DOM, so the typographic pilot uses it too.
+
 ## Assets and where they came from
 
 `assets/*.jpg` are seven material plates generated once on Higgsfield (GPT
@@ -90,6 +106,20 @@ slippers, a framed photo of itself), peels FREE to show €19.99 PER MONTH, the
 minutes stamp RENEWED, the committee makes room, and the Streamer admits "We
 all said seven days." The dusty bell rings by itself; everyone freezes; the end
 card sits over the opening frame so the loop restarts the cycle.
+
+## Experiment E01: pilots B and C live here too
+
+The owner's Creative OS V2 compares three formats on one free trial: A is
+episode 1 above, B is `e01-b-paper.html` (the committee's set, no
+characters: a free ticket unfolds into a paper road of monthly charges) and C
+is `e01-c-receipt.html` (typography: a receipt that keeps printing). They live
+in this folder because `render.js` serves a scene only from its own folder.
+B renders at `FPS=24`, C at the default 30. The plan, the scores and the
+decisions are in `tools/reels/experiments/E01-free-trial/`.
+
+All three carry the generated texture plates in `assets/` (B the whole set, C
+the walnut and paper), so all three post with the AI label on: the same
+condition across the comparison.
 
 ## What changed from the playbook, and why
 
