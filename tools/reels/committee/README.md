@@ -1,0 +1,109 @@
+# The Renewal Committee
+
+A short comedy series about the money you forget you spend. Inside an ordinary
+wallet, a committee of recurring payments meets every month to make sure nobody
+gets cancelled. Every episode is one recognisable subscription habit, complete
+on its own; Trimio is the quiet ally at the end, never the subject.
+
+Built from the owner's creative playbook (2026-12-13, "Subscription Mafia").
+What changed from it, and why, is at the bottom.
+
+## Rules that hold for every episode
+
+- Fictional subscriptions and fictional prices only. No real brand, logo or
+  product on any character, prop or line. Prices read as illustrative.
+- The owner decides what is worth keeping. Nobody is shamed for paying; the
+  joke is forgetting, and the absurdity of renewal.
+- The Reminder (the bell) warns. It never cancels anything.
+- Every script passes `story_loop.py`; every video passes `has_audio.py` and
+  `safe_zone.py` (all in `.claude/skills/trimio-social/scripts/`).
+- Text stays inside 288 to 1248 px down and 65 to 888 px across, so overlays
+  centre on x 500, not 540.
+- No AI generated text or UI. Every word on screen is typeset in code.
+
+## The cast (`cast.js`, `world.js`)
+
+| Character | Look | Voice (an instrument, `sound.py`) | Device |
+|---|---|---|---|
+| The Trial | Ivory ticket, red double border, dog ear, red "7 DAYS" stamp, a red FREE label over its printed price | clarinet, high and quick, polite | Peels FREE off: €19.99 PER MONTH was printed underneath all along. The fine print shows below the label the whole time |
+| The Streamer | Slim burgundy cinema ticket, ADMIT ONE, SEASON 2, half lidded | cello, smooth glides | Always one more season |
+| The Gym | Charcoal membership card, yellow stripe, stooped, eye bags, "LAST VISIT: MARCH" | tuba, low, sagging | Has not seen the owner in months |
+| The Wallet | Cognac leather coin purse, brass kiss lock (its knobs twitch), stitched seam for a mouth | bassoon, tired | Chairs the meeting, knows what left the account |
+| The Reminder | Brass desk bell on walnut, teal light ring, dusty, a cobweb | its own ring | The room freezes when it rings |
+| The Cloud, The Annual | Not built yet. The Annual is minuted "Absent: see you next year" in episode 1 | | Episode 3 |
+
+Eyes are cut paper whites with ink pupils; the upper lid is the character's own
+material, so a lid level and tilt make every expression. A speaker bobs on each
+syllable: in stop motion that is how you know who talks.
+
+## Look
+
+A handcrafted miniature: walnut, ivory paper, aged brass, cognac leather, a
+warm practical lamp, a cool teal rim, shallow depth of field, grain and a
+vignette. Animated at 12 poses a second with a hair of "boil" per pose, the way
+a hand moves a puppet. Series palette: ink `#171D1B`, walnut `#47342B`, paper
+`#EEE3CF`, brass `#B99B62`, teal `#527D73`, burgundy `#803B42`. Trimio's own
+colours appear only on the real icon at the end.
+
+Type: EB Garamond (SIL OFL 1.1, `type/OFL-eb-garamond.txt`) for slips, the
+ledger and the end card; Montserrat (the app's font) for subtitles.
+
+## Sound
+
+Every sound is synthesised in `sound.py`: no samples, nothing licensed, so it is
+Trimio's to use anywhere. Instrument voices on each subtitle line (the words are
+on screen, so a German cut only swaps the subtitles), paper and brass foley on
+each event, a deadpan pizzicato score that holds its breath for the reveal and
+stops dead when the bell rings, room tone under all of it.
+
+## Assets and where they came from
+
+`assets/*.jpg` are seven material plates generated once on Higgsfield (GPT
+Image 2.6, 2026-12-14, 8 credits): the room inside the wallet (2k, 9:16) and six
+flat textures (walnut, ivory card, burgundy card, charcoal card, cognac leather,
+ledger paper). No characters, no text. Prompts: `assets/PROMPTS.md`. Because
+generated imagery is in the frame, post with the AI label on.
+
+## Making an episode
+
+1. Script through the story loop: `tools/reels/scripts/<date>-committee-eNNN.txt`.
+2. Copy `e001-seven-days.json` (shots, lines with syllable counts, murmurs,
+   labels, sound events) and `e001-seven-days.html` (one function per shot;
+   `reset(t)` puts every prop where it is at time t, so any frame renders alone).
+3. Look at moments before rendering the whole thing:
+   `AT=4.5 node tools/reels/motion/render.js <scene.html> <three dir> assets/icon.png out.png`
+4. Render, sound, mux:
+
+```bash
+FPS=12 node tools/reels/motion/render.js tools/reels/committee/e001-seven-days.html <three dir> assets/icon.png picture.mp4
+python3 tools/reels/committee/sound.py tools/reels/committee/e001-seven-days.json sound.wav
+ffmpeg -i picture.mp4 -i sound.wav -c:v copy -c:a aac -b:a 192k -af loudnorm=I=-16:TP=-1.5:LRA=11 -shortest e001.mp4
+```
+
+`<three dir>` is three@0.170.0 installed outside the app, as for the motion
+scenes. The cover is the same scene with `?cover` (render.js's fifth argument).
+
+## Episode 1, "Seven Days" (20 s)
+
+Hook: "DAY 1" and the Trial's line on frame 0. The Trial moves in (suitcase,
+slippers, a framed photo of itself), peels FREE to show €19.99 PER MONTH, the
+minutes stamp RENEWED, the committee makes room, and the Streamer admits "We
+all said seven days." The dusty bell rings by itself; everyone freezes; the end
+card sits over the opening frame so the loop restarts the cycle.
+
+## What changed from the playbook, and why
+
+- **Title: The Renewal Committee, not The Subscription Mafia.** The playbook's
+  own premortem names the brand risk, and "mafia" pulls towards borrowed mob
+  tropes it also bans. The meeting is the comic engine; the title says so.
+- **Voices are instruments, not text to speech.** Objects, a deadpan tone and
+  subtitles carry the words; an instrument works in every language and costs
+  nothing per episode. Spoken voices are a one variable test for later.
+- **Wallet's line became the Streamer's "We all said seven days."** It turns
+  the joke: every member of the committee was a free trial once. Stronger than
+  a riff on a film line.
+- **Built in code with generated materials, not generated video.** Consistency
+  of characters and every printed price is guaranteed, timing is exact, and the
+  next episode reuses the whole cast at no cost.
+- **Folder: here, beside the other reel tools,** rather than a new
+  `marketing/instagram/`, so one skill and one README cover every reel.

@@ -1,0 +1,51 @@
+{
+  "id": "E001",
+  "series": "The Renewal Committee",
+  "title": "Seven Days",
+  "duration": 20.0,
+  "fps": 12,
+  "note": "One source of timing for picture (e001-seven-days.html) and sound (sound.py). Prices are fictional. No real brand.",
+  "shots": [
+    { "id": "S1", "start": 0.0, "end": 2.6, "camera": "low, close on the ledger", "action": "The Trial lands on the open ledger and leaves a FREE TRIAL imprint. Bows. The Wallet, far end of the table, narrows its eyes.", "label": "DAY 1" },
+    { "id": "S2", "start": 2.6, "end": 5.6, "camera": "desk calendar in the foreground, rack focus to the Trial", "action": "Calendar flips day 2 to 7. The Trial opens a tiny suitcase: slippers, a toothbrush, a framed photo of itself.", "label": "DAY 7" },
+    { "id": "S3", "start": 5.6, "end": 7.7, "camera": "close on the Trial", "action": "The Trial peels off its FREE label. Printed underneath: 19.99 per month." },
+    { "id": "S4", "start": 7.7, "end": 9.6, "camera": "over the ledger", "action": "A new entry writes itself: Trial, 19.99. RENEWED slams down.", "label": "€19.99 charged" },
+    { "id": "S5", "start": 9.6, "end": 13.4, "camera": "wide, down the committee table", "action": "The Gym pulls out a chair. The Streamer slides over a cup. The Trial takes its seat." },
+    { "id": "S6", "start": 13.4, "end": 17.0, "camera": "push in on the Wallet, the dusty bell in front", "action": "The Wallet looks from member to member. The Streamer admits it. The Wallet closes its eyes." },
+    { "id": "S7", "start": 17.0, "end": 17.55, "camera": "close on the bell", "action": "Dust shakes off. The bell rings by itself. Teal light." },
+    { "id": "S8", "start": 17.55, "end": 18.1, "camera": "wide", "action": "Everyone freezes and turns to the bell." },
+    { "id": "S9", "start": 18.1, "end": 20.0, "camera": "the opening frame, dimmed", "action": "End card over the frame the episode opens on, so the loop restarts the cycle." }
+  ],
+  "lines": [
+    { "who": "trial", "start": 0.1, "end": 2.3, "syllables": 8, "text": "I'm only here for seven days." },
+    { "who": "trial", "start": 6.85, "end": 8.35, "syllables": 6, "text": "I've decided to stay." },
+    { "who": "gym", "start": 10.55, "end": 11.7, "syllables": 3, "text": "First time?" },
+    { "who": "streamer", "start": 13.95, "end": 15.95, "syllables": 6, "text": "We all said seven days." }
+  ],
+  "murmurs": [
+    { "who": "wallet", "t": 1.3, "kind": "hmm" },
+    { "who": "trial", "t": 5.25, "kind": "tada" },
+    { "who": "wallet", "t": 16.05, "kind": "sigh" }
+  ],
+  "labels": [
+    { "start": 0.0, "end": 2.6, "text": "DAY 1", "x": 300 },
+    { "start": 4.3, "end": 5.6, "text": "DAY 7" },
+    { "start": 8.75, "end": 9.6, "text": "€19.99 charged" }
+  ],
+  "events": [
+    { "t": 0.33, "kind": "land" }, { "t": 0.36, "kind": "stamp" }, { "t": 1.25, "kind": "rustle" },
+    { "t": 2.75, "kind": "flip" }, { "t": 3.03, "kind": "flip" }, { "t": 3.31, "kind": "flip" }, { "t": 3.59, "kind": "flip" }, { "t": 3.87, "kind": "flip" }, { "t": 4.15, "kind": "flip" },
+    { "t": 4.35, "kind": "clasp" }, { "t": 4.45, "kind": "lid" },
+    { "t": 4.72, "kind": "pop" }, { "t": 4.97, "kind": "pop" }, { "t": 5.22, "kind": "pop" },
+    { "t": 6.0, "kind": "peel", "dur": 0.8 }, { "t": 6.85, "kind": "flutter" },
+    { "t": 7.75, "kind": "scribble", "dur": 0.85 }, { "t": 8.75, "kind": "stamp_big" }, { "t": 8.85, "kind": "coin" },
+    { "t": 9.72, "kind": "tap" }, { "t": 9.98, "kind": "tap" }, { "t": 10.24, "kind": "tap" },
+    { "t": 10.25, "kind": "scrape", "dur": 0.7 },
+    { "t": 11.75, "kind": "slide", "dur": 0.5 }, { "t": 12.25, "kind": "cup" },
+    { "t": 12.55, "kind": "tap" }, { "t": 12.85, "kind": "land" },
+    { "t": 17.25, "kind": "bell" },
+    { "t": 17.55, "kind": "freeze" },
+    { "t": 18.1, "kind": "end" }
+  ],
+  "caption_file": "e001-caption.txt"
+}

@@ -8577,3 +8577,34 @@ covered by the standing rule above: ask first.
   ONE MISMATCH PUT TO THE OWNER, not decided here: section 14 promises
   "verifiable parental consent" for under 16s, and the Q5 screen is the teen's
   own answer. Either soften that sentence or block 13 to 15 as well.
+- THE RENEWAL COMMITTEE, PILOT MADE, 2026-12-14, from the owner's creative
+  playbook ("Act as Trimio's senior creative director... Start by producing the
+  first complete pilot episode", and "just do as it says as long you think is
+  worth it. You can also improve it"). Episode 1, "Seven Days", 20.0 s,
+  1080x1920 30 fps, H.264 + AAC, on the review page, NOT POSTED OR SCHEDULED.
+  HOW IT IS MADE: `tools/reels/committee/` holds a three.js miniature world
+  (`world.js`), the cast (`cast.js`), the episode (`e001-seven-days.html` and
+  its `.json`, one timing source for picture and sound) and `sound.py`
+  (numpy only: instrument voices, foley, score, room tone, nothing sampled).
+  Rendered by `tools/reels/motion/render.js`, which gained FPS=12 (stop motion,
+  written at 30 fps), AT= single stills, and serving a scene's own folder.
+  Seven material plates from Higgsfield GPT Image 2.6 for 8 credits (prompts and
+  job ids in `assets/PROMPTS.md`), so the AI label goes on. EB Garamond under the
+  SIL OFL, copied with its licence.
+  CHANGED FROM THE PLAYBOOK, said to the owner: the title (The Renewal
+  Committee, not Subscription Mafia: the playbook's own brand risk), instrument
+  voices with subtitles instead of text to speech (I cannot hear a voice to cast
+  it, and an instrument makes a German cut free), the Streamer's "We all said
+  seven days." instead of the Wallet's film line riff, and the folder.
+  CHECKS: story loop READY; has_audio PASS (mean -20.7 dB); caption READY; copy
+  clean; safe_zone FAILS on ten lines, every one printed on a prop (ledger amounts
+  at the page edge, ADMIT ONE, SEASON 2, a cropped TRIAL heading); every overlay
+  is inside the clear area by construction. NOT CHECKED: how the instrument
+  voices sound to a person. They were measured (levels, timing), not heard.
+  THE BAR, the playbook's: share rate of at least 1% and 60% average watched on
+  at least 500 accounts reached; under 500 reached is inconclusive.
+  DELIVERY: the master encode was 59 MB (grain at CRF 17); the review page's
+  copy is a 12 MB encode at 4.8 Mbps, checked sharp at full size. Also made: a
+  cover (`?cover`, the label half off over €19.99), a cast sheet (`?cast=name`,
+  `cast-sheet.jpg`), the storyboard from the final cut (`e001-storyboard.jpg`)
+  and `e001-seven-days.srt`. Review page version 42.

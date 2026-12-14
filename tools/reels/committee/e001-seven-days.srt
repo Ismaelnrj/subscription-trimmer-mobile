@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:02,600
+DAY 1
+
+2
+00:00:00,100 --> 00:00:02,300
+THE TRIAL: I'm only here for seven days.
+
+3
+00:00:04,300 --> 00:00:05,600
+DAY 7
+
+4
+00:00:06,850 --> 00:00:08,350
+THE TRIAL: I've decided to stay.
+
+5
+00:00:08,750 --> 00:00:09,600
+€19.99 charged
+
+6
+00:00:10,550 --> 00:00:11,700
+THE GYM: First time?
+
+7
+00:00:13,950 --> 00:00:15,950
+THE STREAMER: We all said seven days.
+
+8
+00:00:18,100 --> 00:00:20,000
+Know before you pay. Trimio, subscription tracker for Android.

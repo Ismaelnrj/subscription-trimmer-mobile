@@ -113,6 +113,10 @@ Each a wrong assumption, ruled out. Do not try them again without new evidence.
 
 ## 6. Next step
 
+-3. THE RENEWAL COMMITTEE pilot is on the review page for the owner's yes
+   (naming the platform). After it: read it against the playbook's bar, then
+   episode 2 from the same world (`tools/reels/committee/README.md`). The age
+   policy's Q10 (block 13 to 15, or soften section 14) is still unanswered.
 -2. THE AGE POLICY IS BUILT (history: THE AGE POLICY IS BUILT). Before the
    owner's `eas update`: their answer on section 14's "verifiable parental
    consent" (soften it, or block 13 to 15), then RE-DATE What's new

@@ -894,3 +894,12 @@ THE POSTING GATE IS UNCHANGED except for the order: story loop, music made in
 code (or licensed), checked prices, no invented UI, no avatar posing as a
 customer, a keyword caption with one ask, no dashes, both platforms.
 
+
+## The Renewal Committee (2026-12-14): a series made in code
+
+From the owner's creative playbook. A miniature comedy: fictional subscriptions
+meet in a wallet to make sure nobody gets cancelled. Everything is in
+`tools/reels/committee/` (its README is the series bible and the how to): one
+world, one cast, the sound engine, and one JSON per episode that the picture and
+the sound both read. A new episode reuses all of it and costs no credits.
+Episode 1, "Seven Days", is made and on the review page for the owner's yes.

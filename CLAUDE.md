@@ -403,6 +403,9 @@ Keep this short and current. As of 2026-12-10.
   WEEK 1 IS SCHEDULED, NOT POSTED: the free trial checklist reel, YouTube
   `P1wKTSMVVDc` public at 2026-12-14 18:00 Berlin, Instagram 2026-12-15 18:00
   Berlin; the order no longer matters [grep: WEEK 1 SCHEDULED, NOT YET POSTED].
+- THE RENEWAL COMMITTEE (a series made in code, `tools/reels/committee/`):
+  episode 1 "Seven Days" made 2026-12-14, on the review page, NOT POSTED; AI
+  label on when it is [grep: THE RENEWAL COMMITTEE, PILOT MADE].
 - INSTAGRAM CLEANUP is the owner's call, advised 2026-11-18: seven posts with
   invented UI and two avatar testimonials (`Deb0LEtgvBV`, `DetTd7Nj70M`) were
   still live. Do not nag.

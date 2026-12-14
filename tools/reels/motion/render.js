@@ -1,6 +1,9 @@
 // Renders a scene from tools/reels/motion frame by frame in headless Chromium (WebGL through
 // SwiftShader is enough) and encodes it. Deterministic: window.render(t) draws frame t.
 //   node tools/reels/motion/render.js <scene.html> <three package dir> <screen still> <out.mp4> [query, e.g. v=native]
+// FPS=12 renders that many distinct frames a second and still writes 30 fps (stop motion holds each
+// pose for two or three frames). AT=4.5 writes the single frame at 4.5 s to <out> as a PNG instead.
+// Any other path is served from the scene's own folder (its textures, fonts and data).
 // three.js is installed outside the app (npm i three@0.170.0 in a scratch folder), so the app's
 // dependencies and lockfile never change for a video.
 const { chromium } = require('playwright');
@@ -9,7 +12,8 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 const [html, threeDir, still, out, query = ''] = process.argv.slice(2);
 const fonts = path.join(__dirname, '../../../assets/fonts');
-const type = (f) => ({ '.js': 'text/javascript', '.png': 'image/png', '.ttf': 'font/ttf', '.html': 'text/html' })[path.extname(f)] || 'application/octet-stream';
+const type = (f) => ({ '.js': 'text/javascript', '.png': 'image/png', '.ttf': 'font/ttf', '.html': 'text/html', '.jpg': 'image/jpeg', '.json': 'application/json', '.woff2': 'font/woff2' })[path.extname(f)] || 'application/octet-stream';
+const FPS = Number(process.env.FPS) || 30;
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
@@ -17,7 +21,8 @@ const type = (f) => ({ '.js': 'text/javascript', '.png': 'image/png', '.ttf': 'f
   await p.route('http://motion.local/**', (r) => {
     const u = new URL(r.request().url()).pathname;
     const f = u === '/scene.html' ? html : u === '/screen.png' ? still
-      : u.startsWith('/three/') ? path.join(threeDir, u.slice(7)) : u.startsWith('/fonts/') ? path.join(fonts, u.slice(7)) : null;
+      : u.startsWith('/three/') ? path.join(threeDir, u.slice(7)) : u.startsWith('/fonts/') ? path.join(fonts, u.slice(7))
+      : path.join(path.dirname(html), path.normalize(u).replace(/^([/\\]*\.\.)+/, ''));
     if (!f || !fs.existsSync(f)) return r.fulfill({ status: 404, body: '' });
     r.fulfill({ status: 200, contentType: type(f), body: fs.readFileSync(f) });
   });
@@ -25,14 +30,20 @@ const type = (f) => ({ '.js': 'text/javascript', '.png': 'image/png', '.ttf': 'f
   await p.waitForFunction(() => window.ready === true, null, { timeout: 30000 });
   await p.evaluate(() => document.fonts.ready);
   const dur = await p.evaluate(() => window.DURATION);
+  if (process.env.AT) {
+    await p.evaluate((t) => window.render(t), Number(process.env.AT));
+    await p.screenshot({ path: out, type: 'png' });
+    await b.close();
+    return console.log(out, 'at', process.env.AT + 's', 'errors:', errs.length ? errs.join(' | ') : 'none');
+  }
   const dir = fs.mkdtempSync(path.join(path.dirname(out), 'frames-'));
-  const n = Math.round(dur * 30);
+  const n = Math.round(dur * FPS);
   for (let i = 0; i < n; i++) {
-    await p.evaluate((t) => window.render(t), i / 30);
+    await p.evaluate((t) => window.render(t), i / FPS);
     await p.screenshot({ path: path.join(dir, String(i).padStart(5, '0') + '.jpg'), type: 'jpeg', quality: 93 });
   }
   await b.close();
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', '30', '-i', path.join(dir, '%05d.jpg'),
-    '-c:v', 'libx264', '-crf', '17', '-pix_fmt', 'yuv420p', out]);
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(dir, '%05d.jpg'),
+    '-r', '30', '-c:v', 'libx264', '-crf', '17', '-pix_fmt', 'yuv420p', out]);
   console.log(out, n, 'frames', dur + 's', 'errors:', errs.length ? errs.join(' | ') : 'none');
 })();

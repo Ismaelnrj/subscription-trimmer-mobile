@@ -1,0 +1,266 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- THE RENEWAL COMMITTEE, episode 1, "Seven Days". Rendered by tools/reels/motion/render.js at FPS=12.
+     Timing lives in e001-seven-days.json, shared with sound.py. ?cover renders the cover. -->
+<style>
+@font-face { font-family: "EB Garamond"; src: url(type/EBGaramond-400.woff2); font-weight: 400; }
+@font-face { font-family: "EB Garamond"; src: url(type/EBGaramond-700.woff2); font-weight: 700; }
+@font-face { font-family: M; src: url(/fonts/Montserrat-SemiBold.ttf); font-weight: 600; }
+@font-face { font-family: M; src: url(/fonts/Montserrat-Bold.ttf); font-weight: 700; }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #171D1B; }
+#stage { position: absolute; inset: 0; }
+/* Text sits inside 288 to 1248 down and 65 to 888 across (safe_zone.py), so the centre line is x 500. */
+.slip { position: absolute; left: 500px; top: 300px; transform: translateX(-50%) rotate(-2deg); padding: 16px 42px 10px;
+  background: url(assets/paper.jpg) center / 600px; font: 700 84px "EB Garamond"; color: #171D1B; letter-spacing: 5px; white-space: nowrap;
+  box-shadow: 0 12px 34px rgba(0,0,0,.5); opacity: 0; }
+#sub { position: absolute; left: 500px; top: 1215px; transform: translate(-50%, -100%); width: max-content; max-width: 700px; padding: 18px 34px 22px;
+  background: rgba(23,29,27,.88); border-radius: 18px; text-align: center; opacity: 0; }
+#sub .who { font: 700 24px M; letter-spacing: 6px; margin-bottom: 8px; }
+#sub .say { font: 600 48px M; color: #F7F1E3; line-height: 1.2; }
+#veil { position: absolute; inset: 0; background: rgba(23,29,27,.62); opacity: 0; }
+#end { position: absolute; left: 500px; top: 560px; transform: translateX(-50%); width: 760px; text-align: center; opacity: 0; }
+#end .series { font: 700 24px M; color: #D2B77E; letter-spacing: 7px; }
+#end h1 { margin: 34px 0 0; font: 700 104px/1.02 "EB Garamond"; color: #F4EBD8; }
+#end .lock { margin-top: 64px; display: inline-flex; align-items: center; gap: 22px; }
+#end .lock img { width: 104px; height: 104px; border-radius: 24px; }
+#end .lock b { font: 700 64px M; color: #F4EBD8; }
+#end .lock span { display: block; font: 600 26px M; color: #CFC6B6; margin-top: 4px; }
+#cover { position: absolute; left: 500px; top: 330px; transform: translateX(-50%); width: 780px; text-align: center; display: none; }
+#cover div { display: inline-block; padding: 22px 36px 16px; background: rgba(23,29,27,.88); font: 700 92px/1.04 "EB Garamond"; color: #F4EBD8; }
+#cover div em { font-style: normal; color: #E9A39C; }
+</style></head><body>
+<div id="stage"></div>
+<div class="slip" id="slip"></div>
+<div id="sub"><div class="who"></div><div class="say"></div></div>
+<div id="veil"></div>
+<div id="end"><div class="series">THE RENEWAL COMMITTEE · 1</div><h1>Know before<br>you pay.</h1>
+  <div class="lock"><img src="/screen.png" alt=""><div style="text-align:left"><b>Trimio</b><span>Subscription tracker for Android</span></div></div></div>
+<div id="cover"><div>It was only<br>a <em>free</em> trial.</div></div>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { createWorld, loadAssets, makeWallet, makeBell, makeLedger, makeCalendar, makeChair, makeCup, makeSuitcase, makeSlippers, makeToothbrush,
+  makePortrait, makeCoins, makeParticles, clamp, lerp, seg, ease, easeOut, easeIn, arc, keys, boil, blink, STEP } from './world.js';
+import { makeTrial, makeStreamer, makeGym, trialMini } from './cast.js';
+
+const EP = await (await fetch('e001-seven-days.json')).json();
+window.DURATION = EP.duration;
+await loadAssets(['backdrop', 'walnut', 'paper', 'burgundy', 'charcoal', 'leather', 'ledger']);
+await document.fonts.load('700 80px "EB Garamond"'); await document.fonts.load('400 40px "EB Garamond"');
+await document.fonts.load('600 40px M'); await document.fonts.load('700 40px M');
+
+const world = createWorld(document.getElementById('stage'));
+const { scene } = world;
+const trial = makeTrial(), streamer = makeStreamer(), gym = makeGym(), wallet = makeWallet(), bell = makeBell();
+const ledger = makeLedger(), calendar = makeCalendar(), suitcase = makeSuitcase(), cup = makeCup();
+const chairGym = makeChair(), chairStreamer = makeChair(), chairTrial = makeChair(), chairGone = makeChair('CANCELLED');
+const slippers = makeSlippers(), brush = makeToothbrush(), portrait = makePortrait(trialMini), coins = makeCoins(4, 3), flecks = makeParticles(24, '#EFE3C9');
+for (const o of [trial, streamer, gym, wallet, bell, ledger, calendar, suitcase, cup, chairGym, chairStreamer, chairTrial, chairGone]) scene.add(o.group);
+scene.add(slippers, brush, portrait, coins, trial.label.loose, flecks.points);
+ledger.group.position.set(1.9, 0, 6.9); ledger.group.scale.setScalar(0.8); calendar.group.scale.setScalar(0.6);
+coins.position.set(-5.2, 0, 10.0);
+
+// The committee's minutes, already full when the episode starts (pause and read them).
+const L = ledger.st;
+L.lines = [
+  { side: -1, row: 1, text: 'Meeting no. 412' },
+  { side: -1, row: 2, text: 'Present: Gym, Streamer,' },
+  { side: -1, row: 3, text: '   Cloud, Wallet (chair)' },
+  { side: -1, row: 4, text: 'Absent: Annual' },
+  { side: -1, row: 5, text: '   ("see you next year")' },
+  { side: -1, row: 7, text: 'Any objections: none' },
+  { side: 1, row: 1, text: 'Gym', amount: '€29.99' },
+  { side: 1, row: 2, text: 'Streamer', amount: '€14.99' },
+  { side: 1, row: 3, text: 'Cloud', amount: '€2.99' },
+  { side: 1, row: 4, text: 'Gym', amount: '€29.99' },
+];
+L.stamps = [
+  { side: 1, x: 470, y: 205, text: 'RENEWED', size: 30, rot: -0.06 }, { side: 1, x: 500, y: 283, text: 'RENEWED', size: 30, rot: 0.05 },
+  { side: 1, x: 440, y: 361, text: 'RENEWED', size: 30, rot: -0.09 }, { side: 1, x: 485, y: 439, text: 'RENEWED', size: 30, rot: 0.03 },
+];
+const LAND = { x: 3.35, z: 7.7 }; // where the trial lands in the first shot
+const imprint = { ...ledger.pageAt(LAND.x, LAND.z + 0.5), text: 'FREE TRIAL', sub: '7 DAYS', size: 44, rot: -0.14, p: 0 };
+const entry = { side: 1, row: 11, text: 'Trial', amount: '€19.99', p: 0 };
+const renewed = { side: 1, x: 560, y: 1000, text: 'RENEWED', size: 64, rot: -0.12, p: 0 };
+L.stamps.push(imprint, renewed); L.lines.push(entry);
+
+// Where everyone sits.
+const SEAT = 1.7;
+const P = {
+  gym: { x: -2.35, z: -3.6, rotY: 0.55 }, streamer: { x: 2.35, z: -3.6, rotY: -0.55 },
+  gone: { x: 3.4, z: -10.6, rotY: -0.7 }, wallet: { x: 0, z: -11.6 }, bell: { x: 1.15, z: -9.0 },
+};
+chairGym.pose({ ...P.gym, z: P.gym.z - 0.35 }); chairStreamer.pose({ ...P.streamer, z: P.streamer.z - 0.35 }); chairGone.pose(P.gone);
+
+const lineAt = (t) => EP.lines.find((l) => t >= l.start && t < l.end);
+// The speaker moves on each syllable: in stop motion that is how you know who is talking.
+function talk(who, t) {
+  const l = EP.lines.find((l) => l.who === who && t >= l.start - 0.05 && t < l.end + 0.05); if (!l) return 0;
+  let b = 0; for (let i = 0; i < l.syllables; i++) { const ts = l.start + (i + 0.5) * (l.end - l.start) / l.syllables; b = Math.max(b, Math.exp(-(((t - ts) / 0.07) ** 2))); }
+  return b;
+}
+const seated = (c, p, t, extra = {}) => c.pose({ x: p.x, y: SEAT, z: p.z, rotY: p.rotY, ...extra });
+function committeeIdle(t, f, opts = {}) {
+  const gb = talk('gym', t), sb = talk('streamer', t);
+  seated(gym, P.gym, t, { bend: 0.42 + boil(11, f, 0.015) + gb * 0.06 + (opts.gymBend || 0), y: SEAT + gb * 0.05, lean: boil(12, f, 0.01) });
+  gym.eyes.set({ open: 0.55 * blink(t, [3.1, 8.4, 12.1, 15.2]), tilt: -0.22, lookX: opts.gymLook ?? 0.2, lookY: 0.1 });
+  seated(streamer, P.streamer, t, { bend: -0.05 + boil(13, f, 0.012) + sb * 0.05, y: SEAT + sb * 0.05, lean: boil(14, f, 0.01) + (opts.streamerLean || 0) });
+  streamer.eyes.set({ open: 0.62 * blink(t, [4.4, 11.2, 16.4]), tilt: 0.05, lookX: opts.streamerLook ?? -0.3, lookY: 0 });
+  wallet.pose({ ...P.wallet, squash: 1 + boil(15, f, 0.006) + (opts.walletSquash || 0), knob: boil(16, f, 0.02) + (opts.knob || 0) });
+  wallet.eyes.set({ open: opts.walletOpen ?? 1, tilt: opts.walletTilt ?? 0, lookX: opts.walletLook ?? 0, lookY: opts.walletLookY ?? 0 });
+  bell.pose({ ...P.bell, dusty: opts.dusty ?? 1, ring: opts.ring || 0, press: opts.press || 0, burst: opts.burst ?? -1 });
+}
+const show = (objs, on) => objs.forEach((o) => { (o.group || o).visible = on; });
+
+// ---------------- the shots ----------------
+function S1(t, f) { // DAY 1: the trial lands on the ledger
+  world.shoot({ pos: [2.3 + t * 0.06, 3.7, 24.4 - t * 0.5], look: [3.1, 1.95, 7.4], fov: 34, aperture: 0.0009 });
+  const p = clamp((t + 0.27) / 0.6), air = p < 1;
+  const x = lerp(4.6, LAND.x, ease(p)), z = lerp(9.6, LAND.z, p);
+  const land = seg(t, 0.33, 0.55);
+  trial.pose({ x, z, y: 0.2 + arc(p) * 1.0 * (air ? 1 : 0) + talk('trial', t) * 0.07, rotY: 0.08, tipX: air ? -0.12 * arc(p) : 0,
+    squash: air ? 1.06 : lerp(0.8, 1, easeOut(land)), bend: keys(t, [[1.2, 0], [1.45, 0.6], [1.8, 0]]) + talk('trial', t) * 0.06 + boil(1, f, 0.012),
+    lean: boil(2, f, 0.01) });
+  trial.eyes.set({ open: blink(t, [2.0]), lookX: t < 1.2 ? -0.1 : 0.1, lookY: t > 1.3 && t < 1.8 ? 0.5 : -0.1, lower: t > 1.9 ? 0.3 : 0.15 });
+  imprint.p = seg(t, 0.33, 0.45);
+  // the wallet, far away at the head of the table, has seen this before
+  committeeIdle(t, f, { walletOpen: t > 1.2 ? 0.45 : 1, walletTilt: t > 1.2 ? 0.28 : 0, walletLook: t > 1.2 ? 0.55 : 0, walletLookY: 0.2 });
+}
+const FLIPS = EP.events.filter((e) => e.kind === 'flip').map((e) => e.t);
+const TRIAL_B = { x: -4.7, z: 5.8 };
+function luggage(t, f, close) { // the suitcase and what comes out of it, shared by S2 and S3
+  suitcase.pose({ x: -5.85, z: 6.9, rotY: 0.55, lid: ease(seg(t, 4.42, 4.68)) });
+  const pop = (o, t0, from, to, rot) => { const p = clamp((t - t0) / 0.3); o.visible = t >= t0 - 0.01;
+    o.position.set(lerp(from[0], to[0], p), lerp(from[1], to[1], p) + arc(p) * 1.6, lerp(from[2], to[2], p)); o.rotation.y = rot * p; };
+  pop(slippers, 4.72, [-5.85, 0.6, 6.9], [-5.3, 0, 8.6], 0.6);
+  pop(brush, 4.97, [-5.85, 0.6, 6.9], [-6.2, 0, 8.4], 1.2);
+  pop(portrait, 5.22, [-5.85, 0.6, 6.9], [-3.55, 0, 7.4], -0.3);
+}
+function S2(t, f) { // DAY 7: the calendar runs, the trial unpacks
+  const rack = ease(seg(t, 4.3, 4.75));
+  world.shoot({ pos: [-0.9, 3.5, 22.4], look: [-3.9, 2.55, 6.6], fov: 33, focus: lerp(12.4, 16.8, rack), aperture: 0.0024 });
+  let day = 1, p = 0;
+  for (let i = 0; i < FLIPS.length; i++) if (t >= FLIPS[i]) { day = i + 1; p = clamp((t - FLIPS[i]) / 0.22); if (p >= 1) { day = i + 2; p = 0; } }
+  calendar.pose({ x: -2.15, z: 10.3, rotY: 0.32, day, p });
+  luggage(t, f);
+  const ta = talk('trial', t);
+  trial.pose({ ...TRIAL_B, rotY: 0.32, bend: boil(3, f, 0.012) + (t > 5.2 ? keys(t, [[5.2, 0], [5.35, -0.18], [5.5, 0]]) : 0), lean: Math.sin(t * 9) * 0.03 * (t < 4.3 ? 1 : 0) + boil(4, f, 0.008),
+    y: ta * 0.05, squash: t > 5.22 && t < 5.4 ? 1.05 : 1 });
+  trial.eyes.set({ open: blink(t, [3.3]), lookX: t < 4.3 ? 0.5 : t < 5.2 ? 0.6 : 0.1, lookY: t < 4.3 ? 0 : 0.35, lower: t > 5.25 ? 0.55 : 0.15 });
+  committeeIdle(t, f);
+}
+function S3(t, f) { // the label comes off
+  luggage(t, f);
+  world.shoot({ pos: [-3.3, 2.3, 15.4 - (t - 5.6) * 0.25], look: [-4.6, 1.4, 5.8], fov: 29, aperture: 0.0019 });
+  const ta = talk('trial', t);
+  trial.pose({ ...TRIAL_B, rotY: 0.32, bend: boil(3, f, 0.01) + ta * 0.06 + keys(t, [[5.7, 0], [5.95, 0.12], [6.8, 0.12], [7.0, -0.05], [7.3, 0]]), y: ta * 0.05, lean: boil(4, f, 0.008) });
+  const peel = seg(t, 6.0, 6.8);
+  trial.label.pivot.rotation.x = -ease(peel) * 1.9; trial.label.mesh.visible = t < 6.8;
+  const lo = trial.label.loose; lo.visible = t >= 6.8;
+  if (lo.visible) { // it drops off and lands face down: nobody needs to see FREE again
+    const q = clamp((t - 6.8) / 0.4);
+    lo.position.set(-4.2 + q * 0.9, lerp(3.4, 0.02, easeIn(q)), 6.6 + q * 0.5); lo.rotation.set(-Math.PI / 2 * q - (1 - q) * 0.6, 0, q * 0.7);
+  }
+  trial.eyes.set({ open: blink(t, [7.4]), lookX: 0.05, lookY: t > 5.75 && t < 6.85 ? 0.75 : -0.05, lower: t > 6.9 ? 0.6 : 0.2 });
+  committeeIdle(t, f);
+}
+function S4(t, f) { // the minutes: RENEWED
+  world.shoot({ pos: [4.35, 9.4, 13.7], look: [4.2, 0.25, 8.15], fov: 38, aperture: 0.0011 });
+  entry.p = seg(t, 7.75, 8.6); renewed.p = seg(t, 8.72, 8.84);
+  trial.pose({ x: 6.0, z: 2.0, y: -20 }); // off the page
+  if (t >= 8.75 && t < 9.1) flecks.set(seg(t, 8.75, 9.1)), flecks.points.position.set(4.0, 0.3, 8.6); else flecks.set(-1);
+  committeeIdle(t, f);
+}
+function S5(t, f) { // the committee makes room
+  world.shoot({ pos: [-0.5, 7.6, 16.2 - (t - 9.6) * 0.12], look: [-0.35, 2.3, -4.2], fov: 43, aperture: 0.001 });
+  const pull = ease(seg(t, 10.25, 10.95));
+  chairTrial.pose({ x: lerp(-2.3, -2.1, pull), z: lerp(-0.4, 1.1, pull), rotY: lerp(0.55, 0.85, pull) });
+  suitcase.pose({ x: -3.45, z: 2.0, rotY: 0.9, lid: 0 }); show([slippers, brush, portrait], false);
+  // the trial hops in from the near left, then up onto its chair
+  const hops = [[9.6, -3.7, 6.6], [9.85, -3.3, 5.3], [10.11, -2.95, 4.0], [10.37, -2.65, 2.9]];
+  let tx = -2.65, tz = 2.9, ty = 0;
+  for (let i = 0; i < hops.length - 1; i++) if (t >= hops[i][0] && t < hops[i + 1][0]) { const q = (t - hops[i][0]) / (hops[i + 1][0] - hops[i][0]); tx = lerp(hops[i][1], hops[i + 1][1], q); tz = lerp(hops[i][2], hops[i + 1][2], q); ty = arc(q) * 0.9; }
+  if (t < 9.6) { tx = -3.7; tz = 6.6; }
+  if (t >= 12.55) { const q = clamp((t - 12.55) / 0.3); tx = lerp(-2.65, -2.15, q); tz = lerp(2.9, 1.15, q); ty = lerp(0, SEAT, q) + arc(q) * 1.4; }
+  const ta = talk('trial', t);
+  trial.pose({ x: tx, z: tz, y: ty + ta * 0.05, rotY: t >= 12.55 ? lerp(0.6, 0.95, seg(t, 12.55, 12.85)) : 0.6, bend: boil(5, f, 0.012),
+    squash: t >= 12.85 && t < 13.0 ? 0.86 : 1 });
+  trial.eyes.set({ open: blink(t, [11.0]), lookX: t < 10.6 ? 0.2 : t < 11.75 ? 0.6 : 0.4, lookY: 0, lower: 0.25 });
+  const slide = ease(seg(t, 11.75, 12.25));
+  cup.pose({ x: lerp(1.25, -0.9, slide), z: lerp(-2.6, 1.7, slide), rotY: slide * 0.6 });
+  committeeIdle(t, f, { gymBend: keys(t, [[10.1, 0], [10.3, 0.35], [10.95, 0.35], [11.2, 0]]), gymLook: t > 10.2 && t < 11.0 ? -0.6 : 0.6,
+    streamerLean: keys(t, [[11.6, 0], [11.75, 0.18], [12.25, 0.18], [12.45, 0]]), streamerLook: -0.5,
+    walletLook: t < 11.0 ? -0.4 : -0.6, walletOpen: 0.7, walletTilt: 0.18 });
+}
+function S6(t, f) { // the wallet takes stock
+  const k = seg(t, 13.4, 17.0);
+  world.shoot({ pos: [1.3 - k * 0.3, 3.6 - k * 0.25, 1.2 - k * 2.2], look: [0.3, 1.55, -11.6], fov: 30, aperture: 0.0018 });
+  const look = keys(t, [[13.5, -0.7], [14.1, -0.7], [14.35, 0.7], [15.2, 0.7], [15.5, 0]]);
+  const close = ease(seg(t, 16.0, 16.6));
+  committeeIdle(t, f, { walletLook: look, walletOpen: lerp(0.8, 0.0, close) * blink(t, [15.7]), walletTilt: -0.15 * close + 0.1, walletLookY: 0.1,
+    walletSquash: -0.07 * arc(seg(t, 16.0, 16.8)), knob: -0.15 * close });
+  seated(trial, { x: -2.15, z: 1.15, rotY: 0.85 }, t);
+}
+function S7(t, f) { // it rings
+  world.shoot({ pos: [-0.7, 2.3, -3.6], look: [1.05, 0.85, -9.0], fov: 32, aperture: 0.0024 });
+  const r = seg(t, 17.25, 18.6);
+  committeeIdle(t, f, { walletOpen: 0, press: arc(seg(t, 17.22, 17.4)), ring: t >= 17.25 ? 1 - r : 0, dusty: t < 17.25 ? 1 : 0, burst: t >= 17.25 ? seg(t, 17.25, 17.65) : -1 });
+}
+function S8(t, f) { // everyone freezes and turns to it
+  world.shoot({ pos: [-0.5, 7.6, 15.65], look: [-0.35, 2.3, -4.2], fov: 43, aperture: 0.001 });
+  chairTrial.pose({ x: -2.1, z: 1.1, rotY: 0.85 }); cup.pose({ x: -0.9, z: 1.7, rotY: 0.6 });
+  seated(trial, { x: -2.95, z: 0.95, rotY: 0.7 }, t); trial.eyes.set({ open: 1.0, lookX: 0.7, lookY: -0.4, lower: 0 });
+  committeeIdle(t, f, { walletOpen: 1, walletLook: 0.4, walletLookY: 0.5, gymLook: 0.7, streamerLook: -0.8, ring: 0.6, dusty: 0 });
+  gym.eyes.set({ open: 1, tilt: 0, lookX: 0.7, lookY: -0.3 }); streamer.eyes.set({ open: 1, lookX: -0.8, lookY: -0.3 });
+}
+function S9(t, f) { // the opening frame, held under the end card, so the loop restarts the cycle
+  S1(0, 0); trial.label.mesh.visible = true; imprint.p = 0; entry.p = 0; renewed.p = 0;
+}
+
+const SHOTS = { S1, S2, S3, S4, S5, S6, S7, S8, S9 };
+function reset(t) { // every frame starts from the state at time t, so any frame renders on its own
+  show([slippers, brush, portrait], false); flecks.set(-1);
+  trial.label.loose.visible = false; trial.label.mesh.visible = t < 6.8; trial.label.pivot.rotation.x = 0;
+  calendar.group.visible = t < 7.7; calendar.pose({ x: -2.15, z: 10.3, rotY: 0.32, day: t < 4.4 ? 1 : 7 });
+  const pulled = t >= 10.95;
+  chairTrial.pose(pulled ? { x: -2.1, z: 1.1, rotY: 0.85 } : { x: -2.3, z: -0.4, rotY: 0.55 });
+  cup.pose(t >= 12.25 ? { x: -0.9, z: 1.7, rotY: 0.6 } : { x: 1.25, z: -2.6 });
+  suitcase.pose(t < 9.6 ? { x: -5.85, z: 6.9, rotY: 0.55, lid: t >= 4.68 ? 1 : 0 } : { x: -3.45, z: 2.0, rotY: 0.9 });
+  if (t >= 12.85) seated(trial, { x: -2.15, z: 1.15, rotY: 0.85 }, t); else trial.pose({ x: 9, y: -30, z: 0 });
+  trial.eyes.set({ open: 1, lookX: 0, lookY: 0, lower: 0.2, tilt: 0 });
+}
+const sub = document.getElementById('sub'), slip = document.getElementById('slip'), end = document.getElementById('end');
+const WHO = { trial: ['THE TRIAL', '#EDA9A0'], gym: ['THE GYM', '#E8C55A'], streamer: ['THE STREAMER', '#E3CC98'], wallet: ['THE WALLET', '#E8B07C'] };
+const COVER = location.search.includes('cover'), CAST = location.search.includes('cast');
+window.render = (time) => {
+  const f = Math.round(time / STEP), t = f * STEP; // stop motion: one pose per 12th of a second
+  const shot = EP.shots.find((s) => t >= s.start && t < s.end) || EP.shots[EP.shots.length - 1];
+  reset(t);
+  // state that persists once it has happened
+  imprint.p = t >= 0.33 ? 1 : 0; entry.p = t >= 8.6 ? 1 : 0; renewed.p = t >= 8.84 ? 1 : 0;
+  if (CAST) { // a cast sheet portrait: one character alone on the table (?cast=trial, gym, streamer, wallet, bell)
+    const who = new URLSearchParams(location.search).get('cast');
+    show([ledger, calendar, suitcase, cup, chairGym, chairStreamer, chairTrial, chairGone, trial, gym, streamer, wallet, bell, coins], false);
+    const c = { trial, gym, streamer, wallet, bell }[who]; c.group.visible = true;
+    if (c === bell) c.pose({ x: 0, z: 4, dusty: 1 }); else c.pose({ x: 0, z: 4, ...(c === gym ? { bend: 0.42 } : {}) });
+    if (c.eyes) c.eyes.set({ open: c === gym ? 0.55 : c === streamer ? 0.62 : 1, tilt: c === gym ? -0.22 : 0, lookX: 0, lookY: 0, lower: c === trial ? 0.3 : 0 });
+    const h = c === bell ? 1.7 : c === wallet ? 3.3 : c === gym ? 3.4 : c === streamer ? 4.6 : 4.0;
+    const d = { trial: 11.6, streamer: 13.3, gym: 13.5, wallet: 18, bell: 10.5 }[who]; // a portrait frame is limited by width
+    world.shoot({ pos: [0.6, h * 0.62 + 0.4, 4 + d], look: [0, h * 0.5, 4], fov: 30, aperture: 0.0006 });
+  } else if (COVER) { // the cover: the label half off, the price showing, the title above it
+    S3(6.45, 77); show([portrait], false);
+    world.shoot({ pos: [-3.2, 3.1, 19.8], look: [-4.65, 3.0, 5.8], fov: 29, aperture: 0.0016 });
+  } else SHOTS[shot.id](t, f);
+  ledger.update();
+  const endP = shot.id === 'S9' ? ease(seg(t, 18.1, 18.6)) : 0;
+  world.render(f, { dim: endP * 0.55 });
+  const line = COVER ? null : lineAt(t);
+  sub.style.opacity = line && shot.id !== 'S9' ? 1 : 0;
+  if (line) { sub.querySelector('.who').textContent = WHO[line.who][0]; sub.querySelector('.who').style.color = WHO[line.who][1]; sub.querySelector('.say').textContent = line.text; }
+  const lab = COVER ? null : EP.labels.find((l) => t >= l.start && t < l.end);
+  slip.style.opacity = lab ? 1 : 0; if (lab) { slip.textContent = lab.text; slip.style.left = (lab.x || 500) + 'px'; }
+  end.style.opacity = endP; document.getElementById('veil').style.opacity = endP; document.getElementById('cover').style.display = COVER ? 'block' : 'none';
+  if (CAST) { sub.style.opacity = 0; slip.style.opacity = 0; }
+};
+window.render(0);
+window.ready = true;
+</script></body></html>
