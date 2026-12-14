@@ -610,6 +610,8 @@ A rule a test can enforce lives in a test, not here (pstack's no-prose): see
   code when there is no track. [grep: EVERY VIDEO AND POST HAS MUSIC OR AUDIO]
 - The music is free to use: ours, made in code, or a track with a written
   commercial licence. [grep: THE MUSIC MUST BE FREE TO USE]
+- Higgsfield at the highest quality, then the fewest credits and tokens; quote
+  first, premium only for the shot a video stands on. [grep: HIGGSFIELD AT THE HIGHEST QUALITY]
 - No TikTok: do not recommend or plan for it unless the owner raises it.
   [grep: NO TIKTOK, the owner]
 - Generated video never shows the app, a screen or a wordmark; real

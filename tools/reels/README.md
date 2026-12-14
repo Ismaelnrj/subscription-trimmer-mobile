@@ -505,6 +505,18 @@ python3 tools/brand-video.py build/announce-captioned.mp4 --out build/announce-e
     The caption band (25 to 75%) leaves no room below the dashboard's rows,
     so the still is lifted 12%; the gap it leaves at the bottom sits in the
     strip the platform covers anyway.
+41. **Higgsfield: the highest quality, then the fewest credits and tokens**
+    (the owner, 2026-12-14). Code makes everything it can (0 credits); Higgsfield
+    makes only what code cannot. Stills on GPT Image 2.6 (1 credit), two
+    variants, and every later still made from the chosen one so the framing
+    holds. One clip per idea, opening on the approved still (`start_image`).
+    Never ask a model for words: they are drawn in code. Quote before every
+    clip. Prices on 2026-12-14 for 8 s vertical: Cinema Studio 3.0 104 at
+    1080p, 40 at 720p; Seedance 2.5 128 at 1080p, 24 as a 480p draft; MAGI-2
+    20 and Wan 3.0 24 at 1080p. The premium tier is for the one shot a video
+    stands on, tried first on its cheap preview; the rest on MAGI-2 or Wan.
+    Stay inside the month's allowance (120 in December) and ask before
+    passing it.
 
 ### Part 8, "her ex's Netflix" (2026-11-23)
 

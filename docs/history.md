@@ -8832,3 +8832,15 @@ covered by the standing rule above: ask first.
   leaves: €0.00 charged. One vidIQ dialogue job, 2 credits; "Hmm" and "Ta-da"
   reused. `score_committee` reads its timings from the episode (episode 1's
   values as defaults). Story loop READY, caption READY. NOT POSTED.
+
+## 2026-12-14: HIGGSFIELD AT THE HIGHEST QUALITY
+
+- The owner, after asking about installing Wan 2.2 (the sandbox has no GPU, and
+  their PC has an AMD card, so it was dropped): "use Higgsfield then with the
+  highest quality for our project but also using the less amount of token as
+  possible but always keeping the quality, as high as possible."
+- The method is rule 41 in `tools/reels/README.md`: code first, Higgsfield only
+  for what code cannot make, one still and one clip per idea, quotes before
+  every clip, the premium models (Cinema Studio 3.0, Seedance 2.5) for the one
+  shot a video stands on after a cheap preview, MAGI-2 or Wan for the rest,
+  inside the monthly allowance. Episode 2 waits for the owner's word on 15 Dec.
