@@ -399,7 +399,7 @@ Keep this short and current. As of 2026-12-10.
 - INSTAGRAM IS RUN BY CLAUDE UNTIL 2026-12-31 (owner, 2026-12-12): a weekly
   batch on the review page, the owner's "yes, schedule week N" is the consent
   for exactly those posts, scheduled in vidIQ on both platforms in any order;
-  Higgsfield up to 120 credits; comments and DMs stay the owner's.
+  Higgsfield up to 120 credits a month, 145 for December (owner, 2026-12-14); comments and DMs stay the owner's.
   Plan, research and bars: `tools/reels/README.md` [grep: CLAUDE RUNS INSTAGRAM UNTIL 31 DECEMBER].
   WEEK 1: the free trial checklist reel, YouTube `P1wKTSMVVDc` PUBLIC (read
   2026-12-14 about 17:35Z, oEmbed 200), Instagram scheduled 2026-12-15 18:00

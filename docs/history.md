@@ -8844,3 +8844,7 @@ covered by the standing rule above: ask first.
   every clip, the premium models (Cinema Studio 3.0, Seedance 2.5) for the one
   shot a video stands on after a cheap preview, MAGI-2 or Wan for the rest,
   inside the monthly allowance. Episode 2 waits for the owner's word on 15 Dec.
+- THE ALLOWANCE, the owner the same day: "keep it at 120 for now, but this time
+  you can go as high as 145". December's cap is 145; about 36 used so far
+  (8 for the committee plates, about 5 for the replaced first voices, 23 for
+  The Tap). 120 a month stays the rule after December.

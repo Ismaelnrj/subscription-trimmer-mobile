@@ -515,8 +515,8 @@ python3 tools/brand-video.py build/announce-captioned.mp4 --out build/announce-e
     1080p, 40 at 720p; Seedance 2.5 128 at 1080p, 24 as a 480p draft; MAGI-2
     20 and Wan 3.0 24 at 1080p. The premium tier is for the one shot a video
     stands on, tried first on its cheap preview; the rest on MAGI-2 or Wan.
-    Stay inside the month's allowance (120 in December) and ask before
-    passing it.
+    Stay inside the month's allowance (120; 145 for December 2026 only, the
+    owner's word) and ask before passing it.
 
 ### Part 8, "her ex's Netflix" (2026-11-23)
 
