@@ -8780,3 +8780,6 @@ covered by the standing rule above: ask first.
   Uso de IA tick. Regular, not a Trial Reel: the owner's order is only visible
   on the grid, which a Trial Reel does not reach.
 - NEXT: C, then B once the owner has watched the new B and says it is fine.
+- WEEK 1 ON YOUTUBE IS LIVE: `P1wKTSMVVDc` read public 2026-12-14 about 17:35Z
+  (oEmbed 200, 403 before). Its Instagram half is still scheduled for
+  2026-12-15 18:00 Berlin and not read.
