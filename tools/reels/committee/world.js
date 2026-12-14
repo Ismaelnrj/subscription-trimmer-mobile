@@ -2,6 +2,9 @@
 // its own shots. Same set, same characters, same light, same lens, so continuity is by construction.
 // See README.md in this folder for the bible. Textures in assets/ were generated once (Higgsfield,
 // GPT Image 2.6, 2026-12-14); every character, prop, word and number is drawn here in code.
+/* eslint-disable import/no-unresolved -- three.js is installed outside the app on purpose (see
+   tools/reels/motion/render.js), so the app's lockfile never changes for a video; the page's import
+   map resolves it at render time. */
 import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
@@ -37,7 +40,6 @@ export function keys(t, ks, fn = ease) {
 }
 
 // ---------- textures ----------
-const loader = new THREE.TextureLoader();
 export const images = {};
 export async function loadAssets(names) {
   await Promise.all(names.map((n) => new Promise((res, rej) => { const i = new Image(); i.onload = () => { images[n] = i; res(); }; i.onerror = rej; i.src = `assets/${n}.jpg`; })));

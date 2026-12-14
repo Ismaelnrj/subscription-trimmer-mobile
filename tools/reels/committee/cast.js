@@ -1,8 +1,11 @@
 // THE RENEWAL COMMITTEE: the cast, built once. An episode only poses them.
 // Designs follow README.md ("The cast"). Every word printed on a character is drawn here, so it is
 // always legible and always the same. No real brand appears on anyone.
+/* eslint-disable import/no-unresolved -- three.js is installed outside the app on purpose (see
+   tools/reels/motion/render.js), so the app's lockfile never changes for a video; the page's import
+   map resolves it at render time. */
 import * as THREE from 'three';
-import { images, makeCard, ground, inkText, stamp, roundRect, canvasTex, RED, INK, PAPER, SERIF } from './world.js';
+import { images, makeCard, ground, inkText, stamp, roundRect, canvasTex, RED, INK } from './world.js';
 
 const cardTex = (name) => { const t = new THREE.Texture(images[name]); t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t; };
 const dots = (ctx, y, w, color, r = 6) => { ctx.fillStyle = color; for (let x = 30; x < w - 20; x += 26) { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); } };
