@@ -23,11 +23,11 @@ THE TRIAL: I've decided to stay.
 THE GYM: First time?
 
 7
-00:00:13,950 --> 00:00:15,950
+00:00:13,850 --> 00:00:15,600
 THE STREAMER: We all said seven days.
 
 8
-00:00:16,000 --> 00:00:17,000
+00:00:15,600 --> 00:00:17,000
 THE WALLET: Of course you did.
 
 9

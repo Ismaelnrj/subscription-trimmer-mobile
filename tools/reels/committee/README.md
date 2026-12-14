@@ -25,10 +25,10 @@ What changed from it, and why, is at the bottom.
 
 | Character | Look | Voice (an instrument, `sound.py`) | Device |
 |---|---|---|---|
-| The Trial | Ivory ticket, red double border, dog ear, red "7 DAYS" stamp, a red FREE label over its printed price | clarinet, high and quick, polite; voiced by Daisy | Peels FREE off: €19.99 PER MONTH was printed underneath all along. The fine print shows below the label the whole time |
-| The Streamer | Slim burgundy cinema ticket, ADMIT ONE, SEASON 2, half lidded | cello, smooth glides; voiced by Caspian | Always one more season |
-| The Gym | Charcoal membership card, yellow stripe, stooped, eye bags, "LAST VISIT: MARCH" | tuba, low, sagging; voiced by Barrett | Has not seen the owner in months |
-| The Wallet | Cognac leather coin purse, brass kiss lock (its knobs part on each syllable), stitched seam | bassoon, tired; voiced by Vera | Chairs the meeting, knows what left the account. "Of course you did." |
+| The Trial | Ivory ticket, red double border, dog ear, red "7 DAYS" stamp, a red FREE label over its printed price | clarinet, high and quick, polite; voiced by Alice (British) | Peels FREE off: €19.99 PER MONTH was printed underneath all along. The fine print shows below the label the whole time |
+| The Streamer | Slim burgundy cinema ticket, ADMIT ONE, SEASON 2, half lidded | cello, smooth glides; voiced by Daniel (British) | Always one more season |
+| The Gym | Charcoal membership card, yellow stripe, stooped, eye bags, "LAST VISIT: MARCH" | tuba, low, sagging; voiced by Brian (American) | Has not seen the owner in months |
+| The Wallet | Cognac leather coin purse, brass kiss lock (its knobs part on each syllable), stitched seam | bassoon, tired; voiced by Lily (British) | Chairs the meeting, knows what left the account. "Of course you did." |
 | The Reminder | Brass desk bell on walnut, teal light ring, dusty, a cobweb | its own ring | The room freezes when it rings |
 | The Cloud, The Annual | Not built yet. The Annual is minuted "Absent: see you next year" in episode 1 | | Episode 3 |
 
@@ -66,9 +66,10 @@ reverb tails included, to the room tone alone.
 
 ## Voices (since 2026-12-14)
 
-The owner asked for the characters to talk. Each line is a generated voice (Seed Audio 1.0 on
-Higgsfield) in `voices/`, cleaned and fitted to its slot by `voice_clean.py`; provenance, job ids
-and how each was cast are in `voices/VOICES.md`. A line in the episode JSON names its file
+The owner asked for the characters to talk, then for British voices. Each line is an ElevenLabs
+voice made through vidIQ (A's lines as one acted dialogue, the narrator as one job), in `voices/`,
+cleaned and fitted to its slot by `voice_clean.py`; provenance, job ids, the provider's accent
+labels and the first, replaced cast are in `voices/VOICES.md`. A line in the episode JSON names its file
 (`"voice"`), and its `beats` are the syllables read from that recording, which is what makes the
 speaker bob in time. The narrator of B and C and the shared closing line are `voiceovers`: sound
 only, no subtitle, because the supers and the card already carry the words. The instrument voices

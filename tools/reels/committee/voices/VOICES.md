@@ -1,51 +1,62 @@
 # Voices: provenance
 
-Generated 2026-12-14 on Higgsfield with Seed Audio 1.0 (`seed_audio`, ByteDance), preset voices,
-44.1 kHz WAV, 0.2 credits a line. 27 takes in all, about 5 credits, inside the owner's December
-allowance. Because the voices are generated, every pilot posts with the AI label on.
+## The cast now (2026-12-14, second pass)
 
-CAST BY MEASUREMENT, NOT BY EAR. The session that made them cannot hear, and the voices' preview
-host is blocked from the sandbox, so each role's own line was generated in three candidate voices
-and measured: median pitch by YIN, pitch spread, and the length against the line's slot. The pick
-for each role is the candidate that fits the slot and sits furthest from its neighbours in pitch.
-The owner swaps any of them by ear: the candidates are on the review page.
+ElevenLabs voices through vidIQ's voiceover tool (`vidiq_voiceover_generate`). The accent of each
+voice is the provider's own label from `vidiq_voiceover_list_voices`, not a guess.
 
-| Role | Voice (preset id) | Measured | Candidates also made |
+| Role | Voice (vidIQ voice id) | Provider's label | Direction given |
 |---|---|---|---|
-| The Trial | Daisy `032386ec-491b-5bdc-81ac-49e9a6a2c89d` | about 210 Hz, 1.9 s for line 1 | Pixie (223 Hz, too slow), Ginger (134 Hz, too slow) |
-| The Gym | Barrett `d603a8cd-3fe1-55e0-9245-617a2589131e` | about 119 Hz, flat (weary) | Bram, Knox |
-| The Streamer | Caspian `ef70cc83-3015-4bad-9359-0ea968c43ec0` | about 78 Hz, very deep | Julian, Sterling (both too slow) |
-| The Wallet | Vera `0c51919f-0756-5f8d-8169-026a339d8fd7` | about 215 Hz: the most contrast after the Streamer | Arthur (118 Hz, next to the Gym), Alistair (very deep, next to the Streamer) |
-| The narrator (B, C and the shared ending) | Emily `6b3e3642-f7b7-4cb8-9688-51e233c4b92f` | about 165 Hz | Marcus (110 Hz), Callum |
+| The Trial | Alice `Xb7hH8MSUJpSbSDYk0k2` | British, female, "clear, engaging educator" | [cheerfully], [proudly], [sweetly] |
+| The Wallet | Lily `pFZP5JQG7iQjIQuC4Bku` | British, female, "velvety actress" | [suspicious], [sighs] |
+| The Streamer | Daniel `onwK4e9ZLuTAKqWW03F9` | British, male, "steady broadcaster" | [dryly] |
+| The Gym | Brian `nPczCjzI2devNBz1zQrb` | American, male, "deep, resonant" | [tired] |
+| The narrator (B, C, and the closing line of all three) | George `JBFqnCBsd6RMkjVDRZzb` | British, male, "warm, captivating storyteller" | [relieved], [deadpan] on two lines |
 
-## Every file, its job and how it was fitted
+Only four voices in the list are labelled British (George, Daniel, Alice, Lily). A needs four
+characters plus the narrator's closing line, so the Gym is the one American: a gym card is the
+one member of the committee for whom that is in character.
 
-`voice_clean.py` cut each take to its words: the lead in and the tail go (several takes end on a
-click in their last frames), the noise bed between words is gated, a pause longer than the cap is
-shortened to it, 8 ms fades at every edge. Then ffmpeg's `atempo` (time stretch, pitch kept) where
-a line was longer than its slot, never past 1.25x.
+A's lines were made as ONE dialogue (job `job_1912c3d4-e0ae-4ff2-b1b1-4a0fc0e8878c`, voiceover
+`0b33a06c-88fe-4bc9-ae3c-c378b1a1f000`, 2 credits), so the characters answer each other in one
+take; vidIQ returns each turn's start and length, and each turn was cut out at those times. A cut
+turn can begin with the last syllable of the turn before it (0.08 to 0.24 s): that blip is cut.
+The narrator's lines were made as one job with a file per line (job
+`job_d46ab647-c796-4841-99fe-e01934992db2`, voiceover `369304cb-6359-45f9-b997-78096c6f8b2f`, 14
+credits). Total: 16 vidIQ credits.
 
-| File | Words | Job | Pause cap | Stretch |
-|---|---|---|---|---|
-| a-trial-only-here.wav | I'm only here for seven days. | 81399b42-4ea9-45f5-bba2-c41ef2517e3e | 0.30 s | 1.06x |
-| a-trial-tada.wav | Ta-da. (speech rate +40; the first take was sung, 1.5 s) | fbad2de8-d130-4f90-aae3-a0fbf85d8c9b | 0.15 s | none |
-| a-trial-stay.wav | I've decided to stay. | c5562f91-2b20-44d0-b62b-60d07bcb18e6 | 0.25 s | none |
-| a-gym-first-time.wav | First time? | f914b24d-7dd0-4804-952b-b5706ec28f93 | 0.25 s | none |
-| a-streamer-we-all-said.wav | We all said seven days. | 50c898dd-3413-4d3d-8cd0-82b09e5a5f9b | 0.30 s | none |
-| a-wallet-hmm.wav | Hmm. | 8cb8734a-216d-4d70-b9bb-2263106f7dfd | 0.10 s | none |
-| a-wallet-of-course.wav | Of course you did. (speech rate -10) | 45e01e97-b182-488c-afae-567002667af7 | 0.12 s | 1.02x |
-| n1-free-trial.wav | Free trial. Zero euros today. | 01c69e1b-a95d-43d9-88f4-fc21ee2286f8 | 0.30 s | 1.10x |
-| n2-what-happens.wav | So what happens on day seven? | 62df8b70-c783-45e9-8dca-a74b695192ae | 0.25 s | none |
-| n3-one-charge.wav | One charge. Not so bad. (speech rate +10) | 1782233f-b66b-4087-bfd5-91ac56c50e0e | 0.15 s | 1.19x |
-| n4-didnt-stop.wav | It didn't stop. | 632d4a3d-d58f-47ae-9f51-8a1ae7f7531f | 0.20 s | none |
-| n5-total.wav | Two hundred and thirty-nine euros, eighty-eight. (speech rate +15) | cf4c8200-8e72-4952-88f7-773911d8e79b | 0.15 s | 1.25x |
-| n6-decide.wav | Decide before the trial ends. | 54555a88-d0d2-434c-a333-a4d5ff909241 | 0.20 s | 1.12x |
-| n7-know-before.wav | Know before you pay. | 381ff462-42b7-45f4-9922-685e8c0b71c3 | 0.20 s | none |
+| File | Words | Stretch |
+|---|---|---|
+| a-trial-only-here.wav | [cheerfully] I'm only here for seven days. | none |
+| a-wallet-hmm.wav | [suspicious] Hmm. | none |
+| a-trial-tada.wav | [proudly] Ta-da! | none |
+| a-trial-stay.wav | [sweetly] I've decided to stay. | none |
+| a-gym-first-time.wav | [tired] First time? | none |
+| a-streamer-we-all-said.wav | [dryly] We all said seven days. | 1.02x |
+| a-wallet-of-course.wav | [sighs] Of course you did. | 1.15x |
+| n1-free-trial.wav | Free trial. Zero euros today. | 1.14x |
+| n2-what-happens.wav | So what happens on day seven? | none |
+| n3-one-charge.wav | [relieved] One charge. Not so bad. | 1.20x |
+| n4-didnt-stop.wav | [deadpan] It didn't stop. | none |
+| n6-decide.wav | Decide before the trial ends. | 1.14x |
+| n7-know-before.wav | Know before you pay. | 1.06x |
 
-The same `n7-know-before.wav` closes all three pilots, so the signature stays identical.
+The narrator does not say the total. George's natural pace cannot fit "Two hundred and
+thirty-nine euros, eighty-eight" into B's payoff beside the decision line and the closing line,
+and the words must be the same in B and C, so in both the number is the picture's: B's bell
+rings over a silent super, C's total prints with its own hit.
 
-## Mix
+`voice_clean.py` cuts each take to its words (lead in, tail, a closing click, the noise bed between
+words, pauses over a cap), then ffmpeg's `atempo` (time stretch, pitch kept) fits a line to its
+slot, never past 1.2x. `sound.py` levels every voice to the same speech loudness, puts the
+characters in the room and the narrator close and dry, and ducks the music to 30% and the foley to
+55% under every voice. Measured on the final mixes, the weakest line in each pilot sits this far
+above everything under it: A 10.9 dB, B 10.2 dB, C 8.7 dB.
 
-`sound.py` puts the characters' voices in the room (the same reverb as the music) and the narrator
-close and nearly dry. The music ducks to 30% under every voice and the foley to 55%. Measured on
-the final mixes: every line sits at least 10 dB above the music and foley under it.
+## The first pass, replaced the same day
+
+Seed Audio 1.0 on Higgsfield, preset voices, 27 takes, about 5 credits. Higgsfield's list gives a
+voice a name and a gender, no accent, and its previews are refused by the sandbox, so the cast was
+chosen by measured pitch and pace. The owner heard it ("why the Hindi voice in English?") and asked for
+a British voice for B and C and better audio in A. LESSON: cast from a list that states
+the accent, or from the owner's ear; pitch and pace say nothing about accent.

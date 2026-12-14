@@ -4,7 +4,7 @@
  "title": "Seven Days",
  "duration": 20.0,
  "fps": 12,
- "note": "One source of timing for picture (e001-seven-days.html) and sound (sound.py). Prices are fictional. No real brand. Voices: generated takes in voices/ (VOICES.md); each line's beats are its syllables, read from its recording.",
+ "note": "One source of timing for picture (e001-seven-days.html) and sound (sound.py). Prices are fictional. No real brand. Voices: ElevenLabs voices through vidIQ, in voices/ (VOICES.md); each line's beats are its syllables, read from its recording.",
  "shots": [
   {
    "id": "S1",
@@ -82,15 +82,17 @@
    "text": "I'm only here for seven days.",
    "voice": "a-trial-only-here.wav",
    "beats": [
-    0.16,
-    0.37,
-    0.56,
-    0.87,
-    1.53,
-    1.66,
-    1.87
+    0.15,
+    0.27,
+    0.41,
+    0.67,
+    0.81,
+    0.98,
+    1.17,
+    1.49,
+    1.69
    ],
-   "voice_len": 2.16
+   "voice_len": 1.92
   },
   {
    "who": "trial",
@@ -100,13 +102,15 @@
    "text": "I've decided to stay.",
    "voice": "a-trial-stay.wav",
    "beats": [
-    6.91,
-    7.08,
-    7.24,
-    7.4,
-    7.89
+    6.88,
+    6.99,
+    7.19,
+    7.41,
+    7.61,
+    7.78,
+    8.04
    ],
-   "voice_len": 1.43
+   "voice_len": 1.32
   },
   {
    "who": "gym",
@@ -116,41 +120,46 @@
    "text": "First time?",
    "voice": "a-gym-first-time.wav",
    "beats": [
-    10.69,
-    10.94,
-    11.05
+    11.03,
+    11.18,
+    11.34,
+    11.45
    ],
-   "voice_len": 0.75
+   "voice_len": 1.03
   },
   {
    "who": "streamer",
-   "start": 13.95,
-   "end": 15.95,
+   "start": 13.85,
+   "end": 15.6,
    "syllables": 6,
    "text": "We all said seven days.",
    "voice": "a-streamer-we-all-said.wav",
    "beats": [
-    14.02,
-    14.17,
-    14.32,
-    14.56,
-    14.91,
-    15.04,
-    15.19
+    14.04,
+    14.16,
+    14.4,
+    14.63,
+    14.75,
+    14.95,
+    15.12
    ],
-   "voice_len": 1.59
+   "voice_len": 1.71
   },
   {
    "who": "wallet",
-   "start": 16.0,
+   "start": 15.6,
    "end": 17.0,
    "syllables": 4,
    "text": "Of course you did.",
    "voice": "a-wallet-of-course.wav",
    "beats": [
-    16.33
+    15.72,
+    16.32,
+    16.57,
+    16.72,
+    16.92
    ],
-   "voice_len": 1.12
+   "voice_len": 1.64
   }
  ],
  "murmurs": [

@@ -406,9 +406,9 @@ Keep this short and current. As of 2026-12-10.
 - THE RENEWAL COMMITTEE and EXPERIMENT E01 (`tools/reels/committee/`, the plan
   in `tools/reels/experiments/E01-free-trial/`): one free trial three ways, A
   (episode 1, re-rendered with brows and the new sound), B and C, made
-  2026-12-14, VOICED the same day at the owner's ask (generated voices,
-  `committee/voices/VOICES.md`), on the review page, NOT POSTED; AI label on
-  for all three [grep: E01 VOICED: THE CHARACTERS TALK].
+  2026-12-14, VOICED the same day at the owner's ask and RECAST with British
+  voices (ElevenLabs through vidIQ, `committee/voices/VOICES.md`), on the review
+  page, NOT POSTED; AI label on for all three [grep: E01 RECAST WITH BRITISH VOICES].
 - INSTAGRAM CLEANUP is the owner's call, advised 2026-11-18: seven posts with
   invented UI and two avatar testimonials (`Deb0LEtgvBV`, `DetTd7Nj70M`) were
   still live. Do not nag.

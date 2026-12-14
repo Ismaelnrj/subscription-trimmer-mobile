@@ -206,3 +206,4 @@ tool, and that section is ignored.
 | Calling a reel good on views alone | Median, shares, saves, link taps |
 | A silent video, or a still carousel with no sound | Music or audio on every post: `has_audio.py`, or make the carousel a reel |
 | Recommending removing a post that is doing well | Ask what the owner wants it for first |
+| Casting a generated voice by its name, pitch or pace | Cast from a list that states the accent (`vidiq_voiceover_list_voices`); the owner's ear has the last word. Higgsfield's list states none, and an Indian English narrator shipped to the review page that way (2026-12-14) |

@@ -253,27 +253,22 @@
    "text": "So what happens on day seven?"
   },
   {
-   "t": 5.5,
+   "t": 5.4,
    "voice": "n3-one-charge.wav",
    "text": "One charge. Not so bad."
   },
   {
-   "t": 7.2,
+   "t": 7.35,
    "voice": "n4-didnt-stop.wav",
    "text": "It didn't stop."
   },
   {
-   "t": 12.05,
-   "voice": "n5-total.wav",
-   "text": "Two hundred and thirty-nine euros, eighty-eight."
-  },
-  {
-   "t": 14.45,
+   "t": 14.15,
    "voice": "n6-decide.wav",
    "text": "Decide before the trial ends."
   },
   {
-   "t": 16.25,
+   "t": 16.35,
    "voice": "n7-know-before.wav",
    "text": "Know before you pay."
   }

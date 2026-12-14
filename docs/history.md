@@ -8678,3 +8678,30 @@ covered by the standing rule above: ask first.
   are its syllables read from the recording, so the speakers bob in time.
 - CHECKED: has_audio PASS on all three, ffprobe 1080x1920 30 fps H.264 + AAC,
   story loop READY with the Wallet's line, subtitles copy clean. NOT HEARD.
+
+## 2026-12-14: E01 RECAST WITH BRITISH VOICES
+
+- The owner heard the first cast: "why the Hindi voice in English? Please use a
+  British voice for the B and C and improve the audio in A. Search for a skill
+  or plugin that could help you do that, and do it."
+- THE SEARCH: the claude.ai skills (no match) and the plugin directory (voice
+  coaching, transcription, CRM: nothing that makes a voice). What helped was a
+  tool already connected: vidIQ's voiceover runs on ElevenLabs, and
+  `vidiq_voiceover_list_voices` states each voice's accent. Higgsfield's list
+  states none, which is how the first cast went wrong: it was chosen by pitch
+  and pace, which say nothing about accent. The lesson is now a line in the
+  `trimio-social` skill's mistakes table.
+- RECAST, provider's labels: George (British) narrates B and C and speaks the
+  closing line of all three; in A, Alice (British) is the Trial, Lily (British)
+  the Wallet, Daniel (British) the Streamer, Brian (American) the Gym (only four
+  voices in the list are British). A's lines were acted as one dialogue with
+  directions in brackets, so the characters answer each other; each turn was
+  cut at vidIQ's own turn times, minus a blip of the previous speaker.
+- BETTER AUDIO IN A, measured: every voice levelled to the same speech loudness
+  (the Wallet had sat 5 dB under the others), the reminder bell softer, every
+  line at least 10.9 dB (A), 10.2 dB (B), 8.7 dB (C) above what is under it.
+- THE NARRATOR NO LONGER SAYS THE TOTAL, in B or C: at George's pace it cannot
+  fit B's payoff, and the two keep the same words. The picture carries it.
+- COST: 16 vidIQ credits (183 to 167). The replaced Higgsfield cast cost about 5.
+- Files and provenance: `tools/reels/committee/voices/VOICES.md`. NOT HEARD by
+  this session: the owner's ear is the check.

@@ -462,7 +462,7 @@ FOLEY = {
     "flutter": (lambda e: flutter(), 0.3), "scribble": (lambda e: scribble(e.get("dur", 0.8)), 0.3),
     "coin": (lambda e: coin(), 0.25), "tap": (lambda e: wood(0.5), 0.35), "scrape": (lambda e: scrape(e.get("dur", 0.7)), 0.4),
     "slide": (lambda e: slide(e.get("dur", 0.5)), 0.35), "cup": (lambda e: cup(), 0.3), "bell": (lambda e: desk_bell(), 0.55),
-    "bell_soft": (lambda e: desk_bell(), 0.3), "marker": (lambda e: marker(e.get("dur", 0.5)), 0.4),
+    "bell_soft": (lambda e: desk_bell(), 0.22), "marker": (lambda e: marker(e.get("dur", 0.5)), 0.4),
     "tick": (lambda e: scribble(0.09), 0.35), "jolt": (lambda e: mix(thud(0.9, 70), 0.5 * wood()), 0.6),
     "whoosh": (lambda e: whoosh(e.get("dur", 0.6)), 0.5), "flap": (lambda e: flap(), 0.45),
     "rise": (lambda e: mix(slide(0.22), 0.5 * paper(0.15, 2000, 8000)), 0.3),
@@ -502,7 +502,14 @@ def voice(name):
     x = np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(float).reshape(-1, w.getnchannels()).mean(1) / 32768
     if w.getframerate() != SR:
         x = np.interp(np.arange(0, len(x), w.getframerate() / SR), np.arange(len(x)), x)
-    return bandpass(x, 85, 15000, soft=0.05)
+    x = bandpass(x, 85, 15000, soft=0.05)
+    # every line at the same speech loudness, not the same peak: a sigh or a soft word otherwise
+    # leaves one character a few dB under the others (the Wallet was 5 dB down)
+    fl = ns(0.02)
+    rms = np.sqrt(np.array([np.mean(x[i:i + fl] ** 2) for i in range(0, len(x) - fl, fl)]))
+    speech = rms[rms > rms.max() * 0.1]
+    level = np.sqrt(np.mean(speech ** 2)) if len(speech) else 1.0
+    return x * min(0.16 / level, 0.95 / (np.abs(x).max() + 1e-9))
 
 
 def main(path, out):

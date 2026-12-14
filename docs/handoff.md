@@ -113,15 +113,16 @@ Each a wrong assumption, ruled out. Do not try them again without new evidence.
 
 ## 6. Next step
 
--3. EXPERIMENT E01 IS MADE (history: E01, ONE FREE TRIAL THREE WAYS, MADE): A
-   (the Renewal Committee pilot with the owner's notes applied), B and C on the
-   review page (version 44), VOICED at the owner's ask (history: E01 VOICED),
-   NOT POSTED. The owner may swap a voice by name from the casting strip. Each needs the owner's yes naming the
-   platform; the plan suggests one every other day at 18:00 Berlin, Instagram as
-   a Trial Reel if the account allows (unknown until the first call). Read 7 days
-   after the last post, against `tools/reels/experiments/E01-free-trial/experiment.md`,
-   snapshots into its `metrics.csv`. The age policy's Q10 (block 13 to 15, or
-   soften section 14) is still unanswered.
+-3. EXPERIMENT E01 IS MADE AND VOICED (history: E01 RECAST WITH BRITISH VOICES):
+   A, B and C on the review page (version 45), NOT POSTED. Voices are ElevenLabs
+   through vidIQ, accents from the provider's list (George narrates B and C);
+   the owner may ask to change a line or a voice. Each post needs the owner's
+   yes naming the platform; the plan suggests one every other day at 18:00
+   Berlin, Instagram as a Trial Reel if the account allows. Read 7 days after
+   the last post against `tools/reels/experiments/E01-free-trial/experiment.md`.
+   The age policy: the owner asked for a recommendation; given 2026-12-14
+   (block 13 to 15 where Play reports it, drop Terms section 3's "if you are
+   younger" sentence), waiting for their yes to build.
 -2. THE AGE POLICY IS BUILT (history: THE AGE POLICY IS BUILT). Before the
    owner's `eas update`: their answer on section 14's "verifiable parental
    consent" (soften it, or block 13 to 15), then RE-DATE What's new

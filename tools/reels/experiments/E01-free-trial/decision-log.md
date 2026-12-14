@@ -43,6 +43,15 @@ Newest last. Internal doc. Each entry: what was decided, by whom, and why.
   eyes close after the Streamer's admission; its brass clasp moves like a mouth. Its wordless sigh
   went. The narrator reads B and C's supers from the same recordings in both, and the same
   "Know before you pay." take closes all three, so the ending stays identical.
+- **Owner, on hearing it:** "why the Hindi voice in English?"; British voices for B and C, better
+  audio in A, and look for a skill or plugin that helps. The search (skills and the plugin
+  directory) found nothing that makes voices; the help was a tool already connected: vidIQ's
+  voiceover is ElevenLabs underneath, and its voice list states each voice's accent. Recast:
+  George (British) narrates B and C and says the closing line in all three; A is Alice (Trial),
+  Lily (Wallet) and Daniel (Streamer), all British, and Brian (Gym), the one American, because the
+  list has only four British voices. A's lines were acted as one dialogue with directions
+  ([cheerfully], [tired], [dryly], [sighs]). 16 vidIQ credits. The narrator no longer says the
+  total: at George's pace it cannot fit B's payoff, and B and C keep the same words.
 
 ## Open
 

@@ -28,8 +28,10 @@ the backend, the website or billing was touched. Nothing was posted or scheduled
   the AI label on, the same condition across the comparison.
 - Sound: every note and noise synthesised in `tools/reels/committee/sound.py`. Nothing sampled,
   nothing licensed, so it is Trimio's to use anywhere.
-- Voices: generated on Higgsfield (Seed Audio 1.0, preset voices), 27 takes at 0.2 credits, about
-  5 credits; provenance, job ids and the fitting of each file in `tools/reels/committee/voices/VOICES.md`.
+- Voices: ElevenLabs voices through vidIQ, 16 vidIQ credits (A as one acted dialogue for 2, the
+  narrator for 14); provenance, accents, job ids and fitting in `tools/reels/committee/voices/VOICES.md`.
+  A first cast on Higgsfield (Seed Audio, about 5 credits) was replaced after the owner heard an
+  Indian English narrator: Higgsfield's voice list states no accent.
 - Spend this run: B and C, nothing for picture; about 5 credits for every voice in all three. A's
   plates, 8 Higgsfield credits earlier the same day. Both inside the owner's December allowance of 120.
 
@@ -98,8 +100,8 @@ with sound, is still owed: the owner's.
 
 ## Actual cost and founder effort; estimates labelled separately
 
-- Money: €0. Credits: about 5 for the voices (balance 992 before, 987.3 after), 8 earlier the same
-  day for A's plates.
+- Money: €0. Credits: 16 vidIQ for the voices that shipped (183 before, 167 after); about 5
+  Higgsfield for the replaced first cast and 8 for A's plates earlier the same day.
 - Founder effort so far: reading and two answers. Estimate, not measured: 15 minutes to watch
   three 20 second videos twice and say yes or no per platform.
 

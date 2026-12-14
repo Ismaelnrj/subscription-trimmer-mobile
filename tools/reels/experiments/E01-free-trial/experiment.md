@@ -23,8 +23,9 @@ at 30 fps, the identical closing signature (`signature.js` for the picture, `sig
 same caption structure, hashtags and search phrase ("subscription trap"). B and C carry the same
 on screen words, word for word, so those two compare on format and not on copy. Since the owner's
 note of 2026-12-14 ("they should talk"), all three are voiced: A's characters speak their lines, B
-and C share one narrator reading the same words from the same recordings, and the same recorded
-"Know before you pay." closes all three.
+and C share one British narrator (George) reading the same words from the same recordings, and
+the same recorded "Know before you pay." closes all three. The narrator leaves the total unsaid in
+both: the picture carries it.
 
 **The treatment, allowed to differ:** format, pacing, sound, and who speaks (A's characters talk to
 each other, with subtitles; B and C have a narrator over supers).
