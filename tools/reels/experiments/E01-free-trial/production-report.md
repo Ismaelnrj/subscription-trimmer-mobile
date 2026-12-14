@@ -28,8 +28,8 @@ the backend, the website or billing was touched. Nothing was posted or scheduled
   the AI label on, the same condition across the comparison.
 - Sound: every note and noise synthesised in `tools/reels/committee/sound.py`. Nothing sampled,
   nothing licensed, so it is Trimio's to use anywhere.
-- Voices: ElevenLabs voices through vidIQ, 30 vidIQ credits (A as one acted dialogue for 2, the
-  narrator for 14, Lily's whispered B for 14); provenance, accents, job ids and fitting in
+- Voices: ElevenLabs voices through vidIQ, 44 vidIQ credits (A as one acted dialogue for 2, the
+  narrator for 14, Lily's whispered B for 14, Lily's B "The Tap" for 14); provenance, accents, job ids and fitting in
   `tools/reels/committee/voices/VOICES.md`.
   A first cast on Higgsfield (Seed Audio, about 5 credits) was replaced after the owner heard an
   Indian English narrator: Higgsfield's voice list states no accent.
@@ -44,8 +44,11 @@ reverse opening, 80 (first parked: V2 says test one opening until the format is 
 built as B, below). Built below the gate at the owner's request: B1 "The Paper Takeover" 76 and C1
 "The Calendar Receipt" 78, both held back by share motivation. B1 was replaced by B3 the same day,
 when the owner said B and C were almost the same: they shared their words, their narrator and their
-ending. B is now told backwards and whispered (Lily); C keeps its picture and has George say the
-total. Rejected: A4 (duplicates episode 6), B2 and B4 (new sets, weak
+ending. B was told backwards and whispered (Lily); C keeps its picture and has George say the
+total. The backwards B was then replaced too, after the owner's watch, by B5 "The Tap": a kitchen
+tap that pours coins, footage generated on Higgsfield (two stills and one 8 s MAGI-2 clip, 22
+credits; prompts in `tools/reels/committee/assets/PROMPTS.md`), every word drawn in code, Lily in
+her normal voice. Rejected: A4 (duplicates episode 6), B2 and B4 (new sets, weak
 relevance), C4 (overlaps the two live carousels). Merged: A2, V2's "New Tenant", into A1.
 
 ## Experiment hypothesis and comparison limits

@@ -1,0 +1,168 @@
+{
+ "id": "E01-B",
+ "experiment": "E01 free trial",
+ "title": "The Tap",
+ "duration": 18.0,
+ "fps": 24,
+ "score": "tap",
+ "note": "One source of timing for picture (e01-b-tap.html) and sound (sound.py). A subscription is a tap you forgot to turn off. Fictional example: the price is illustrative and no service is named. Pictures generated on Higgsfield (assets/PROMPTS.md), every word drawn in code. Replaced The Paper Takeover on 2026-12-14 after the owner said it made no sense in places, had no picture at the end, and whispered for no reason.",
+ "beats": [
+  {
+   "tag": "STAKES",
+   "start": 0.0,
+   "end": 2.8,
+   "action": "A dry kitchen tap at night. DAY 1 on a small card. A free trial: nothing comes out."
+  },
+  {
+   "tag": "QUESTION",
+   "start": 2.8,
+   "end": 5.4,
+   "action": "The days go by, morning light washing in and out; the card turns DAY 2 to DAY 7."
+  },
+  {
+   "tag": "FAKE",
+   "start": 5.4,
+   "end": 8.65,
+   "action": "Day 7: one coin drops into the sink and settles. €19.99. That's fine."
+  },
+  {
+   "tag": "REHOOK",
+   "start": 8.65,
+   "end": 12.7,
+   "action": "Then it pours: coins faster and faster, the sink fills, the card runs MONTH 1 to 12. It never turns off."
+  },
+  {
+   "tag": "PAYOFF",
+   "start": 12.7,
+   "end": 18.0,
+   "action": "The sound drops. Morning: the same sink, dry. The card says DAY 6 and a teal ring circles it. Unless you know when to turn it off. The signature."
+  }
+ ],
+ "stills": {
+  "night": "assets/e01-b-night.jpg",
+  "morning": "assets/e01-b-morning.jpg"
+ },
+ "clip": {
+  "src": "assets/e01-b-pour.mp4",
+  "start": 5.4,
+  "from": 0.6,
+  "rate": 1.0,
+  "fps": 25,
+  "frames": 202
+ },
+ "silence": [
+  12.7,
+  12.95
+ ],
+ "cover_t": 12.3,
+ "events": [
+  {
+   "t": 3.0,
+   "kind": "day"
+  },
+  {
+   "t": 3.4,
+   "kind": "day"
+  },
+  {
+   "t": 3.8,
+   "kind": "day"
+  },
+  {
+   "t": 4.2,
+   "kind": "day"
+  },
+  {
+   "t": 4.6,
+   "kind": "day"
+  },
+  {
+   "t": 5.0,
+   "kind": "day"
+  },
+  {
+   "t": 6.55,
+   "kind": "coin"
+  },
+  {
+   "t": 9.0,
+   "kind": "pour",
+   "dur": 3.7
+  },
+  {
+   "t": 13.4,
+   "kind": "ring",
+   "dur": 0.6
+  },
+  {
+   "t": 13.4,
+   "kind": "marker",
+   "dur": 0.6
+  },
+  {
+   "t": 16.1,
+   "kind": "end"
+  }
+ ],
+ "supers": [
+  {
+   "start": 0.25,
+   "end": 2.75,
+   "text": "A free trial. €0.00 comes out."
+  },
+  {
+   "start": 2.95,
+   "end": 5.35,
+   "text": "So what happens on day 7?"
+  },
+  {
+   "start": 6.6,
+   "end": 8.6,
+   "text": "One coin: €19.99. That's fine.",
+   "small": "Fictional example"
+  },
+  {
+   "start": 9.2,
+   "end": 12.65,
+   "text": "It never turns off."
+  },
+  {
+   "start": 13.15,
+   "end": 16.0,
+   "text": "Unless you know when to turn it off."
+  }
+ ],
+ "caption_file": "e01-b-caption.txt",
+ "voiceovers": [
+  {
+   "t": 0.25,
+   "voice": "t1-nothing-out.wav",
+   "text": "A free trial. Nothing comes out."
+  },
+  {
+   "t": 2.95,
+   "voice": "t2-day-seven.wav",
+   "text": "So what happens on day seven?"
+  },
+  {
+   "t": 6.75,
+   "voice": "t3-one-coin.wav",
+   "text": "One coin. That's fine."
+  },
+  {
+   "t": 9.3,
+   "voice": "t4-never-off.wav",
+   "text": "Then it never turns off."
+  },
+  {
+   "t": 13.25,
+   "voice": "t5-turn-it-off.wav",
+   "text": "Unless you know when to turn it off."
+  },
+  {
+   "t": 16.35,
+   "voice": "n7-know-before.wav",
+   "text": "Know before you pay."
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- EXPERIMENT E01, pilot B, "The Tap": a subscription is a tap you forgot to turn off. A dry kitchen
+     tap at night, the days go by, on day 7 one coin drops, then it pours and floods the sink; the
+     sound drops, and it is morning: the same sink, dry, DAY 6 ringed. The pictures are generated
+     (Higgsfield, prompts in assets/PROMPTS.md); every word is drawn here. Rendered by
+     tools/reels/motion/render.js at FPS=24 after e01-b-tap-frames.sh has unpacked the clip's frames.
+     Timing lives in e01-b-tap.json, shared with sound.py. ?cover renders the cover. -->
+<style>
+@font-face { font-family: "EB Garamond"; src: url(type/EBGaramond-400.woff2); font-weight: 400; }
+@font-face { font-family: "EB Garamond"; src: url(type/EBGaramond-700.woff2); font-weight: 700; }
+@font-face { font-family: M; src: url(/fonts/Montserrat-SemiBold.ttf); font-weight: 600; }
+@font-face { font-family: M; src: url(/fonts/Montserrat-Bold.ttf); font-weight: 700; }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0E1110; }
+.layer { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; transform-origin: 50% 42%; }
+#day { opacity: 0; }
+#shade { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0,0,0,.45)); pointer-events: none; }
+/* Text sits inside 288 to 1248 down and 65 to 888 across (safe_zone.py): the centre line is x 476.
+   The card hangs inside the faucet's arch, clear of the spout. */
+#card { position: absolute; left: 476px; top: 318px; transform: translateX(-50%); width: 210px; height: 232px; background: #F1E7D3;
+  border-radius: 10px; box-shadow: 0 14px 40px rgba(0,0,0,.55); overflow: visible; opacity: 0; }
+#card .band { height: 58px; background: #A8322B; border-radius: 10px 10px 0 0; color: #F4EBD8; font: 700 30px/58px M; letter-spacing: 9px; text-align: center; padding-left: 9px; }
+#card .num { font: 700 138px/170px "EB Garamond"; color: #171D1B; text-align: center; }
+#card.month .band { font-size: 24px; letter-spacing: 6px; }
+#ring { position: absolute; left: -30px; top: 40px; width: 270px; height: 210px; overflow: visible; }
+#ring ellipse { fill: none; stroke: #4FA58F; stroke-width: 11; stroke-linecap: round; }
+#sup { position: absolute; left: 476px; top: 1225px; transform: translate(-50%, -100%); width: max-content; max-width: 760px; padding: 20px 36px 24px;
+  background: rgba(14,17,16,.88); border-radius: 18px; text-align: center; opacity: 0; }
+#sup .say { font: 600 50px/1.2 M; color: #F7F1E3; }
+#sup .small { font: 700 22px M; letter-spacing: 5px; color: #D2B77E; margin-top: 10px; }
+#cover { position: absolute; left: 476px; top: 330px; transform: translateX(-50%); width: 800px; text-align: center; display: none; }
+#cover div { display: inline-block; padding: 22px 36px 16px; background: rgba(14,17,16,.86); font: 700 88px/1.04 "EB Garamond"; color: #F4EBD8; }
+#cover div em { font-style: normal; color: #E9C77A; }
+</style></head><body>
+<img id="night" class="layer" alt="">
+<img id="clip" class="layer" alt="" style="opacity:0">
+<img id="day" class="layer" alt="">
+<div id="shade"></div>
+<div id="card"><div class="band">DAY</div><div class="num">1</div>
+  <svg id="ring" viewBox="0 0 270 210"><ellipse cx="135" cy="112" rx="112" ry="82" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div>
+<div id="sup"><div class="say"></div><div class="small"></div></div>
+<div id="cover"><div>Free trial.<br><em>Then it pours.</em></div></div>
+<script type="module">
+import { mountSignature } from './signature.js';
+const EP = await (await fetch('e01-b-tap.json')).json();
+window.DURATION = EP.duration;
+await Promise.all(['700 80px "EB Garamond"', '600 40px M', '700 40px M'].map((f) => document.fonts.load(f)));
+const sig = mountSignature(); await sig.ready;
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const ease = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+const load = (img, src) => (img.getAttribute('src') === src ? Promise.resolve() : (img.src = src, img.decode().catch(() => {})));
+await Promise.all([load($('night'), EP.stills.night), load($('day'), EP.stills.morning)]);
+
+const ev = (k) => EP.events.filter((e) => e.kind === k);
+const days = ev('day').map((e) => e.t), pour = ev('pour')[0], endAt = ev('end')[0].t, ringAt = ev('ring')[0];
+const C = EP.clip; // the generated clip: which of its seconds play when (frames unpacked at 24 a second)
+const [cutA, cutB] = EP.silence;
+const COVER = location.search.includes('cover');
+
+window.render = async (time) => {
+  const t = COVER ? EP.cover_t : time;
+  // the picture: the night still (slow push), the clip, then morning
+  const inClip = t >= C.start && t < cutA;
+  const morning = t >= cutB;
+  const push = 1 + 0.06 * ease(seg(t, 0, C.start)); // the clip opens on the night still at this scale
+  $('night').style.transform = `scale(${push})`;
+  if (inClip) {
+    const f = Math.min(C.frames, 1 + Math.round((C.from + (t - C.start) * C.rate) * C.fps));
+    await load($('clip'), `tap-frames/f${String(f).padStart(4, '0')}.jpg`);
+  }
+  $('clip').style.opacity = inClip ? 1 : 0;
+  $('clip').style.transform = `scale(${1.06 + 0.04 * seg(t, C.start, cutA)})`;
+  // the days going by: morning light washes in and out once a day; after the silence it stays
+  let dayLight = 0;
+  for (const d of days) dayLight = Math.max(dayLight, Math.sin(Math.PI * seg(t, d - 0.2, d + 0.25)) * 0.85);
+  $('day').style.opacity = COVER ? 0 : morning ? clamp((t - cutB) / 0.5) : inClip ? 0 : dayLight;
+  $('day').style.transform = `scale(${morning ? 1.04 - 0.04 * ease(seg(t, cutB, endAt)) : push})`;
+  // the card: DAY 1 to 7, then the months while it pours, then DAY 6 ringed in the morning
+  const card = $('card'), num = card.querySelector('.num'), band = card.querySelector('.band');
+  let label = 'DAY', n = 1;
+  days.forEach((d, k) => { if (t >= d) n = k + 2; });
+  if (t >= pour.t && t < cutA) { label = 'MONTH'; n = 1 + Math.floor(11.99 * Math.pow(seg(t, pour.t, cutA - 0.15), 1.6)); }
+  if (morning) { label = 'DAY'; n = 6; }
+  band.textContent = label; num.textContent = String(n); card.classList.toggle('month', label === 'MONTH');
+  card.style.opacity = COVER ? 0 : t < 0.25 ? 0 : t >= cutA && t < cutB ? 0 : 1;
+  const ring = card.querySelector('ellipse');
+  ring.style.strokeDashoffset = String(1 - (morning ? ease(seg(t, ringAt.t, ringAt.t + ringAt.dur)) : 0));
+  // the end
+  const endP = COVER ? 0 : sig.set(t - endAt);
+  for (const id of ['night', 'clip', 'day']) $(id).style.filter = `brightness(${(1 - 0.3 * endP) * (t >= cutA && t < cutB ? 0 : 1)})`;
+  const s = COVER ? null : EP.supers.find((x) => t >= x.start && t < x.end);
+  $('sup').style.opacity = s ? 1 : 0;
+  if (s) { $('sup').querySelector('.say').textContent = s.text; const sm = $('sup').querySelector('.small'); sm.textContent = s.small || ''; sm.style.display = s.small ? 'block' : 'none'; }
+  $('cover').style.display = COVER ? 'block' : 'none';
+};
+await window.render(0);
+window.ready = true;
+</script></body></html>

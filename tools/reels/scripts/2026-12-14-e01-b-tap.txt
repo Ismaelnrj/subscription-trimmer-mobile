@@ -1,0 +1,9 @@
+# Experiment E01, pilot B, "The Tap" (Higgsfield footage, words and sound in code, 2026-12-14).
+# Replaced "The Paper Takeover" after the owner's notes: it made no sense in places, had no picture
+# at the end, and whispered for no reason. A subscription is a tap you forgot to turn off.
+# Narrated by Lily (British) in a plain voice. Fictional example, illustrative €19.99, no service named.
+STAKES: A free trial tap. €0.00 comes out.
+QUESTION: So what happens on day 7?
+FAKE: One coin, €19.99. That's fine, but not for long.
+REHOOK: Then it pours. It never turns off.
+PAYOFF: Silence. Morning, a dry sink, day 6 ringed. Unless you know when to turn it off. Know before you pay. Trimio.

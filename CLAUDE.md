@@ -409,9 +409,10 @@ Keep this short and current. As of 2026-12-10.
   (episode 1, re-rendered with brows and the new sound), B and C, made
   2026-12-14, VOICED the same day at the owner's ask and RECAST with British
   voices (ElevenLabs through vidIQ, `committee/voices/VOICES.md`); then B and C
-  SPLIT (the owner: almost the same): B told backwards and whispered by Lily, C
-  the money math with George saying the total. AI label on for all three
-  [grep: E01 B AND C SPLIT, B TOLD BACKWARDS]. POSTING, the owner's order A, C,
+  SPLIT (the owner: almost the same), C the money math with George saying the
+  total [grep: E01 B AND C SPLIT, B TOLD BACKWARDS]; B then REPLACED by "The
+  Tap" (`e01-b-tap.html`, Higgsfield footage, Lily narrating) after the owner's
+  watch [grep: E01 B REPLACED BY THE TAP]. AI label on for all three. POSTING, the owner's order A, C,
   then B once they have watched it: A on Instagram 2026-12-14 (`Dg7_AMLty_R`,
   AI label on), on YouTube PRIVATE `qp_v_CiL8hs` until the owner ticks Uso de
   IA and makes it public [grep: E01 POSTING STARTED, A FIRST].

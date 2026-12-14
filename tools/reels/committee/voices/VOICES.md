@@ -25,7 +25,9 @@ The narrator's lines were made as one job with a file per line (job
 `job_d46ab647-c796-4841-99fe-e01934992db2`, voiceover `369304cb-6359-45f9-b997-78096c6f8b2f`, 14
 credits). B's whispered lines, added when B was rebuilt backwards, were one more job with a file per
 line (job `job_a64b5a48-e530-499d-88f6-24c7e541d592`, voiceover
-`8168d500-1de5-4dbe-b1d4-f26b389ef5d6`, 14 credits). Total: 30 vidIQ credits.
+`8168d500-1de5-4dbe-b1d4-f26b389ef5d6`, 14 credits; retired with that pilot). B "The Tap", Lily in her normal
+voice: job `job_d519eb4b-caad-48d0-98ef-92a3136cd964`, voiceover `934da595-94f7-473a-a4e8-f630b54279f4`,
+14 credits; t1 fitted at 1.06x, t3 at 1.10x, the rest unstretched. Total: 44 vidIQ credits.
 
 | File | Words | Stretch |
 |---|---|---|
@@ -53,14 +55,14 @@ C's narrator says the total, as it prints. It could not while B and C had to sha
 George's natural pace cannot fit "Two hundred and thirty-nine euros, eighty-eight" into B's payoff.
 Once the owner had B and C split (they were almost the same), C took the total and gave up speaking
 "Decide before the trial ends.", which stays on screen: the two lines together would have needed
-1.4x. B no longer names the total at all; it is whispered, and its words are its own.
+1.4x. B no longer names the total at all; its words are its own (since "The Tap", spoken plainly).
 
 `voice_clean.py` cuts each take to its words (lead in, tail, a closing click, the noise bed between
 words, pauses over a cap), then ffmpeg's `atempo` (time stretch, pitch kept) fits a line to its
 slot, never past 1.2x. `sound.py` levels every voice to the same speech loudness, puts the
 characters in the room and the narrator close and dry, and ducks the music to 30% and the foley to
 55% under every voice. Measured on the final mixes, the weakest line in each pilot sits this far
-above everything under it: A 10.9 dB, B 10.2 dB, C 10.1 dB (B and C as rebuilt; a whisper is
+above everything under it: A 10.9 dB, B 11.1 dB ("The Tap"), C 10.1 dB (earlier, as rebuilt; a whisper is
 breathier than speech, so B's beds were pulled down until every line cleared 10 dB).
 
 ## The first pass, replaced the same day

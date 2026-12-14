@@ -459,7 +459,53 @@ def score_paper(track, ep, gain):
     signature(track, first["end"]["t"], gain)
 
 
-SCORES = {"committee": score_committee, "receipt": score_receipt, "paper": score_paper}
+def pour(sec, seed=5):
+    """Coins pouring out of a tap: single coins at a rate that climbs, each a little higher or lower
+    than the last, over a metallic hiss that thickens. Used by B, The Tap."""
+    n = ns(sec)
+    out = np.zeros(n)
+    rng = np.random.default_rng(seed)
+    base = coin()
+    t = 0.0
+    while t < sec - 0.05:
+        k = rng.uniform(0.8, 1.25)  # pitch: read the same coin faster or slower
+        c = np.interp(np.arange(0, len(base), k), np.arange(len(base)), base) * rng.uniform(0.2, 0.7)
+        i = int(t * SR)
+        m = min(len(c), n - i)
+        out[i:i + m] += c[:m]
+        t += rng.exponential(1 / (8 + 70 * (t / sec) ** 1.4))
+    hiss = bandpass(noise(sec), 2500, 9000) * np.linspace(0.05, 1, n) ** 1.3
+    return out + 0.2 * hiss
+
+
+def score_tap(track, ep, gain):
+    """E01 pilot B, The Tap: a low night drone, one soft chime for every day that passes, two light
+    notes after the single coin (it seems fine), a pulse that quickens under the pour until the sound
+    drops, then a morning chord and the signature."""
+    first = {}
+    for e in ep["events"]:
+        first.setdefault(e["kind"], e)
+    days = [e["t"] for e in ep["events"] if e["kind"] == "day"]
+    fake = next(b for b in ep["beats"] if b["tag"] == "FAKE")
+    coin_t, pour_e, cut = first["coin"]["t"], first["pour"], ep["silence"][0]
+    track.add(0.0, pad([38, 45, 50], fake["start"] + 0.5, attack=0.6, rate=0.15), gain * 1.0)
+    for j, t in enumerate(days):  # the days go by, a step higher each
+        track.add(t, celesta([74, 76, 78, 79, 81, 83][j % 6], 0.9), gain * 0.3, pan=0.2)
+        track.add(t, clicks((0,), (1900, 3100, 4600)), gain * 0.45, pan=-0.2)
+    for j, m in enumerate([81, 86]):  # after the one coin: "that's fine"
+        track.add(coin_t + 0.35 + j * 0.16, celesta(m, 1.0), gain * 0.3, pan=0.15)
+    t, gap = pour_e["t"], 0.5
+    while t < cut - 0.05:  # the pulse under the pour, quickening
+        track.add(t, mix(pluck(26, 0.45), 0.6 * pluck(38, 0.35)), gain * (0.65 + 0.35 * (t - pour_e["t"]) / (cut - pour_e["t"])))
+        t += gap
+        gap = max(0.14, gap * 0.85)
+    swell = whoosh(cut - pour_e["t"])[::-1].copy()
+    track.add(pour_e["t"], swell, gain * 0.25)
+    track.add(ep["silence"][1] + 0.05, pad([50, 57, 62, 66, 69], first["end"]["t"] - ep["silence"][1] + 0.3, attack=0.8, rate=0.3), gain * 0.6)
+    signature(track, first["end"]["t"], gain)
+
+
+SCORES = {"committee": score_committee, "receipt": score_receipt, "paper": score_paper, "tap": score_tap}
 
 
 FOLEY = {
@@ -475,6 +521,7 @@ FOLEY = {
     "whoosh": (lambda e: whoosh(e.get("dur", 0.6)), 0.5), "flap": (lambda e: flap(), 0.45),
     "rise": (lambda e: mix(slide(0.22), 0.5 * paper(0.15, 2000, 8000)), 0.3),
     "rewind": (lambda e: whoosh(e.get("dur", 1.0))[::-1].copy(), 0.25), "ripple": (lambda e: flap(), 0.22),
+    "pour": (lambda e: pour(e.get("dur", 4.0)), 0.12),
 }
 
 

@@ -125,6 +125,8 @@ Each a wrong assumption, ruled out. Do not try them again without new evidence.
    POSTING (history: E01 POSTING STARTED, A FIRST): A is on Instagram
    (`Dg7_AMLty_R`) and private on YouTube (`qp_v_CiL8hs`, the owner ticks Uso
    de IA and makes it public). Then C, then B once the owner says B is fine.
+   B is now "The Tap" (history: E01 B REPLACED BY THE TAP), on the review
+   page as version 47; the paper B is retired.
    An AI labelled Instagram reel is published live, never scheduled.
 -2. THE AGE POLICY IS BUILT AND FINISHED (history: THE AGE POLICY, 13 TO 15
    BLOCKED): waiting only for the owner's `eas update`. What's new

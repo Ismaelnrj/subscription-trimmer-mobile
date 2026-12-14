@@ -55,3 +55,4 @@ __pycache__/
 .env
 .env.*
 !.env.example
+tools/reels/committee/tap-frames/

@@ -8783,3 +8783,29 @@ covered by the standing rule above: ask first.
 - WEEK 1 ON YOUTUBE IS LIVE: `P1wKTSMVVDc` read public 2026-12-14 about 17:35Z
   (oEmbed 200, 403 before). Its Instagram half is still scheduled for
   2026-12-15 18:00 Berlin and not read.
+
+## 2026-12-14: E01 B REPLACED BY THE TAP
+
+- The owner on the backwards B: "in some places no sense, no image at the
+  end, she whispers, like ok but why the whole video... create a complete new
+  one, you can use higgsfield... Save tokens and avoid misusing them."
+- B IS NOW "THE TAP" (`tools/reels/committee/e01-b-tap.html`, concept B5, 83 on
+  the rubric): a subscription is a tap you forgot to turn off. A dry tap at
+  night, DAY 1; the days wash by; day 7, one coin, €19.99, "that's fine"; then
+  it pours and floods the sink, MONTH 1 to 12; silence; morning, the same sink
+  dry, DAY 6 ringed: "Unless you know when to turn it off." Lily narrates in
+  her normal voice (14 vidIQ credits). The shared signature closes it.
+- HIGGSFIELD, 22 credits (December so far about 35 of the 120): two GPT Image
+  stills of the night sink (1 credit each, one unused) and a morning version
+  from it (1), one 8 s MAGI-2 clip opening on the night still (20; Seedance 2.5
+  quoted 128 for the same). No people, no text in any generation; every word is
+  drawn in code. Provenance: `committee/assets/PROMPTS.md`.
+- HOW IT RENDERS: `render.js` serves whole files, so a `<video>` cannot seek;
+  `e01-b-tap-frames.sh` unpacks the clip to `tap-frames/` (ignored by git) and
+  the page shows it frame by frame. The pour and the coin timings were read off
+  the clip's own motion, not guessed.
+- CHECKED: story loop READY, has_audio PASS (-19.1 dB), safe_zone PASS (the
+  first E01 pilot with no prop text outside), every line at least 11.1 dB above
+  the sound under it (the pour first buried line 4 at 0.2 dB), caption READY,
+  copy clean. On the review page, version 47. NOT POSTED: B goes out last, after
+  the owner has watched it. The paper B's files stay in the repo, retired.

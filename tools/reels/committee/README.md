@@ -121,9 +121,10 @@ card sits over the opening frame so the loop restarts the cycle.
 ## Experiment E01: pilots B and C live here too
 
 The owner's Creative OS V2 compares three formats on one free trial: A is
-episode 1 above, B is `e01-b-paper.html` (the committee's set, no
-characters, told backwards: a paper road of monthly charges, then the free
-ticket it grew from, then the road coming alive again) and C
+episode 1 above, B is `e01-b-tap.html` ("The Tap": generated footage of a
+kitchen tap that pours coins, shown frame by frame after
+`e01-b-tap-frames.sh` unpacks it; the earlier `e01-b-paper.html` is retired)
+and C
 is `e01-c-receipt.html` (typography: a receipt that keeps printing). They live
 in this folder because `render.js` serves a scene only from its own folder.
 B renders at `FPS=24`, C at the default 30. The plan, the scores and the

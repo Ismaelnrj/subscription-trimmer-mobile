@@ -14,7 +14,7 @@ assuming the price never changes. The trial itself is not a paid month.
 | Pilot | Territory | Language | File |
 |---|---|---|---|
 | A, "Seven Days" | The Subscription Mafia | miniature character comedy, instrument voices, subtitles | `tools/reels/committee/e001-seven-days.html` |
-| B, "The Paper Takeover" | Financial Nightmares | surreal object animation on the committee's set, no characters | `tools/reels/committee/e01-b-paper.html` |
+| B, "The Tap" | Financial Nightmares | generated footage of a real looking kitchen (Higgsfield), every word drawn in code, a narrator | `tools/reels/committee/e01-b-tap.html` |
 | C, "The Calendar Receipt" | The Hidden Cost | kinetic typography, a receipt that keeps printing | `tools/reels/committee/e01-c-receipt.html` |
 
 **Held constant:** the scenario and the price, English, 18 to 20 seconds, vertical 1080 × 1920
@@ -22,7 +22,7 @@ at 30 fps, the identical closing signature (`signature.js` for the picture, `sig
 `sound.py` for the sound), no product demonstration, no generated people, no paid promotion, the
 same caption structure, hashtags and search phrase ("subscription trap"). Since the owner's note
 of 2026-12-14 ("they should talk"), all three are voiced, in British voices: A's characters speak
-their lines, B is whispered by Lily, C is narrated by George, who says the total, and the same
+their lines, B is narrated by Lily, C is narrated by George, who says the total, and the same
 recorded "Know before you pay." (George) closes all three.
 
 **The treatment, allowed to differ:** format, copy, pacing, sound, and who speaks (A's characters
@@ -31,7 +31,9 @@ same words, word for word, to compare format alone. The owner saw what that cost
 think B and C are almost the same?", 2026-12-14): one reel in two looks, where V2 asks for three
 creative territories with different jobs and warns against near identical posts. So B is now the
 nightmare, told backwards (concept B3), and C the plain money math. A winner now tells us which
-territory works, words included, not which look.
+territory works, words included, not which look. The backwards B did not survive the owner's watch
+(no sense in places, no picture at the end, a whisper with no reason), so B is now "The Tap"
+(concept B5): a subscription is a tap you forgot to turn off, ending on the dry sink in the morning.
 
 **Hypothesis:** the three creative languages differ in how often a reached account shares or saves
 the same subscription problem, and in what each costs to make again.
@@ -57,8 +59,8 @@ held back by share motivation (3 of 5): they are striking or useful, but less ob
 specific person sends to a specific person. They were built because the owner asked for pilots B
 and C exactly as V2 specifies them, and V2 itself prescribes three comparable pilots. The gate is
 recorded, not lowered. The scores are editorial judgements, not predictions. Later on 2026-12-14
-pilot B was rebuilt as B3 (see the treatment above), so A and B now clear the gate and C1 (78) is
-the one pilot below it.
+pilot B was rebuilt as B3 (see the treatment above), then replaced by B5, "The Tap" (83), so A and
+B clear the gate and C1 (78) is the one pilot below it.
 
 ## Dissent pass: the strongest criticism of each, and what changed
 
@@ -80,8 +82,8 @@ the one pilot below it.
 
 | Question | A | B | C |
 |---|---|---|---|
-| Problem clear in 2 s? | yes: DAY 1, "I'm only here for seven days" | yes: the whole €19.99 road and DAY 7, "It was only 7 days." | yes: €0.00 today on a printing receipt |
-| Does the reveal reward attention? | the label peels: €19.99 was printed underneath | it began as one free ticket, then the road comes alive and grows past month 12 | it restarts, then €239.88, said aloud |
+| Problem clear in 2 s? | yes: DAY 1, "I'm only here for seven days" | yes: a dry tap and DAY 1, "A free trial. Nothing comes out." | yes: €0.00 today on a printing receipt |
+| Does the reveal reward attention? | the label peels: €19.99 was printed underneath | one coin, then it pours, MONTH 1 to 12; morning, the sink dry, DAY 6 ringed | it restarts, then €239.88, said aloud |
 | Who sends it, and why? | to the friend whose trial moved in | weaker: it is striking more than personal | weaker: a save more than a send |
 | Works muted? | yes, every line subtitled | yes, every beat on screen | yes, every beat on screen |
 | Works without other episodes? | yes | yes | yes |

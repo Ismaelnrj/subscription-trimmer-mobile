@@ -67,6 +67,17 @@ Newest last. Internal doc. Each entry: what was decided, by whom, and why.
   unspoken, because two action lines back to back said one thing twice and the total could not fit
   beside it under 1.4x. A is unchanged. The ending stays identical in all three: the same
   signature and the same recorded "Know before you pay."
+- **Owner, on the backwards B:** "The B make in some places no sense, no image at the end, she
+  whispers, like ok but why the whole video... create a complete new one, you can use higgsfield...
+  Save tokens and avoid misusing them." **B is now B5, "The Tap"**: a subscription is a tap you
+  forgot to turn off. A dry tap at night (DAY 1), the days pass, on day 7 one coin (€19.99, "that's
+  fine"), then it pours and floods the sink while the card runs MONTH 1 to 12; silence; morning, the
+  same sink dry, DAY 6 ringed: "Unless you know when to turn it off." Footage from Higgsfield, the
+  cheapest that held quality: two GPT Image stills (1 credit each, one variant unused) and one 8 s
+  MAGI-2 clip opening on the night still (20 credits; Seedance 2.5 quoted 128 for the same). Every
+  word is drawn in code, since a model misspells text. Lily narrates in her normal voice (14 vidIQ
+  credits). Still no generated people, so that constant holds. Also decided by the owner the same
+  message: the age policy (blocked 13 to 15) and the posting order, A, then C, then B once watched.
 
 ## Open
 
