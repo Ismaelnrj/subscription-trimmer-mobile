@@ -9136,3 +9136,25 @@ covered by the standing rule above: ask first.
   today, then build 43 through Codemagic and Play in January, carrying
   everything native at once. Folding the age check into build 43 would leave
   every phone that does not update from Play without it for weeks.
+
+## 2026-12-15: BUILDS COME FROM MASTER, ALWAYS
+
+- STANDING INSTRUCTION from the owner, on being told to make build 43 from
+  `claude/sdk-58-upgrade`: "one of the rules is that always push to master
+  also the builds. I will do it like this, this time, in the future please
+  always master!" So a Codemagic build is made from master, never from a
+  `claude/` branch. Build 43 from the branch (`9c04f9ba`) is the one exception,
+  the owner's choice for this time only.
+- WHY THE BRANCH EXISTED, and what to do instead: master had to stay at
+  runtimeVersion 1.0.1 until the age check publish reached builds 40 to 42.
+  The answer next time is the order, not a branch: the last publish for the
+  older builds first, confirmed on the phone, then the runtimeVersion change
+  merged to master, then the build from master.
+- ONE PHONE (owner, 2026-12-15): once it runs build 43 it can no longer confirm
+  a publish to build 42 phones, so the age check publish is confirmed on it
+  BEFORE build 43 is installed. That publish is the last update builds 40 to 42
+  get: from the merge on, master's publishes carry runtimeVersion 1.0.6 and
+  reach build 43 only.
+- AFTER THE PUBLISH, the SDK branch reaches master without a force push: rebase
+  it locally onto master, push the result to the session's working branch as a
+  fast-forward, let Checks go green on that exact head, fast-forward master.

@@ -88,7 +88,9 @@ autolinking output race, the 1.0.6 release notes.
    Confirm with the Build Info share text through `tools/read-image.py`.
    It cannot carry the SDK, `allowBackup` or a permission: those reach phones
    only through build 43 (history: SYSTEM_ALERT_WINDOW IS BLOCKED IN BUILD 43).
-2. Only after that: merge `claude/sdk-58-upgrade` into master (rebase it on
+2. Build 43 is the owner's ONE exception made from the branch (history: BUILDS
+   COME FROM MASTER, ALWAYS); from now on Codemagic builds master only.
+   Only after the publish is confirmed: merge `claude/sdk-58-upgrade` into master (rebase it on
    master first, CI green on its head), add a What's new entry dated the
    release, and hand the owner the Codemagic build for Play's internal track in
    the first week of January. Test on a phone: sign in (email and Google), the

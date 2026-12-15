@@ -476,6 +476,8 @@ A rule a test can enforce lives in a test, not here (pstack's no-prose): see
 
 ### Release and over the air
 
+- Codemagic builds master, always; a runtimeVersion change reaches master right
+  after the last publish for the older builds, then the build. [grep: BUILDS COME FROM MASTER, ALWAYS]
 - A publish is confirmed by a screenshot of the Build Info panel or its shared
   text, never a paraphrase: new Update ID, later time. [grep: A REPORTED VALUE IS NOT A READ VALUE]
 - The channel and the phone are two checks: `eas channel:view production`,

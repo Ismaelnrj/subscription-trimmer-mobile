@@ -207,6 +207,11 @@ setting it, so changes to it are policy-relevant.
 
 ## Order of operations for a native release
 
+Codemagic builds MASTER, always (the owner, 2026-12-15). If master cannot take
+the native change yet, because older builds still owe a publish, the fix is the
+order: that publish first, confirmed on the phone, then the merge, then the
+build. Never a build from a `claude/` branch.
+
 1. `needs_native_build.py`, run BARE, to confirm a build is genuinely required
 2. Bump `versionCode`, and `runtimeVersion` if anything native moved
 3. `preflight.py`, on a machine where the typecheck can actually run
