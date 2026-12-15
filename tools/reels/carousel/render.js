@@ -13,7 +13,7 @@ const fonts = path.join(__dirname, '../../../assets/fonts');
     const u = new URL(r.request().url()).pathname;
     const f = u === '/page.html' ? html : u.startsWith('/fonts/') ? path.join(fonts, u.slice(7)) : u.startsWith('/img/') ? path.join(imgDir, u.slice(5)) : null;
     if (!f || !fs.existsSync(f)) return r.fulfill({ status: 404, body: '' });
-    r.fulfill({ status: 200, contentType: f.endsWith('.png') ? 'image/png' : f.endsWith('.ttf') ? 'font/ttf' : 'text/html', body: fs.readFileSync(f) });
+    r.fulfill({ status: 200, contentType: f.endsWith('.png') ? 'image/png' : f.endsWith('.jpg') ? 'image/jpeg' : f.endsWith('.ttf') ? 'font/ttf' : 'text/html', body: fs.readFileSync(f) });
   });
   await p.goto('http://carousel.local/page.html');
   await p.evaluate(() => document.fonts.ready);
@@ -24,7 +24,7 @@ const fonts = path.join(__dirname, '../../../assets/fonts');
   const bad = await p.evaluate(() => [...document.querySelectorAll('.slide')].flatMap((sl, i) => {
     const r = sl.getBoundingClientRect();
     const reserved = sl.querySelector('.src') ? sl.querySelector('.src').getBoundingClientRect().top : r.bottom - 150;
-    return [...sl.children].filter((c) => !c.matches('.foot,.src,.swipe')).map((c) => [c, c.getBoundingClientRect()])
+    return [...sl.children].filter((c) => !c.matches('.foot,.src,.swipe,.art')).map((c) => [c, c.getBoundingClientRect()])
       .filter(([, b]) => b.top < r.top + 40 || b.bottom > reserved - 12)
       .map(([c]) => `slide ${i + 1}: "${c.innerText.slice(0, 40)}" runs out of its space`);
   }));

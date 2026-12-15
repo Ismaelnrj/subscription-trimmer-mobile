@@ -12,6 +12,7 @@ module.exports = defineConfig([
       "*.config.js",
       "scripts/**/*.js",
       "tools/**/*.js",
+      "store-assets/**/*.js",
       "plugins/**/*.js",
       "react-native.config.js",
     ],

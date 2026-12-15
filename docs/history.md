@@ -8848,3 +8848,44 @@ covered by the standing rule above: ask first.
   you can go as high as 145". December's cap is 145; about 36 used so far
   (8 for the committee plates, about 5 for the replaced first voices, 23 for
   The Tap). 120 a month stays the rule after December.
+
+## 2026-12-14: E01 C POSTED
+
+- The owner: "post C now on both platforms". The file was uploaded to vidIQ
+  (`3bf40688-6b1a-4a48-8b18-69a39023a75f`, 7,458,234 bytes) and read back by
+  sha256 before posting. Instagram: a regular reel, AI label on, live as
+  https://www.instagram.com/reel/Dg8dHtDB-NY/ (media 17948338857386151).
+  YouTube: @gettrimio, PRIVATE, `lAKDrmRFb60` (vidIQ post
+  `4de3b45c-9687-4b4b-b4b3-bcb4a8b9e346`), "€0 to €239.88: the subscription
+  trap on one receipt". The owner ticks Uso de IA and makes it public, as for A.
+- B, The Tap, still waits for the owner to watch it.
+
+## 2026-12-14: THE JOURNAL PILOT
+
+- The owner sent ChatGPT's "Trimio Journal | Higgsfield Editorial Production
+  System V3.0" and asked for it to be executed for future posts, carousels and
+  videos, with no publishing and no unauthorised credits. Mid run: "Use nano
+  banana 3 if you can, as long as is in discount".
+- MADE, stages A and B of the brief: posts S01 and S02 and the six slide
+  carousel C01, in `store-assets/social/trimio-journal/`. Every word and number
+  comes from `copy/content.json`, set in Montserrat by `templates/build.py` and
+  rendered by `tools/reels/carousel/render.js` (which now serves JPEG and skips
+  a full bleed `.art` layer in its overflow check). `templates/qa.js` measures
+  each text layer against the real pixels behind it: its first run failed
+  "01/06" at 4.40:1 over a shaded photo corner, fixed, now 57 of 57 at 4.5:1 or
+  better.
+- MODELS: calibration ran the same two scenes on GPT Image 2.6 (2 credits at
+  2k) and Nano Banana 3 (0.75 at 2k, thinking high). Nano Banana 3 made an
+  orderly receipt tower where GPT Image made a crumpled pile; GPT Image's
+  mousetrap beat Nano Banana 3's. The closing image used the tower's job id as a
+  style reference. 6.25 credits in all, read from the transaction log; December
+  is at about 42 of 145.
+- DEPARTURES from the brief, each argued in the folder's README: a masthead at
+  the top instead of a bottom footer (the photos put a plinth and a table edge
+  under the footer row), C01/03 as a local graphic (no model can be trusted to
+  draw exactly five columns), equal bars on C01/04 as the brief asks (a first
+  draft used a rising total and was changed), and one added caption line so
+  each carries "subscription tracker".
+- NOT POSTED. Concept score honesty: the closing slide scored 72, under the
+  brief's 80; kept for 0.75 credits and named as the first to replace.
+

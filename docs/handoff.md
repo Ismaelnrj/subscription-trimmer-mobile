@@ -1,6 +1,6 @@
 # Session handoff
 
-Written: 2026-12-14, by the Claude session on `claude/calendar-dot-4riizs`.
+Written: 2026-12-15, by the Claude session on `claude/calendar-dot-4riizs`.
 Read this right after CLAUDE.md. It can be stale: check `git log --since=2026-12-09`
 before trusting it, and REWRITE it (do not append) before a session ends.
 `docs/history.md` stays the append only log; this file is only "where we are".
@@ -113,8 +113,14 @@ Each a wrong assumption, ruled out. Do not try them again without new evidence.
 
 ## 6. Next step
 
+-4. THE TRIMIO JOURNAL PILOT IS MADE (history: THE JOURNAL PILOT): S01, S02
+   and carousel C01 on the review page (version 49) with downloads and
+   captions, NOT POSTED. Next: the owner's verdict on the look, then their yes
+   per post naming the platform (Instagram only: these are stills). Stage C
+   (S03 to S05, carousel C02) only after that, at Nano Banana 3 prices. Do not
+   post S01 and C01 in the same week: they share the photo.
 -3. EXPERIMENT E01 IS MADE AND VOICED (history: E01 B AND C SPLIT, B TOLD
-   BACKWARDS): A, B and C on the review page, NOT POSTED. Voices are ElevenLabs
+   BACKWARDS): A, B and C on the review page; A and C POSTED, B not. Voices are ElevenLabs
    through vidIQ, accents from the provider's list. B and C no longer share words
    (the owner said they were almost the same): B is told backwards and whispered
    by Lily, C is the money math with George saying the total. The owner may ask
@@ -124,7 +130,8 @@ Each a wrong assumption, ruled out. Do not try them again without new evidence.
    the last post against `tools/reels/experiments/E01-free-trial/experiment.md`.
    POSTING (history: E01 POSTING STARTED, A FIRST): A is on Instagram
    (`Dg7_AMLty_R`) and private on YouTube (`qp_v_CiL8hs`, the owner ticks Uso
-   de IA and makes it public). Then C, then B once the owner says B is fine.
+   de IA and makes it public). C the same, 2026-12-14 (`Dg8dHtDB-NY`, YouTube
+   private `lAKDrmRFb60`; history: E01 C POSTED). B once the owner says B is fine.
    B is now "The Tap" (history: E01 B REPLACED BY THE TAP), on the review
    page as version 47; the paper B is retired. Committee episode 2, "Day
    Six", is made, NOT POSTED (history: THE CODEX PASS AND EPISODE 2).

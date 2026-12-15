@@ -1,0 +1,142 @@
+{
+ "records": [
+  {
+   "id": "S01",
+   "format": "static",
+   "layout": "HERO",
+   "field": "ivory",
+   "art": "art/C01-01.jpg",
+   "headline": "It’s only\n€9.99.",
+   "support": "Until it keeps renewing.",
+   "footer": "FINANCIAL REALITY 01",
+   "export": "exports/S01.png",
+   "alt": "A small black wallet sits under an oversized stack of pale paper receipts. The headline reads “It’s only €9.99.”",
+   "support_width": 420
+  },
+  {
+   "id": "S02",
+   "format": "static",
+   "layout": "HERO",
+   "field": "forest",
+   "art": "art/S02.jpg",
+   "headline": "Free.\nUntil you forget.",
+   "support": "",
+   "footer": "FINANCIAL REALITY 02",
+   "export": "exports/S02.png",
+   "alt": "A brass mousetrap holds a blank paper ticket against a dark green background. The headline reads “Free. Until you forget.”"
+  },
+  {
+   "id": "C01-01",
+   "format": "carousel",
+   "slide": 1,
+   "layout": "HERO",
+   "field": "ivory",
+   "art": "art/C01-01.jpg",
+   "headline": "It’s only\n€9.99.",
+   "support": "Until the months add up.",
+   "footer": "01/06",
+   "export": "exports/C01/01.png",
+   "alt": "A miniature wallet is compressed under a tall stack of receipt paper, illustrating the accumulation of small payments.",
+   "support_width": 420
+  },
+  {
+   "id": "C01-02",
+   "format": "carousel",
+   "slide": 2,
+   "layout": "NUMBER",
+   "field": "forest",
+   "art": null,
+   "context": "One €9.99 subscription.",
+   "headline": "€119.88",
+   "support": "Twelve months of payments.",
+   "note": "€9.99 × 12",
+   "ticks": 12,
+   "footer": "02/06",
+   "export": "exports/C01/02.png",
+   "alt": "€9.99 each month adds up to €119.88 over twelve months.",
+   "tick_labels": "JFMAMJJASOND"
+  },
+  {
+   "id": "C01-03",
+   "format": "carousel",
+   "slide": 3,
+   "layout": "NUMBER",
+   "field": "ivory",
+   "art": null,
+   "context": "Five subscriptions. One year.",
+   "headline": "€599.40",
+   "support": "",
+   "note": "5 × €9.99 × 12",
+   "columns": 5,
+   "footer": "03/06",
+   "export": "exports/C01/03.png",
+   "alt": "Five equal columns illustrate the combined yearly cost of five subscriptions at €9.99 each month: €599.40."
+  },
+  {
+   "id": "C01-04",
+   "format": "carousel",
+   "slide": 4,
+   "layout": "NUMBER",
+   "field": "ivory",
+   "art": null,
+   "context": "Five subscriptions. Five years.",
+   "headline": "€2,997",
+   "support": "That’s €49.95 every month.",
+   "note": "Example assumes unchanged prices and continuous payments.",
+   "bars": 5,
+   "accent": true,
+   "footer": "04/06",
+   "export": "exports/C01/04.png",
+   "alt": "Five monthly subscriptions at €9.99 each cost €49.95 per month and €2,997 over five years if prices stay unchanged."
+  },
+  {
+   "id": "C01-05",
+   "format": "carousel",
+   "slide": 5,
+   "layout": "AUDIT",
+   "field": "ivory",
+   "art": null,
+   "headline": "Before the next renewal:",
+   "checklist": [
+    "Do I still use it?",
+    "Is it worth the price?",
+    "Would I buy it again today?"
+   ],
+   "support": "Keep the ones that earn their place.",
+   "footer": "05/06",
+   "export": "exports/C01/05.png",
+   "alt": "A checklist asks whether you still use a subscription, whether it is worth its price and whether you would buy it again today."
+  },
+  {
+   "id": "C01-06",
+   "format": "carousel",
+   "slide": 6,
+   "layout": "CLOSE",
+   "field": "forest",
+   "art": "art/C01-06.jpg",
+   "headline": "Know before\nyou pay.",
+   "support": "Remember your next renewal\nwith Trimio.",
+   "cta": "Available on Android.",
+   "footer": "06/06",
+   "export": "exports/C01/06.png",
+   "alt": "A brass bell and a folded paper strip sit on a green surface, beside the message “Know before you pay.”"
+  }
+ ],
+ "publications": {
+  "S01": {
+   "caption": "One small monthly payment can be perfectly reasonable. The problem is when it keeps going after you stop using what you pay for. Before your next renewal, ask whether it still deserves a place in your budget. Know before you pay.\n\nTrimio is a subscription tracker for Android that reminds you before each renewal.\n\nSend this to someone you share subscriptions with.",
+   "hashtags": "#Trimio #SubscriptionTracker #MoneyHabits #PersonalFinance #RecurringPayments",
+   "cta": "Send"
+  },
+  "S02": {
+   "caption": "A trial can be worth trying. An unexpected renewal is a different story. Check whether it renews automatically and put the decision date somewhere you will actually see it. Know before you pay.\n\nTrimio is a subscription tracker for Android that reminds you before each renewal.\n\nSave this as a reminder before your next trial.",
+   "hashtags": "#Trimio #FreeTrial #SubscriptionTracker #MoneyHabits #SmartSpending",
+   "cta": "Save"
+  },
+  "C01": {
+   "caption": "It’s only €9.99.\n\nOne subscription at that price costs €119.88 a year. Five subscriptions at the same price cost €599.40 a year, or €2,997 over five years if the prices stay the same.\n\nThese are example numbers, not an estimate of what the average person spends. Subscriptions can be worth every cent. The point is to know which ones still are.\n\nTrimio is a subscription tracker for Android that reminds you before each renewal.\n\nSave this for your next subscription review.\n\nKnow before you pay.",
+   "hashtags": "#Trimio #SubscriptionTracker #PersonalFinance #MoneyHabits #Budgeting",
+   "cta": "Save"
+  }
+ }
+}
