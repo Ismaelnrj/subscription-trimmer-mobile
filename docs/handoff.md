@@ -15,7 +15,7 @@ iPhone build and the security fixes that need a native build can happen.
 
 - THE SDK 58 UPGRADE IS CODED on `claude/sdk-58-upgrade` (history: THE SDK 58
   BRANCH, AND WHAT EDGE TO EDGE TOOK AWAY). Versions 1.0.6 / 43 / runtimeVersion
-  1.0.6, `allowBackup: false`. Jest and the typecheck pass on it, and a real
+  1.0.6, `allowBackup: false`, SYSTEM_ALERT_WINDOW blocked. Jest and the typecheck pass on it, and a real
   `bundleRelease` built in the sandbox on 2026-12-15 (no emulator, so not run). IT MUST NOT
   REACH MASTER BEFORE THE OWNER'S AGE CHECK `eas update`: its runtimeVersion
   would strand that publish for builds 40 to 42. Whether the branch is on the
@@ -86,6 +86,8 @@ autolinking output race, the 1.0.6 release notes.
    `C:\Users\ismae\subtrimio-clone`): `git pull`, `git rev-parse HEAD`, then
    `eas update --channel production --message "Age check: under 16 blocked where Google Play reports it"`.
    Confirm with the Build Info share text through `tools/read-image.py`.
+   It cannot carry the SDK, `allowBackup` or a permission: those reach phones
+   only through build 43 (history: SYSTEM_ALERT_WINDOW IS BLOCKED IN BUILD 43).
 2. Only after that: merge `claude/sdk-58-upgrade` into master (rebase it on
    master first, CI green on its head), add a What's new entry dated the
    release, and hand the owner the Codemagic build for Play's internal track in

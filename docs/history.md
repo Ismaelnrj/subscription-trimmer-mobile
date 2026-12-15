@@ -9118,3 +9118,21 @@ covered by the standing rule above: ask first.
   because Expo's template manifest declares it; nothing in the app uses it.
   Left alone to keep this build to what the owner chose; blocking it is one
   `blockedPermissions` line for the next native build.
+
+## 2026-12-15: SYSTEM_ALERT_WINDOW IS BLOCKED IN BUILD 43
+
+- The owner said yes to blocking "Display over other apps" in build 43, in the
+  same native build as the SDK upgrade (`9c04f9ba` on `claude/sdk-58-upgrade`):
+  one `blockedPermissions` line, the merged release manifest read afterwards
+  carries it 0 times, and `__tests__/blocked-permissions.test.js` pins every
+  blocked permission. Why: Trimio never uses it, and it is the permission
+  overlay scams ask for, listed on Play for an app that says it never sees
+  your data.
+- THE OWNER ASKED TO SHIP "EVERYTHING IN ONE EAS UPDATE". IT CANNOT BE ONE.
+  `eas update` replaces JavaScript inside builds already installed; a
+  permission, the SDK and `allowBackup` live in the native app and reach
+  phones only through build 43 on Play. So it stays two steps, in this order:
+  the owner's age check `eas update` now, for the build 42 phones in hands
+  today, then build 43 through Codemagic and Play in January, carrying
+  everything native at once. Folding the age check into build 43 would leave
+  every phone that does not update from Play without it for weeks.
