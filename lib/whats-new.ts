@@ -28,11 +28,13 @@ export type Announcement = { id: string; date: string; items: { icon: string; ke
 
 export const ANNOUNCEMENTS: Announcement[] = [
   {
-    // The age policy (lib/age-gate.ts) and its privacy policy line. Dated
-    // 2026-12-14, when 13 to 15 were blocked too: a publish more than a day
-    // later is re-dated to the publish time first, or recent installs skip it.
+    // The age policy (lib/age-gate.ts) and its privacy policy line. Re-dated
+    // 2026-12-15 for the owner's publish that evening: set just AFTER it, so
+    // no phone that had the old version is skipped (one installed between the
+    // publish and this time sees the card once, which is harmless). A publish
+    // after this time is re-dated again first.
     id: "2026-12-12-age-check",
-    date: "2026-12-14T17:29:55Z",
+    date: "2026-12-15T23:00:00Z",
     items: [{ icon: "shield-account-outline", key: "whatsNew.ageCheck" }],
   },
   {
