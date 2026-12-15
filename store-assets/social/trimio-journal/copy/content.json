@@ -20,10 +20,10 @@
    "field": "dark",
    "art": "art/S02.jpg",
    "headline": "Free.\nUntil you forget.",
-   "support": "",
+   "support": "Note the end date the day you start.",
    "footer": "Financial reality 02",
    "export": "exports/S02.png",
-   "alt": "A brass mousetrap holds a blank paper ticket against a dark navy background. The headline reads “Free. Until you forget.”"
+   "alt": "A brass mousetrap holds a blank paper ticket against a dark navy background. The headline reads “Free. Until you forget.” and below it “Note the end date the day you start.”"
   },
   {
    "id": "C01-01",
@@ -135,8 +135,8 @@
    "cta": "Send"
   },
   "S02": {
-   "caption": "A trial can be worth trying. An unexpected renewal is a different story. Check whether it renews automatically and put the decision date somewhere you will actually see it. Know before you pay.\n\nTrimio is a subscription tracker for Android that reminds you before each renewal.\n\nSave this as a reminder before your next trial.",
-   "hashtags": "#Trimio #FreeTrial #SubscriptionTracker #MoneyHabits #SmartSpending",
+   "caption": "Free trial today. Subscription trap tomorrow, if you forget the date.\n\nA trial can be worth trying. An unexpected renewal is a different story. Before you start one:\n\n1. Check whether it renews automatically.\n2. Note the end date the day you start, somewhere you will see it.\n3. Decide a day early, not on the day it charges.\n\nTrimio is a subscription tracker for Android that reminds you before a trial ends or a subscription renews.\n\nSave this for your next free trial.",
+   "hashtags": "#FreeTrial #SubscriptionTrap #SubscriptionTracker #MoneyHabits #Trimio",
    "cta": "Save"
   },
   "C01": {
