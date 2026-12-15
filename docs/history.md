@@ -9055,3 +9055,66 @@ covered by the standing rule above: ask first.
   passes sign in (email and Google), adding a subscription, a reminder firing,
   purchase and restore, the age check and an OTA received; then 20% for 3 days
   at 99.5% crash free or better before 100%.
+
+## 2026-12-15: S02 IS ON INSTAGRAM
+
+- The re-shot S02 (the set wooden trap) posted at its scheduled 09:50Z, read
+  09:52Z from vidIQ: post `3b56238c`, publication `dc070682`, completed,
+  https://www.instagram.com/p/Dg9vumNm6VX/ (media id 17916148905571360). No AI
+  label: the API has none for images. Read it with C01 on 2026-12-22.
+
+## 2026-12-15: THE SDK 58 BRANCH, AND WHAT EDGE TO EDGE TOOK AWAY
+
+- The upgrade is coded on `claude/sdk-58-upgrade`, NOT on master, and must not
+  reach master before the owner's age check `eas update`: the branch moves
+  runtimeVersion to 1.0.6, and a publish from it would never reach builds 40 to
+  42. Expo 58.1.3, React Native 0.88.2, React 19.3, Reanimated 4.7 with
+  react-native-worklets, Gesture Handler 3.3, TypeScript 5.9 on Expo's base
+  tsconfig. Versions 1.0.6 / versionCode 43 / runtimeVersion 1.0.6,
+  `allowBackup: false`. Release notes in `store-assets/release-notes/1.0.6.txt`.
+- WHAT `expo install --fix` ADDED AND WHAT WAS KEPT: it appended eight config
+  plugins to app.json. Build 42's five are kept and the eight left out: with no
+  options most do nothing, expo-localization would change the activity's
+  configChanges, and the Sentry one adds `sentry.gradle.kts` to the app build,
+  which uploads source maps on every release build and fails without a token.
+  Source map upload is its own decision, with a token in Codemagic.
+- `edgeToEdgeEnabled` IS GONE from app.json: SDK 58 dropped the key and warns.
+  `fix-gradle.sh` skips its SDK, AGP and Kotlin pins (Fixes 1 to 3) from React
+  Native 0.80 on, and its summary no longer claims them.
+- EDGE TO EDGE TOOK THE KEYBOARD RESIZE AWAY, found by reading React Native
+  0.88's source, not on a phone. The Expo template sets `edgeToEdgeEnabled=true`
+  in gradle.properties, so the app's window AND every Modal's draw edge to edge
+  on every Android version, and an edge to edge window is not resized for the
+  keyboard on Android 11 and later. No screen used KeyboardAvoidingView: login's
+  "Scrolls when the keyboard is up" relied on the resize, as did the add form.
+  And modals run under the status and navigation bars, where SystemBarFrame's
+  insets cannot reach (a Modal is its own window; the screens see zeroed insets
+  on purpose). `components/KeyboardSafe.tsx`: KeyboardSafe pads by the
+  keyboard's measured overlap, so 0 wherever the window still resizes, as the
+  DIRECT child of the padded frame (one level deeper it under-pads by the
+  status bar); ModalFrame gives each of the eight modals its own window's
+  insets, then the same padding. `__tests__/keyboard-and-modal-insets.test.js`
+  scans every screen and fails on a Modal without it. UNPROVEN until a phone:
+  whether keyboard events reach a Modal's window at all; if not, a modal's
+  padding stays 0, no worse than before.
+- A REAL RELEASE BUILD RAN IN THE SANDBOX for the first time: Android SDK 37,
+  NDK 27.1, Java 17 as on Codemagic, `expo prebuild --clean`, `fix-gradle.sh`,
+  `./gradlew bundleRelease`. Maven Central answers 429 to the sandbox's shared
+  egress, so a local Gradle init script (never committed) put Google's mirror
+  of Central first. Its first real failure was ours: the settings.gradle block
+  `plugins/withAutolinkingConfigFix.js` writes read the config script with
+  `consumeProcessOutput` then `waitFor`, which Groovy does not join, so the
+  JSON came back empty ("[autolinking] script failed (exit=0)") while the same
+  script printed 10 KB from a shell. Now `waitForProcessOutput`, guarded by
+  `__tests__/autolinking-plugin.test.js`. With that, BUILD SUCCESSFUL in 16 min 46 s
+  (1,027 tasks): an 80 MB AAB, four ABIs, Hermes. Read off the merged
+  manifest: versionCode 43, 1.0.6, `allowBackup="false"`, targetSdk 36, minSdk
+  24, compileSdk 37, the native Sentry meta-data; the age signals module and
+  Play's age signals classes are in the dex; OkHttp resolves to 4.12.1
+  (forced), so Fix 10 holds. Kotlin plugin 2.2.10. NOT PROVEN HERE: that it
+  runs. There is no emulator (no KVM), so the phone test on Play's internal
+  track is still the proof.
+- SYSTEM_ALERT_WINDOW ("draw over other apps") sits in the release manifest
+  because Expo's template manifest declares it; nothing in the app uses it.
+  Left alone to keep this build to what the owner chose; blocking it is one
+  `blockedPermissions` line for the next native build.

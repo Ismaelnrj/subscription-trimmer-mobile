@@ -346,7 +346,10 @@ Keep this short and current. As of 2026-12-10.
   owner's `eas update` [grep: THE AGE POLICY, 13 TO 15 BLOCKED]. THE SDK UPGRADE IS DECIDED (owner, 2026-12-15): age
   check OTA first, then SDK 53 to 58 with the runtimeVersion bump and
   `allowBackup: false`, internal track early January, production by mid January
-  [grep: THE SDK UPGRADE IS DECIDED]. Play has 1.0.5 / versionCode 42.
+  [grep: THE SDK UPGRADE IS DECIDED]. CODED on `claude/sdk-58-upgrade`, merged
+  only after the owner's age check publish; keyboard and modal insets are the
+  app's job from SDK 58 [grep: THE SDK 58 BRANCH, AND WHAT EDGE TO EDGE TOOK AWAY].
+  Play has 1.0.5 / versionCode 42.
 - PRICES: Premium 3.99 a month, 24.99 a year, lifetime in Play Console. Every
   new account gets 14 days of Premium free. Free tier 5 active rows.
 - STORY REELS: Parts 1 to 6 are public on YouTube and on Instagram (Part 5
@@ -425,10 +428,8 @@ Keep this short and current. As of 2026-12-10.
   the pilot, posts S01 and S02 and carousel C01, made 2026-12-14 for 6.25
   Higgsfield credits, Nano Banana 3 the default at 0.75 an image. C01 is LIVE
   on Instagram as a carousel since 2026-12-15 (`Dg9OA8bAPPE`, no AI label: the
-  API has none for images) [grep: C01 IS ON INSTAGRAM]; S02's schedule was
-  CANCELLED at the owner's word and the trap re-shot, then SCHEDULED again for
-  2026-12-15 09:50Z at their yes, not yet read
-  [grep: S02 RESCHEDULED WITH THE RE-SHOT TRAP]. The C01
+  API has none for images) [grep: C01 IS ON INSTAGRAM]; S02 (the re-shot trap) is LIVE on Instagram since 2026-12-15 09:50Z
+  (`Dg9vumNm6VX`) [grep: S02 IS ON INSTAGRAM]. The C01
   reel recut (no counter, brand colours) waits too; S01 not before 2026-12-22
   [grep: THE JOURNAL PILOT]. From S01 on
   the Journal wears Trimio's palette [grep: THE JOURNAL WEARS TRIMIO'S COLOURS].
