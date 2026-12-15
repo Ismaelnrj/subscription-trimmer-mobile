@@ -44,7 +44,8 @@
         "READ_MEDIA_VISUAL_USER_SELECTED",
         "READ_EXTERNAL_STORAGE",
         "WRITE_EXTERNAL_STORAGE",
-        "CAMERA"
+        "CAMERA",
+        "SYSTEM_ALERT_WINDOW"
       ]
     },
     "ios": {
