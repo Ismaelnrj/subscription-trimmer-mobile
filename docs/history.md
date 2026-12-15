@@ -9158,3 +9158,33 @@ covered by the standing rule above: ask first.
 - AFTER THE PUBLISH, the SDK branch reaches master without a force push: rebase
   it locally onto master, push the result to the session's working branch as a
   fast-forward, let Checks go green on that exact head, fast-forward master.
+
+## 2026-12-15: PAYWALL PHASE 1 AND PURCHASES 10.16.2 RIDE BUILD 43
+
+- On `claude/sdk-58-upgrade`, so they reach phones with build 43, never by an
+  update to builds 40 to 42. `d81b8775`: react-native-purchases 10.4.4 to
+  10.16.2, the last of major 10 and the line RevenueCat moved to React Native
+  0.88 and AGP 9; major 11 brings Play Billing 9 and is not taken. A release
+  bundle built with it resolves Billing 8.3.0, as before. `4940f4bb`: the
+  owner's paywall brief, Phase 1 only. Yearly first with "View all plans", the
+  selected plan's exact charge under the button from Play's own offer, a trial
+  or intro price worded only when Play attaches one, cancel in Google Play,
+  Terms and Privacy. Logic in `lib/paywall.ts`, tested in
+  `__tests__/paywall-phase1.test.js`; `PAYWALL_LAYOUT = "all-plans"` is the
+  rollback, by OTA. Rendered in Chromium with stand-in prices for the owner.
+- OPEN on it: no A/B split (the brief's own maths needs about 4,400 viewers;
+  Trimio had 41 signups by 2026-12-05), so every paywall event carries
+  `layout` for a before and after read, directional only. Real purchases need
+  a Play license tester on the internal track. Whether Play has any trial or
+  intro offer configured is unknown from here.
+- A COMMAND CHAIN THAT CHANGES DIRECTORY STOPS ON FAILURE, or the rest runs
+  somewhere else. `rsync` was missing, `&&` stopped the copy, and the `;` after
+  it ran `expo install react-native-web` in the main repo during a release
+  build. Expo lists react-native-web as a peer, so pnpm moved Expo's package
+  directory mid-build and R8 failed on a vanished jar. Reset, rebuilt clean,
+  nothing committed. Use `set -e` and check `pwd` before installing anything.
+- TESTING THE REAL APP: no Android here (no KVM). The browser preview covers
+  screens and copy. Real devices without the owner's phone: Play's pre-launch
+  report, automatic on an internal testing upload; give it a demo login.
+- The age check What's new card was re-dated to 2026-12-15T23:00Z
+  (`f811583b`) for the owner's publish that evening.
