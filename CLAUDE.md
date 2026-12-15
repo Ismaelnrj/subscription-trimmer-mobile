@@ -95,7 +95,8 @@ resets between sessions and can lose detail even within one long session
 
 ## Stack
 
-- Expo SDK ~53, React Native 0.79.6, React 19, Expo Router.
+- Expo SDK 58 (~58.1), React Native 0.88.2, React 19.3, Expo Router, on master
+  since 2026-12-15 (build 43). Builds 40 to 42 run SDK 53 and React Native 0.79.6.
 - Package manager is **pnpm** (`packageManager: "pnpm@9.15.0"` in
   package.json), lockfile `pnpm-lock.yaml`. The stray root `package-lock.json`
   was deleted 2026-10-18 [grep: DONE 2026-10-18 in `1ce1ff48`].
@@ -126,6 +127,11 @@ actually matches how this app checks for updates, use it, not `--branch`.
 flag) is imprecise, don't copy it as-is.
 
 ### runtimeVersion is FROZEN at 1.0.1, and that is load bearing
+
+FROM BUILD 43 (SDK 58, merged 2026-12-15) app.json carries 1.0.6. Builds 40 to 42
+keep asking for 1.0.1 and get no more updates, on purpose; their last is the
+age check [grep: THE AGE CHECK PUBLISH LANDED]. What follows is why the value
+is a literal, and it holds for 1.0.6 exactly as it did for 1.0.1.
 
 `app.json` carries `"runtimeVersion": "1.0.1"` as a hardcoded string, not a
 policy. It is deliberately NOT the same as `version` (1.0.5 since build 42), and it
@@ -191,7 +197,8 @@ and hand live checks to the owner (Railway dashboard, or just load the site).
 
 ## Native build notes
 
-- `fix-gradle.sh` pins Kotlin to `2.0.21` on purpose (the Compose plugin). A
+- `fix-gradle.sh` pins Kotlin to `2.0.21` on purpose (the Compose plugin), for
+  React Native before 0.80 only; on SDK 58 it leaves SDK, AGP and Kotlin to React Native. A
   dependency whose AAR needs a newer Kotlin crashes `compileReleaseKotlin` with
   "Module was compiled with an incompatible version of Kotlin": check that first.
 - Codemagic is the ONLY native build path: `codemagic.yaml` runs `expo
@@ -324,18 +331,15 @@ history. It had reached 505 KB, about 126,000 tokens read into every session.
 
 ## Current state
 
-Keep this short and current. As of 2026-12-10.
+Keep this short and current. As of 2026-12-15.
 
-- PHONES run the update published `2026-12-10T19:21:31.715Z`, `Update ID:
-  01a26167-5543-7299-9c49-aa67eb03312b`, read off the owner's build 42 phone
-  screenshot 2026-12-10 by `tools/read-image.py` (1.0.5, runtime 1.0.1). It
-  carried master `3fb607c4`, so that is the baseline: the first run fixes
-  (the renewal date in the main form, the guess as a range), the Build Info
-  share button and their What's new card. Nothing app facing owed as of
-  2026-12-10 [grep: THE 2026-12-10 PUBLISH LANDED].
+- PHONES (build 42) run the update published `2026-12-15T14:17:53.999Z`, `Update ID:
+  01a27a11-264f-7109-ba5e-faee8d035ff2`, read off the owner's screenshot
+  2026-12-15 (1.0.5, runtime 1.0.1, not embedded): the age check. It is THE LAST
+  update builds 40 to 42 get; master is runtime 1.0.6 from the same day, so the
+  next confirmation is read off build 43 [grep: THE AGE CHECK PUBLISH LANDED].
   The owner reported setting `MIN_ANDROID_VERSION_CODE=42` in Railway (not
-  read from here), so builds 40 and 41 are asked to update. The next
-  confirmation must show a different id and a later time.
+  read from here), so builds 40 and 41 are asked to update.
 - BUILD 42 IS LIVE ON PLAY (owner's report 2026-11-26; versionCode 42 SPENT,
   next is 43): 1.0.5, runtimeVersion KEPT at
   1.0.1, the launch screen on the light ground, the launch motion, Play Age
@@ -349,7 +353,9 @@ Keep this short and current. As of 2026-12-10.
   [grep: THE SDK UPGRADE IS DECIDED]. CODED on `claude/sdk-58-upgrade`, merged
   only after the owner's age check publish; keyboard and modal insets are the
   app's job from SDK 58 [grep: THE SDK 58 BRANCH, AND WHAT EDGE TO EDGE TOOK AWAY].
-  Play has 1.0.5 / versionCode 42.
+  Play has 1.0.5 / versionCode 42. BUILD 43 (1.0.6, SDK 58, purchases 10.16.2,
+  paywall Phase 1) was built on Codemagic 2026-12-15 from the branch, the owner's
+  one exception, for Play's internal track [grep: THE AGE CHECK PUBLISH LANDED].
 - PRICES: Premium 3.99 a month, 24.99 a year, lifetime in Play Console. Every
   new account gets 14 days of Premium free. Free tier 5 active rows.
 - STORY REELS: Parts 1 to 6 are public on YouTube and on Instagram (Part 5

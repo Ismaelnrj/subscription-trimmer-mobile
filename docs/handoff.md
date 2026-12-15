@@ -82,29 +82,25 @@ autolinking output race, the 1.0.6 release notes.
 
 ## 6. Next step
 
-1. The owner runs the age check publish at home (PowerShell, in
-   `C:\Users\ismae\subtrimio-clone`): `git pull`, `git rev-parse HEAD`, then
-   `eas update --channel production --message "Age check: under 16 blocked where Google Play reports it"`.
-   Confirm with the Build Info share text through `tools/read-image.py`.
-   It cannot carry the SDK, `allowBackup` or a permission: those reach phones
-   only through build 43 (history: SYSTEM_ALERT_WINDOW IS BLOCKED IN BUILD 43).
-   Expected `git rev-parse HEAD` is master's head; the update's app content
-   is the age check only (history: PAYWALL PHASE 1 AND PURCHASES 10.16.2).
-2. Build 43 also carries purchases 10.16.2 and the paywall Phase 1; the
-   internal test adds: yearly first, View all plans, the charge line, a license
-   tester purchase of each plan, restore, and Play's pre-launch report.
-   Build 43 is the owner's ONE exception made from the branch (history: BUILDS
-   COME FROM MASTER, ALWAYS); from now on Codemagic builds master only.
-   Only after the publish is confirmed: merge `claude/sdk-58-upgrade` into master (rebase it on
-   master first, CI green on its head), add a What's new entry dated the
-   release, and hand the owner the Codemagic build for Play's internal track in
-   the first week of January. Test on a phone: sign in (email and Google), the
-   keyboard on login and the add form, every modal's edges, adding a
-   subscription, a reminder firing, purchase and restore, the age check, an OTA
-   received. Then 20% for 3 days at 99.5% crash free before 100%;
-   `MIN_ANDROID_VERSION_CODE` to 43 two weeks after 100%.
-3. Read C01 and S02 (`Dg9vumNm6VX`) on 2026-12-22, C01 against 5 saves and
-   2 shares. Week 1's Instagram post is scheduled for 17:00Z today (vidIQ
-   `fe95dc25`): read and record it after.
-4. Owner's dashboard items: Railway healthcheck path `/health`; PostHog
-   "Discard client IP data"; the backup restore test; Apple Developer enrollment.
+1. DONE 2026-12-15: the age check publish landed on build 42 (history: THE AGE
+   CHECK PUBLISH LANDED) and SDK 58 is on master. Builds 40 to 42 get no more
+   updates; master's publishes reach build 43 only.
+2. Build 43 (Codemagic, from the branch at `4940f4bb`, the owner's one
+   exception; from now on Codemagic builds master): upload the AAB to Play's
+   internal testing with `store-assets/release-notes/1.0.6.txt`, the owner's
+   Gmail as tester and license tester, install from the opt-in link. Test list:
+   sign in (email and Google), the keyboard on login and the add form, every
+   popup's edges, adding a subscription, a reminder firing, the paywall (opens
+   on yearly, View all plans, the charge line, a license tester purchase of each
+   plan, restore), the age check, an update received. The pre-launch report
+   runs by itself; give it the owner's demo account. Then promote to production
+   at 20% for 3 days at 99.5% crash free; `MIN_ANDROID_VERSION_CODE` to 43 two
+   weeks after 100%.
+3. Every later publish needs a What's new entry dated at the publish and is
+   confirmed on a build 43 phone.
+4. Read C01 and S02 (`Dg9vumNm6VX`) on 2026-12-22, C01 against 5 saves and
+   2 shares. Week 1's Instagram post was scheduled for 17:00Z on 2026-12-15
+   (vidIQ `fe95dc25`): read and record it.
+5. Owner's dashboard items: Railway healthcheck path `/health`; PostHog
+   "Discard client IP data"; the backup restore test; Apple Developer
+   enrollment; whether to delete the remote `claude/sdk-58-upgrade`.

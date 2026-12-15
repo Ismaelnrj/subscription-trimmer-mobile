@@ -9188,3 +9188,26 @@ covered by the standing rule above: ask first.
   report, automatic on an internal testing upload; give it a demo login.
 - The age check What's new card was re-dated to 2026-12-15T23:00Z
   (`f811583b`) for the owner's publish that evening.
+
+## 2026-12-15: THE AGE CHECK PUBLISH LANDED, AND SDK 58 IS ON MASTER
+
+- Read off the owner's build 42 screenshot (`tools/read-image.py --build-info`
+  got the Update ID; it missed the time, read from the image): Update ID
+  `01a27a11-264f-7109-ba5e-faee8d035ff2`, published 2026-12-15T14:17:53.999Z,
+  embedded false, runtime 1.0.1, native build 42, app 1.0.5. The age check has
+  been on master since 2026-12-14, so this publish carries it. Which commit the
+  owner's clone held is unread (no `git rev-parse` pasted): the card re-date
+  `f811583b` reached master about 14:10Z and is probably in it, not proven.
+- IT IS THE LAST UPDATE BUILDS 40 TO 42 GET. Minutes later, at the owner's yes
+  ("yes, merge it once I paste the build info"), the SDK 58 work reached master
+  by a local rebase, a fast-forward push to the working branch, Checks green on
+  that head, then a fast-forward of master. No force push. From here master is
+  runtimeVersion 1.0.6 and every publish reaches build 43 only. The remote
+  `claude/sdk-58-upgrade` still holds the pre-rebase commits; deleting it waits
+  for the owner.
+- Railway is unaffected by the SDK: both Dockerfiles copy only `backend/`, so
+  the root lockfile never reaches a deploy.
+- Build 43 was started on Codemagic from `claude/sdk-58-upgrade` at
+  `4940f4bb` (the owner's one exception to building master). Next: Play
+  internal testing, the owner's Gmail as tester and license tester, the test
+  list, and the pre-launch report with a demo account.
