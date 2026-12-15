@@ -333,8 +333,8 @@ history. It had reached 505 KB, about 126,000 tokens read into every session.
 
 Keep this short and current. As of 2026-12-15.
 
-- PHONES (build 42) run the update published `2026-12-15T14:17:53.999Z`, `Update ID:
-  01a27a11-264f-7109-ba5e-faee8d035ff2`, read off the owner's screenshot
+- PHONES run the update published `2026-12-15T14:17:53.999Z`, `Update ID:
+  01a27a11-264f-7109-ba5e-faee8d035ff2`, read off the owner's build 42 screenshot
   2026-12-15 (1.0.5, runtime 1.0.1, not embedded): the age check. It is THE LAST
   update builds 40 to 42 get; master is runtime 1.0.6 from the same day, so the
   next confirmation is read off build 43 [grep: THE AGE CHECK PUBLISH LANDED].
