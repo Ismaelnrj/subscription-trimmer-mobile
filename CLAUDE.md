@@ -358,7 +358,8 @@ Keep this short and current. As of 2026-12-15.
   app's job from SDK 58 [grep: THE SDK 58 BRANCH, AND WHAT EDGE TO EDGE TOOK AWAY].
   Play has 1.0.5 / versionCode 42. BUILD 43 (1.0.6, SDK 58, purchases 10.16.2,
   paywall Phase 1) was built on Codemagic 2026-12-15 from the branch, the owner's
-  one exception, for Play's internal track [grep: THE AGE CHECK PUBLISH LANDED].
+  one exception, for Play's internal track [grep: THE AGE CHECK PUBLISH LANDED];
+  internal testing done by the owner's report the same day [grep: INTERNAL TESTING DONE, AND THE FIVE MONEY STYLES].
 - PRICES: Premium 3.99 a month, 24.99 a year, lifetime in Play Console. Every
   new account gets 14 days of Premium free. Free tier 5 active rows.
 - STORY REELS: Parts 1 to 6 are public on YouTube and on Instagram (Part 5

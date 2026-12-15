@@ -9265,3 +9265,27 @@ covered by the standing rule above: ask first.
 - Not yet read: the rest of the test list (sign in both ways, the keyboard,
   the popups, the paywall and a license tester purchase, restore) and Play's
   pre-launch report.
+
+## 2026-12-15: INTERNAL TESTING DONE, AND THE FIVE MONEY STYLES WERE DECLINED
+
+- The owner's report, not read off a screen: internal testing of build 43 is
+  done and the rest was updated. Which items of the test list it covered was
+  not itemised; the license tester purchase and restore (purchases 10.16.2 and
+  paywall Phase 1 are the money path) are the ones to confirm before production.
+- MONEY STYLES: five ways of showing amounts (quiet cents, price tag, ledger,
+  period attached, weight contrast) were rendered from the real app against
+  the local backend and shown as two image sheets. The owner declined all five:
+  "none, once I have a clear vision I will let you know directly". Do not
+  re-pitch these five; wait for the owner's vision. Nothing was committed (the
+  preview lived in a scratch copy).
+- ASKED whether customers can get a new build without tapping the in-app
+  Update button. Answered: Google Play's own auto update installs it for most
+  phones with no tap, and the two weeks between 100% rollout and raising
+  `MIN_ANDROID_VERSION_CODE` exist to let it; Play's policy and Android forbid
+  an app installing its own update; Play's In-App Updates API ("flexible": one
+  consent tap, download while in use, install when the app is left) needs a
+  native module, so a build 44 and a runtimeVersion bump, and helps only from
+  then on. Over the air updates already need no tap (next cold start).
+  Recommended: build nothing now, read Play Console's installs by app version
+  two weeks after 100%. In app reloads stay banned until measured on a phone
+  (`__tests__/update-check.test.js`).
