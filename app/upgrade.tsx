@@ -1,6 +1,6 @@
 import {
   View, Text, ScrollView, TouchableOpacity, StyleSheet,
-  Alert, ActivityIndicator,
+  Alert, ActivityIndicator, Linking,
 } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { Stack, useRouter } from "expo-router";
@@ -18,10 +18,12 @@ import { parseApiDate } from "../lib/utils";
 import { useDateFormat } from "../lib/date-locale";
 import { useTheme, AppColors, space, radius, type as typeScale, tabular } from "../lib/theme";
 import { track } from "../lib/analytics";
+import {
+  PAYWALL_LAYOUT, visiblePlans, termsFor,
+  type PlanKey, type Span, type Terms,
+} from "../lib/paywall";
 import { useQuery } from "@tanstack/react-query";
 import apiClient from "../lib/api";
-
-type PlanKey = "monthly" | "yearly" | "lifetime";
 
 /* Only for the render before settings resolve, and for a backend that does not
    send the field. Kept equal to the server default, which a test asserts. */
@@ -31,6 +33,9 @@ export default function UpgradeScreen() {
   const router = useRouter();
   const { setUser, user } = useAuthStore();
   const [selectedPlan, setSelectedPlan] = useState<PlanKey>("yearly");
+  /* Yearly first, the rest one tap away (lib/paywall.ts). Once opened the list
+     stays open: closing it again would hide a plan somebody may have chosen. */
+  const [showAllPlans, setShowAllPlans] = useState(false);
   const [loading, setLoading] = useState(false);
   const [restoring, setRestoring] = useState(false);
   /* A PURCHASE, not Premium: a trial or referral account is Premium and
@@ -135,7 +140,7 @@ export default function UpgradeScreen() {
   ];
 
   useEffect(() => {
-    track("paywall_viewed");
+    track("paywall_viewed", { layout: PAYWALL_LAYOUT });
   }, []);
 
   useEffect(() => {
@@ -164,6 +169,34 @@ export default function UpgradeScreen() {
 
   const getPackageForPlan = (plan: PlanKey): PurchasesPackage | undefined =>
     packages.find((p) => p.product.identifier === PRODUCT_IDS[plan]);
+
+  /* null while Play has not answered, so the yearly row keeps its loading
+     placeholder; false once Play answered without it, which shows every plan. */
+  const yearlyAvailable = offeringsLoaded ? getPackageForPlan("yearly") !== undefined : null;
+  const shownPlans = visiblePlans(PAYWALL_LAYOUT, showAllPlans, yearlyAvailable);
+
+  const choosePlan = (plan: PlanKey) => {
+    if (plan === selectedPlan) return;
+    setSelectedPlan(plan);
+    track("paywall_plan_selected", { plan, layout: PAYWALL_LAYOUT });
+  };
+
+  const openAllPlans = () => {
+    setShowAllPlans(true);
+    track("paywall_all_plans_opened", { layout: PAYWALL_LAYOUT });
+  };
+
+  /* The line under the button names what Play will charge and when, from the
+     selected plan's own offer (lib/paywall.ts decides; this only words it). */
+  const spanText = (s: Span) => t(`upgrade.span_${s.unit}`, { count: s.count });
+  const termsText = (x: Terms | null): string | null => {
+    if (!x) return null;
+    if (x.kind === "lifetime") return t("upgrade.termsLifetime", { price: x.price });
+    const yearly = x.plan === "yearly";
+    if (x.kind === "trial") return t(yearly ? "upgrade.termsTrialYearly" : "upgrade.termsTrialMonthly", { price: x.price, period: spanText(x.free) });
+    if (x.kind === "intro") return t(yearly ? "upgrade.termsIntroYearly" : "upgrade.termsIntroMonthly", { price: x.price, intro: x.intro, period: spanText(x.span) });
+    return t(yearly ? "upgrade.termsYearly" : "upgrade.termsMonthly", { price: x.price });
+  };
 
   /* APPLIES THE SERVER'S USER, AND RETURNS THE SERVER'S VERDICT.
      Both handlers used to do `setUser({ ...user, isPaid: true })`, which
@@ -198,12 +231,15 @@ export default function UpgradeScreen() {
   const handleBuy = async () => {
     // One store operation at a time: a second tap must not start a second one.
     if (loading || restoring) return;
+    track("paywall_cta_tapped", { plan: selectedPlan, layout: PAYWALL_LAYOUT });
     if (!iapReady) {
+      track("billing_flow_failed", { plan: selectedPlan, layout: PAYWALL_LAYOUT, category: "store_unavailable" });
       Alert.alert(t("common.error"), t("upgrade.errNotAvailable"));
       return;
     }
     const pkg = getPackageForPlan(selectedPlan);
     if (!pkg) {
+      track("billing_flow_failed", { plan: selectedPlan, layout: PAYWALL_LAYOUT, category: "plan_unavailable" });
       Alert.alert(t("common.error"), t("upgrade.errPlanNotAvailable"));
       return;
     }
@@ -211,7 +247,7 @@ export default function UpgradeScreen() {
     try {
       const { sync } = await purchasePackage(pkg);
       if (applyServerVerdict(sync) === true) {
-        track("upgrade_completed", { plan: selectedPlan });
+        track("upgrade_completed", { plan: selectedPlan, layout: PAYWALL_LAYOUT });
         Alert.alert(t("upgrade.welcomeTitle"), t("upgrade.welcomeMsg"), [
           { text: t("upgrade.welcomeBtn"), onPress: () => router.back() },
         ]);
@@ -226,6 +262,8 @@ export default function UpgradeScreen() {
       // Typed flag first, so a reworded SDK message cannot turn a cancellation
       // into a "purchase failed" alert.
       if (!isUserCancelled(e)) {
+        // A category only: an SDK message can carry account or order details.
+        track("billing_flow_failed", { plan: selectedPlan, layout: PAYWALL_LAYOUT, category: "purchase_error" });
         Alert.alert(t("upgrade.purchaseFailedTitle"), t("upgrade.purchaseFailedMsg"));
       }
     } finally {
@@ -268,6 +306,8 @@ export default function UpgradeScreen() {
   };
 
   const selectedPlanInfo = PLANS.find((p) => p.key === selectedPlan)!;
+  const selectedTerms = termsFor(selectedPlan, getPackageForPlan(selectedPlan));
+  const selectedTermsText = termsText(selectedTerms);
 
   const cell = (v: string | boolean, premium: boolean) =>
     typeof v === "string" ? (
@@ -323,13 +363,13 @@ export default function UpgradeScreen() {
 
             <Text style={styles.section}>{t("upgrade.choosePlan")}</Text>
             <View style={styles.plans} accessibilityRole="radiogroup">
-              {PLANS.map((plan) => {
+              {PLANS.filter((plan) => shownPlans.includes(plan.key)).map((plan) => {
                 const active = selectedPlan === plan.key;
                 return (
                   <TouchableOpacity
                     key={plan.key}
                     style={[styles.plan, active && styles.planOn]}
-                    onPress={() => setSelectedPlan(plan.key)}
+                    onPress={() => choosePlan(plan.key)}
                     accessibilityRole="radio"
                     accessibilityState={{ selected: active }}
                   >
@@ -354,6 +394,11 @@ export default function UpgradeScreen() {
                 );
               })}
             </View>
+            {shownPlans.length < PLANS.length && (
+              <TouchableOpacity style={styles.linkButton} onPress={openAllPlans} accessibilityRole="button">
+                <Text style={styles.linkText}>{t("upgrade.viewAllPlans")}</Text>
+              </TouchableOpacity>
+            )}
 
             {/* Disabled until there is a real price. handleBuy already refuses a
                 missing package with an alert, but a button that offers to charge
@@ -370,19 +415,39 @@ export default function UpgradeScreen() {
               {loading ? <ActivityIndicator color={c.bg} /> : (
                 <View style={{ alignItems: "center" }}>
                   <Text style={styles.buyButtonText}>
-                    {selectedPlanInfo.price.real
-                      ? t("upgrade.unlockButton", { price: selectedPlanInfo.price.text })
-                      : selectedPlanInfo.price.text}
+                    {!selectedPlanInfo.price.real
+                      ? selectedPlanInfo.price.text
+                      : selectedTerms?.kind === "trial"
+                        ? t("upgrade.startTrialButton", { period: spanText(selectedTerms.free) })
+                        : t("upgrade.unlockButton", { price: selectedPlanInfo.price.text })}
                   </Text>
                   <Text style={styles.buyButtonSub}>{selectedPlanInfo.sub}</Text>
                 </View>
               )}
             </TouchableOpacity>
+            {selectedTermsText && <Text style={styles.termsLine}>{selectedTermsText}</Text>}
             <Text style={styles.legalNote}>{t("upgrade.legalNote")}</Text>
+            {selectedPlan !== "lifetime" && (
+              <TouchableOpacity
+                style={styles.linkButton}
+                onPress={() => { Linking.openURL("https://play.google.com/store/account/subscriptions?package=com.trimio.app").catch(() => {}); }}
+                accessibilityRole="link"
+              >
+                <Text style={styles.linkText}>{t("upgrade.manageInPlay")}</Text>
+              </TouchableOpacity>
+            )}
 
             <TouchableOpacity style={styles.restoreButton} onPress={handleRestore} disabled={restoring}>
               <Text style={styles.restoreText}>{restoring ? t("upgrade.restoring") : t("upgrade.restorePurchase")}</Text>
             </TouchableOpacity>
+            <View style={styles.legalLinks}>
+              <TouchableOpacity style={styles.legalLink} onPress={() => router.push("/terms-of-service")} accessibilityRole="link">
+                <Text style={styles.legalLinkText}>{t("profile.termsOfService")}</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={styles.legalLink} onPress={() => router.push("/privacy-policy")} accessibilityRole="link">
+                <Text style={styles.legalLinkText}>{t("profile.privacyPolicy")}</Text>
+              </TouchableOpacity>
+            </View>
 
             <Text style={styles.section}>{t("upgrade.whatsIncluded")}</Text>
             <View style={styles.card}>
@@ -456,7 +521,16 @@ function makeStyles(c: AppColors) {
     buyButtonDisabled: { opacity: 0.5 },
     buyButtonText: { ...typeScale.bodyStrong, fontFamily: "Montserrat-SemiBold", color: c.bg },
     buyButtonSub: { ...typeScale.caption, color: c.bg, marginTop: 2 },
-    legalNote: { ...typeScale.caption, color: c.textSecondary, textAlign: "center", marginTop: space.m },
+    /* The amount and when it is charged, in ink: the brief and Play's policy
+       both ask for the real charge to be the most prominent figure. */
+    termsLine: { ...typeScale.caption, color: c.text, textAlign: "center", marginTop: space.m },
+    legalNote: { ...typeScale.caption, color: c.textSecondary, textAlign: "center", marginTop: space.s },
+    linkButton: { minHeight: 48, alignItems: "center", justifyContent: "center", marginTop: space.s },
+    /* The same as restore's, so the column under the button has one link style. */
+    linkText: { ...typeScale.bodyStrong, color: c.text },
+    legalLinks: { flexDirection: "row", justifyContent: "center", gap: space.l, marginTop: space.xs },
+    legalLink: { minHeight: 48, justifyContent: "center" },
+    legalLinkText: { ...typeScale.caption, color: c.textSecondary, textDecorationLine: "underline" },
     restoreButton: { minHeight: 48, alignItems: "center", justifyContent: "center", marginTop: space.s },
     restoreText: { ...typeScale.bodyStrong, color: c.text },
     tableHead: { flexDirection: "row", alignItems: "center", paddingBottom: space.s },
