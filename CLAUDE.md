@@ -612,8 +612,9 @@ A rule a test can enforce lives in a test, not here (pstack's no-prose): see
   (owner, 2026-12-12). [grep: THE YOUTUBE FIRST ORDER IS LIFTED]
 - Every video script follows the story loop (stakes, question, head fake, re-hook,
   payoff) and passes `story_loop.py`. [grep: THE STORY LOOP IS THE RULE FOR EVERY VIDEO]
-- Every video and post has music or audio, checked with `has_audio.py`; made in
+- Every video and reel has music or audio, checked with `has_audio.py`; made in
   code when there is no track. [grep: EVERY VIDEO AND POST HAS MUSIC OR AUDIO]
+  Still posts and carousels need none (owner, 2026-12-15). [grep: MUSIC IS FOR REELS]
 - The music is free to use: ours, made in code, or a track with a written
   commercial licence. [grep: THE MUSIC MUST BE FREE TO USE]
 - Higgsfield at the highest quality, then the fewest credits and tokens; quote

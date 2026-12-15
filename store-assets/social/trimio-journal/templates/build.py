@@ -29,13 +29,14 @@ def e(s):
 
 
 def masthead(r, f, logo=True):
-    brand = (f'<span class="brand"><img src="/img/brand/{f["mark"]}" alt="">Trimio</span>' if logo else '<span></span>')
+    # The handle on every slide (formats.md); the mark beside it except where the closing lockup carries it.
+    brand = (f'<span class="brand"><img src="/img/brand/{f["mark"]}" alt="">@gettrimio</span>' if logo else '<span>@gettrimio</span>')
     # Over a photo the masthead takes the full ink colour: the soft tone measured 4.40:1 on a shaded corner.
     return f'<div class="mast" style="color:{f["ink"] if r.get("art") else f["soft"]}">{brand}<span class="label">{e(r["footer"])}</span></div>'
 
 
 def hero(r, f):
-    w = r.get('text_width', 904)
+    w = r.get('text_width', 840)
     sup = f'<p class="support" style="max-width:{r.get("support_width", w)}px">{e(r["support"])}</p>' if r.get('support') else ''
     return (f'<div class="art" style="background-image:url(/img/{r["art"]})"></div>' + masthead(r, f) +
             f'<div class="hero" style="max-width:{w}px;color:{f["ink"]}"><h1>{e(r["headline"])}</h1>{sup}</div>')
@@ -89,13 +90,14 @@ CSS = """
 @font-face{font-family:M;src:url(/fonts/Montserrat-ExtraBold.ttf);font-weight:800}
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#888;font-family:M;-webkit-font-smoothing:antialiased}
-.slide{position:relative;width:1080px;height:1350px;overflow:hidden;padding:104px 88px 100px}
+.slide{position:relative;width:1080px;height:1350px;overflow:hidden;padding:104px 120px 100px}
 .art{position:absolute;inset:0;background-size:cover;background-position:center}
 .mast{position:relative;display:flex;justify-content:space-between;align-items:center;height:44px;font:600 32px/1 M;letter-spacing:.02em}
 .brand{display:flex;align-items:center;gap:14px}
 .brand img{height:40px}
 .label{font-weight:600;letter-spacing:.06em}
-h1{font:700 100px/1.04 M;letter-spacing:-.025em}
+h1{font:700 100px/1.04 M;letter-spacing:-.025em;text-wrap:balance}
+.support,.closing,.context,.audit li{text-wrap:balance}
 .hero{position:relative;margin-top:44px}
 .support{font:500 44px/1.22 M;margin-top:26px;letter-spacing:-.005em}
 .support.strong{font-weight:700}
@@ -103,8 +105,8 @@ h1{font:700 100px/1.04 M;letter-spacing:-.025em}
 .context{font:600 44px/1.2 M}
 .figure{font:800 164px/1 M;letter-spacing:-.035em;margin-top:40px;font-variant-numeric:tabular-nums}
 .note{font:600 34px/1.25 M;margin-top:22px}
-.note.foot{position:absolute;left:88px;right:88px;bottom:100px;font-size:32px}
-.gfx{position:absolute;left:88px;right:88px;bottom:170px}
+.note.foot{position:absolute;left:120px;right:120px;bottom:100px;font-size:32px}
+.gfx{position:absolute;left:120px;right:120px;bottom:170px}
 .ticks{display:flex;height:200px;bottom:226px}
 .ticks div{flex:1;position:relative}
 .ticks i{display:block;width:18px;height:100%;margin:0 auto;border-radius:9px}
@@ -118,10 +120,10 @@ h1{font:700 100px/1.04 M;letter-spacing:-.025em}
 .bars i{flex:1;height:40px;border-radius:6px}
 .audit{position:relative;margin-top:60px}
 .audit ul{list-style:none;margin-top:90px}
-.audit li{display:flex;align-items:center;gap:36px;font:600 54px/1.15 M;margin-bottom:72px}
-.closing{position:absolute;left:88px;right:88px;bottom:170px;font:700 46px/1.22 M;border-top:4px solid;padding-top:36px}
-.audit li i{flex:none;width:60px;height:60px;border:5px solid;border-radius:10px}
-.lockup{position:absolute;left:88px;right:88px;bottom:100px;display:flex;justify-content:space-between;align-items:flex-end}
+.audit li{display:flex;align-items:center;gap:30px;font:600 50px/1.15 M;margin-bottom:72px;letter-spacing:-.01em}
+.closing{position:absolute;left:120px;right:120px;bottom:170px;font:700 46px/1.22 M;border-top:4px solid;padding-top:36px}
+.audit li i{flex:none;width:54px;height:54px;border:5px solid;border-radius:9px}
+.lockup{position:absolute;left:120px;right:120px;bottom:100px;display:flex;justify-content:space-between;align-items:flex-end}
 .brand.big{font:800 56px/1 M;gap:20px;letter-spacing:-.01em}
 .brand.big img{height:76px}
 .cta{font:600 36px/1.2 M;padding-bottom:6px}

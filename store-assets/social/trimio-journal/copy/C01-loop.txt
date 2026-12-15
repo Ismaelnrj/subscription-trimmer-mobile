@@ -1,0 +1,8 @@
+# Carousel C01 as a reel: the slide text, word for word, in beats.
+# Slide 1 stakes; slide 2 the question and the reassuring first answer (the fake);
+# slides 3 and 4 the turn; slides 5 and 6 the payoff.
+STAKES: It’s only €9.99. Until the months add up.
+QUESTION: What does €9.99 a month cost in a year?
+FAKE: €119.88. Twelve payments. Not much, it seems.
+REHOOK: But not one subscription. Five. €599.40, one year of payments. Five years: €2,997.
+PAYOFF: Before the next renewal: do I still use it? Know before you pay.

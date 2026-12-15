@@ -35,14 +35,16 @@ apply to posts exactly as they apply to the app.
    that ask, for exactly the posts listed there with their platform and time.
 7. **After posting, write the link, the ids and the flags at the end of
    `docs/history.md`, and update "Current state" in CLAUDE.md.**
-8. **Every video and post has music or audio**, the owner's rule since
+8. **Every video and reel has music or audio**, the owner's rule since
    2026-12-09: "the new videos and posts, must have music or audio".
-   `scripts/has_audio.py <video>` passes before a video goes on the review
-   page. No track of our own? Synthesise one in code, as
-   `tools/reels/motion/year-audio.py` does, so nothing is licensed. An image
-   post or carousel cannot carry sound through the API: make it a reel (the
-   slides as a video with a track), or the owner adds a sound in the Instagram
-   app. Instagram's trending songs are only in the app, never through the API.
+   NARROWED by the owner 2026-12-15: "The reels needs to have music, post and
+   Carrousel doesn't!" So a still post or a carousel goes out as itself, silent;
+   never turn one into a reel just to carry sound. `scripts/has_audio.py
+   <video>` passes before a video goes on the review page. No track of our own?
+   Synthesise one in code, as `tools/reels/motion/year-audio.py` does, so
+   nothing is licensed. A carousel MAY also be cut as a reel (`to-reel.py`) when
+   that is the point, and then it needs music like any reel. Instagram's
+   trending songs are only in the app, never through the API.
    THE MUSIC MUST BE FREE TO USE, the owner, same day: "The music must free
    licensed in order for me to be able to use it." Two kinds qualify. Music
    made in code here (`tools/reels/motion/*-audio.py`): original, built from

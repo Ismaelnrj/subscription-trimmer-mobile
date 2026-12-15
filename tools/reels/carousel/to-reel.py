@@ -1,8 +1,8 @@
 """A carousel's slides as a reel with its own music (2026-12-13).
 
-An image post or carousel cannot carry sound through the API, and every post
-has music or audio (the owner, 2026-12-09), so a carousel goes out as a reel of
-its slides. Each 1080x1350 slide is scaled into Instagram's safe zone (x 72..918,
+A carousel cut as a reel, when a reel of the slides is wanted. Every reel has
+music (the owner, 2026-12-09); a carousel posted as a carousel needs none (the
+owner, 2026-12-15), so this is a choice, not a requirement. Each 1080x1350 slide is scaled into Instagram's safe zone (x 72..918,
 clear of the bottom fifth) on a ground of its own colour, slides cross fade, and
 the bed is synthesised from sine waves like the episodes' (nothing licensed): a
 pad that changes chord with the slides, a pluck on each change.

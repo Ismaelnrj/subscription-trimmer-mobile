@@ -8889,3 +8889,22 @@ covered by the standing rule above: ask first.
 - NOT POSTED. Concept score honesty: the closing slide scored 72, under the
   brief's 80; kept for 0.75 credits and named as the first to replace.
 
+
+## 2026-12-15: MUSIC IS FOR REELS
+
+- The owner, asked whether the Journal carousel should go out as a reel because
+  of the music rule: "The reels needs to have music, post and Carrousel
+  doesn't!" The 2026-12-09 rule is narrowed: every video and reel has music; a
+  still post or a carousel goes out as itself, silent. Written into gate item 8
+  of `trimio-social`, the "Do not undo" line and `to-reel.py`'s docstring, which
+  had made every carousel a reel since 2026-12-13.
+- The owner also asked whether the post rules were used for the Journal. Not
+  all of them, measured against `references/formats.md`: the slides lacked the
+  @gettrimio handle, sat 88 px from the edge where the carousel rule says 120,
+  and use the brief's forest and ivory rather than Trimio's navy and mint (kept:
+  the owner sent the brief, and a palette is taste). Handle and margins fixed.
+  The story loop check, run on the reel cut, failed for want of a question and a
+  turn, and that made the carousel better too: slide 2 now asks "What does €9.99
+  a month cost in a year?" and answers "Twelve payments. Not much, it seems.",
+  slide 3 turns "But not one subscription. Five." (`copy/C01-loop.txt`, READY).
+  The reel cut stays in `reel/C01-reel.mp4` (23 s, music made in code), unposted.
