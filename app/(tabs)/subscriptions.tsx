@@ -40,6 +40,7 @@ import { marksFirst } from "../../lib/brand-marks";
 import { ReminderPrimer } from "../../components/ReminderPrimer";
 import { shouldOfferReminderPrimer, rememberPrimerDeclined, acceptReminderPrimer } from "../../lib/reminder-primer";
 import * as SecureStore from "expo-secure-store";
+import { ModalFrame } from "../../components/KeyboardSafe";
 
 /* THE FALLBACK ONLY, NOT THE SOURCE. The server owns this number and sends it
    on settings.get; this is what the meter reads for the one render before that
@@ -1264,6 +1265,7 @@ export default function SubscriptionsScreen() {
       />
 
       <Modal visible={showReviewPrompt} animationType="fade" transparent onRequestClose={handleReviewLater}>
+        <ModalFrame>
         <View style={styles.reviewOverlay}>
           <View style={styles.reviewCard}>
             <Text style={styles.reviewEmoji}>🎉</Text>
@@ -1291,9 +1293,11 @@ export default function SubscriptionsScreen() {
             </TouchableOpacity>
           </View>
         </View>
+        </ModalFrame>
       </Modal>
 
       <Modal visible={showModal} animationType="slide" transparent onRequestClose={closeModal}>
+        <ModalFrame>
         <View style={styles.modalOverlay}>
           <ScrollView keyboardShouldPersistTaps="handled">
             {/* REDONE 2026-11-07 on the dashboard's scale. It was "Add Expense"
@@ -1603,6 +1607,7 @@ export default function SubscriptionsScreen() {
             </View>
           </ScrollView>
         </View>
+        </ModalFrame>
       </Modal>
     </View>
   );

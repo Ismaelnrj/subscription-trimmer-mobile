@@ -17,6 +17,7 @@ import { sanitiseAmountInput, amountForDisplay } from "../lib/utils";
 import { signInWithGoogle } from "../lib/google-auth";
 import { hasPaidPlan } from "../lib/premium-status";
 import * as SecureStore from "expo-secure-store";
+import { ModalFrame } from "../components/KeyboardSafe";
 
 export default function AccountSettingsScreen() {
   const router = useRouter();
@@ -347,6 +348,7 @@ export default function AccountSettingsScreen() {
       </ScrollView>
 
       <Modal visible={showCurrencyPicker} transparent animationType="slide" onRequestClose={() => setShowCurrencyPicker(false)}>
+        <ModalFrame>
         <View style={styles.pickerOverlay}>
           <View style={styles.pickerSheet}>
             <Text style={styles.pickerTitle}>{t("accountSettings.selectCurrency")}</Text>
@@ -370,9 +372,11 @@ export default function AccountSettingsScreen() {
             />
           </View>
         </View>
+        </ModalFrame>
       </Modal>
 
       <Modal visible={showDeleteModal} transparent animationType="fade" onRequestClose={() => setShowDeleteModal(false)}>
+        <ModalFrame>
         <View style={styles.pickerOverlay}>
           <View style={styles.pickerSheet}>
             <Text style={styles.pickerTitle}>{t("accountSettings.deleteModalTitle")}</Text>
@@ -429,6 +433,7 @@ export default function AccountSettingsScreen() {
             </View>
           </View>
         </View>
+        </ModalFrame>
       </Modal>
     </>
   );

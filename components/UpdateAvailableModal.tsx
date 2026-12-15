@@ -9,6 +9,7 @@ import { nativeBuild } from "../lib/app-build";
 import { readSnooze, shouldPromptUpdate, snoozeUpdatePrompt } from "../lib/update-prompt";
 import { ANNOUNCEMENTS, installedAt, markSeen, readSeen, whatsNewFor, WhatsNew } from "../lib/whats-new";
 import { useTheme, AppColors, space, radius, type as typeScale } from "../lib/theme";
+import { ModalFrame } from "./KeyboardSafe";
 
 /* Two notices, at most one per launch, never over the launch screen (`ready`):
    "a new version is on Google Play" (lib/update-prompt.ts), and otherwise,
@@ -92,6 +93,7 @@ export function UpdateAvailableModal({ ready }: { ready: boolean }) {
   return (
     <>
     <Modal visible={visible && ready} transparent animationType="fade" onRequestClose={later}>
+      <ModalFrame>
       <View style={styles.overlay}>
         <View style={styles.card}>
           <MaterialCommunityIcons name="cellphone-arrow-down" size={40} color={c.text} />
@@ -105,8 +107,10 @@ export function UpdateAvailableModal({ ready }: { ready: boolean }) {
           </TouchableOpacity>
         </View>
       </View>
+      </ModalFrame>
     </Modal>
     <Modal visible={!!news && ready} transparent animationType="fade" onRequestClose={gotIt}>
+      <ModalFrame>
       <View style={styles.overlay}>
         <View style={[styles.card, styles.newsCard]} accessibilityViewIsModal>
           <Text style={styles.title} accessibilityRole="header">{t("whatsNew.title")}</Text>
@@ -123,6 +127,7 @@ export function UpdateAvailableModal({ ready }: { ready: boolean }) {
           </TouchableOpacity>
         </View>
       </View>
+      </ModalFrame>
     </Modal>
     </>
   );
