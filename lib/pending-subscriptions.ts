@@ -404,7 +404,10 @@ export function startPendingSync(opts: {
   post: Poster;
   onSynced?: () => void;
   onSaved?: (saved: unknown, item: PendingItem) => void;
-  appState?: { currentState?: string; addEventListener: (type: "change", fn: (s: string) => void) => unknown };
+  // React Native 0.88 types currentState as possibly null before the first
+  // event; appActive below already treats anything but undefined or "active" as
+  // not active, so null changes nothing at run time.
+  appState?: { currentState?: string | null; addEventListener: (type: "change", fn: (s: string) => void) => unknown };
 }): void {
   getUserId = opts.getUserId;
   poster = opts.post;

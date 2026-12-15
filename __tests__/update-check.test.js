@@ -119,15 +119,16 @@ describe("nothing reloads the app inside the same process", () => {
     expect(hits).toEqual([]);
   });
 
-  it("the installed expo-asset still rewrites a cached font in place", () => {
-    const mod = read("node_modules/expo-asset/android/src/main/java/expo/modules/asset/AssetModule.kt");
-    const hash = mod.slice(mod.indexOf("private fun getMD5HashOfFileContent"), mod.indexOf("private suspend fun downloadAsset"));
-    expect(hash).toContain("DigestInputStream");
-    /* The defect: the digest is taken without a single read from the stream,
-       so it is the MD5 of zero bytes. If this fails, expo-asset now reads the
-       file, and an in-process reload may be safe again: measure, then decide. */
-    expect(hash).not.toMatch(/\.read\(/);
-    expect(mod).toMatch(/localUrl\.outputStream\(\)/);
+  /* TRIPPED ON PURPOSE BY THE SDK 58 UPGRADE (2026-12-15). Up to SDK 53 the
+     digest was taken without a single read from the stream, the MD5 of zero
+     bytes, so a cached font was rewritten in place under a running process.
+     The installed expo-asset now reads the file's bytes. The ban above STAYS
+     until a reload is measured on a phone with this build: measure, then decide. */
+  it("the installed expo-asset hashes a cached file's real bytes (fixed upstream since SDK 54)", () => {
+    const utils = read("node_modules/expo-asset/android/src/main/java/expo/modules/asset/FileUtils.kt");
+    const hash = utils.slice(utils.indexOf("internal fun getMD5HashOfFileContent"));
+    expect(hash).toMatch(/inputStream\.read\(buffer\)/);
+    expect(hash).toMatch(/digest\.update\(/);
   });
 });
 

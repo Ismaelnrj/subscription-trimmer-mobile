@@ -1,12 +1,15 @@
 import {
   View, Text, ScrollView, TouchableOpacity, StyleSheet, Modal, Switch,
-  TextInput, Alert, RefreshControl, Share, ActivityIndicator, Platform, Animated, Linking,
+  TextInput, Alert, RefreshControl, Share, ActivityIndicator, Platform, Linking,
 } from "react-native";
-import Swipeable from "react-native-gesture-handler/Swipeable";
+import ReanimatedSwipeable from "react-native-gesture-handler/ReanimatedSwipeable";
+import Reanimated, { interpolate, useAnimatedStyle, type SharedValue } from "react-native-reanimated";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter, useLocalSearchParams } from "expo-router";
-import * as FileSystem from "expo-file-system";
+// The legacy API is the one these exports were written against: cacheDirectory and
+// getContentUriAsync have no one to one match in the new File API (SDK 58).
+import * as FileSystem from "expo-file-system/legacy";
 import { useTranslation } from "react-i18next";
 import { OfflineNotice } from "../../components/OfflineNotice";
 import apiClient from "../../lib/api";
@@ -15,7 +18,7 @@ import { addPending, removePending, retryPending, newClientRef, isPendingRow } f
 import { rescheduleRemindersFromCache } from "../../lib/reminders-from-cache";
 import { isTransientFailure } from "../../lib/session-errors";
 import { PendingNotice } from "../../components/PendingNotice";
-import { useState, useMemo, useEffect, useRef } from "react";
+import { useState, useMemo, useEffect, useRef, type ReactNode } from "react";
 import { useFmt, useCurrencyStore, useMixedTotalInBase, isMixedCurrency } from "../../lib/currency-store";
 import { useCycleLabel, useCycleAdjective } from "../../lib/cycle-label";
 import { useCategoryLabel, canonicalCategory } from "../../lib/category-label";
@@ -1093,21 +1096,18 @@ export default function SubscriptionsScreen() {
                       };
               const open = openRow === sub.id && !pending;
               return (
-                <Swipeable
+                <ReanimatedSwipeable
                   key={sub.id}
                   friction={2}
                   rightThreshold={40}
-                  renderRightActions={(progress) => {
-                    const trans = progress.interpolate({ inputRange: [0, 1], outputRange: [80, 0] });
-                    return (
-                      <Animated.View style={[styles.swipeDeleteWrapper, { transform: [{ translateX: trans }] }]}>
-                        <TouchableOpacity style={styles.swipeDelete} onPress={() => confirmDelete(sub)}>
-                          <MaterialCommunityIcons name="trash-can-outline" size={22} color={c.bg} />
-                          <Text style={styles.swipeDeleteText}>{t("subscriptions.delete")}</Text>
-                        </TouchableOpacity>
-                      </Animated.View>
-                    );
-                  }}
+                  renderRightActions={(progress) => (
+                    <SwipeDeleteAction progress={progress} styles={styles}>
+                      <TouchableOpacity style={styles.swipeDelete} onPress={() => confirmDelete(sub)}>
+                        <MaterialCommunityIcons name="trash-can-outline" size={22} color={c.bg} />
+                        <Text style={styles.swipeDeleteText}>{t("subscriptions.delete")}</Text>
+                      </TouchableOpacity>
+                    </SwipeDeleteAction>
+                  )}
                 >
                 <View style={[styles.subItem, i > 0 && styles.subDivider]}>
                   <View style={styles.subRow}>
@@ -1202,7 +1202,7 @@ export default function SubscriptionsScreen() {
                     </View>
                   )}
                 </View>
-                </Swipeable>
+                </ReanimatedSwipeable>
               );
             })}
             </View>
@@ -1606,6 +1606,21 @@ export default function SubscriptionsScreen() {
       </Modal>
     </View>
   );
+}
+
+/* The delete button slides in from the right as the row is swiped, as it did
+   before the SDK 58 upgrade. Gesture Handler 3 removed the old Swipeable, and
+   its Reanimated successor hands the swipe over as a shared value, so the slide
+   is an animated style rather than an Animated.Value interpolation. */
+function SwipeDeleteAction({ progress, styles, children }: {
+  progress: SharedValue<number>;
+  styles: ReturnType<typeof makeStyles>;
+  children: ReactNode;
+}) {
+  const slide = useAnimatedStyle(() => ({
+    transform: [{ translateX: interpolate(progress.value, [0, 1], [80, 0]) }],
+  }));
+  return <Reanimated.View style={[styles.swipeDeleteWrapper, slide]}>{children}</Reanimated.View>;
 }
 
 function makeStyles(c: AppColors) {

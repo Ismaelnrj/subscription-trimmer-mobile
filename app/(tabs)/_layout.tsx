@@ -20,7 +20,7 @@ export default function TabLayout() {
             title: t("tabs.dashboard"),
             tabBarLabel: t("tabs.dashboard"),
             tabBarIcon: ({ color }) => (
-              <MaterialCommunityIcons name="home" size={24} color={color} />
+              <MaterialCommunityIcons name="home" size={24} color={color as string} />
             ),
           }}
         />
@@ -30,7 +30,7 @@ export default function TabLayout() {
             title: t("tabs.calendar"),
             tabBarLabel: t("tabs.calendar"),
             tabBarIcon: ({ color }) => (
-              <MaterialCommunityIcons name="calendar-month-outline" size={24} color={color} />
+              <MaterialCommunityIcons name="calendar-month-outline" size={24} color={color as string} />
             ),
           }}
         />
@@ -47,7 +47,7 @@ export default function TabLayout() {
             title: t("tabs.stats"),
             tabBarLabel: t("tabs.stats"),
             tabBarIcon: ({ color }) => (
-              <MaterialCommunityIcons name="chart-bar" size={24} color={color} />
+              <MaterialCommunityIcons name="chart-bar" size={24} color={color as string} />
             ),
           }}
         />
@@ -57,7 +57,7 @@ export default function TabLayout() {
             title: t("tabs.settings"),
             tabBarLabel: t("tabs.settings"),
             tabBarIcon: ({ color }) => (
-              <MaterialCommunityIcons name="cog-outline" size={24} color={color} />
+              <MaterialCommunityIcons name="cog-outline" size={24} color={color as string} />
             ),
           }}
         />
