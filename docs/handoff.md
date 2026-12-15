@@ -113,15 +113,15 @@ Each a wrong assumption, ruled out. Do not try them again without new evidence.
 
 ## 6. Next step
 
--4. THE TRIMIO JOURNAL PILOT IS MADE (history: THE JOURNAL PILOT): carousel
-   C01 is LIVE on Instagram since 2026-12-15 (`Dg9OA8bAPPE`; history: C01 IS ON
-   INSTAGRAM). Read it 2026-12-22 against its bar: 5 saves and 2 shares, set
-   against the account median. S01 and S02 wait for the owner's yes, Instagram
-   only; S01 not before 2026-12-22 (it shares C01's photo). Both re-rendered in
-   Trimio's palette at the owner's word (history: THE JOURNAL WEARS TRIMIO'S
-   COLOURS); every Journal post from now on uses it. Stage C (S03 to S05,
-   carousel C02) only after the read, at Nano Banana 3 prices. Music is for
-   reels only (history: MUSIC IS FOR REELS).
+-4. THE TRIMIO JOURNAL (history: THE JOURNAL PILOT, then DIRECTED BEFORE IT IS
+   SHOWN): carousel C01 LIVE on Instagram since 2026-12-15 (`Dg9OA8bAPPE`); read
+   it 2026-12-22 against 5 saves and 2 shares. S02 was scheduled, then CANCELLED
+   when the owner rejected its trap (bait under the metal); re-shot as a set
+   wooden trap; vidIQ draft `3b56238c`, unscheduled, waits for the owner's yes.
+   The C01 reel recut (`reel/C01-reel.mp4`: no slide counter, Trimio colours,
+   frames grown from the slide edges) waits too; as a video it goes to YouTube
+   as well, AI label on. S01 not before 2026-12-22. Every post and reel is judged
+   as director, content creator and art director before it is shown.
 -3. EXPERIMENT E01 IS MADE AND VOICED (history: E01 B AND C SPLIT, B TOLD
    BACKWARDS): A, B and C on the review page; A and C POSTED, B not. Voices are ElevenLabs
    through vidIQ, accents from the provider's list. B and C no longer share words
