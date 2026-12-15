@@ -103,4 +103,5 @@ autolinking output race, the 1.0.6 release notes.
    (vidIQ `fe95dc25`): read and record it.
 5. Owner's dashboard items: Railway healthcheck path `/health`; PostHog
    "Discard client IP data"; the backup restore test; Apple Developer
-   enrollment; whether to delete the remote `claude/sdk-58-upgrade`.
+   enrollment; tag `build-43` at the remote `claude/sdk-58-upgrade` and delete
+   that branch from the owner's machine (history: BUILD 43'S SOURCE).

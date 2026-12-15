@@ -9211,3 +9211,15 @@ covered by the standing rule above: ask first.
   `4940f4bb` (the owner's one exception to building master). Next: Play
   internal testing, the owner's Gmail as tester and license tester, the test
   list, and the pre-launch report with a demo account.
+
+## 2026-12-15: BUILD 43'S SOURCE, AND THE OLD SDK BRANCH
+
+- Build 43 was compiled from `4940f4bb` (the pre-rebase `claude/sdk-58-upgrade`).
+  Its app code equals master `d68a46b6` except one value: the age check card
+  in `lib/whats-new.ts` there is dated `2026-12-14T17:29:55Z`. So build 43 is
+  reproducible from master by putting that date back, whether or not the old
+  commit survives.
+- The owner said to delete the old branch after a rethink. A sandbox session
+  can push branches only: pushing a tag and deleting a remote branch both came
+  back 403, and that refusal is not worked around with another tool. Handed to
+  the owner: tag `build-43` at the branch, push it, then delete the branch.
