@@ -8941,3 +8941,14 @@ covered by the standing rule above: ask first.
 - C01 was live in the old palette and stays as posted: records with `posted`
   in `content.json` are never rendered again, so the files match Instagram.
 
+
+## 2026-12-15: S02 SCHEDULED, NOT YET POSTED
+
+- The owner: "Not now, in three hours! Improve the post and post it." Improved:
+  one practical line on the image, "Note the end date the day you start.", and
+  a caption opening on "free trial" and "subscription trap" (~24,900, 47) with
+  three steps (caption.py READY, 3 of 3 search terms). JPEG from commit
+  `464d448f`, vidIQ image `d603e227`, post `3b56238c-80e9-4d8a-922d-4ac49d0a964a`,
+  SCHEDULED for 2026-12-15T09:50:00Z (10:50 Berlin), Instagram
+  `29062187126774065`. No AI label (none for images through the API). NOT
+  VERIFIED as live: read its permalink before writing it down as posted.
