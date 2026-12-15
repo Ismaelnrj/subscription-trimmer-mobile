@@ -4,11 +4,11 @@
    "id": "S01",
    "format": "static",
    "layout": "HERO",
-   "field": "ivory",
-   "art": "art/C01-01.jpg",
+   "field": "light",
+   "art": "art/S01.jpg",
    "headline": "It’s only\n€9.99.",
    "support": "Until it keeps renewing.",
-   "footer": "FINANCIAL REALITY 01",
+   "footer": "Financial reality 01",
    "export": "exports/S01.png",
    "alt": "A small black wallet sits under an oversized stack of pale paper receipts. The headline reads “It’s only €9.99.”",
    "support_width": 420
@@ -17,34 +17,35 @@
    "id": "S02",
    "format": "static",
    "layout": "HERO",
-   "field": "forest",
+   "field": "dark",
    "art": "art/S02.jpg",
    "headline": "Free.\nUntil you forget.",
    "support": "",
-   "footer": "FINANCIAL REALITY 02",
+   "footer": "Financial reality 02",
    "export": "exports/S02.png",
-   "alt": "A brass mousetrap holds a blank paper ticket against a dark green background. The headline reads “Free. Until you forget.”"
+   "alt": "A brass mousetrap holds a blank paper ticket against a dark navy background. The headline reads “Free. Until you forget.”"
   },
   {
    "id": "C01-01",
    "format": "carousel",
    "slide": 1,
    "layout": "HERO",
-   "field": "ivory",
+   "field": "light",
    "art": "art/C01-01.jpg",
    "headline": "It’s only\n€9.99.",
    "support": "Until the months add up.",
    "footer": "01/06",
    "export": "exports/C01/01.png",
    "alt": "A miniature wallet is compressed under a tall stack of receipt paper, illustrating the accumulation of small payments.",
-   "support_width": 420
+   "support_width": 420,
+   "posted": "2026-12-15 Instagram Dg9OA8bAPPE (forest and ivory, before the brand switch)"
   },
   {
    "id": "C01-02",
    "format": "carousel",
    "slide": 2,
    "layout": "NUMBER",
-   "field": "forest",
+   "field": "dark",
    "art": null,
    "context": "What does €9.99 a month cost in a year?",
    "headline": "€119.88",
@@ -54,14 +55,15 @@
    "footer": "02/06",
    "export": "exports/C01/02.png",
    "alt": "€9.99 each month adds up to €119.88 over twelve months.",
-   "tick_labels": "JFMAMJJASOND"
+   "tick_labels": "JFMAMJJASOND",
+   "posted": "2026-12-15 Instagram Dg9OA8bAPPE (forest and ivory, before the brand switch)"
   },
   {
    "id": "C01-03",
    "format": "carousel",
    "slide": 3,
    "layout": "NUMBER",
-   "field": "ivory",
+   "field": "light",
    "art": null,
    "context": "But not one subscription. Five.",
    "headline": "€599.40",
@@ -70,14 +72,15 @@
    "columns": 5,
    "footer": "03/06",
    "export": "exports/C01/03.png",
-   "alt": "Five equal columns illustrate the combined yearly cost of five subscriptions at €9.99 each month: €599.40."
+   "alt": "Five equal columns illustrate the combined yearly cost of five subscriptions at €9.99 each month: €599.40.",
+   "posted": "2026-12-15 Instagram Dg9OA8bAPPE (forest and ivory, before the brand switch)"
   },
   {
    "id": "C01-04",
    "format": "carousel",
    "slide": 4,
    "layout": "NUMBER",
-   "field": "ivory",
+   "field": "light",
    "art": null,
    "context": "Five subscriptions. Five years.",
    "headline": "€2,997",
@@ -87,14 +90,15 @@
    "accent": true,
    "footer": "04/06",
    "export": "exports/C01/04.png",
-   "alt": "Five monthly subscriptions at €9.99 each cost €49.95 per month and €2,997 over five years if prices stay unchanged."
+   "alt": "Five monthly subscriptions at €9.99 each cost €49.95 per month and €2,997 over five years if prices stay unchanged.",
+   "posted": "2026-12-15 Instagram Dg9OA8bAPPE (forest and ivory, before the brand switch)"
   },
   {
    "id": "C01-05",
    "format": "carousel",
    "slide": 5,
    "layout": "AUDIT",
-   "field": "ivory",
+   "field": "light",
    "art": null,
    "headline": "Before the next renewal:",
    "checklist": [
@@ -105,21 +109,23 @@
    "support": "Keep the ones that earn their place.",
    "footer": "05/06",
    "export": "exports/C01/05.png",
-   "alt": "A checklist asks whether you still use a subscription, whether it is worth its price and whether you would buy it again today."
+   "alt": "A checklist asks whether you still use a subscription, whether it is worth its price and whether you would buy it again today.",
+   "posted": "2026-12-15 Instagram Dg9OA8bAPPE (forest and ivory, before the brand switch)"
   },
   {
    "id": "C01-06",
    "format": "carousel",
    "slide": 6,
    "layout": "CLOSE",
-   "field": "forest",
+   "field": "dark",
    "art": "art/C01-06.jpg",
    "headline": "Know before\nyou pay.",
    "support": "Remember your next renewal\nwith Trimio.",
    "cta": "Available on Android.",
    "footer": "06/06",
    "export": "exports/C01/06.png",
-   "alt": "A brass bell and a folded paper strip sit on a green surface, beside the message “Know before you pay.”"
+   "alt": "A brass bell and a folded paper strip sit on a green surface, beside the message “Know before you pay.”",
+   "posted": "2026-12-15 Instagram Dg9OA8bAPPE (forest and ivory, before the brand switch)"
   }
  ],
  "publications": {

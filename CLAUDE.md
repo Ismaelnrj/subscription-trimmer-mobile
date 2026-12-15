@@ -425,7 +425,8 @@ Keep this short and current. As of 2026-12-10.
   Higgsfield credits, Nano Banana 3 the default at 0.75 an image. C01 is LIVE
   on Instagram as a carousel since 2026-12-15 (`Dg9OA8bAPPE`, no AI label: the
   API has none for images) [grep: C01 IS ON INSTAGRAM]; S01 and S02 wait for the
-  owner's yes, S01 not in the same week [grep: THE JOURNAL PILOT].
+  owner's yes, S01 not in the same week [grep: THE JOURNAL PILOT]. From S01 on
+  the Journal wears Trimio's palette [grep: THE JOURNAL WEARS TRIMIO'S COLOURS].
 - INSTAGRAM CLEANUP is the owner's call, advised 2026-11-18: seven posts with
   invented UI and two avatar testimonials (`Deb0LEtgvBV`, `DetTd7Nj70M`) were
   still live. Do not nag.

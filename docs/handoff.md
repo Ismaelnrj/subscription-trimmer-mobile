@@ -117,7 +117,9 @@ Each a wrong assumption, ruled out. Do not try them again without new evidence.
    C01 is LIVE on Instagram since 2026-12-15 (`Dg9OA8bAPPE`; history: C01 IS ON
    INSTAGRAM). Read it 2026-12-22 against its bar: 5 saves and 2 shares, set
    against the account median. S01 and S02 wait for the owner's yes, Instagram
-   only; S01 not before 2026-12-22 (it shares C01's photo). Stage C (S03 to S05,
+   only; S01 not before 2026-12-22 (it shares C01's photo). Both re-rendered in
+   Trimio's palette at the owner's word (history: THE JOURNAL WEARS TRIMIO'S
+   COLOURS); every Journal post from now on uses it. Stage C (S03 to S05,
    carousel C02) only after the read, at Nano Banana 3 prices. Music is for
    reels only (history: MUSIC IS FOR REELS).
 -3. EXPERIMENT E01 IS MADE AND VOICED (history: E01 B AND C SPLIT, B TOLD

@@ -8925,3 +8925,19 @@ covered by the standing rule above: ask first.
 - THE BAR, read 2026-12-22 with the account's own median beside it: 5 saves and
   2 shares. Under that, code made reels before more Stage C credits.
 
+## 2026-12-15: THE JOURNAL WEARS TRIMIO'S COLOURS
+
+- Asked whether the next Journal posts keep the brief's forest and ivory or take
+  Trimio's navy and mint, the owner: "Must be branding so, yes, keep it like
+  trimio please." The brief's palette is overridden by `lib/theme.ts`: the grey
+  ground `#F3F5F6` (its ivory was near the retired cream, itself an AI tell),
+  Ink Navy, slate and `#93A3AD` for quiet text, the theme's danger text for a
+  cost. Graphics take ink: mint is good news only and stays in the mark.
+  Labels sentence case ("Financial reality 01", not all caps).
+- S01 and S02 re-rendered; their photos recoloured by Nano Banana 3 edits with
+  the approved photo as the reference (jobs `6606ab75`, `4985c1a9`, 0.75
+  credits each, composition kept, checked at full size). Journal spend 7.75;
+  December about 44 of 145. Contrast 7 of 7 layers, lowest 9.10:1.
+- C01 was live in the old palette and stays as posted: records with `posted`
+  in `content.json` are never rendered again, so the files match Instagram.
+

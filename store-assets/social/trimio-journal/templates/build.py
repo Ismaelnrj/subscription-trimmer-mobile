@@ -17,11 +17,14 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+# Trimio's own palette (lib/theme.ts and the trimio-design skill), the owner's word 2026-12-15:
+# "Must be branding". Light is the app's grey ground, never cream; dark is Ink Navy. Graphics take
+# ink, not mint: mint means good news only, and lives here in the mark.
 FIELD = {
-    'ivory': {'bg': '#EDEBE1', 'ink': '#252822', 'soft': '#4A4F45', 'line': '#20372D', 'mark': 'mark-on-light.png'},
-    'forest': {'bg': '#20372D', 'ink': '#EDEBE1', 'soft': '#C4D0B9', 'line': '#C4D0B9', 'mark': 'mark-on-dark.png'},
+    'light': {'bg': '#F3F5F6', 'ink': '#142B3A', 'soft': '#52616B', 'line': '#142B3A', 'mark': 'mark-on-light.png'},
+    'dark': {'bg': '#142B3A', 'ink': '#F3F5F6', 'soft': '#93A3AD', 'line': '#93A3AD', 'mark': 'mark-on-dark.png'},
 }
-TERRACOTTA = '#A4493B'
+WARN = {'light': '#B8473D', 'dark': '#F0857A'}  # the theme's danger text, for a cost
 
 
 def e(s):
@@ -58,7 +61,7 @@ def graphic(r, f):
 
 
 def number(r, f):
-    accent = TERRACOTTA if r.get('accent') else f['ink']
+    accent = WARN[r['field']] if r.get('accent') else f['ink']
     sup = f'<p class="support">{e(r["support"])}</p>' if r.get('support') else ''
     long_note = r.get('note') and len(r['note']) > 30
     note = f'<p class="note{" foot" if long_note else ""}" style="color:{f["soft"]}">{e(r["note"])}</p>' if r.get('note') else ''
@@ -95,7 +98,7 @@ body{background:#888;font-family:M;-webkit-font-smoothing:antialiased}
 .mast{position:relative;display:flex;justify-content:space-between;align-items:center;height:44px;font:600 32px/1 M;letter-spacing:.02em}
 .brand{display:flex;align-items:center;gap:14px}
 .brand img{height:40px}
-.label{font-weight:600;letter-spacing:.06em}
+.label{font-weight:600}
 h1{font:700 100px/1.04 M;letter-spacing:-.025em;text-wrap:balance}
 .support,.closing,.context,.audit li{text-wrap:balance}
 .hero{position:relative;margin-top:44px}
@@ -139,7 +142,8 @@ def page(records):
 
 
 def main():
-    records = json.loads((ROOT / 'copy/content.json').read_text())['records']
+    # A posted record is frozen: its exports are what went live, so it is never rendered again.
+    records = [r for r in json.loads((ROOT / 'copy/content.json').read_text())['records'] if not r.get('posted')]
     if len(sys.argv) == 3 and sys.argv[1] == '--collect':
         out = Path(sys.argv[2])
         for i, r in enumerate(records, 1):

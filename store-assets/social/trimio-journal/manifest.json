@@ -3,48 +3,50 @@
  "date": "2026-12-14",
  "renderer": "tools/reels/carousel/render.js (Playwright Chromium, 1080x1350, device scale 1), Montserrat from assets/fonts",
  "brand": "brand/mark-on-light.png and brand/mark-on-dark.png, copied unchanged from assets/brand",
- "credits_spent": 6.25,
- "credits_note": "read from the Higgsfield transaction log: GPT Image 2.6 2 x 2, Nano Banana 3 3 x 0.75",
+ "credits_spent": 7.75,
+ "credits_note": "read from the Higgsfield transaction log: GPT Image 2.6 2 x 2, Nano Banana 3 5 x 0.75 (three images, two recolour edits)",
  "assets": [
   {
    "id": "S01",
    "layout": "HERO",
    "export": "exports/S01.png",
    "resolution": "1080x1350",
-   "sha256": "8732fe9bb6a967e6",
-   "art": "art/C01-01.jpg",
-   "art_type": "reused from C01-01, no new generation",
+   "sha256": "9a4d99dd58bdf048",
+   "art": "art/S01.jpg",
+   "art_type": "generated (Higgsfield), a recolour edit into Trimio's palette",
    "provider": "Higgsfield",
    "model": "nano_banana_3",
-   "job_id": "0c4b96fb-1690-473b-8a89-2d5b25df76a4",
-   "settings": "4:5, 2k (1817x2272), thinking high",
-   "credits": 0,
-   "prompt": "prompts/C01-01.txt",
-   "reference": null,
+   "job_id": "6606ab75-b563-4006-b99e-4009681c2e2c",
+   "settings": "4:5, 2k, thinking high, edit with a reference",
+   "credits": 0.75,
+   "prompt": "prompts/S01-recolour.txt",
+   "reference": "0c4b96fb (C01/01 tower)",
    "license": "generated for Trimio on the owner's Higgsfield account; synthetic, not a photograph of a real scene",
    "status": "rendered",
    "qa": "pass",
-   "blocker": null
+   "blocker": null,
+   "palette": "Trimio (lib/theme.ts)"
   },
   {
    "id": "S02",
    "layout": "HERO",
    "export": "exports/S02.png",
    "resolution": "1080x1350",
-   "sha256": "62a664c36ab73a7a",
+   "sha256": "9e81a975a204c554",
    "art": "art/S02.jpg",
-   "art_type": "generated (Higgsfield)",
+   "art_type": "generated (Higgsfield), a recolour edit into Trimio's palette",
    "provider": "Higgsfield",
-   "model": "gpt_image_2_6",
-   "job_id": "2a9a22fc-3076-451d-aa2e-98dd34d6d302",
-   "settings": "4:5, quality high, 2k (1792x2240)",
-   "credits": 2,
-   "prompt": "prompts/S02.txt",
-   "reference": null,
+   "model": "nano_banana_3",
+   "job_id": "4985c1a9-3300-4085-9698-9515a94921fd",
+   "settings": "4:5, 2k, thinking high, edit with a reference",
+   "credits": 0.75,
+   "prompt": "prompts/S02-recolour.txt",
+   "reference": "2a9a22fc (GPT Image mousetrap)",
    "license": "generated for Trimio on the owner's Higgsfield account; synthetic, not a photograph of a real scene",
    "status": "rendered",
    "qa": "pass",
-   "blocker": null
+   "blocker": null,
+   "palette": "Trimio (lib/theme.ts)"
   },
   {
    "id": "C01-01",
@@ -64,7 +66,9 @@
    "license": "generated for Trimio on the owner's Higgsfield account; synthetic, not a photograph of a real scene",
    "status": "rendered",
    "qa": "pass",
-   "blocker": null
+   "blocker": null,
+   "posted": "2026-12-15 Instagram Dg9OA8bAPPE",
+   "palette": "the brief's forest and ivory, as posted"
   },
   {
    "id": "C01-02",
@@ -77,7 +81,9 @@
    "credits": 0,
    "status": "rendered",
    "qa": "pass",
-   "blocker": null
+   "blocker": null,
+   "posted": "2026-12-15 Instagram Dg9OA8bAPPE",
+   "palette": "the brief's forest and ivory, as posted"
   },
   {
    "id": "C01-03",
@@ -90,7 +96,9 @@
    "credits": 0,
    "status": "rendered",
    "qa": "pass",
-   "blocker": null
+   "blocker": null,
+   "posted": "2026-12-15 Instagram Dg9OA8bAPPE",
+   "palette": "the brief's forest and ivory, as posted"
   },
   {
    "id": "C01-04",
@@ -103,7 +111,9 @@
    "credits": 0,
    "status": "rendered",
    "qa": "pass",
-   "blocker": null
+   "blocker": null,
+   "posted": "2026-12-15 Instagram Dg9OA8bAPPE",
+   "palette": "the brief's forest and ivory, as posted"
   },
   {
    "id": "C01-05",
@@ -116,7 +126,9 @@
    "credits": 0,
    "status": "rendered",
    "qa": "pass",
-   "blocker": null
+   "blocker": null,
+   "posted": "2026-12-15 Instagram Dg9OA8bAPPE",
+   "palette": "the brief's forest and ivory, as posted"
   },
   {
    "id": "C01-06",
@@ -136,7 +148,9 @@
    "license": "generated for Trimio on the owner's Higgsfield account; synthetic, not a photograph of a real scene",
    "status": "rendered",
    "qa": "pass",
-   "blocker": null
+   "blocker": null,
+   "posted": "2026-12-15 Instagram Dg9OA8bAPPE",
+   "palette": "the brief's forest and ivory, as posted"
   }
  ],
  "rejected_candidates": [
@@ -155,5 +169,6 @@
    "why": "top down view, weaker silhouette than the side view the brief asks for"
   }
  ],
- "published": false
+ "published": "C01 on Instagram 2026-12-15 (Dg9OA8bAPPE); S01 and S02 not yet",
+ "palette": "Trimio's own from 2026-12-15 (the owner: \"Must be branding\"); C01 went out before, in the brief's"
 }

@@ -47,3 +47,11 @@ the weakest image in the pack and the first to replace if the carousel underperf
 
 - Not published, not scheduled. The AI label must be switched on for every post with generated art.
 - S01 reuses the C01/01 art (the brief's own instruction). Do not post S01 and C01 in the same week.
+
+## Brand switch, 2026-12-15
+
+The owner asked for Trimio's own colours. S01 and S02 re-rendered on the theme palette with their photos
+recoloured (Nano Banana 3 edits, composition unchanged, checked at full size: no new objects, no
+artefacts on the brass, the ticket or the wallet). `qa.js`: 7 of 7 text layers pass, lowest 9.10:1.
+Carousel C01 was already live in the brief's palette and is left as posted.
+
