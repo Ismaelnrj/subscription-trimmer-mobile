@@ -1,5 +1,6 @@
 import { View, TouchableOpacity, Text, StyleSheet } from "react-native";
-import type { BottomTabBarProps } from "@react-navigation/bottom-tabs";
+// expo-router carries react-navigation inside it since SDK 58, so the type comes from there.
+import type { BottomTabBarProps } from "expo-router/tabs";
 import { useTheme, AppColors } from "../lib/theme";
 
 function resolveLabel(label: unknown, fallback: string): string {
@@ -17,7 +18,7 @@ function isTabVisible(tabBarItemStyle: unknown): boolean {
   return flat?.display !== "none";
 }
 
-export function CustomTabBar({ state, descriptors, navigation, insets }: BottomTabBarProps) {
+export function CustomTabBar({ state, descriptors, emitter, navigateToTab, insets }: BottomTabBarProps) {
   const c = useTheme();
   const styles = makeStyles(c);
 
@@ -32,14 +33,17 @@ export function CustomTabBar({ state, descriptors, navigation, insets }: BottomT
           const color = isFocused ? c.tabBarActive : c.tabBarInactive;
 
           const onPress = () => {
-            const event = navigation.emit({ type: "tabPress", target: route.key, canPreventDefault: true });
+            // SDK 58's tab bar gets an emitter and navigateToTab rather than
+            // the navigation object; the press is still announced first, so a
+            // screen can still prevent the switch.
+            const event = emitter.emit({ type: "tabPress", target: route.key, canPreventDefault: true });
             if (!isFocused && !event.defaultPrevented) {
-              navigation.navigate(route.name);
+              navigateToTab(route.key);
             }
           };
 
           const onLongPress = () => {
-            navigation.emit({ type: "tabLongPress", target: route.key });
+            emitter.emit({ type: "tabLongPress", target: route.key });
           };
 
           return (

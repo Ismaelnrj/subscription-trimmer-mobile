@@ -232,7 +232,7 @@ export function AnimatedSplash({ ready, onFinish }: Props) {
 
 const styles = StyleSheet.create({
   container: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     backgroundColor: SPLASH_BACKGROUND_COLOR,
     zIndex: 999,
     overflow: "hidden",

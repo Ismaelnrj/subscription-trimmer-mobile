@@ -36,7 +36,7 @@ set -e
 ANDROID="android"
 NODE_MODULES="node_modules"
 
-echo "Applying Gradle 8 compatibility fixes for Expo SDK 53..."
+echo "Applying Gradle compatibility fixes (React Native $(node -p "require('./node_modules/react-native/package.json').version"))..."
 echo ""
 
 # ── Prerequisite check ────────────────────────────────────────────────────────
@@ -50,6 +50,17 @@ if [ ! -d "$ANDROID" ]; then
   echo "       Generate it first: npx expo prebuild --platform android --no-install"
   exit 1
 fi
+
+# ── Version gate (SDK 58 upgrade, 2026-12-15) ───────────────────────────────
+# Fixes 1, 2 and 3 pin compileSdk 36, AGP 8.9.1 and Kotlin 2.0.21 for Expo SDK 53
+# / React Native 0.79, whose generated project left them unset or too old. From
+# React Native 0.80 the template sets them itself, and SDK 58 (RN 0.88) needs
+# AGP 9.2.1, Kotlin 2.2.0 and compileSdk 37: the old pins would downgrade it and
+# break the build. So they run only on the old line. Everything after Fix 3
+# (codegen ordering, the node_modules patches, ProGuard, native Sentry init,
+# the OkHttp 4.12.1 pin, which RN 0.88 still needs at 4.9.2) runs as before.
+RN_MINOR=$(node -p "require('./node_modules/react-native/package.json').version.split('.')[1]")
+if [ "$RN_MINOR" -lt 80 ]; then
 
 # ── Fix 1: Root-level ext {} in android/build.gradle ─────────────────────────
 echo "[1/4] android/build.gradle — root-level ext {} ..."
@@ -244,6 +255,10 @@ if modified:
     with open(path, 'w') as f:
         f.write(content)
 PYEOF
+
+else
+  echo "[1-3] SKIP — React Native 0.$RN_MINOR sets its own SDK, AGP and Kotlin versions; the SDK 53 pins are not applied."
+fi
 
 # ── Fix 3b: Force codegen-before-autolinking task ordering ──────────────────
 # :app:generateAutolinkingNewArchitectureFiles writes autolinking.cpp/.cmake,
@@ -683,13 +698,18 @@ fi
 echo ""
 echo "All fixes applied."
 echo ""
+echo "  (Each step above says OK or SKIP; read those, this list is what the script CAN do.)"
 echo "  android/build.gradle"
+if [ "$RN_MINOR" -lt 80 ]; then
 echo "    + root-level ext {}  (compileSdkVersion 36 on rootProject.ext)"
 echo "    + allprojects { plugins.withId('com.android.library') { compileSdk 36 } }"
 echo "    + AGP classpath pinned to 8.9.1 (was unversioned, resolved via BOM to 8.8.2)"
 echo "    + Kotlin plugin pinned to 2.0.21 (was unversioned, resolved via BOM)"
 echo "    + allprojects { tasks.withType(KotlinCompile) { languageVersion = 2.0 } }"
 echo "    + allprojects { kotlin { compilerOptions { languageVersion = apiVersion = 2.0 } } } (for KSP)"
+else
+echo "    (SDK, AGP and Kotlin left to React Native 0.$RN_MINOR's own template)"
+fi
 echo "    + OkHttp forced to 4.12.1 (eMudhra certificate blocklist, Fix 10)"
 echo "  node_modules/**/*.gradle"
 echo "    + 'from components.release'  →  null-safe components.findByName()"

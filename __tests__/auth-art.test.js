@@ -63,6 +63,7 @@ describe("sign in art", () => {
     // An unknown route and the instant before the first redirect are on the
     // ground too (the 2026-11-28 audit: a navy strip over +not-found).
     expect(layout).toMatch(/const onStage = !!segments\[0\] && !\["onboarding", "forgot-password", "age-check", "\+not-found"\]\.includes/);
+    // Painted by SystemBarFrame since SDK 58 (edge to edge), from the same expression.
     expect(layout).toMatch(/onStage \? STAGE\.top/);
     expect(layout).toMatch(/header: \(props\) => <StageHeader \{\.\.\.props\} \/>/);
     // A screen that hides the bar must bring its own stage.

@@ -8,7 +8,7 @@ import { View, Text, TouchableOpacity, StyleSheet, AppState } from "react-native
 import { QueryClientProvider } from "@tanstack/react-query";
 import { queryClient } from "../lib/query-client";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
-import { SafeAreaProvider } from "react-native-safe-area-context";
+import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
 import { useAuthStore } from "../lib/auth-store";
 import { useCurrencyStore } from "../lib/currency-store";
 import { useThemeStore } from "../lib/theme-store";
@@ -260,14 +260,15 @@ export default function RootLayout() {
   const statusBar = (
     <StatusBar
       style={showAnimatedSplash || (!isDark && !onStage) ? "dark" : "light"}
-      backgroundColor={showAnimatedSplash ? SPLASH_BACKGROUND_COLOR : onStage ? STAGE.top : c.bg}
-      translucent={false}
     />
   );
+  // What the status bar's own background used to be, now painted by SystemBarFrame.
+  const statusBarColor = showAnimatedSplash ? SPLASH_BACKGROUND_COLOR : onStage ? STAGE.top : c.bg;
 
   return (
     <SafeAreaProvider>
     {statusBar}
+    <SystemBarFrame topColor={statusBarColor} groundColor={c.bg}>
     <GestureHandlerRootView style={{ flex: 1 }}>
       <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
@@ -311,6 +312,26 @@ export default function RootLayout() {
       </QueryClientProvider>
       </ErrorBoundary>
     </GestureHandlerRootView>
+    </SystemBarFrame>
     </SafeAreaProvider>
+  );
+}
+
+/* EDGE TO EDGE, SDK 58. Android now always draws the app under the status bar
+   and the navigation bar, and the status bar no longer takes a background
+   colour. Only one screen read safe area insets, because before this every
+   screen was laid out below an opaque bar. So the frame puts the old layout
+   back: the app is padded by the system bars, a strip behind the status bar
+   takes the colour the bar used to have (the stage's navy, the page ground,
+   the launch screen's own), and a nested SafeAreaProvider reports zero insets
+   to everything inside, so the four screens with a native header and the tab
+   bar do not pad a second time. */
+function SystemBarFrame({ topColor, groundColor, children }: { topColor: string; groundColor: string; children: ReactNode }) {
+  const insets = useSafeAreaInsets();
+  return (
+    <View style={{ flex: 1, backgroundColor: groundColor, paddingTop: insets.top, paddingBottom: insets.bottom, paddingLeft: insets.left, paddingRight: insets.right }}>
+      <View pointerEvents="none" style={{ position: "absolute", top: 0, left: 0, right: 0, height: insets.top, backgroundColor: topColor }} />
+      <SafeAreaProvider>{children}</SafeAreaProvider>
+    </View>
   );
 }
