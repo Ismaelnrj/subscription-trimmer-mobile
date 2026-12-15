@@ -425,8 +425,9 @@ Keep this short and current. As of 2026-12-10.
   Higgsfield credits, Nano Banana 3 the default at 0.75 an image. C01 is LIVE
   on Instagram as a carousel since 2026-12-15 (`Dg9OA8bAPPE`, no AI label: the
   API has none for images) [grep: C01 IS ON INSTAGRAM]; S02's schedule was
-  CANCELLED at the owner's word and the trap re-shot; it is a vidIQ draft
-  (`3b56238c`) waiting for a yes [grep: DIRECTED BEFORE IT IS SHOWN]. The C01
+  CANCELLED at the owner's word and the trap re-shot, then SCHEDULED again for
+  2026-12-15 09:50Z at their yes, not yet read
+  [grep: S02 RESCHEDULED WITH THE RE-SHOT TRAP]. The C01
   reel recut (no counter, brand colours) waits too; S01 not before 2026-12-22
   [grep: THE JOURNAL PILOT]. From S01 on
   the Journal wears Trimio's palette [grep: THE JOURNAL WEARS TRIMIO'S COLOURS].

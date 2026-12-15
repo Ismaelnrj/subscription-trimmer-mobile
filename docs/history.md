@@ -9004,3 +9004,14 @@ covered by the standing rule above: ask first.
   as a director content creator and as a art director." Gate item 9 in
   `trimio-social`. Journal spend now 9.25 credits; December about 46 of 145.
 
+
+## 2026-12-15: S02 RESCHEDULED WITH THE RE-SHOT TRAP
+
+- The owner, after seeing the re-shoot: "yes, schedule it". vidIQ post
+  `3b56238c`, image `efcece26` (the set wooden trap, commit `fb6f632e`),
+  SCHEDULED for 2026-12-15T09:50:00Z (10:50 Berlin), Instagram
+  `29062187126774065`, caption unchanged. NOT VERIFIED as live: read its
+  permalink before writing it down as posted.
+- Facts read for the SDK question the same day: Expo `latest` is SDK 58
+  (58.1.3), `next` 59; React Native latest 0.89. Trimio is on SDK 53, RN 0.79.6,
+  Reanimated 3.17, Kotlin pinned 2.0.21 by `fix-gradle.sh`, target SDK 36.
