@@ -149,6 +149,9 @@ const ALLOWED_ORIGINS = [
  * policy loose enough to avoid that work ('unsafe-inline') would buy almost
  * nothing. Worth doing as its own change, with the page tested; not worth
  * breaking analytics or the signup form to look thorough. */
+/* Express announces itself in an X-Powered-By header on every response, which
+   tells a scanner which framework's advisories to try first (audit 2026-12-15). */
+app.disable('x-powered-by');
 app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'DENY');
@@ -4897,19 +4900,34 @@ app.get('/api/trpc/appVersion.check', (_, res) => {
 // is up while Postgres is not would otherwise answer "ok" through the outage.
 // The timeout keeps a hung connection from hanging the ping as well.
 const HEALTH_DB_TIMEOUT_MS = 5000;
-app.get('/health', async (_, res) => {
+/* ONE PROBE AT A TIME, ITS ANSWER REUSED FOR A FEW SECONDS (audit 2026-12-15).
+   /health is public and deliberately unthrottled, because the uptime ping and
+   Railway's check must never be answered 429. It used to run a query per
+   request, so a flood of it could hold every connection in the pool (pg's
+   default is 10) and starve real users' requests. Now any number of requests
+   share one in flight probe and reuse its answer for HEALTH_CACHE_MS, so the
+   database sees at most one health query every few seconds. */
+const HEALTH_CACHE_MS = 5000;
+let healthLast = null;
+let healthInFlight = null;
+function probeDatabase() {
+  if (healthLast && Date.now() - healthLast.at < HEALTH_CACHE_MS) return Promise.resolve(healthLast.ok);
+  if (healthInFlight) return healthInFlight;
   let timer;
-  try {
-    await Promise.race([
-      pool.query('SELECT 1'),
-      new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('timeout')), HEALTH_DB_TIMEOUT_MS); }),
-    ]);
-    res.json({ status: 'ok' });
-  } catch {
-    res.status(503).json({ status: 'error', database: 'unreachable' });
-  } finally {
+  healthInFlight = Promise.race([
+    pool.query('SELECT 1'),
+    new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('timeout')), HEALTH_DB_TIMEOUT_MS); }),
+  ]).then(() => true, () => false).then((ok) => {
     clearTimeout(timer);
-  }
+    healthLast = { at: Date.now(), ok };
+    healthInFlight = null;
+    return ok;
+  });
+  return healthInFlight;
+}
+app.get('/health', async (_, res) => {
+  if (await probeDatabase()) return res.json({ status: 'ok' });
+  res.status(503).json({ status: 'error', database: 'unreachable' });
 });
 
 // Railway's private network can come up a moment after the container does, so

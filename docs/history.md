@@ -8952,3 +8952,33 @@ covered by the standing rule above: ask first.
   SCHEDULED for 2026-12-15T09:50:00Z (10:50 Berlin), Instagram
   `29062187126774065`. No AI label (none for images through the API). NOT
   VERIFIED as live: read its permalink before writing it down as posted.
+
+## 2026-12-15: THE AUDIT AS A COMPETITOR
+
+- The owner: "do a complete audit on the app acting as somebody from the IT in
+  the competition and search for vulnerabilities and fix them." Every route in
+  `backend/server.js` mapped with its guard, then probed as an attacker would.
+- FIXED, `backend/server.js`, tests in `__tests__/health-check.test.js` (both
+  fail on the old code): `/health` is public and unthrottled on purpose (the
+  uptime ping and Railway must never get a 429) but ran a query per request, so
+  a flood could hold every connection in pg's default pool of 10 and starve
+  real users; it now shares one in flight probe and reuses its answer for 5 s.
+  And `app.disable('x-powered-by')`: Express named itself on every response.
+- CHECKED AND SOUND, with the evidence in the code: every query parameterised,
+  every user row write scoped by `user_id` (no IDOR); HS256 pinned both ways and
+  the server refuses a JWT_SECRET under 32 characters; Google sign in drops a
+  password a stranger set on an unverified address; refresh tokens hashed,
+  rotated in one transaction; password guesses through login, profile and
+  account deletion share one per account budget; webhook and cron secrets
+  compared in constant time; unsubscribe links HMAC signed; the CSV export
+  neutralises formulas; the font route is a fixed list; user text reaches email
+  only through `escapeHtml`; the web form discards tokens and writes only
+  textContent; the app keeps tokens in SecureStore and opens no URL from a link.
+  No secret in the tree or in any commit outside the old `node_modules`.
+- ACCEPTED, not fixed now: backend production dependencies audit at 0. The app
+  side reports 38 advisories, all in build tooling (tar, image-size, Expo CLI)
+  except `decode-uri-component` 0.2.2 under react-navigation, a deep link that
+  can freeze the app on the phone that opens it; its fix (0.5.1) is ESM and
+  would break `require` in query-string 7, so it waits for the SDK upgrade, as
+  do Android `allowBackup` (a native change) and refresh token reuse detection.
+  Access tokens live an hour after a password change; refresh tokens die at once.

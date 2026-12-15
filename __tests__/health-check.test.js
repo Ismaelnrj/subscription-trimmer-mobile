@@ -46,6 +46,23 @@ describe('/health', () => {
     expect(res.code).toBe(503);
   });
 
+  it('a flood of requests costs one database query, not one each', async () => {
+    let queries = 0;
+    let release;
+    const handler = load({ query: () => { queries++; return new Promise((r) => { release = r; }); } }, 1000);
+    const pending = Array.from({ length: 50 }, () => call(handler));
+    release({ rows: [] });
+    const all = await Promise.all(pending);
+    expect(queries).toBe(1);
+    expect(all.every((r) => r.code === 200)).toBe(true);
+    await call(handler);
+    expect(queries).toBe(1); // inside the reuse window
+  });
+
+  it('server.js does not announce Express in X-Powered-By', () => {
+    expect(src).toMatch(/app\.disable\('x-powered-by'\)/);
+  });
+
   it('never puts the database error text in the response', async () => {
     const res = await call(load({ query: async () => { throw new Error('password authentication failed for user "postgres"'); } }, 50));
     expect(JSON.stringify(res.body)).not.toMatch(/password|postgres|ECONN/);
