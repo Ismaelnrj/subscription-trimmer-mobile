@@ -1,0 +1,14 @@
+<en-US>
+• Trimio now runs on a newer technical foundation
+• Add a subscription with its renewal date right in the main form
+• Changing your password signs out your other devices
+• Help & Support: share your build info in one tap
+• New accounts get 14 days of Premium free, no card needed
+</en-US>
+<de-DE>
+• Trimio läuft jetzt auf einer neueren technischen Grundlage
+• Füge ein Abo direkt im Hauptformular mit seinem Verlängerungsdatum hinzu
+• Eine Passwortänderung meldet deine anderen Geräte ab
+• Unter Hilfe & Support: Build-Info teilen mit einem Tipp
+• Neue Konten bekommen 14 Tage Premium kostenlos, ohne Karte
+</de-DE>
