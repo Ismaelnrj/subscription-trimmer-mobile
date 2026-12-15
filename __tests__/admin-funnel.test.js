@@ -185,7 +185,7 @@ describe('the SQL keeps the properties the PostgreSQL run measured', () => {
   /* The email is read once, inside the domain test that sets test_lab, and
      nowhere else: take that one expression out and no mention may remain. */
   test('selects no personal column at all', () => {
-    const domainTest = "(LOWER(u.email) LIKE '%@cloudtestlabaccounts.com') AS test_lab";
+    const domainTest = "(LOWER(u.email) LIKE '%@cloudtestlabaccounts.com' OR LOWER(u.email) LIKE '%@testemail.app') AS test_lab";
     expect(sql.split(domainTest)).toHaveLength(2);
     const rest = sql.replace(domainTest, '');
     expect(rest).not.toMatch(/\bu\.(email|name|open_id|id)\b\s*,/);
@@ -195,6 +195,10 @@ describe('the SQL keeps the properties the PostgreSQL run measured', () => {
   /* Play's pre-launch robots sign in with Google on this domain. Every count
      must come from the filtered cohort, so the only read of the unfiltered
      set is the one that counts the robots themselves. */
+  test("the owner's demo account for the robots is left out as well", () => {
+    expect(sql).toContain("LOWER(u.email) LIKE '%@testemail.app'");
+  });
+
   test("Google's test robots are left out of every count", () => {
     expect(sql).toContain('cohort AS (SELECT * FROM everyone WHERE test_lab IS NOT TRUE)');
     expect(sql.match(/FROM everyone/g)).toHaveLength(2);

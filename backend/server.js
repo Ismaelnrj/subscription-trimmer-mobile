@@ -4813,14 +4813,16 @@ app.post('/api/trpc/reminders.sendWinBackEmails', async (req, res) => {
    @cloudtestlabaccounts.com. Counted, they inflate signups and drag
    addedSubscription down, which is the number the activation work is judged
    by. So every count below leaves them out and excludedTestLab says how many
-   were left out. The email is read for that one domain test and never leaves
+   were left out. The owner's own demo account for those robots, on
+   @testemail.app (2026-12-15), is left out the same way: it is a test login,
+   not a customer. The email is read for that one domain test and never leaves
    the query. */
 async function funnelCounts(sinceValue) {
   const { rows } = await pool.query(
     `WITH everyone AS (
        SELECT u.google_id, u.is_verified, u.is_paid, u.bonus_premium_until,
               u.trial_started_at, u.referred_by, u.referral_rewarded, u.language,
-              (LOWER(u.email) LIKE '%@cloudtestlabaccounts.com') AS test_lab,
+              (LOWER(u.email) LIKE '%@cloudtestlabaccounts.com' OR LOWER(u.email) LIKE '%@testemail.app') AS test_lab,
               COALESCE(s.total, 0)  AS subs_total,
               COALESCE(s.active, 0) AS subs_active
          FROM users u
