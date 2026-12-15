@@ -14,6 +14,7 @@ import { STREAMING_KEYWORDS, FITNESS_KEYWORDS } from "../lib/categories";
 import { findTemplateByExactName, isPriceFresh } from "../lib/service-templates";
 import { daysUntil } from "../lib/utils";
 import { localiseCategory } from "../lib/category-label";
+import { ModalFrame } from "../components/KeyboardSafe";
 
 export type Sub = {
   id: number; name: string; price: number; billingCycle: string;
@@ -461,6 +462,7 @@ export default function InsightsScreen() {
               )}
 
               <Modal visible={!!selectedTip} transparent animationType="slide" onRequestClose={() => setSelectedTip(null)}>
+                <ModalFrame>
                 <Pressable style={styles.modalOverlay} onPress={() => setSelectedTip(null)}>
                   <Pressable style={styles.modalSheet} onPress={() => {}}>
                     {selectedTip && (
@@ -484,6 +486,7 @@ export default function InsightsScreen() {
                     )}
                   </Pressable>
                 </Pressable>
+                </ModalFrame>
               </Modal>
             </>
           )}

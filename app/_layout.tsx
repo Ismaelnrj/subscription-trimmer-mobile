@@ -25,6 +25,7 @@ import { useLanguageStore } from "../lib/language-store";
 import { useTranslation } from "react-i18next";
 import { AnimatedSplash, SPLASH_BACKGROUND_COLOR } from "../components/AnimatedSplash";
 import { UpdateAvailableModal } from "../components/UpdateAvailableModal";
+import { KeyboardSafe } from "../components/KeyboardSafe";
 import { StageHeader } from "../components/ScreenStage";
 import i18n from "../lib/i18n";
 import { useAgeGate, ageGateOnLaunch } from "../lib/age-signals";
@@ -331,7 +332,9 @@ function SystemBarFrame({ topColor, groundColor, children }: { topColor: string;
   return (
     <View style={{ flex: 1, backgroundColor: groundColor, paddingTop: insets.top, paddingBottom: insets.bottom, paddingLeft: insets.left, paddingRight: insets.right }}>
       <View pointerEvents="none" style={{ position: "absolute", top: 0, left: 0, right: 0, height: insets.top, backgroundColor: topColor }} />
-      <SafeAreaProvider>{children}</SafeAreaProvider>
+      <KeyboardSafe>
+        <SafeAreaProvider>{children}</SafeAreaProvider>
+      </KeyboardSafe>
     </View>
   );
 }

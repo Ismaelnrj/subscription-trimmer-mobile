@@ -2,6 +2,7 @@ import { View, Text, StyleSheet, TouchableOpacity, Modal } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
 import { useTheme, AppColors, space, radius, type as typeScale } from "../lib/theme";
+import { ModalFrame } from "./KeyboardSafe";
 
 /* THE SENTENCE BEFORE ANDROID'S QUESTION.
 
@@ -27,6 +28,7 @@ export function ReminderPrimer({ name, onAccept, onDecline }: Props) {
 
   return (
     <Modal visible={name !== null} animationType="fade" transparent onRequestClose={onDecline}>
+      <ModalFrame>
       <View style={styles.overlay}>
         <View style={styles.sheet}>
           <View style={styles.iconCircle}>
@@ -42,6 +44,7 @@ export function ReminderPrimer({ name, onAccept, onDecline }: Props) {
           </TouchableOpacity>
         </View>
       </View>
+      </ModalFrame>
     </Modal>
   );
 }
