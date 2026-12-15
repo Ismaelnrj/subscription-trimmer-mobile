@@ -9248,3 +9248,20 @@ covered by the standing rule above: ask first.
   Expo's CLI, Jest and Sentry's bundler plugin, never in the app) plus
   `css-what` inside react-native-svg, which parses only the app's own bundled
   SVGs. None meets the bar for a fix today.
+
+## 2026-12-15: BUILD 43 RUNS ON THE OWNER'S PHONE
+
+- Installed from Play's internal testing with the owner's Gmail (Play's tester
+  and license tester lists take Google accounts only; the testmail address
+  gave "dirección de correo no válida" there, and belongs in App access as the
+  robots' login). Build Info read off the owner's screenshot with
+  `tools/read-image.py`: app 1.0.6, native build 43, runtime 1.0.6, embedded
+  launch true, Update ID `e624d72e-c6b9-40f2-8022-4c973775b7cd`, published
+  2026-12-15T14:24:50.887Z (the embedded bundle, stamped at the Codemagic
+  build), age signals "not required here", notifications allowed, reminder
+  channel on at importance 6, 9 reminders queued. EMBEDDED IS CORRECT HERE:
+  nothing has been published for runtime 1.0.6, so the first publish to build
+  43 is the next Update ID to look for.
+- Not yet read: the rest of the test list (sign in both ways, the keyboard,
+  the popups, the paywall and a license tester purchase, restore) and Play's
+  pre-launch report.

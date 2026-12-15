@@ -338,6 +338,9 @@ Keep this short and current. As of 2026-12-15.
   2026-12-15 (1.0.5, runtime 1.0.1, not embedded): the age check. It is THE LAST
   update builds 40 to 42 get; master is runtime 1.0.6 from the same day, so the
   next confirmation is read off build 43 [grep: THE AGE CHECK PUBLISH LANDED].
+  The owner's own phone runs BUILD 43 from internal testing since 2026-12-15,
+  embedded bundle `e624d72e` (14:24:50Z): the first publish for runtime 1.0.6
+  is confirmed there [grep: BUILD 43 RUNS ON THE OWNER'S PHONE].
   The owner reported setting `MIN_ANDROID_VERSION_CODE=42` in Railway (not
   read from here), so builds 40 and 41 are asked to update.
 - BUILD 42 IS LIVE ON PLAY (owner's report 2026-11-26; versionCode 42 SPENT,
