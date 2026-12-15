@@ -43,7 +43,9 @@ const jwt = {
 describe("a session opened by an unverified registrant dies when Google claims the address", () => {
   function middleware(pool) {
     // eslint-disable-next-line no-new-func
-    return new Function("jwt", "JWT_SECRET", "pool", fn("function authMiddleware(") + "; return authMiddleware;")(jwt, SECRET, pool);
+    // From the revocation cache through authMiddleware, since the middleware now reads it.
+    const code = SRC.slice(SRC.indexOf("const SESSIONS_REVOKED_TTL_MS"), SRC.indexOf("\n}\n", SRC.indexOf("function authMiddleware(")) + 2);
+    return new Function("jwt", "JWT_SECRET", "pool", code + "; return authMiddleware;")(jwt, SECRET, pool);
   }
   function call(mw, token) {
     return new Promise((resolve) => {
@@ -67,11 +69,34 @@ describe("a session opened by an unverified registrant dies when Google claims t
     expect(await call(mw, jwt.sign({ userId: 7, unv: true }))).toEqual({ code: 401 });
   });
 
-  it("an ordinary verified token costs no database read", async () => {
+  /* SESSIONS END AT ONCE (audit 2026-12-15). An ordinary verified token used to
+     cost no database read at all; it now costs one read per user per 30
+     seconds, so that a password change, a reset or a reused refresh token ends
+     every access token already handed out, not an hour later. */
+  it("an ordinary verified token costs one cached read per user, not one per request", async () => {
     let reads = 0;
     const mw = middleware({ query: async () => { reads++; return { rows: [] }; } });
-    expect(await call(mw, jwt.sign({ userId: 7 }))).toEqual({ code: "next" });
-    expect(reads).toBe(0);
+    const now = Math.floor(Date.now() / 1000);
+    expect(await call(mw, jwt.sign({ userId: 7, iat: now }))).toEqual({ code: "next" });
+    expect(await call(mw, jwt.sign({ userId: 7, iat: now }))).toEqual({ code: "next" });
+    expect(reads).toBe(1);
+  });
+
+  it("refuses an access token issued before the account's sessions were ended", async () => {
+    const mw = middleware({ query: async () => ({ rows: [{ sessions_revoked_at: new Date() }] }) });
+    const before = Math.floor(Date.now() / 1000) - 120;
+    expect(await call(mw, jwt.sign({ userId: 7, iat: before }))).toEqual({ code: 401 });
+  });
+
+  it("keeps the session issued in the same second, the device that changed the password", async () => {
+    const at = new Date();
+    const mw = middleware({ query: async () => ({ rows: [{ sessions_revoked_at: at }] }) });
+    expect(await call(mw, jwt.sign({ userId: 7, iat: Math.floor(at.getTime() / 1000) }))).toEqual({ code: "next" });
+  });
+
+  it("lets an ordinary session through when the lookup fails, since its route fails on the same outage", async () => {
+    const mw = middleware({ query: async () => { throw new Error("db down"); } });
+    expect(await call(mw, jwt.sign({ userId: 7, iat: Math.floor(Date.now() / 1000) }))).toEqual({ code: "next" });
   });
 
   async function minted(row) {

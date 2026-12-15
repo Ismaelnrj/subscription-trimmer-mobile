@@ -32,11 +32,16 @@ const fnSrc = (() => {
 function build() {
   const sessions = new Map(); // token hash -> { id, user_id, expires_at }
   const legacy = new Map(); // token hash -> { id, expires }
+  const spent = new Map(); // token hash -> { user_id, spent_at }, rotated tokens remembered
+  const revoked = []; // user ids whose sessions were ended for a reused token
   let nextId = 1;
   const db = {
     async query(sql, p = []) {
       const s = sql.replace(/\s+/g, " ").trim();
       if (/^(BEGIN|COMMIT|ROLLBACK)/.test(s)) return { rows: [] };
+      if (s.startsWith("INSERT INTO spent_refresh_tokens")) { if (!spent.has(p[0])) spent.set(p[0], { user_id: p[1], spent_at: p[2] }); return { rows: [] }; }
+      if (s.startsWith("SELECT user_id, spent_at FROM spent_refresh_tokens")) { const r = spent.get(p[0]); return { rows: r ? [r] : [] }; }
+      if (s.startsWith("UPDATE users SET sessions_revoked_at = $1")) { revoked.push(p[1]); return { rows: [] }; }
       if (s.startsWith("SELECT is_verified")) return { rows: [{ is_verified: true, has_password: true }] };
       if (s.startsWith("INSERT INTO refresh_tokens")) { sessions.set(p[1], { id: nextId++, user_id: p[0], expires_at: p[2] }); return { rows: [] }; }
       if (s.startsWith("DELETE FROM refresh_tokens WHERE user_id = $1 AND (expires_at")) return { rows: [] };
@@ -78,7 +83,7 @@ function build() {
     return { status, body: out };
   };
   return {
-    sessions, legacy, hashToken,
+    sessions, legacy, hashToken, spent, revoked,
     login: (userId) => issueTokens(userId),
     refresh: (refreshToken) => call("/api/auth/refresh", { refreshToken }),
     logout: (userId, body) => call("/api/auth/logout", body, userId),
@@ -102,6 +107,43 @@ describe("refresh tokens are per session", () => {
     expect(next.status).toBe(200);
     expect((await t.refresh(phone.refreshToken)).status).toBe(401);
     expect((await t.refresh(next.body.refreshToken)).status).toBe(200);
+    expect((await t.refresh(web.refreshToken)).status).toBe(200);
+  });
+
+  /* REUSE DETECTION (audit 2026-12-15). Two copies of one refresh token exist
+     only if it was copied, so a rotated token presented again ends every session
+     of the account, the thief's included. Not inside the grace window, which is
+     the honest case of a refresh that reached the server but whose answer the
+     phone never got. */
+  it("a rotated token presented again after the grace window ends every session", async () => {
+    const t = build();
+    const phone = await t.login(7);
+    const web = await t.login(7);
+    const next = await t.refresh(phone.refreshToken);
+    expect(next.status).toBe(200);
+    t.spent.get(t.hashToken(phone.refreshToken)).spent_at = new Date(Date.now() - 120 * 1000);
+    expect((await t.refresh(phone.refreshToken)).status).toBe(401);
+    expect(t.revoked).toEqual([7]);
+    expect((await t.refresh(next.body.refreshToken)).status).toBe(401);
+    expect((await t.refresh(web.refreshToken)).status).toBe(401);
+  });
+
+  it("inside the grace window a reused token is only refused, and the other sessions live", async () => {
+    const t = build();
+    const phone = await t.login(7);
+    const web = await t.login(7);
+    const next = await t.refresh(phone.refreshToken);
+    expect((await t.refresh(phone.refreshToken)).status).toBe(401);
+    expect(t.revoked).toEqual([]);
+    expect((await t.refresh(next.body.refreshToken)).status).toBe(200);
+    expect((await t.refresh(web.refreshToken)).status).toBe(200);
+  });
+
+  it("a token never issued ends nothing", async () => {
+    const t = build();
+    const web = await t.login(7);
+    expect((await t.refresh("not-a-token")).status).toBe(401);
+    expect(t.revoked).toEqual([]);
     expect((await t.refresh(web.refreshToken)).status).toBe(200);
   });
 

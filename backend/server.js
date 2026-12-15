@@ -1686,6 +1686,22 @@ async function initDB() {
     )
   `);
   await pool.query(`CREATE INDEX IF NOT EXISTS refresh_tokens_user_id_idx ON refresh_tokens (user_id)`);
+  /* SESSIONS END AT ONCE, NOT AN HOUR LATER (audit 2026-12-15). An access token
+     is a signature check that lives an hour, so a password change or reset
+     ended the refresh sessions but left every access token already handed out
+     working until it expired. authMiddleware now refuses a token issued before
+     sessions_revoked_at. And a rotated refresh token is remembered here, so the
+     same token presented again later is recognised as stolen (see the refresh
+     handler). Rows past the 90 day refresh lifetime are pruned on rotation. */
+  await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS sessions_revoked_at TIMESTAMPTZ`);
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS spent_refresh_tokens (
+      token_hash TEXT PRIMARY KEY,
+      user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      spent_at TIMESTAMPTZ NOT NULL
+    )
+  `);
+  await pool.query(`CREATE INDEX IF NOT EXISTS spent_refresh_tokens_user_idx ON spent_refresh_tokens (user_id, spent_at)`);
   await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS google_id TEXT UNIQUE`);
   // Google sign-in accounts have no password, so password_hash can no longer be NOT NULL.
   await pool.query(`ALTER TABLE users ALTER COLUMN password_hash DROP NOT NULL`);
@@ -1836,16 +1852,56 @@ async function initDB() {
   await pool.query(`CREATE INDEX IF NOT EXISTS idx_price_history_user_id ON price_history(user_id)`);
 }
 
+/* When this account's sessions were last ended (a password change, a reset, a
+   reused refresh token), in milliseconds, 0 for never. Cached 30 seconds per
+   user, so revocation reaches every other device within half a minute while the
+   database sees at most one of these reads per user per 30 seconds. Every
+   session used to be a pure signature check; this is the price of ending them
+   when the owner of the account says so. Times are written from this process's
+   clock, the same one that stamps a token's iat, so a database clock running
+   ahead cannot refuse the new session the same request just issued. */
+const SESSIONS_REVOKED_TTL_MS = 30 * 1000;
+const sessionsRevokedCache = new Map();
+async function sessionsRevokedAt(userId) {
+  const hit = sessionsRevokedCache.get(userId);
+  if (hit && Date.now() - hit.at < SESSIONS_REVOKED_TTL_MS) return hit.ms;
+  const r = await pool.query('SELECT sessions_revoked_at FROM users WHERE id = $1', [userId]);
+  const at = r.rows[0] && r.rows[0].sessions_revoked_at;
+  const ms = at ? new Date(at).getTime() : 0;
+  if (sessionsRevokedCache.size >= 10000) sessionsRevokedCache.delete(sessionsRevokedCache.keys().next().value);
+  sessionsRevokedCache.set(userId, { ms, at: Date.now() });
+  return ms;
+}
+
 function authMiddleware(req, res, next) {
   const header = req.headers.authorization;
   if (!header || !header.startsWith('Bearer ')) return res.status(401).json({ error: 'Unauthorized' });
+  let decoded;
   try {
     /* Pinned to HS256, the only algorithm this server signs with. jsonwebtoken
        9 already refuses "none" and asymmetric algorithms for a string secret,
        so this closes nothing open today; it stops a future library default or
        a key type change from widening what a forged header can ask for. */
-    const decoded = jwt.verify(header.split(' ')[1], JWT_SECRET, { algorithms: ['HS256'] });
-    req.userId = decoded.userId;
+    decoded = jwt.verify(header.split(' ')[1], JWT_SECRET, { algorithms: ['HS256'] });
+  } catch {
+    return res.status(401).json({ error: 'Invalid token' });
+  }
+  req.userId = decoded.userId;
+  sessionsRevokedAt(decoded.userId).then(
+    (revokedMs) => {
+      // Whole seconds, like iat: the session issued in the same second as the
+      // revocation (the device that changed the password) must stay valid.
+      if (revokedMs && (decoded.iat || 0) < Math.floor(revokedMs / 1000)) {
+        return res.status(401).json({ error: 'Invalid token' });
+      }
+      checkUnverified();
+    },
+    // The lookup failed: an ordinary session passes, since every route's own
+    // queries fail on the same outage anyway; an unverified one is refused, as
+    // below, because that path exists only to close an account takeover.
+    () => (decoded.unv ? res.status(401).json({ error: 'Invalid token' }) : next())
+  );
+  function checkUnverified() {
     if (!decoded.unv) return next();
     /* Minted for an unverified password. If that password is gone, Google
        claimed the address and dropped it, so this session belonged to whoever
@@ -1858,8 +1914,6 @@ function authMiddleware(req, res, next) {
         // itself must not be answered here as a second response.
         () => res.status(401).json({ error: 'Invalid token' })
       );
-  } catch {
-    res.status(401).json({ error: 'Invalid token' });
   }
 }
 
@@ -2872,6 +2926,35 @@ app.post('/api/auth/refresh', async (req, res) => {
       }
       if (row && row.expires_at && new Date(row.expires_at) >= new Date()) {
         issued = await issueTokens(row.user_id, client);
+        /* Remembered once rotated, so the same token presented again is
+           recognised. Written from this process's clock, like the comparison. */
+        await client.query(
+          'INSERT INTO spent_refresh_tokens (token_hash, user_id, spent_at) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING',
+          [hash, row.user_id, new Date()]
+        );
+        await client.query(
+          "DELETE FROM spent_refresh_tokens WHERE user_id = $1 AND spent_at < NOW() - INTERVAL '90 days'",
+          [row.user_id]
+        );
+      } else if (!row) {
+        /* A TOKEN ALREADY ROTATED, PRESENTED AGAIN (audit 2026-12-15). Two
+           copies of one refresh token exist only if it was copied, so after the
+           grace window this ends every session of the account: whichever copy
+           is the thief's dies with the owner's, and the owner signs in again.
+           The grace window is for the honest case, a phone whose refresh
+           reached us but whose answer was lost: inside it the request is only
+           refused, as it always was. The app already merges simultaneous
+           refreshes into one call, so a double send is not that case. */
+        const REUSE_GRACE_MS = 60 * 1000;
+        const spent = await client.query('SELECT user_id, spent_at FROM spent_refresh_tokens WHERE token_hash = $1', [hash]);
+        const was = spent.rows[0];
+        if (was && Date.now() - new Date(was.spent_at).getTime() > REUSE_GRACE_MS) {
+          await client.query('DELETE FROM refresh_tokens WHERE user_id = $1', [was.user_id]);
+          await client.query(
+            'UPDATE users SET sessions_revoked_at = $1, refresh_token_hash = NULL, refresh_token_expires = NULL WHERE id = $2',
+            [new Date(), was.user_id]
+          );
+        }
       }
       await client.query('COMMIT');
     } catch (e) {
@@ -2959,7 +3042,7 @@ app.patch('/api/auth/profile', authMiddleware, async (req, res) => {
       const pwError = validatePassword(newPassword);
       if (pwError) return res.status(400).json({ error: pwError });
       const hash = await bcrypt.hash(newPassword, 10);
-      await pool.query('UPDATE users SET password_hash = $1 WHERE id = $2', [hash, req.userId]);
+      await pool.query('UPDATE users SET password_hash = $1, sessions_revoked_at = $3 WHERE id = $2', [hash, req.userId, new Date()]);
       /* A NEW PASSWORD ENDS EVERY OTHER SESSION. Changing it is what somebody
          does when they think the account is in someone else's hands, and the
          old refresh token used to survive it for its full 90 days. Every
@@ -3199,8 +3282,8 @@ app.post('/api/auth/reset-password', async (req, res) => {
     // Only if the code it was checked against is still the live one: a burn
     // or a newer code in between means this guess no longer counts.
     const done = await pool.query(
-      'UPDATE users SET password_hash = $1, reset_token = NULL, reset_expires = NULL, reset_attempts = 0, refresh_token_hash = NULL, refresh_token_expires = NULL WHERE id = $2 AND reset_token = $3 RETURNING id',
-      [hash, user.id, user.reset_token]
+      'UPDATE users SET password_hash = $1, reset_token = NULL, reset_expires = NULL, reset_attempts = 0, refresh_token_hash = NULL, refresh_token_expires = NULL, sessions_revoked_at = $4 WHERE id = $2 AND reset_token = $3 RETURNING id',
+      [hash, user.id, user.reset_token, new Date()]
     );
     if (done.rows.length === 0) return res.status(400).json({ error: 'Invalid or expired code' });
     // A reset ends every session, as it did when there was only one.

@@ -343,9 +343,10 @@ Keep this short and current. As of 2026-12-10.
   BUILD 42 IS LIVE ON PLAY in the history). Build Info read off a phone
   2026-11-26, the age module answering. Release notes: `store-assets/release-notes/`. The age policy is DECIDED
   and BUILT, 13 to 15 blocked like under 13 since 2026-12-14, waiting for the
-  owner's `eas update` [grep: THE AGE POLICY, 13 TO 15 BLOCKED]. The build after it, ask first: Expo SDK upgrade (React
-  Native 0.79 is past support) with the runtimeVersion bump, Credential
-  Manager, EAS update code signing. Play has 1.0.5 / versionCode 42.
+  owner's `eas update` [grep: THE AGE POLICY, 13 TO 15 BLOCKED]. THE SDK UPGRADE IS DECIDED (owner, 2026-12-15): age
+  check OTA first, then SDK 53 to 58 with the runtimeVersion bump and
+  `allowBackup: false`, internal track early January, production by mid January
+  [grep: THE SDK UPGRADE IS DECIDED]. Play has 1.0.5 / versionCode 42.
 - PRICES: Premium 3.99 a month, 24.99 a year, lifetime in Play Console. Every
   new account gets 14 days of Premium free. Free tier 5 active rows.
 - STORY REELS: Parts 1 to 6 are public on YouTube and on Instagram (Part 5

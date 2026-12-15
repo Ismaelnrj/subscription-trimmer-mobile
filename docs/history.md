@@ -9015,3 +9015,43 @@ covered by the standing rule above: ask first.
 - Facts read for the SDK question the same day: Expo `latest` is SDK 58
   (58.1.3), `next` 59; React Native latest 0.89. Trimio is on SDK 53, RN 0.79.6,
   Reanimated 3.17, Kotlin pinned 2.0.21 by `fix-gradle.sh`, target SDK 36.
+
+## 2026-12-15: SESSIONS END AT ONCE, AND A COPIED TOKEN ENDS THEM ALL
+
+- The owner said yes to the audit's two backend follow ups. (1) A password change
+  or reset now stamps `users.sessions_revoked_at`, and authMiddleware refuses any
+  access token issued before it, read through a 30 second per user cache (an
+  ordinary session was a pure signature check until now; it now costs one read
+  per user per 30 seconds). Stamped from the server's clock, compared in whole
+  seconds like `iat`, so the device that changed the password keeps its new
+  session. A lookup failure lets an ordinary session through (its route fails on
+  the same outage) and still refuses an unverified one. (2) A rotated refresh
+  token is remembered in `spent_refresh_tokens` (pruned after 90 days); presented
+  again more than 60 seconds later it ends every session of the account. Inside
+  the grace window it is only refused, as before: that is a phone whose answer
+  was lost. The app already merges simultaneous refreshes into one call.
+- MEASURED on a real PostgreSQL 16 with the real server, both flows end to end:
+  a stolen access token answered 200 for 30 more seconds after the password
+  change, then 401 (it used to live the rest of its hour); the owner's new
+  session stayed 200. A refresh token reused after the window: 401, every other
+  device's refresh 401, their access tokens 401 within 30 seconds,
+  `sessions_revoked_at` set, the owner signed in again normally. A second boot
+  on the same database ran clean. The tests that pinned "a verified token costs
+  no database read" now pin one cached read; new cases in
+  `refresh-sessions.test.js` and `codex-review-2026-10-18.test.js` fail on the
+  old code.
+
+## 2026-12-15: THE SDK UPGRADE IS DECIDED
+
+- The owner answered a grilling round "yes to all": publish the pending age
+  check OTA before anything else (they run `eas update` at home); go straight to
+  Expo SDK 58 (latest stable; 59 is a preview); start the code now on a branch,
+  a Codemagic build on Play's internal track in the first week of January, a
+  staged production release by mid January, after the December Instagram run;
+  the build carries the SDK upgrade and `allowBackup: false` only, Credential
+  Manager and EAS update code signing in the build after; two weeks after 100%
+  rollout, `MIN_ANDROID_VERSION_CODE` goes to 43; the backend fixes above first;
+  Apple Developer enrollment now, in parallel. Success bar: the internal build
+  passes sign in (email and Google), adding a subscription, a reminder firing,
+  purchase and restore, the age check and an OTA received; then 20% for 3 days
+  at 99.5% crash free or better before 100%.
