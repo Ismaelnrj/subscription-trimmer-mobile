@@ -9223,3 +9223,28 @@ covered by the standing rule above: ask first.
   can push branches only: pushing a tag and deleting a remote branch both came
   back 403, and that refusal is not worked around with another tool. Handed to
   the owner: tag `build-43` at the branch, push it, then delete the branch.
+
+## 2026-12-15: THE 13 GITHUB ALERTS AFTER SDK 58, READ AGAINST THE LOCKFILES
+
+- GitHub's banner on the owner's push said 13 (1 high, 11 moderate, 1 low).
+  Audited from the lockfiles, not the banner: root 12 advisories, backend 2
+  moderate (`minimatch`, which needs attacker controlled glob patterns; the
+  server takes none).
+- THE HIGH IS THE DEEP LINK FREEZE THE MORNING AUDIT PARKED "UNTIL THE SDK
+  UPGRADE", AND THE SDK DID NOT FIX IT. `decode-uri-component` 0.2.2 arrives
+  only as a peer: `@sentry/react-native` and `posthog-react-native` pull
+  `@react-navigation/native` 7.3.4, whose core uses `query-string` 7.1.3. Expo
+  Router 58 routes with its own copy and no `query-string`. The code IS in
+  build 43's Hermes bundle (`%FE%FF`, `decodeComponents` found in it), but the
+  copy that would run it comes through the two SDKs' navigation hooks, which
+  watch screen changes and parse no link: unreachable from a deep link by
+  reading, not proven on a phone. No in-major fix exists: the patched releases
+  (0.4 and later) are ESM only, and `query-string` 7 `require()`s it, so an
+  override would hand it `{ default: fn }` and break every URL parse. It waits
+  for React Navigation to leave `query-string` 7. The impact if it were
+  reachable is a frozen app on the phone that opened a crafted link: no data
+  and no money path.
+- THE MODERATES ARE BUILD TOOLING (`minimatch`, `glob`, `fast-xml-parser` via
+  Expo's CLI, Jest and Sentry's bundler plugin, never in the app) plus
+  `css-what` inside react-native-svg, which parses only the app's own bundled
+  SVGs. None meets the bar for a fix today.
