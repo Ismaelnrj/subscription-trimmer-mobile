@@ -13,20 +13,16 @@
         "expo-channel-name": "production"
       }
     },
-
     "icon": "./assets/icon.png",
     "primaryColor": "#142B3A",
-
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
       "backgroundColor": "#F3F5F6"
     },
-
     "assetBundlePatterns": [
       "**/*"
     ],
-
     "android": {
       "package": "com.trimio.app",
       "versionCode": 42,
@@ -51,15 +47,12 @@
         "CAMERA"
       ]
     },
-
     "ios": {
       "bundleIdentifier": "com.trimio.app"
     },
-
     "web": {
       "favicon": "./assets/favicon.png"
     },
-
     "extra": {
       "apiUrl": "https://subscription-trimmer-mobile-production.up.railway.app",
       "googleAndroidClientId": "555155282969-6n0085a1n6oe0c8cdq2lqhh2aeh7274m.apps.googleusercontent.com",
@@ -80,7 +73,15 @@
         }
       ],
       "./plugins/withGradleFixes.js",
-      "./plugins/withAutolinkingConfigFix.js"
+      "./plugins/withAutolinkingConfigFix.js",
+      "@sentry/react-native",
+      "expo-asset",
+      "expo-font",
+      "expo-localization",
+      "expo-router",
+      "expo-secure-store",
+      "expo-splash-screen",
+      "expo-status-bar"
     ],
     "owner": "ismaelnrj"
   }
