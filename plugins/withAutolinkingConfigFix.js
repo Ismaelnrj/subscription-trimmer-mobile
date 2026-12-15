@@ -30,8 +30,12 @@ if (getRNMinorVersionForAutolinkingFix() >= 75) {
   def generateAutolinkingConfigForFix = {
     def out = new StringWriter(), err = new StringWriter()
     def proc = ['node', '--no-warnings', scriptPath].execute(null, rootDir.parentFile)
-    proc.consumeProcessOutput(out, err)
-    proc.waitFor()
+    // waitForProcessOutput, never consumeProcessOutput + waitFor: Groovy does
+    // not join consumeProcessOutput's reader threads, so waitFor can return
+    // while stdout is still unread and the JSON reads as empty. That race
+    // failed the SDK 58 release build at generateAutolinkingNewArchitectureFiles
+    // ("script failed (exit=0)") on 2026-12-15; the bigger config made it likely.
+    proc.waitForProcessOutput(out, err)
     def json = out.toString().trim()
     if (proc.exitValue() != 0 || json.isEmpty()) {
       throw new GradleException("[autolinking] script failed (exit=\${proc.exitValue()}): \${err.toString().take(500)}")
