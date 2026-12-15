@@ -113,12 +113,13 @@ Each a wrong assumption, ruled out. Do not try them again without new evidence.
 
 ## 6. Next step
 
--4. THE TRIMIO JOURNAL PILOT IS MADE (history: THE JOURNAL PILOT): S01, S02
-   and carousel C01 on the review page (version 49) with downloads and
-   captions, NOT POSTED. Next: the owner's verdict on the look, then their yes
-   per post naming the platform (Instagram only: these are stills). Stage C
-   (S03 to S05, carousel C02) only after that, at Nano Banana 3 prices. Do not
-   post S01 and C01 in the same week: they share the photo.
+-4. THE TRIMIO JOURNAL PILOT IS MADE (history: THE JOURNAL PILOT): carousel
+   C01 is LIVE on Instagram since 2026-12-15 (`Dg9OA8bAPPE`; history: C01 IS ON
+   INSTAGRAM). Read it 2026-12-22 against its bar: 5 saves and 2 shares, set
+   against the account median. S01 and S02 wait for the owner's yes, Instagram
+   only; S01 not before 2026-12-22 (it shares C01's photo). Stage C (S03 to S05,
+   carousel C02) only after the read, at Nano Banana 3 prices. Music is for
+   reels only (history: MUSIC IS FOR REELS).
 -3. EXPERIMENT E01 IS MADE AND VOICED (history: E01 B AND C SPLIT, B TOLD
    BACKWARDS): A, B and C on the review page; A and C POSTED, B not. Voices are ElevenLabs
    through vidIQ, accents from the provider's list. B and C no longer share words

@@ -422,8 +422,10 @@ Keep this short and current. As of 2026-12-10.
   speaker), B's and C's supers enlarged; NOT POSTED [grep: THE CODEX PASS AND EPISODE 2].
 - THE TRIMIO JOURNAL (`store-assets/social/trimio-journal/`, ChatGPT's brief V3):
   the pilot, posts S01 and S02 and carousel C01, made 2026-12-14 for 6.25
-  Higgsfield credits, Nano Banana 3 the default at 0.75 an image; NOT POSTED,
-  waits for the owner's yes, AI label on [grep: THE JOURNAL PILOT].
+  Higgsfield credits, Nano Banana 3 the default at 0.75 an image. C01 is LIVE
+  on Instagram as a carousel since 2026-12-15 (`Dg9OA8bAPPE`, no AI label: the
+  API has none for images) [grep: C01 IS ON INSTAGRAM]; S01 and S02 wait for the
+  owner's yes, S01 not in the same week [grep: THE JOURNAL PILOT].
 - INSTAGRAM CLEANUP is the owner's call, advised 2026-11-18: seven posts with
   invented UI and two avatar testimonials (`Deb0LEtgvBV`, `DetTd7Nj70M`) were
   still live. Do not nag.

@@ -8908,3 +8908,20 @@ covered by the standing rule above: ask first.
   a month cost in a year?" and answers "Twelve payments. Not much, it seems.",
   slide 3 turns "But not one subscription. Five." (`copy/C01-loop.txt`, READY).
   The reel cut stays in `reel/C01-reel.mp4` (23 s, music made in code), unposted.
+
+## 2026-12-15: C01 IS ON INSTAGRAM
+
+- At the owner's "yes, post the carousel on Instagram now", after the format
+  question settled that a carousel needs no music: the six slides as JPEG
+  (quality 95, from commit `bfcfcbb1`, reaching vidIQ as raw GitHub addresses,
+  byte sizes matching), vidIQ library ids `7f661ead`, `5336e4de`, `772f6e54`,
+  `aa2ffdc5`, `3e1d7957`, `ec099e79`; post `76f3e12b-b3fd-4c75-b31b-19cdd877e009`.
+  Live as https://www.instagram.com/p/Dg9OA8bAPPE/, media `18041905376895229`,
+  account `29062187126774065`, caption verbatim from `copy/C01-caption.txt`.
+- NO AI LABEL: the draft tool has no AI field for Instagram images (only reels
+  get one, through `vidiq_instagram_publish_reel`). Meta requires the label for
+  photorealistic video and audio, not stills, and the gate asks for it when a
+  generated person appears; there is none. Said to the owner.
+- THE BAR, read 2026-12-22 with the account's own median beside it: 5 saves and
+  2 shares. Under that, code made reels before more Stage C credits.
+
