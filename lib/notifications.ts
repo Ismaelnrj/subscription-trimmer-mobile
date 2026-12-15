@@ -1,4 +1,5 @@
 import * as Notifications from "expo-notifications";
+import { AndroidImportance } from "expo-notifications";
 import * as Device from "expo-device";
 import { Platform } from "react-native";
 import { REMINDER_CHANNEL_ID } from "./reminder-channel";
@@ -36,7 +37,7 @@ async function ensureReminderChannel() {
   if (Platform.OS === "android") {
     await Notifications.setNotificationChannelAsync(REMINDER_CHANNEL_ID, {
       name: reminderChannelName(),
-      importance: Notifications.AndroidImportance.HIGH,
+      importance: AndroidImportance.HIGH,
       sound: "default",
       vibrationPattern: [0, 250, 250, 250],
     });
