@@ -8982,3 +8982,25 @@ covered by the standing rule above: ask first.
   would break `require` in query-string 7, so it waits for the SDK upgrade, as
   do Android `allowBackup` (a native change) and refresh token reuse detection.
   Access tokens live an hour after a password change; refresh tokens die at once.
+
+## 2026-12-15: DIRECTED BEFORE IT IS SHOWN
+
+- The owner, on the scheduled S02: "The picture doesn't look good, doesn't make
+  any sense, it's a rat trap but the thing that needs to be impulse, is under a
+  metal, so, will not work." Right: the recoloured brass trap had its ticket
+  wedged under the hold-down metal. S02 was CANCELLED in vidIQ at 06:56Z, three
+  hours before its 09:50Z slot (post `3b56238c`, back to a draft).
+- RE-SHOT: a classic wooden snap trap, described SET (bar back, held by the arm,
+  the ticket exposed on the pedal), high three quarter angle (Nano Banana 3, job
+  `efbcdaae`, 0.75 credits, first attempt). `prompts/S02-reshoot.txt`.
+- On the carousel cut as a reel: "I like it, but needs to be improve in order to
+  avoid the numbers on the right corner". `build.py --reel C01` re-sets a
+  carousel for a reel: no slide counter, today's palette, `reel_art` swaps in on
+  brand photos (the tower from S01's recolour, the bell recoloured, job
+  `9bd12abc`, 0.75, then its teal cast graded to Ink Navy locally, measured
+  (35,54,58) to (20,42,57)). `to-reel.py` now grows each 9:16 frame from the
+  slide's own edges, blurred, so a photo runs on instead of sitting in a box.
+- STANDING INSTRUCTION, same message: "Every time you create a post or reel act
+  as a director content creator and as a art director." Gate item 9 in
+  `trimio-social`. Journal spend now 9.25 credits; December about 46 of 145.
+

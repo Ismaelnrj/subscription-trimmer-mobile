@@ -613,6 +613,8 @@ A rule a test can enforce lives in a test, not here (pstack's no-prose): see
 
 - Content is about the customer's problem, mostly; the app is the last beat,
   never the subject. [grep: THE CUSTOMER'S PROBLEM IS THE SUBJECT]
+- Every post and reel is judged as its director, content creator and art director
+  before it is shown: objects that work, no leftovers, on brand. [grep: DIRECTED BEFORE IT IS SHOWN]
 - Every video goes to both YouTube and Instagram; the order no longer matters
   (owner, 2026-12-12). [grep: THE YOUTUBE FIRST ORDER IS LIFTED]
 - Every video script follows the story loop (stakes, question, head fake, re-hook,

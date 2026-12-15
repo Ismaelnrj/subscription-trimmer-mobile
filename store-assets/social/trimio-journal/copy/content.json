@@ -23,7 +23,7 @@
    "support": "Note the end date the day you start.",
    "footer": "Financial reality 02",
    "export": "exports/S02.png",
-   "alt": "A brass mousetrap holds a blank paper ticket against a dark navy background. The headline reads “Free. Until you forget.” and below it “Note the end date the day you start.”"
+   "alt": "A set wooden mousetrap with a blank paper ticket as bait on its trigger, against a dark navy wall. The headline reads “Free. Until you forget.” and below it “Note the end date the day you start.”"
   },
   {
    "id": "C01-01",
@@ -38,7 +38,8 @@
    "export": "exports/C01/01.png",
    "alt": "A miniature wallet is compressed under a tall stack of receipt paper, illustrating the accumulation of small payments.",
    "support_width": 420,
-   "posted": "2026-12-15 Instagram Dg9OA8bAPPE (forest and ivory, before the brand switch)"
+   "posted": "2026-12-15 Instagram Dg9OA8bAPPE (forest and ivory, before the brand switch)",
+   "reel_art": "art/S01.jpg"
   },
   {
    "id": "C01-02",
@@ -125,7 +126,8 @@
    "footer": "06/06",
    "export": "exports/C01/06.png",
    "alt": "A brass bell and a folded paper strip sit on a green surface, beside the message “Know before you pay.”",
-   "posted": "2026-12-15 Instagram Dg9OA8bAPPE (forest and ivory, before the brand switch)"
+   "posted": "2026-12-15 Instagram Dg9OA8bAPPE (forest and ivory, before the brand switch)",
+   "reel_art": "art/C01-06-trimio.jpg"
   }
  ],
  "publications": {

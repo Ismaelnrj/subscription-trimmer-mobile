@@ -1,4 +1,3 @@
-# Nano Banana 3, 4:5, 2k, thinking high, image_references = job 2a9a22fc (the GPT Image mousetrap). Job 4985c1a9-3300-4085-9698-9515a94921fd. Kept, first attempt.
-# Why: the owner, 2026-12-15, "Must be branding": green backdrop to Ink Navy, beige stone to cool grey.
-
-Edit this photograph and keep it a real studio photograph. Keep the composition, camera angle, framing, lighting, shadows, the brass mousetrap and the blank paper ticket exactly as they are, in exactly the same place and size. Change only the colours: the dark green background becomes deep ink navy (#142B3A) with the same soft light falloff, and the warm beige stone slab becomes a cool light grey stone with the same texture. The ticket becomes clean neutral off white. The brass keeps its colour. Neutral to slightly cool colour grade, fine photographic grain. No text, numbers, logos or new objects. The upper half stays an empty, quiet navy field.
+# SUPERSEDED 2026-12-15: the recoloured brass trap (job 4985c1a9) was rejected by the owner: "it's a rat
+# trap but the thing that needs to be impulse, is under a metal, so, will not work". The bait sat under the
+# hold-down metal, so the trap could never trip. Replaced by prompts/S02-reshoot.txt.

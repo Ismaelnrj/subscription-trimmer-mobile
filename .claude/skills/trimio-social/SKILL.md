@@ -54,6 +54,15 @@ apply to posts exactly as they apply to the app.
    from radio or a streaming service. AI music from a paid tool (Higgsfield,
    vidIQ) only after reading that tool's licence for the owner's plan.
 
+9. **Direct it before anyone sees it.** The owner's standing instruction,
+   2026-12-15: "Every time you create a post or reel act as a director content
+   creator and as a art director." Before a post or reel goes on the review page,
+   judge it as all three, out loud: does every generated object physically work
+   (a trap whose bait sits under the metal never trips: rejected that day), does
+   it read at feed size, is anything a leftover from another format (a slide
+   counter in a reel), is it in Trimio's palette, would you stop scrolling for
+   it. Fix what fails before showing it; the checkers do not see any of this.
+
 ## What a post may show and say
 
 - **The subject is the customer's problem, not the app.** The owner's rule,

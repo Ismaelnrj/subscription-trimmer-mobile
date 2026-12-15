@@ -3,8 +3,8 @@
  "date": "2026-12-14",
  "renderer": "tools/reels/carousel/render.js (Playwright Chromium, 1080x1350, device scale 1), Montserrat from assets/fonts",
  "brand": "brand/mark-on-light.png and brand/mark-on-dark.png, copied unchanged from assets/brand",
- "credits_spent": 7.75,
- "credits_note": "read from the Higgsfield transaction log: GPT Image 2.6 2 x 2, Nano Banana 3 5 x 0.75 (three images, two recolour edits)",
+ "credits_spent": 9.25,
+ "credits_note": "Higgsfield log: GPT Image 2.6 2 x 2, Nano Banana 3 7 x 0.75",
  "assets": [
   {
    "id": "S01",
@@ -34,14 +34,14 @@
    "resolution": "1080x1350",
    "sha256": "9e81a975a204c554",
    "art": "art/S02.jpg",
-   "art_type": "generated (Higgsfield), a recolour edit into Trimio's palette",
+   "art_type": "generated (Higgsfield), re-shot after the owner rejected the brass trap",
    "provider": "Higgsfield",
    "model": "nano_banana_3",
-   "job_id": "4985c1a9-3300-4085-9698-9515a94921fd",
-   "settings": "4:5, 2k, thinking high, edit with a reference",
+   "job_id": "efbcdaae-e848-4f9f-aeeb-db9ea0ed031c",
+   "settings": "4:5, 2k, thinking high",
    "credits": 0.75,
-   "prompt": "prompts/S02-recolour.txt",
-   "reference": "2a9a22fc (GPT Image mousetrap)",
+   "prompt": "prompts/S02-reshoot.txt",
+   "reference": null,
    "license": "generated for Trimio on the owner's Higgsfield account; synthetic, not a photograph of a real scene",
    "status": "rendered",
    "qa": "pass",
@@ -170,5 +170,17 @@
   }
  ],
  "published": "C01 on Instagram 2026-12-15 (Dg9OA8bAPPE); S01 and S02 not yet",
- "palette": "Trimio's own from 2026-12-15 (the owner: \"Must be branding\"); C01 went out before, in the brief's"
+ "palette": "Trimio's own from 2026-12-15 (the owner: \"Must be branding\"); C01 went out before, in the brief's",
+ "reel": {
+  "id": "C01-reel",
+  "file": "reel/C01-reel.mp4",
+  "slides": "build.py --reel C01, no counter, Trimio palette",
+  "art": {
+   "C01-01": "art/S01.jpg (recolour 6606ab75)",
+   "C01-06": "art/C01-06-trimio.jpg (recolour 9bd12abc, teal graded to navy locally)"
+  },
+  "caption": "copy/C01-reel-caption.txt",
+  "checks": "has_audio PASS, safe_zone PASS, story_loop READY",
+  "published": false
+ }
 }

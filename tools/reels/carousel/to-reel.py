@@ -34,13 +34,25 @@ if len(sys.argv) > 3:
 else:
     secs = [3.2] + [3.8] * (n - 2) + [4.6]
 
-# picture: each slide on its own ground colour, cross faded
+# picture: each slide in a 9:16 frame grown from its own edges, cross faded. One sampled colour
+# around the slide left a visible box on a photograph (the owner, 2026-12-15, as art direction): a
+# table ended in mid air above a grey band. So the slide's border pixels are stretched outward and
+# blurred soft, and the sharp slide is laid on top: a photo runs on past its edge, a flat slide
+# looks exactly as it did.
+from PIL import ImageFilter
+tmp = tempfile.mkdtemp()
 inputs, filters = [], []
 for i, f in enumerate(slides):
-    path = os.path.join(src, f)
-    r, g, b = Image.open(path).convert("RGB").getpixel((8, 8))
+    im = Image.open(os.path.join(src, f)).convert("RGB")
+    sh = round(SW * im.height / im.width)
+    im = im.resize((SW, sh), Image.LANCZOS)
+    grown = np.pad(np.asarray(im), ((Y, H - Y - sh), (X, W - X - SW), (0, 0)), mode="edge")
+    frame = Image.fromarray(grown).filter(ImageFilter.GaussianBlur(36))
+    frame.paste(im, (X, Y))
+    path = os.path.join(tmp, f"frame-{i}.png")
+    frame.save(path)
     inputs += ["-loop", "1", "-t", f"{secs[i] + (FADE if i < n - 1 else 0):.3f}", "-i", path]
-    filters.append(f"[{i}:v]scale={SW}:-1,pad={W}:{H}:{X}:{Y}:color=0x{r:02X}{g:02X}{b:02X},setsar=1,fps=30,format=yuv420p[s{i}]")
+    filters.append(f"[{i}:v]setsar=1,fps=30,format=yuv420p[s{i}]")
 prev, offset = "s0", 0.0
 for i in range(1, n):
     offset += secs[i - 1]

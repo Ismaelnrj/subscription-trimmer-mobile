@@ -144,6 +144,15 @@ def page(records):
 def main():
     # A posted record is frozen: its exports are what went live, so it is never rendered again.
     records = [r for r in json.loads((ROOT / 'copy/content.json').read_text())['records'] if not r.get('posted')]
+    # --reel C01: a carousel's slides re-set for a reel cut (the owner, 2026-12-15): no slide counter,
+    # since a reel has no swipe and "01/06" in the corner reads as a leftover; today's palette, even for
+    # a carousel already posted in the old one; and `reel_art` in content.json swaps in on brand art.
+    if len(sys.argv) == 3 and sys.argv[1] == '--reel':
+        reel = [dict(r, footer='', art=r.get('reel_art', r.get('art'))) for r in
+                json.loads((ROOT / 'copy/content.json').read_text())['records'] if r['id'].startswith(sys.argv[2] + '-')]
+        (ROOT / 'templates/journal-reel.html').write_text(page(reel))
+        print(len(reel), 'reel slides to templates/journal-reel.html')
+        return
     if len(sys.argv) == 3 and sys.argv[1] == '--collect':
         out = Path(sys.argv[2])
         for i, r in enumerate(records, 1):
