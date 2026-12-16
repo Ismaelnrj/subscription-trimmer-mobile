@@ -9401,3 +9401,9 @@ covered by the standing rule above: ask first.
   https://claude.ai/artifact/ENTCPu89QJnwAMjuGHjD5A. On the owner's yes,
   fast forward master to the branch (CI green on its head); the push deploys
   the new pages and the image route to Railway.
+- THE OWNER'S YES ("Yes please! Absolutely"), 2026-12-16: master fast forwarded
+  to `5296a257` at 17:48Z (CI green on that head), which deploys the new pages
+  and the `/site/:file` route to Railway. Whether it is live is NOT read from
+  here (the sandbox cannot reach subtrimio.com): the owner loads the site. The
+  measure, two weeks either side: clicks on "Get it on Google Play" in the
+  site's PostHog events.

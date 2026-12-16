@@ -363,6 +363,8 @@ Keep this short and current. As of 2026-12-15.
   BUILD 44 (1.0.7, Play in-app updates, motion on the still screens, runtimeVersion
   KEPT 1.0.6) is on master since 2026-12-16, ready for Codemagic
   [grep: BUILD 44 PREPARED, PLAY IN-APP UPDATES] [grep: BUILD 44 READY WITH MOTION].
+- THE SITE shows the real app (Android frame, real screenshots in `backend/site/`)
+  since 2026-12-16, pass 20 of `tools/build-landing.py` [grep: THE SITE SHOWS THE REAL APP].
 - PRICES: Premium 3.99 a month, 24.99 a year, lifetime in Play Console. Every
   new account gets 14 days of Premium free. Free tier 5 active rows.
 - STORY REELS: Parts 1 to 6 are public on YouTube and on Instagram (Part 5

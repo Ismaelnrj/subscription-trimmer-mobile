@@ -38,8 +38,10 @@ iPhone build and the security fixes that need a native build can happen.
   those posts.
 
 - THE SITE REDESIGN (real app screenshots, history: THE SITE SHOWS THE REAL
-  APP) is on the session branch only, waiting for the owner's yes on
-  https://claude.ai/artifact/ENTCPu89QJnwAMjuGHjD5A; master deploys the site.
+  APP) is on master since 17:48Z 2026-12-16 at the owner's yes; the owner
+  checks it loads. Open ideas, the owner's call: shorten the page's end (the
+  final call to action and the account section ask twice), Google Play as the
+  main button. Measure Play button clicks two weeks either side.
 - THE `eas update` FOR BUILDS 43/44 (yearly plan in money, What's new card) was
   being published by the owner from `bda1d003`; confirm it from their Build
   Info text, then record it.
