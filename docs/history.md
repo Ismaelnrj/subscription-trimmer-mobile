@@ -9366,3 +9366,17 @@ covered by the standing rule above: ask first.
   `store-assets/release-notes/1.0.7.txt` as written (they count from build 42).
   Rollout as planned: 20% for 3 days at 99.5% crash free, then 100%;
   `MIN_ANDROID_VERSION_CODE` to 44 two weeks after 100%.
+
+## 2026-12-16: THE YEARLY PLAN SHOWS ITS PRICE A MONTH AND ITS SAVING IN MONEY
+
+- The owner, on build 44's purchase screen (UK prices: yearly £17.99, monthly
+  £3.59, lifetime £26.99): only "Save 58%" was shown; what people pay and save
+  should be shown. The yearly card now reads "Save £25.09" and "per year,
+  £1.50 a month" (German "25,09 € sparen", "pro Jahr, 1,50 € im Monat"), and
+  the buy button's second line carries the same. `yearlyValue` in
+  `lib/paywall.ts` works it out from Play's two prices in whole minor units,
+  month rounded UP and saving DOWN, printed in the shape of Play's own price
+  string (`lib/count-up.ts`), so no currency table and no hardcoded money: the
+  "only Play's own string names a price" rule still holds in spirit, every
+  figure comes from Play's numbers in Play's format. The percentage stays as
+  the fallback when a price string cannot be read. JS only.

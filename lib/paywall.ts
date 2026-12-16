@@ -4,6 +4,8 @@
    the button saying exactly what Google Play will charge and when. Prices,
    product ids, entitlements and the purchase path are untouched. */
 
+import { splitFigure, formatLike } from "./count-up";
+
 export type PlanKey = "monthly" | "yearly" | "lifetime";
 
 /* THE ROLLBACK SWITCH. "all-plans" is the screen as it was (every plan
@@ -77,4 +79,29 @@ export function termsFor(plan: PlanKey, pkg: PackageLike): Terms | null {
   const introPrice = intro?.price?.formatted;
   if (introSpan && introPrice) return { kind: "intro", plan, price, intro: introPrice, span: introSpan };
   return { kind: "recurring", plan, price };
+}
+
+/* WHAT THE YEARLY PLAN COSTS A MONTH AND WHAT IT SAVES, IN MONEY. The owner,
+   2026-12-16, on build 44's purchase screen: "Save 58%" alone is not enough,
+   the amount people pay and save should be shown. Worked out from Play's own
+   two prices and printed in the shape of Play's own price string (symbol,
+   separators and decimals read off it by lib/count-up.ts), so a pound price
+   gives £1.50 and a euro price 1,50 €, with no currency table and no Intl.
+   Done in whole minor units, so no float drift; the month is rounded UP and
+   the saving DOWN, so neither ever flatters the plan. A piece is null when a
+   price it needs is missing or unreadable, and then nothing is claimed. */
+type PriceLike = { price?: number; priceString?: string } | undefined;
+
+export function yearlyValue(yearly: PriceLike, monthly: PriceLike): { perMonth: string | null; saved: string | null } {
+  const y = yearly?.priceString ? splitFigure(yearly.priceString) : null;
+  if (!y || typeof yearly?.price !== "number" || !(yearly.price > 0)) return { perMonth: null, saved: null };
+  const unit = 10 ** y.decimals;
+  const yearMinor = Math.round(yearly.price * unit);
+  const perMonth = formatLike(y, Math.ceil(yearMinor / 12) / unit);
+  const m = monthly?.priceString ? splitFigure(monthly.priceString) : null;
+  if (!m || m.decimals !== y.decimals || typeof monthly?.price !== "number" || !(monthly.price > 0)) {
+    return { perMonth, saved: null };
+  }
+  const savedMinor = Math.round(monthly.price * unit) * 12 - yearMinor;
+  return { perMonth, saved: savedMinor > 0 ? formatLike(y, savedMinor / unit) : null };
 }

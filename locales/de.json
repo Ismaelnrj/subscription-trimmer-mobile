@@ -373,6 +373,8 @@
     "perYear": "pro Jahr",
     "oneTime": "einmalig, für immer",
     "savePercent": "{{percent}}% sparen",
+    "saveAmount": "{{amount}} sparen",
+    "perYearMonthly": "pro Jahr, {{amount}} im Monat",
     "whatsIncluded": "Was enthalten ist",
     "free": "Kostenlos",
     "premium": "Premium",

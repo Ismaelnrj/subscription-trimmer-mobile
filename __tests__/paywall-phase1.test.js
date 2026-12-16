@@ -129,3 +129,50 @@ describe("the screen", () => {
     }
   });
 });
+
+/**
+ * THE YEARLY PLAN IN MONEY (2026-12-16, the owner on build 44's purchase
+ * screen: "Save 58%" alone; what people pay and save should be shown).
+ * The first fixture is the owner's own Play prices, read off their screenshot:
+ * yearly £17.99, monthly £3.59.
+ */
+describe("yearlyValue: per month and the saving, in Play's own format", () => {
+  const { yearlyValue } = require("../lib/paywall");
+  const P = (price, priceString) => ({ price, priceString });
+
+  test("the owner's UK prices", () => {
+    expect(yearlyValue(P(17.99, "£17.99"), P(3.59, "£3.59"))).toEqual({ perMonth: "£1.50", saved: "£25.09" });
+  });
+
+  test("German format, read off Play's string", () => {
+    expect(yearlyValue(P(24.99, "24,99 €"), P(3.99, "3,99 €"))).toEqual({ perMonth: "2,09 €", saved: "22,89 €" });
+  });
+
+  test("the month rounds up, the saving never rounds up", () => {
+    // 17.99 / 12 = 1.4991...: never shown as £1.49.
+    expect(yearlyValue(P(17.99, "£17.99"), undefined).perMonth).toBe("£1.50");
+    expect(yearlyValue(P(12, "$12.00"), undefined).perMonth).toBe("$1.00");
+    // No float drift: 3.59 x 12 - 17.99 is exactly 25.09.
+    expect(yearlyValue(P(17.99, "£17.99"), P(3.59, "£3.59")).saved).toBe("£25.09");
+    expect(yearlyValue(P(4800, "¥4,800"), P(500, "¥500"))).toEqual({ perMonth: "¥400", saved: "¥1,200" });
+  });
+
+  test("claims nothing it cannot work out", () => {
+    expect(yearlyValue(undefined, P(3.59, "£3.59"))).toEqual({ perMonth: null, saved: null });
+    expect(yearlyValue(P(17.99, "Preis"), P(3.59, "£3.59"))).toEqual({ perMonth: null, saved: null });
+    expect(yearlyValue(P(17.99, "£17.99"), undefined).saved).toBeNull();
+    // No saving when the year costs as much as twelve months.
+    expect(yearlyValue(P(43.08, "£43.08"), P(3.59, "£3.59")).saved).toBeNull();
+  });
+
+  test("the yearly card reads it: money badge first, the percentage only as a fallback", () => {
+    const src = require("fs").readFileSync(require("path").join(__dirname, "..", "app/upgrade.tsx"), "utf8");
+    expect(src).toMatch(/const yearlyBadge = value\.saved\s*\? t\("upgrade\.saveAmount", \{ amount: value\.saved \}\)/);
+    expect(src).toMatch(/sub: value\.perMonth \? t\("upgrade\.perYearMonthly", \{ amount: value\.perMonth \}\) : t\("upgrade\.perYear"\), badge: yearlyBadge/);
+    for (const lang of ["en", "de"]) {
+      const up = JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "..", `locales/${lang}.json`), "utf8")).upgrade;
+      expect(up.saveAmount).toContain("{{amount}}");
+      expect(up.perYearMonthly).toContain("{{amount}}");
+    }
+  });
+});

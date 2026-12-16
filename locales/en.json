@@ -373,6 +373,8 @@
     "perYear": "per year",
     "oneTime": "one payment, yours for good",
     "savePercent": "Save {{percent}}%",
+    "saveAmount": "Save {{amount}}",
+    "perYearMonthly": "per year, {{amount}} a month",
     "whatsIncluded": "What's included",
     "free": "Free",
     "premium": "Premium",

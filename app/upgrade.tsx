@@ -19,7 +19,7 @@ import { useDateFormat } from "../lib/date-locale";
 import { useTheme, AppColors, space, radius, type as typeScale, tabular } from "../lib/theme";
 import { track } from "../lib/analytics";
 import {
-  PAYWALL_LAYOUT, visiblePlans, termsFor,
+  PAYWALL_LAYOUT, visiblePlans, termsFor, yearlyValue,
   type PlanKey, type Span, type Terms,
 } from "../lib/paywall";
 import { useQuery } from "@tanstack/react-query";
@@ -132,9 +132,18 @@ export default function UpgradeScreen() {
     return percent >= 1 ? percent : null;
   };
   const saving = yearlySaving();
+  // The same two Play prices, as money: lib/paywall.ts.
+  const value = yearlyValue(
+    packages.find((p) => p.product.identifier === PRODUCT_IDS.yearly)?.product,
+    packages.find((p) => p.product.identifier === PRODUCT_IDS.monthly)?.product,
+  );
+  const yearlyBadge = value.saved
+    ? t("upgrade.saveAmount", { amount: value.saved })
+    : saving !== null ? t("upgrade.savePercent", { percent: saving }) : undefined;
 
   const PLANS: { key: PlanKey; label: string; price: PlanPrice; sub: string; badge?: string }[] = [
-    { key: "yearly",   label: t("upgrade.yearly"),   price: priceFor("yearly"),   sub: t("upgrade.perYear"),   badge: saving !== null ? t("upgrade.savePercent", { percent: saving }) : undefined },
+    { key: "yearly",   label: t("upgrade.yearly"),   price: priceFor("yearly"),
+      sub: value.perMonth ? t("upgrade.perYearMonthly", { amount: value.perMonth }) : t("upgrade.perYear"), badge: yearlyBadge },
     { key: "monthly",  label: t("upgrade.monthly"),  price: priceFor("monthly"),  sub: t("upgrade.perMonth") },
     { key: "lifetime", label: t("upgrade.lifetime"), price: priceFor("lifetime"), sub: t("upgrade.oneTime") },
   ];

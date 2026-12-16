@@ -65,7 +65,9 @@ describe("the yearly saving is worked out from Play's prices, never written in",
 
   it("the function exists and is what the yearly badge reads", () => {
     expect(start).toBeGreaterThan(0);
-    expect(src).toMatch(/badge: saving !== null \? t\("upgrade\.savePercent", \{ percent: saving \}\) : undefined/);
+    // Since 2026-12-16 the badge says the saving in money when both prices
+    // read (lib/paywall.ts yearlyValue), and falls back to this percentage.
+    expect(src).toMatch(/: saving !== null \? t\("upgrade\.savePercent", \{ percent: saving \}\) : undefined;/);
   });
 
   it("gives the real saving, rounded down", () => {
