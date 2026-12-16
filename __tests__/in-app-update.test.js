@@ -77,6 +77,21 @@ describe("the module and its JavaScript agree", () => {
     expect(code(jsSrc)).toMatch(/Promise\.race\(\[p, limit\]\)\.finally\(\(\) => clearTimeout\(timer\)\)/);
   });
 
+  test("never installs over someone typing, or once they are back", () => {
+    // Installing restarts the app: a half filled form would be lost.
+    expect(code(kt)).toMatch(/private fun typing\(\): Boolean = appContext\.currentActivity\?\.currentFocus is EditText/);
+    expect(code(kt)).toMatch(/if \(!inBackground\(\) \|\| typing\(\)\) return/);
+    // Checked again when Play answers: they may have come straight back.
+    expect(code(kt)).toMatch(/InstallStatus\.DOWNLOADED && inBackground\(\) && !typing\(\)\) \{\s*manager\.completeUpdate\(\)/);
+    expect(code(kt)).toMatch(/!ProcessLifecycleOwner\.get\(\)\.lifecycle\.currentState\.isAtLeast\(Lifecycle\.State\.STARTED\)/);
+  });
+
+  test("a download that finishes after Trimio was closed installs then", () => {
+    expect(code(kt)).toMatch(/InstallStateUpdatedListener \{ state ->\s*if \(state\.installStatus\(\) == InstallStatus\.DOWNLOADED\) installIfDownloaded\(\)/);
+    expect(code(kt)).toMatch(/manager\.registerListener\(downloaded\)/);
+    expect(code(kt)).toMatch(/manager\.unregisterListener\(downloaded\)/);
+  });
+
   test("FLEXIBLE only, never the full screen IMMEDIATE flow", () => {
     expect(code(kt)).toMatch(/AppUpdateType\.FLEXIBLE/);
     expect(code(kt)).not.toMatch(/AppUpdateType\.IMMEDIATE/);
@@ -88,7 +103,7 @@ describe("the module and its JavaScript agree", () => {
     expect(code(kt)).toMatch(/ProcessLifecycleOwner\.get\(\)\.lifecycle\.addObserver\(leaving\)/);
     expect(code(kt)).toMatch(/override fun onStop\(owner: LifecycleOwner\)\s*\{\s*installIfDownloaded\(\)/);
     expect(code(kt)).not.toMatch(/OnActivityEntersBackground/);
-    expect(code(kt)).toMatch(/installStatus\(\) == InstallStatus\.DOWNLOADED\)\s*\{\s*manager\.completeUpdate\(\)/);
+
     // The lifecycle callback must never throw on the main thread.
     const body = kt.slice(kt.indexOf("private fun installIfDownloaded"), kt.indexOf("override fun definition"));
     expect(body).toMatch(/try \{[\s\S]*\} catch \(e: Exception\)/);
