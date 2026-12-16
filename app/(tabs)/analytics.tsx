@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { OfflineNotice } from "../../components/OfflineNotice";
 import { ScreenStage } from "../../components/ScreenStage";
+import { RevealBar, Rise } from "../../components/Motion";
 import apiClient from "../../lib/api";
 import { fetchSubscriptionList } from "../../lib/subscription-list";
 import { useFmt, useCurrencyStore, sumMixedInBase, isMixedCurrency } from "../../lib/currency-store";
@@ -191,7 +192,7 @@ export default function AnalyticsScreen() {
         figure={fmtTotal(monthly)}
         meta={t("analytics.perYearMeta", { amount: fmtTotal(yearly) })}
       />
-      <View style={styles.scrollContent}>
+      <Rise index={2} style={styles.scrollContent}>
         {isStale && <OfflineNotice />}
 
         {/* Under the stage, on the ground: over budget is the theme's danger
@@ -221,10 +222,12 @@ export default function AnalyticsScreen() {
                 compare parts, and its side legend truncated German names.
                 The rows are the readable copy, so the bar is hidden from a
                 screen reader rather than read twice. */}
-            <View style={styles.splitBar} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-              {parts.map((part) => (
-                <View key={part.key} style={{ flex: part.value, backgroundColor: part.color }} />
-              ))}
+            <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+              <RevealBar style={styles.splitBar}>
+                {parts.map((part) => (
+                  <View key={part.key} style={{ flex: part.value, backgroundColor: part.color }} />
+                ))}
+              </RevealBar>
             </View>
             {visibleCategories.map((cat: any, i: number) => (
               <View key={cat.category} style={[styles.row, i > 0 && styles.rowDivider]}>
@@ -293,7 +296,7 @@ export default function AnalyticsScreen() {
             </View>
           )}
         </View>
-      </View>
+      </Rise>
     </ScrollView>
   );
 }

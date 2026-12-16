@@ -4,6 +4,7 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
 import { space, STAGE, type as typeScale, tabular } from "../lib/theme";
 import { MARK_ON_DARK, STAGE_ART, STAGE_ASPECT, STAGE_LENS } from "./AuthHeader";
+import { CountUpText } from "./Motion";
 
 // The lens beside the figure on the dashboard: its share of the screen width,
 // and how much of it hangs off the right edge.
@@ -91,7 +92,7 @@ export function ScreenStage({ title, lead, label, figure, meta, lens = false, as
             {lead ? <Text style={styles.lead}>{lead}</Text> : null}
             {label ? <Text style={[styles.label, lead ? styles.afterLead : null]}>{label}</Text> : null}
             {figure ? (
-              <Text style={styles.figure} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{figure}</Text>
+              <CountUpText text={figure} style={styles.figure} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} />
             ) : null}
           </View>
           {aside}

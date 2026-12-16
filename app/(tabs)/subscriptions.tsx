@@ -35,6 +35,7 @@ import { track } from "../../lib/analytics";
 import { ServiceTemplate, SERVICE_TEMPLATES, searchTemplates, formatTemplatePrice, getRegionalPopularTemplates, findTemplateByExactName, prefersDachCatalogue } from "../../lib/service-templates";
 import { SkeletonCard } from "../../components/SkeletonCard";
 import { ScreenStage } from "../../components/ScreenStage";
+import { Rise } from "../../components/Motion";
 import { LogoImage } from "../../components/LogoImage";
 import { marksFirst } from "../../lib/brand-marks";
 import { ReminderPrimer } from "../../components/ReminderPrimer";
@@ -1096,9 +1097,11 @@ export default function SubscriptionsScreen() {
                         color: c.textSecondary,
                       };
               const open = openRow === sub.id && !pending;
+              // The first rows arrive a step apart (components/Motion.tsx); the
+              // rest of a long list is already in place when scrolled to.
               return (
+                <Rise key={sub.id} index={i + 1}>
                 <ReanimatedSwipeable
-                  key={sub.id}
                   friction={2}
                   rightThreshold={40}
                   renderRightActions={(progress) => (
@@ -1204,6 +1207,7 @@ export default function SubscriptionsScreen() {
                   )}
                 </View>
                 </ReanimatedSwipeable>
+                </Rise>
               );
             })}
             </View>

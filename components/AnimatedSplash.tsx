@@ -11,6 +11,7 @@ import Animated, {
 } from "react-native-reanimated";
 import layout from "../assets/splash-layers/layout.json";
 import { nativeBuild } from "../lib/app-build";
+import { markLaunchShown } from "../lib/launch";
 
 const MIN_DISPLAY_MS = 1100;
 const FADE_OUT_MS = 320;
@@ -185,6 +186,7 @@ export function AnimatedSplash({ ready, onFinish }: Props) {
   const finishOnce = () => {
     if (finished.current) return;
     finished.current = true;
+    markLaunchShown();
     onFinish();
   };
 
@@ -197,6 +199,8 @@ export function AnimatedSplash({ ready, onFinish }: Props) {
     if (!ready) return;
     let safety: ReturnType<typeof setTimeout> | null = null;
     const timer = setTimeout(() => {
+      // The screen underneath starts to show: its motion may play now.
+      markLaunchShown();
       containerOpacity.value = withTiming(0, { duration: FADE_OUT_MS }, (didFinish) => {
         if (didFinish) runOnJS(finishOnce)();
       });

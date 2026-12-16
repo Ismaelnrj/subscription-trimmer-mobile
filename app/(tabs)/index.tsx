@@ -18,6 +18,7 @@ import { useTheme, AppColors, space, radius, type as typeScale, tabular } from "
 import { FAB_SCROLL_CLEARANCE } from "../../components/GlobalFab";
 import { DashboardSkeleton } from "../../components/DashboardSkeleton";
 import { ScreenStage } from "../../components/ScreenStage";
+import { FillBar, Rise } from "../../components/Motion";
 import { LogoImage } from "../../components/LogoImage";
 import { buildTips, DEFAULT_SINGLE_SUB_THRESHOLD } from "../insights";
 import { useCycleLabel } from "../../lib/cycle-label";
@@ -411,7 +412,9 @@ export default function DashboardScreen() {
         meta={isFirstRun ? undefined : t("dashboard.yearAndActive", { amount: fmtTotal(displayYearly), count: summary?.activeSubscriptions ?? 0 })}
         lens={!isFirstRun}
       />
-      <View style={styles.scrollContent}>
+      {/* Under the stage, once: rises into place while the figure counts
+          (components/Motion.tsx). */}
+      <Rise index={2} style={styles.scrollContent}>
         {subsStale && <OfflineNotice />}
         <PendingNotice />
 
@@ -436,7 +439,7 @@ export default function DashboardScreen() {
         {isPremium && budgetGoal != null && (
           <View style={[styles.card, styles.budget]}>
             <View style={styles.progressTrack}>
-              <View style={[styles.progressFill, { width: `${budgetPct}%` as any, backgroundColor: budgetColor }]} />
+              <FillBar pct={budgetPct} style={[styles.progressFill, { backgroundColor: budgetColor }]} />
             </View>
             <View style={styles.budgetFooter}>
               <Text style={[styles.budgetStatus, { color: budgetColor }]}>{budgetStatus}</Text>
@@ -562,7 +565,7 @@ export default function DashboardScreen() {
           </View>
         )}
         </>)}
-      </View>
+      </Rise>
     </ScrollView>
   );
 }
