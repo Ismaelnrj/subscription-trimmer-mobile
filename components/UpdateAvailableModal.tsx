@@ -7,6 +7,8 @@ import { useAuthStore } from "../lib/auth-store";
 import apiClient from "../lib/api";
 import { nativeBuild } from "../lib/app-build";
 import { readSnooze, shouldPromptUpdate, snoozeUpdatePrompt } from "../lib/update-prompt";
+import { askPlayToUpdate } from "../lib/in-app-update";
+import { track } from "../lib/analytics";
 import { ANNOUNCEMENTS, installedAt, markSeen, readSeen, whatsNewFor, WhatsNew } from "../lib/whats-new";
 import { useTheme, AppColors, space, radius, type as typeScale } from "../lib/theme";
 import { ModalFrame } from "./KeyboardSafe";
@@ -14,14 +16,20 @@ import { ModalFrame } from "./KeyboardSafe";
 /* Two notices, at most one per launch, never over the launch screen (`ready`):
    "a new version is on Google Play" (lib/update-prompt.ts), and otherwise,
    for somebody signed in and on the main screens, "what's new"
-   (lib/whats-new.ts). The Play prompt wins: it asks for something. */
+   (lib/whats-new.ts). The Play prompt wins: it asks for something.
+   From build 44 Play's own update dialog comes first (lib/in-app-update.ts):
+   a yes there downloads and installs with no further tap, so Trimio's prompt
+   shows only where Play cannot ask (build 43 and older, no Play, an error). */
 export function UpdateAvailableModal({ ready }: { ready: boolean }) {
   const { t } = useTranslation();
   const c = useTheme();
   const styles = makeStyles(c);
   const [visible, setVisible] = useState(false);
   const [minimum, setMinimum] = useState(0);
+  const [versionKnown, setVersionKnown] = useState(false);
   const [checked, setChecked] = useState(false);
+  const due = useRef<{ required: boolean; minimum: number }>({ required: false, minimum: 0 });
+  const playAsked = useRef(false);
   const [news, setNews] = useState<WhatsNew | null>(null);
   const storeAsked = useRef(false);
   const newsDecided = useRef(false);
@@ -43,8 +51,7 @@ export function UpdateAvailableModal({ ready }: { ready: boolean }) {
         if (shouldPromptUpdate(nativeBuild().versionCode, min, snooze, Date.now())) {
           if (data.updateUrl) setUpdateUrl(data.updateUrl);
           setMinimum(min);
-          storeAsked.current = true;
-          setVisible(true);
+          due.current = { required: true, minimum: min };
         }
       })
       .catch(() => {
@@ -52,12 +59,33 @@ export function UpdateAvailableModal({ ready }: { ready: boolean }) {
         // block the app from being used.
       })
       .finally(() => {
-        if (!cancelled) setChecked(true);
+        if (!cancelled) setVersionKnown(true);
       });
     return () => {
       cancelled = true;
     };
   }, []);
+
+  // Once the launch screen is gone: Play first, then Trimio's own prompt.
+  useEffect(() => {
+    if (!ready || !versionKnown || playAsked.current) return;
+    playAsked.current = true;
+    const { required, minimum: min } = due.current;
+    askPlayToUpdate(required).then((outcome) => {
+      if (outcome !== "not in this build" && outcome !== "not offered") {
+        track("play_update_asked", { outcome, required });
+      }
+      if (outcome === "accepted" || outcome === "declined") {
+        storeAsked.current = true;
+        // A no to Play's dialog counts as "Later" on Trimio's prompt.
+        if (outcome === "declined" && required) snoozeUpdatePrompt(min);
+      } else if (required) {
+        storeAsked.current = true;
+        setVisible(true);
+      }
+      setChecked(true);
+    });
+  }, [ready, versionKnown]);
 
   // What's new: decided once per launch, after the version check has
   // settled, and only if the Play prompt did not ask this launch.

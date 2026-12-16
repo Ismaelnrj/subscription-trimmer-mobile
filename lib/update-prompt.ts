@@ -17,7 +17,8 @@ type Storage = {
 };
 
 let storage: Storage | null | undefined;
-function getStorage(): Storage | null {
+// Shared with lib/in-app-update.ts, which remembers a no to Play's dialog.
+export function getPromptStorage(): Storage | null {
   if (storage === undefined) {
     try {
       const mod = require("@react-native-async-storage/async-storage");
@@ -45,7 +46,7 @@ export function shouldPromptUpdate(installed: number | null, minimum: number, sn
 
 export async function readSnooze(): Promise<Snooze | null> {
   try {
-    const raw = await getStorage()?.getItem(KEY);
+    const raw = await getPromptStorage()?.getItem(KEY);
     const v = raw ? JSON.parse(raw) : null;
     return v && Number.isFinite(v.code) && Number.isFinite(v.until) ? { code: v.code, until: v.until } : null;
   } catch {
@@ -55,7 +56,7 @@ export async function readSnooze(): Promise<Snooze | null> {
 
 export async function snoozeUpdatePrompt(minimum: number, now: number = Date.now()): Promise<void> {
   try {
-    await getStorage()?.setItem(KEY, JSON.stringify({ code: minimum, until: now + SNOOZE_DAYS * DAY_MS }));
+    await getPromptStorage()?.setItem(KEY, JSON.stringify({ code: minimum, until: now + SNOOZE_DAYS * DAY_MS }));
   } catch {
     // A prompt that cannot be snoozed asks again next launch; nothing worse.
   }

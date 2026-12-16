@@ -1,0 +1,28 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'com.trimio'
+version = '1.0.0'
+
+android {
+  namespace "expo.modules.trimioinappupdates"
+  defaultConfig {
+    versionCode 1
+    versionName '1.0.0'
+  }
+}
+
+dependencies {
+  // Play In-App Updates, the latest release (2.1.0, May 2023, read off
+  // Google's maven-metadata.xml 2026-12-16). Pure Java, no manifest entries,
+  // minSdk 14. Its install state receiver passes RECEIVER_EXPORTED on API 33
+  // and later (read from the 2.1.0 bytecode), so it is safe on Android 14+.
+  implementation 'com.google.android.play:app-update:2.1.0'
+  // ProcessLifecycleOwner: "the whole app left the screen", not merely paused
+  // under Play's purchase sheet. Already in the app through other libraries
+  // (its initializer is in build 43's merged manifest); declared because this
+  // module uses it directly. Gradle resolves to the version already present.
+  implementation 'androidx.lifecycle:lifecycle-process:2.6.1'
+}

@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import * as Updates from "expo-updates";
 import { nativeBuild } from "../lib/app-build";
 import { ageSharingRequirement, type AgeSharing } from "../lib/age-signals";
+import { playUpdateStatus } from "../lib/in-app-update";
 import { readReminderDiagnostics, sendTestReminder, registerForPushNotificationsAsync, type ReminderDiagnostics } from "../lib/notifications";
 import { useTheme, AppColors, space, radius, type as typeScale } from "../lib/theme";
 
@@ -103,6 +104,14 @@ export default function HelpSupportScreen() {
     ageSharingRequirement().then((v) => { if (live) setAgeSharing(v); });
     return () => { live = false; };
   }, []);
+  // Proves build 44's Play update module answers, asking nothing:
+  // lib/in-app-update.ts.
+  const [playUpdate, setPlayUpdate] = useState<string | null>(null);
+  useEffect(() => {
+    let live = true;
+    playUpdateStatus().then((v) => { if (live) setPlayUpdate(v); });
+    return () => { live = false; };
+  }, []);
   const [testSent, setTestSent] = useState(false);
   const refreshReminders = useCallback(() => {
     readReminderDiagnostics().then(setReminders).catch(() => {});
@@ -175,6 +184,7 @@ export default function HelpSupportScreen() {
     `Update ID: ${Updates.updateId ?? "none"}`,
     `Update published: ${Updates.createdAt?.toISOString() ?? "n/a"}`,
     `Age signals: ${ageSharing ?? "…"}`,
+    `Play updates: ${playUpdate ?? "…"}`,
     `Notifications allowed: ${permissionLine}`,
     `Reminder channel: ${channelLine}`,
     `Reminders queued: ${reminders ? reminders.queued : "…"}`,
@@ -246,6 +256,7 @@ export default function HelpSupportScreen() {
               <Text style={styles.debugText}>Update ID: {Updates.updateId ?? "none"}</Text>
               <Text style={styles.debugText}>Update published: {Updates.createdAt?.toISOString() ?? "n/a"}</Text>
               <Text style={styles.debugText}>Age signals: {ageSharing ?? "…"}</Text>
+              <Text style={styles.debugText}>Play updates: {playUpdate ?? "…"}</Text>
               <Text style={styles.debugText}>Notifications allowed: {permissionLine}</Text>
               <Text style={styles.debugText}>Reminder channel: {channelLine}</Text>
               <Text style={styles.debugText}>Reminders queued: {reminders ? reminders.queued : "…"}</Text>

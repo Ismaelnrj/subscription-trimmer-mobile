@@ -3,7 +3,7 @@
     "name": "Trimio",
     "slug": "subtrimmer",
     "scheme": "trimio",
-    "version": "1.0.6",
+    "version": "1.0.7",
     "runtimeVersion": "1.0.6",
     "updates": {
       "url": "https://u.expo.dev/18a3e059-0c9c-49df-b485-21240d7e283a",
@@ -25,7 +25,7 @@
     ],
     "android": {
       "package": "com.trimio.app",
-      "versionCode": 43,
+      "versionCode": 44,
       "allowBackup": false,
       "googleServicesFile": "./google-services.json",
       "adaptiveIcon": {
