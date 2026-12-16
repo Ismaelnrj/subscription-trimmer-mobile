@@ -9424,3 +9424,7 @@ covered by the standing rule above: ask first.
   EAS variables (its config is `app.json` extra), so the answer changes nothing;
   the publish command now carries `--environment production` so it never asks.
 - THE SITE: the owner checked the redesign on their phone, "looks right".
+- PURCHASE AND RESTORE ON BUILD 44: done and working, by the owner's report
+  2026-12-16 ("Yes, All right!" to "have you done the test purchase and restore
+  on build 44?"); not read off a screen. The money path check before production
+  is therefore met as reported. Next: production at 20% for 3 days.

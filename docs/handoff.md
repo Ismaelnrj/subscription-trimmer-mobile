@@ -84,9 +84,8 @@ records of build 43 (source tag `build-43` at `4940f4bb`, on the phone).
 0. Build 44 on Codemagic from master; on the phone, Build Info should read
    1.0.7, native build 44, runtime 1.0.6, and "Play updates: up to date".
    Watch the dashboard open: the total counts once the launch screen fades.
-1. Before promoting build 44: confirm a license tester purchase and a restore
-   on it (asked twice, not yet answered), and read Play's pre-launch report.
-   Then production at 20% for 3 days at 99.5% crash free, then 100%;
+1. Build 44's purchase and restore: done, owner's report 2026-12-16. Next:
+   promote 44 to production at 20% for 3 days at 99.5% crash free, then 100%;
    `MIN_ANDROID_VERSION_CODE` to 44 two weeks after 100%, once Play Console's
    installs by app version show who is left.
 2. Every later publish needs a What's new entry dated at the publish and is

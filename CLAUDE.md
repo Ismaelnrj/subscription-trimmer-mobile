@@ -363,8 +363,8 @@ Keep this short and current. As of 2026-12-15.
   one exception, for Play's internal track [grep: THE AGE CHECK PUBLISH LANDED];
   internal testing done by the owner's report the same day [grep: INTERNAL TESTING DONE, AND THE FIVE MONEY STYLES].
   BUILD 44 (1.0.7, Play in-app updates, motion on the still screens, runtimeVersion
-  KEPT 1.0.6) was built on Codemagic 2026-12-16 and runs on the owner's phone; it
-  replaces 43 for production after its internal test
+  KEPT 1.0.6) was built on Codemagic 2026-12-16 and runs on the owner's phone,
+  purchase and restore fine by the owner's report; it replaces 43 for production
   [grep: BUILD 44 PREPARED, PLAY IN-APP UPDATES] [grep: BUILD 44 READY WITH MOTION].
 - THE SITE shows the real app (Android frame, real screenshots in `backend/site/`)
   since 2026-12-16, pass 20 of `tools/build-landing.py`, checked on the owner's
