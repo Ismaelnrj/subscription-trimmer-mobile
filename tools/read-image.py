@@ -45,9 +45,12 @@ STAMP = r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z"
 
 def stamp(text):
     """A publish time, with the one repair its fixed shape allows: OCR drops the
-    T between the date and the time (the owner's 2026-12-10 screenshot). Every
-    digit must have been read; none is ever guessed."""
-    m = re.search(r"(\d{4}-\d{2}-\d{2})T?(\d{2}:\d{2}:\d{2}(?:\.\d+)?)Z", text)
+    T between the date and the time (the owner's 2026-12-10 screenshot), or
+    reads the monospace T as 1, I, l or | (2026-12-16: "2026-12-16117:10:15").
+    The date and the time keep their exact digit counts, so only the one
+    character between them is ever repaired. Every digit must have been read;
+    none is ever guessed."""
+    m = re.search(r"(\d{4}-\d{2}-\d{2})[T1Il|]?(\d{2}:\d{2}:\d{2}(?:\.\d+)?)Z", text)
     return f"{m.group(1)}T{m.group(2)}Z" if m else None
 
 
