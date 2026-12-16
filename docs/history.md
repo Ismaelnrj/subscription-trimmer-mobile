@@ -9289,3 +9289,41 @@ covered by the standing rule above: ask first.
   Recommended: build nothing now, read Play Console's installs by app version
   two weeks after 100%. In app reloads stay banned until measured on a phone
   (`__tests__/update-check.test.js`).
+
+## 2026-12-16: BUILD 44 PREPARED, PLAY IN-APP UPDATES; MOTION WAITS FOR THE OWNER'S WATCH
+
+- The owner's yes (2026-12-16) to Play's In-App Updates and a build 44.
+  `modules/trimio-in-app-updates` (app-update 2.1.0, the latest, read off
+  Google's maven metadata) runs the FLEXIBLE flow only: Play's dialog once,
+  the download in the background, the install when the WHOLE APP leaves the
+  screen (ProcessLifecycleOwner ON_STOP; an activity pause also happens under
+  Play's purchase sheet, so it is never the trigger). When Play is asked
+  (`lib/in-app-update.ts`): at once when the build is under the server's
+  minimum, otherwise after Play has known about the update for 3 days (its own
+  auto update goes first), once per version. Trimio's own prompt still shows
+  where Play cannot ask, and a no to Play's dialog counts as Later. Build Info
+  gains "Play updates: ...", the proof on a build 44 phone.
+- runtimeVersion STAYS 1.0.6, like build 42's age module: loaded with
+  requireOptionalNativeModule, so every update also reaches build 43.
+  `needs_native_build.py` says "runtimeVersion is still 1.0.6. BUMP IT": that
+  is expected here. Versions 1.0.7 / 44 on master (`545bfb44`). Release notes
+  `1.0.7.txt` count from build 42, the build on production; if build 43
+  reaches production first, keep only their first line.
+- CHECKED HERE: a real `bundleRelease` (19 min): versionCode 44, 1.0.7, the
+  same nine permissions as build 43 (nothing new, so Play's auto update is
+  not held back), the module and Play's library in the dex; Play's install
+  state receiver passes RECEIVER_EXPORTED on API 33+ (read from the 2.1.0
+  bytecode); 161 suites; eight planted mistakes caught. NOT CHECKABLE HERE:
+  Play's dialog and the background install. The first real run is a build 44
+  phone offered build 45.
+- MOTION ON THE STILL SCREENS, the owner's ask the same day: the stage figure
+  counts up, content under the stage rises 8 dp, the budget and Stats bars draw
+  in, list rows a step apart; once per screen, off under "Remove animations",
+  a screen reader hears the final amount. The preview recording CAUGHT the
+  dashboard's count finishing behind the launch screen: motion now waits for
+  `lib/launch.ts`, marked when the launch screen starts to fade, and shows the
+  final state until then. Video page:
+  https://claude.ai/artifact/2ym1Sc5eByPuGLEEMN39eh. JS only, so over the air
+  to builds 43 and 44 or embedded in 44 if built after the yes. Commit
+  `motion-pending` on the session branch, NOT on master until the owner has
+  watched it (taste is the owner's).

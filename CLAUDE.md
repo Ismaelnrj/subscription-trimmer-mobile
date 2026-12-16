@@ -360,6 +360,8 @@ Keep this short and current. As of 2026-12-15.
   paywall Phase 1) was built on Codemagic 2026-12-15 from the branch, the owner's
   one exception, for Play's internal track [grep: THE AGE CHECK PUBLISH LANDED];
   internal testing done by the owner's report the same day [grep: INTERNAL TESTING DONE, AND THE FIVE MONEY STYLES].
+  BUILD 44 (1.0.7, Play in-app updates, runtimeVersion KEPT 1.0.6) is on master
+  since 2026-12-16, ready for Codemagic [grep: BUILD 44 PREPARED, PLAY IN-APP UPDATES].
 - PRICES: Premium 3.99 a month, 24.99 a year, lifetime in Play Console. Every
   new account gets 14 days of Premium free. Free tier 5 active rows.
 - STORY REELS: Parts 1 to 6 are public on YouTube and on Instagram (Part 5
