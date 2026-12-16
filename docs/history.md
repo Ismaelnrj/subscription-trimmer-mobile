@@ -9445,3 +9445,15 @@ covered by the standing rule above: ask first.
 - `MIN_ANDROID_VERSION_CODE` to 44 on or after 2026-12-30 (two weeks after
   100%), once Play Console's installs by app version show who is left. Build
   44's own Play update flow gets its first real test when build 45 ships.
+
+## 2026-12-16: WEEK 1 IS ON INSTAGRAM
+
+- Read from vidIQ's post list (not assumed from the schedule): the free trial
+  checklist reel went out on Instagram 2026-12-15 17:04:40Z,
+  https://www.instagram.com/reel/Dg-haYryp9i/ (vidIQ post `fe95dc25`, media
+  id 18129808102928851), no AI label. Nothing else is scheduled.
+- MADE AND NOT ON INSTAGRAM, on the review page: "The Tap" (`v/e01-b-6.mp4`,
+  Higgsfield footage, waits for the owner's watch), "Day Six"
+  (`v/e002-day-six.mp4`), "The announcement" (`v/announce-en-esr.mp4`, public
+  on YouTube since 2026-11-23), the C01 reel recut (`j/C01-reel.mp4`) and S01
+  (`j/S01.png`, not before 2026-12-22).

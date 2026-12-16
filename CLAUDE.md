@@ -427,8 +427,8 @@ Keep this short and current. As of 2026-12-15.
   Higgsfield up to 120 credits a month, 145 for December (owner, 2026-12-14); comments and DMs stay the owner's.
   Plan, research and bars: `tools/reels/README.md` [grep: CLAUDE RUNS INSTAGRAM UNTIL 31 DECEMBER].
   WEEK 1: the free trial checklist reel, YouTube `P1wKTSMVVDc` PUBLIC (read
-  2026-12-14 about 17:35Z, oEmbed 200), Instagram scheduled 2026-12-15 18:00
-  Berlin, not yet read [grep: WEEK 1 SCHEDULED, NOT YET POSTED].
+  2026-12-14 about 17:35Z, oEmbed 200), Instagram LIVE since 2026-12-15 17:04Z
+  (`Dg-haYryp9i`, read from vidIQ) [grep: WEEK 1 IS ON INSTAGRAM].
 - THE RENEWAL COMMITTEE and EXPERIMENT E01 (`tools/reels/committee/`, the plan
   in `tools/reels/experiments/E01-free-trial/`): one free trial three ways, A
   (episode 1, re-rendered with brows and the new sound), B and C, made
