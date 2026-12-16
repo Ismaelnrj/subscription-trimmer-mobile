@@ -22,11 +22,11 @@ iPhone build and the security fixes that need a native build can happen.
   owner's report; production rollout not started.
 - MONEY STYLES: all five declined by the owner; wait for their vision, do not
   re-pitch (history: INTERNAL TESTING DONE, AND THE FIVE MONEY STYLES).
-- BUILD 44 is on master (`545bfb44`): Play in-app updates, 1.0.7 / 44,
-  runtimeVersion kept 1.0.6 (history: BUILD 44 PREPARED). The owner builds it
-  on Codemagic from master.
-- MOTION (count up, rise, bars) is committed on the session branch only,
-  waiting for the owner's watch of https://claude.ai/artifact/2ym1Sc5eByPuGLEEMN39eh.
+- BUILD 44 is on master: Play in-app updates and the motion on the still
+  screens (count up, rise, bars), 1.0.7 / 44, runtimeVersion kept 1.0.6
+  (history: BUILD 44 PREPARED; BUILD 44 READY WITH MOTION). The owner builds
+  it on Codemagic from master, then internal testing, then production instead
+  of 43 (recommended, not yet decided by the owner).
 - THE TRIMIO JOURNAL: C01 live on Instagram (`Dg9OA8bAPPE`); S02 live since
   2026-12-15 09:50Z (`Dg9vumNm6VX`); the C01 reel recut waits for the owner's
   yes; S01 not before 2026-12-22.
@@ -72,9 +72,9 @@ records of build 43 (source tag `build-43` at `4940f4bb`, on the phone).
 
 ## 6. Next step
 
-0. On the owner's yes to the motion video: cherry-pick the motion commit onto
-   master (CI green on its SHA), then build 44 embeds it if not yet built;
-   otherwise it ships by `eas update` (ask first) to builds 43 and 44.
+0. Build 44 on Codemagic from master; on the phone, Build Info should read
+   1.0.7, native build 44, runtime 1.0.6, and "Play updates: up to date".
+   Watch the dashboard open: the total counts once the launch screen fades.
 1. Before promoting build 43: confirm a license tester purchase and a restore
    on it, and read Play's pre-launch report. Then production at 20% for 3 days
    at 99.5% crash free, then 100%; `MIN_ANDROID_VERSION_CODE` to 43 two weeks

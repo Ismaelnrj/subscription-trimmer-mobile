@@ -9327,3 +9327,32 @@ covered by the standing rule above: ask first.
   to builds 43 and 44 or embedded in 44 if built after the yes. Commit
   `motion-pending` on the session branch, NOT on master until the owner has
   watched it (taste is the owner's).
+
+## 2026-12-16: BUILD 44 READY WITH MOTION, AFTER A SECOND LOOK
+
+- The owner: yes to the motion in build 44, "but before that rethink and
+  rewatch what you did". The second look found three things and fixed them
+  (`16f2c9fa`, `9bf2717b`), then master took the lot, CI green on the head:
+  1. THE COUNT RAN UNDER THE LAUNCH SCREEN. The fade is 320 ms and the count
+     started with it, so 84% of it ran under the fading launch screen; what
+     was seen was a slow settle from about $65. `lib/launch.ts` now records
+     when the screen underneath is mostly visible (three quarters into the
+     fade): a waiting screen resets while still covered and moves from then.
+     The second recording shows $0.00 at the end of the fade, then $19.99,
+     $47.44, $77.64, $104.51, $113.54. Count 0.8 s.
+  2. A SINGLE PRICE COUNTED ON EVERY VISIT to a subscription's page. Totals
+     count; the details screen's price stays still (`countUp={false}`).
+  3. A BACKGROUND INSTALL COULD WIPE A HALF FILLED FORM (left to copy a price
+     from an email, say). The module skips the install while a text field
+     holds the focus, re-checks the app is still in the background when Play
+     answers, and installs as soon as a download finishes if Trimio is closed.
+  Plus: anything that rises in is set to its end shortly after it should have
+  arrived, so content is never left invisible.
+- CHECKED: a second real `bundleRelease` (16 min 40 s), 1.0.7 / 44, nine
+  permissions, the compiled module holding the focus check, the background
+  check and the listener; 162 suites; eight more planted mistakes caught.
+  The "Cannot log after tests are done" line in jest comes from Expo's own
+  jest setup and appears without these changes too.
+- The motion commit lived briefly as a branch called `motion-pending`; that
+  name no longer exists. Video page (second cut):
+  https://claude.ai/artifact/2ym1Sc5eByPuGLEEMN39eh.
