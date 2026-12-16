@@ -9380,3 +9380,24 @@ covered by the standing rule above: ask first.
   "only Play's own string names a price" rule still holds in spirit, every
   figure comes from Play's numbers in Play's format. The percentage stays as
   the fallback when a price string cannot be read. JS only.
+
+## 2026-12-16: THE SITE SHOWS THE REAL APP, WAITING FOR THE OWNER'S YES
+
+- The owner: subtrimio.com "looks really bad, can you use the skills that you
+  have here to improve 7x the website?". Rendered in Chromium the same day it
+  showed an iPhone with a notch (Trimio is Android only) drawing an invented
+  screen whose notification card hid the total, grey skeleton boxes in "How it
+  works", glyph icons that read as letters, a made up bar chart, middle dots on
+  the trust line, and 9,614 px of phone page.
+- Pass 20 of `tools/build-landing.py` (commit `95791b2e`): real screenshots of
+  today's app in an Android frame (`backend/site/`, allowlisted route
+  `/site/:file`; English in euros like the rest of the page, made from a
+  euro demo account, German for /de), the real Stats screen in the cost card,
+  drawn line icons, ticks on the trust line, and on a phone the steps and the
+  four smaller features as rows in one card. Copy untouched. check_landing.js
+  passes on both pages and every guide; phone page 8,387 px; 162 suites;
+  `__tests__/landing-real-app.test.js` fails all four checks on the old site.
+- NOT ON MASTER: master deploys the site, and taste is the owner's. Preview:
+  https://claude.ai/artifact/ENTCPu89QJnwAMjuGHjD5A. On the owner's yes,
+  fast forward master to the branch (CI green on its head); the push deploys
+  the new pages and the image route to Railway.

@@ -37,6 +37,13 @@ iPhone build and the security fixes that need a native build can happen.
   batches on the review page; the owner's "yes, schedule week N" covers exactly
   those posts.
 
+- THE SITE REDESIGN (real app screenshots, history: THE SITE SHOWS THE REAL
+  APP) is on the session branch only, waiting for the owner's yes on
+  https://claude.ai/artifact/ENTCPu89QJnwAMjuGHjD5A; master deploys the site.
+- THE `eas update` FOR BUILDS 43/44 (yearly plan in money, What's new card) was
+  being published by the owner from `bda1d003`; confirm it from their Build
+  Info text, then record it.
+
 ## 3. Active files
 
 - `lib/paywall.ts`, `app/upgrade.tsx`, `__tests__/paywall-phase1.test.js`.
