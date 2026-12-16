@@ -617,6 +617,114 @@ s = s.replace("</style>", PALETTE_PASS + "</style>", 1)
 #     handoff could not know about, and a contrast floor is one of them.
 #     It runs LAST so it also catches the CSS this script injects itself, which
 #     is where one of the two #7B888F uses comes from.
+
+# 20. THE REAL APP, NOT A DRAWING OF ONE, 2026-12-16. The owner: the site "looks
+#     really bad". Read on screen in Chromium the same day, it had four faults:
+#     the hero showed an iPhone with a notch (Trimio is Android only, a factual
+#     error by the design rules) drawing an invented screen that no longer
+#     matched the app, its notification card covering the very total it was
+#     meant to show; "How it works" carried grey skeleton boxes and a loading
+#     circle where pictures should be; the feature icons were bare glyphs
+#     (arrow, ring, star, tick) that read as letters in grey tiles, beside a
+#     made up bar chart; and the phone page ran to 9,600 px. Here: the hero is a
+#     real screenshot of today's app in an Android frame (backend/site/, served
+#     by an allowlisted route, the German page gets the German screens), the
+#     cost card shows the real Stats screen, the skeletons are gone, the icons
+#     are drawn line icons in ink, the trust line carries ticks instead of
+#     middle dots, and the cards stop reserving height they do not use. Copy is
+#     untouched: every word was measured before (hero fits, lead length,
+#     keywords). Done as asserted replacements, like pass 19.
+hero = re.compile(r'<div class="hero-visual"[^>]*>.*?</div>\s*</section>', re.S)
+assert len(hero.findall(s)) == 1, "hero visual block not found exactly once"
+HERO_NEW = """<div class="hero-visual" role="img" aria-label="Trimio on an Android phone: this month's total and the renewals coming up">
+          <div class="device">
+            <div class="device-status"><span>9:41</span><i></i></div>
+            <img class="device-screen" src="/site/app-dashboard-en.webp" width="390" height="844" alt="" fetchpriority="high" decoding="async" />
+          </div>
+          <div class="notification-card floating-card">
+            <img src="/mark.svg" alt="" />
+            <div><strong>Netflix renews in 3 days</strong><span>You still have time to decide.</span></div>
+          </div>
+        </div>
+      </section>"""
+s = hero.sub(lambda m: HERO_NEW, s, count=1)
+
+for skeleton in ['<div class="mini-visual list-visual"><i></i><i></i><i></i></div>',
+                 '<div class="mini-visual orbit-visual"><i></i><b></b></div>',
+                 '<div class="mini-visual choice-visual"><i>Keep</i><i>Cancel</i></div>']:
+    s, n = re.subn(r"\n[ \t]*" + re.escape(skeleton), "", s)
+    assert n == 1, f"skeleton to remove not found exactly once: {skeleton}"
+
+chart = re.compile(r'<div class="chart">\s*(?:<span style="height:\d+%"></span>)+\s*</div>')
+assert len(chart.findall(s)) == 1, "made up bar chart not found exactly once"
+s = chart.sub('<img class="feature-shot" src="/site/app-stats-en.webp" width="390" height="310" '
+              'alt="Stats in Trimio: this month\'s total and spending by category" loading="lazy" decoding="async" />', s, count=1)
+
+def icon(paths):
+    return ('<span class="feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" '
+            'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" '
+            'aria-hidden="true">' + paths + '</svg></span>')
+ICONS = {
+    "↗": icon('<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'),
+    "◎": icon('<path d="M3 12V4h8l9 9-8 8-9-9z"/><circle cx="7.5" cy="8.5" r="1.4"/>'),
+    "✦": icon('<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.5-.6-3-1.6M12 6.5V8M12 16v1.5"/>'),
+    "✓": icon('<path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/>'),
+    "⌁": icon('<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/>'),
+}
+for glyph, svg in ICONS.items():
+    old = f'<span class="feature-icon">{glyph}</span>'
+    assert s.count(old) == 1, f"feature icon not found exactly once: {glyph}"
+    s = s.replace(old, svg)
+
+REAL_APP_CSS = """
+/* 20. the real app, tools/build-landing.py, 2026-12-16. */
+.hero-visual { min-height: 0; padding: 12px 0 24px; }
+.device { position: relative; width: min(300px, 78vw); border-radius: 44px; padding: 10px; background: #0E1A22;
+  box-shadow: 0 40px 80px rgba(20,43,58,.22), 0 6px 18px rgba(20,43,58,.14), inset 0 0 0 1px rgba(255,255,255,.06); }
+.device-status { height: 26px; display: flex; align-items: center; justify-content: space-between; padding: 0 22px;
+  background: #142B3A; color: #F2F1EC; font-size: 11px; font-weight: 700; border-radius: 34px 34px 0 0; }
+.device-status i { width: 9px; height: 9px; border-radius: 50%; background: #05090C; position: absolute; left: 50%; top: 19px; transform: translateX(-50%); }
+.device-screen { display: block; width: 100%; height: auto; border-radius: 0 0 34px 34px; }
+.hero-visual .notification-card { left: auto; right: calc(50% + 104px); top: auto; bottom: 150px; }
+.trust-row span { padding-left: 21px; }
+.trust-row span::before { background: none; border-radius: 0; width: 5px; height: 10px; left: 3px; top: 3px;
+  border: solid var(--navy); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.step-card { min-height: 0; }
+.step-card h3 { margin-top: 18px; }
+.feature-card { min-height: 0; }
+.feature-icon { width: 44px; height: 44px; }
+.feature-large { align-items: center; }
+.feature-shot { display: block; width: 100%; height: auto; border-radius: 24px; box-shadow: 0 18px 44px rgba(20,43,58,.14); }
+@media (max-width: 920px) {
+  .hero-visual .notification-card { right: calc(50% + 70px); bottom: 110px; }
+}
+@media (max-width: 600px) {
+  .hero-visual { transform: none; min-height: 0; padding-top: 4px; }
+  .hero-visual .notification-card { left: -4px; bottom: 54px; width: 236px; }
+  .statement { padding: 60px 0 64px; }
+  .how, .features { padding: 48px 0 64px; }
+  .section-heading { margin-bottom: 28px; }
+  .feature-large { gap: 22px; padding: 22px; margin-bottom: 14px; }
+  /* On a phone the steps, and the four smaller features, are rows in one card:
+     cards exist to group rows, and five stacked cards cost a screen each. */
+  .steps-grid, .feature-grid { gap: 0; }
+  .feature-grid { display: block; }
+  .steps-grid, .feature-grid { background: var(--paper); border-radius: var(--radius-lg); }
+  .feature-grid { background: none; }
+  .step-card, .feature-card:not(.feature-large) { background: transparent; border-radius: 0; padding: 20px 22px; }
+  .feature-card:not(.feature-large) { background: var(--paper); }
+  .feature-large + .feature-card { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+  .feature-card:not(.feature-large):last-child { border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+  .step-card + .step-card, .feature-card:not(.feature-large) + .feature-card { border-top: 1px solid var(--line); }
+  .feature-card:not(.feature-large) { display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; align-items: start; }
+  .feature-card:not(.feature-large) .feature-icon { width: 40px; height: 40px; grid-row: span 2; }
+  .feature-card:not(.feature-large) h3 { margin: 2px 0 6px; font-size: 19px; }
+  .step-card h3 { margin-top: 10px; font-size: 20px; }
+}
+"""
+assert s.count("</style>") >= 1
+s = s.replace("</style>", REAL_APP_CSS + "</style>", 1)
+
 CONTRAST_FIXES = {"#3F9F83": "#1F7A62", "#2E8E74": "#1F7A62", "#7B888F": "#52616B"}
 for bad, good in CONTRAST_FIXES.items():
     n = len(re.findall(re.escape(bad), s, re.I))

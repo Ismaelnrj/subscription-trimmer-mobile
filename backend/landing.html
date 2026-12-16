@@ -465,6 +465,51 @@ img { display: block; max-width: 100%; }
 .kicker.light { color: rgba(255,255,255,.72); }
 .founder-mark { color: #A9B4BB; }
 .check-row input { accent-color: var(--navy); }
+
+/* 20. the real app, tools/build-landing.py, 2026-12-16. */
+.hero-visual { min-height: 0; padding: 12px 0 24px; }
+.device { position: relative; width: min(300px, 78vw); border-radius: 44px; padding: 10px; background: #0E1A22;
+  box-shadow: 0 40px 80px rgba(20,43,58,.22), 0 6px 18px rgba(20,43,58,.14), inset 0 0 0 1px rgba(255,255,255,.06); }
+.device-status { height: 26px; display: flex; align-items: center; justify-content: space-between; padding: 0 22px;
+  background: #142B3A; color: #F2F1EC; font-size: 11px; font-weight: 700; border-radius: 34px 34px 0 0; }
+.device-status i { width: 9px; height: 9px; border-radius: 50%; background: #05090C; position: absolute; left: 50%; top: 19px; transform: translateX(-50%); }
+.device-screen { display: block; width: 100%; height: auto; border-radius: 0 0 34px 34px; }
+.hero-visual .notification-card { left: auto; right: calc(50% + 104px); top: auto; bottom: 150px; }
+.trust-row span { padding-left: 21px; }
+.trust-row span::before { background: none; border-radius: 0; width: 5px; height: 10px; left: 3px; top: 3px;
+  border: solid var(--navy); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.step-card { min-height: 0; }
+.step-card h3 { margin-top: 18px; }
+.feature-card { min-height: 0; }
+.feature-icon { width: 44px; height: 44px; }
+.feature-large { align-items: center; }
+.feature-shot { display: block; width: 100%; height: auto; border-radius: 24px; box-shadow: 0 18px 44px rgba(20,43,58,.14); }
+@media (max-width: 920px) {
+  .hero-visual .notification-card { right: calc(50% + 70px); bottom: 110px; }
+}
+@media (max-width: 600px) {
+  .hero-visual { transform: none; min-height: 0; padding-top: 4px; }
+  .hero-visual .notification-card { left: -4px; bottom: 54px; width: 236px; }
+  .statement { padding: 60px 0 64px; }
+  .how, .features { padding: 48px 0 64px; }
+  .section-heading { margin-bottom: 28px; }
+  .feature-large { gap: 22px; padding: 22px; margin-bottom: 14px; }
+  /* On a phone the steps, and the four smaller features, are rows in one card:
+     cards exist to group rows, and five stacked cards cost a screen each. */
+  .steps-grid, .feature-grid { gap: 0; }
+  .feature-grid { display: block; }
+  .steps-grid, .feature-grid { background: var(--paper); border-radius: var(--radius-lg); }
+  .feature-grid { background: none; }
+  .step-card, .feature-card:not(.feature-large) { background: transparent; border-radius: 0; padding: 20px 22px; }
+  .feature-card:not(.feature-large) { background: var(--paper); }
+  .feature-large + .feature-card { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+  .feature-card:not(.feature-large):last-child { border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+  .step-card + .step-card, .feature-card:not(.feature-large) + .feature-card { border-top: 1px solid var(--line); }
+  .feature-card:not(.feature-large) { display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; align-items: start; }
+  .feature-card:not(.feature-large) .feature-icon { width: 40px; height: 40px; grid-row: span 2; }
+  .feature-card:not(.feature-large) h3 { margin: 2px 0 6px; font-size: 19px; }
+  .step-card h3 { margin-top: 10px; font-size: 20px; }
+}
 </style>
 <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
   <link rel="preload" href="/fonts/Montserrat-Bold.woff2" as="font" type="font/woff2" crossorigin />
@@ -540,45 +585,15 @@ img { display: block; max-width: 100%; }
           </div>
         </div>
 
-        <div class="hero-visual" role="img" aria-label="Trimio subscription reminder preview">
-          <div class="halo"></div>
-          <div class="phone-frame">
-            <div class="phone-top"><span>9:41</span><span>● ● ●</span></div>
-            <div class="app-head">
-              <div>
-                <p>Good morning</p>
-                <h3>Your upcoming</h3>
-              </div>
-              <div class="avatar">I</div>
-            </div>
-            <div class="spend-card">
-              <span>Next 30 days</span>
-              <strong>€42.47</strong>
-              <small>3 renewals coming</small>
-            </div>
-            <div class="renewal-list">
-              <article>
-                <div class="service-badge">N</div>
-                <div><strong>Netflix</strong><span>Renews in 3 days</span></div>
-                <b>€17.99</b>
-              </article>
-              <article>
-                <div class="service-badge mint">S</div>
-                <div><strong>Spotify</strong><span>Renews in 7 days</span></div>
-                <b>€11.99</b>
-              </article>
-              <article>
-                <div class="service-badge cream">C</div>
-                <div><strong>Cloud storage</strong><span>Renews in 18 days</span></div>
-                <b>€12.49</b>
-              </article>
-            </div>
+        <div class="hero-visual" role="img" aria-label="Trimio on an Android phone: this month's total and the renewals coming up">
+          <div class="device">
+            <div class="device-status"><span>9:41</span><i></i></div>
+            <img class="device-screen" src="/site/app-dashboard-en.webp" width="390" height="844" alt="" fetchpriority="high" decoding="async" />
           </div>
           <div class="notification-card floating-card">
             <img src="/mark.svg" alt="" />
             <div><strong>Netflix renews in 3 days</strong><span>You still have time to decide.</span></div>
           </div>
-          <div class="privacy-chip floating-card">Your bank stays private</div>
         </div>
       </section>
 
@@ -593,19 +608,16 @@ img { display: block; max-width: 100%; }
         <div class="steps-grid">
           <article class="step-card reveal">
             <span class="step-no">01</span>
-            <div class="mini-visual list-visual"><i></i><i></i><i></i></div>
             <h3>Add your subscriptions</h3>
             <p>Enter them manually, choose from built in services, or paste receipt text and let Trimio fill in the details.</p>
           </article>
           <article class="step-card reveal delay-1">
             <span class="step-no">02</span>
-            <div class="mini-visual orbit-visual"><i></i><b></b></div>
             <h3>Choose your reminder</h3>
             <p>Tell Trimio how early you want to know. It watches the dates without touching your bank account.</p>
           </article>
           <article class="step-card reveal delay-2">
             <span class="step-no">03</span>
-            <div class="mini-visual choice-visual"><i>Keep</i><i>Cancel</i></div>
             <h3>Decide in time</h3>
             <p>Keep it, cancel it, or change the plan while the decision is still yours.</p>
           </article>
@@ -643,31 +655,29 @@ img { display: block; max-width: 100%; }
         <div class="feature-grid">
           <article class="feature-card feature-large reveal">
             <div class="feature-copy">
-              <span class="feature-icon">↗</span>
+              <span class="feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>
               <h3>See your real subscription cost</h3>
               <p>Monthly and yearly totals make it obvious when recurring spending starts to creep up.</p>
             </div>
-            <div class="chart">
-              <span style="height:42%"></span><span style="height:51%"></span><span style="height:48%"></span><span style="height:63%"></span><span style="height:58%"></span><span style="height:74%"></span><span style="height:82%"></span>
-            </div>
+            <img class="feature-shot" src="/site/app-stats-en.webp" width="390" height="310" alt="Stats in Trimio: this month's total and spending by category" loading="lazy" decoding="async" />
           </article>
           <article class="feature-card reveal delay-1">
-            <span class="feature-icon">◎</span>
+            <span class="feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l9 9-8 8-9-9z"/><circle cx="7.5" cy="8.5" r="1.4"/></svg></span>
             <h3>Spot price changes</h3>
             <p>Track increases over time instead of noticing them months later.</p>
           </article>
           <article class="feature-card reveal delay-2">
-            <span class="feature-icon">✦</span>
+            <span class="feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.5-.6-3-1.6M12 6.5V8M12 16v1.5"/></svg></span>
             <h3>Find saving opportunities</h3>
             <p>Surface overlaps and practical ways to reduce recurring costs.</p>
           </article>
           <article class="feature-card reveal">
-            <span class="feature-icon">✓</span>
+            <span class="feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/></svg></span>
             <h3>Cancel with real steps</h3>
             <p>Over 30 services have their own guide: the exact steps and a direct link, so you are not hunting through help pages.</p>
           </article>
           <article class="feature-card reveal delay-1">
-            <span class="feature-icon">⌁</span>
+            <span class="feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/></svg></span>
             <h3>Keep your history</h3>
             <p>Turn subscriptions inactive without losing the record of what you paid.</p>
           </article>

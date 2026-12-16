@@ -124,5 +124,9 @@
   "Welcome back.": "Willkommen zurück.",
   "Your account is ready. Open Trimio on Android and sign in with this same email.": "Dein Konto ist bereit. Öffne Trimio auf Android und melde dich mit derselben E-Mail-Adresse an.",
   "A verification code is on its way to ": "Ein Bestätigungscode ist unterwegs an ",
-  ". Install Trimio, sign in with this email, and enter the code there.": ". Installiere Trimio, melde dich mit dieser E-Mail-Adresse an und gib den Code dort ein."
+  ". Install Trimio, sign in with this email, and enter the code there.": ". Installiere Trimio, melde dich mit dieser E-Mail-Adresse an und gib den Code dort ein.",
+  "Trimio on an Android phone: this month's total and the renewals coming up": "Trimio auf einem Android Smartphone: die Monatssumme und die nächsten Verlängerungen",
+  "Stats in Trimio: this month's total and spending by category": "Statistik in Trimio: die Monatssumme und die Ausgaben nach Kategorie",
+  "/site/app-dashboard-en.webp": "/site/app-dashboard-de.webp",
+  "/site/app-stats-en.webp": "/site/app-stats-de.webp"
 }

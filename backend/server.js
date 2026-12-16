@@ -244,6 +244,15 @@ app.get('/icon.png', (req, res) => {
   res.sendFile(path.join(__dirname, 'icon.png'));
 });
 
+// Real screenshots of the app for the landing page (tools/build-landing.py,
+// pass 20, 2026-12-16): the site shows the app as it is, never a drawn one.
+// An allowlist like the fonts, so no request can name any other file.
+app.get('/site/:file', (req, res, next) => {
+  if (!/^app-(dashboard|stats)-(en|de)\.webp$/.test(req.params.file)) return next();
+  res.set('Cache-Control', 'public, max-age=604800');
+  res.type('image/webp').sendFile(path.join(__dirname, 'site', req.params.file));
+});
+
 /* ── Unsubscribe ────────────────────────────────────────────────────────────
    Two routes for one action. GET is the link a person clicks in the footer.
    POST is RFC 8058 one-click, which is what Gmail and Yahoo call when the
