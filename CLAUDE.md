@@ -344,9 +344,11 @@ Keep this short and current. As of 2026-12-15.
   the age check, `01a27a11-264f-7109-ba5e-faee8d035ff2` of 2026-12-15T14:17:53.999Z,
   their last [grep: THE AGE CHECK PUBLISH LANDED].
   The owner reported setting `MIN_ANDROID_VERSION_CODE=42` in Railway (not
-  read from here), so builds 40 and 41 are asked to update.
-- BUILD 42 IS LIVE ON PLAY (owner's report 2026-11-26; versionCode 42 SPENT,
-  next is 43): 1.0.5, runtimeVersion KEPT at
+  read from here), so builds 40 and 41 are asked to update; it goes to 44 on or
+  after 2026-12-30.
+- BUILD 44 IS LIVE ON PLAY at 100% since 2026-12-16 (owner's report; versionCode
+  44 SPENT, next is 45) [grep: BUILD 44 IS LIVE ON PLAY, AT 100%].
+  BEFORE IT, BUILD 42 (owner's report 2026-11-26): 1.0.5, runtimeVersion KEPT at
   1.0.1, the launch screen on the light ground, the launch motion, Play Age
   Signals 0.0.6 in `modules/trimio-age-signals` with no prompt anywhere yet (see
   BUILD 42 IS LIVE ON PLAY in the history). Build Info read off a phone
@@ -358,7 +360,7 @@ Keep this short and current. As of 2026-12-15.
   [grep: THE SDK UPGRADE IS DECIDED]. CODED on `claude/sdk-58-upgrade`, merged
   only after the owner's age check publish; keyboard and modal insets are the
   app's job from SDK 58 [grep: THE SDK 58 BRANCH, AND WHAT EDGE TO EDGE TOOK AWAY].
-  Play has 1.0.5 / versionCode 42. BUILD 43 (1.0.6, SDK 58, purchases 10.16.2,
+  Play had 1.0.5 / versionCode 42 until 2026-12-16. BUILD 43 (1.0.6, SDK 58, purchases 10.16.2,
   paywall Phase 1) was built on Codemagic 2026-12-15 from the branch, the owner's
   one exception, for Play's internal track [grep: THE AGE CHECK PUBLISH LANDED];
   internal testing done by the owner's report the same day [grep: INTERNAL TESTING DONE, AND THE FIVE MONEY STYLES].

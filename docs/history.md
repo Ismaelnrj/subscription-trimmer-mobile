@@ -9428,3 +9428,20 @@ covered by the standing rule above: ask first.
   2026-12-16 ("Yes, All right!" to "have you done the test purchase and restore
   on build 44?"); not read off a screen. The money path check before production
   is therefore met as reported. Next: production at 20% for 3 days.
+
+## 2026-12-16: BUILD 44 IS LIVE ON PLAY, AT 100%
+
+- The owner's report, 2026-12-16, not read off a console: build 44 (1.0.7,
+  versionCode 44, now SPENT; next is 45) is live in production, and although
+  20% was meant, Play shows it at 100%. Accepted: with a few dozen users the
+  20% was a handful of people, and 44 passed internal testing, purchase and
+  restore. What it costs is the early warning, so the next three days are
+  watched instead: Android vitals crash free at 99.5% or better, Sentry for
+  new issues. A JS fault is fixed by `eas update` (runtime 1.0.6); a native
+  one needs build 45.
+- Production phones that take 44 pick up update `01a27fd5` on their first
+  launch (runtime 1.0.6) and see the What's new card. Build 42 phones keep the
+  age check until Play's auto update or the prompt moves them.
+- `MIN_ANDROID_VERSION_CODE` to 44 on or after 2026-12-30 (two weeks after
+  100%), once Play Console's installs by app version show who is left. Build
+  44's own Play update flow gets its first real test when build 45 ships.

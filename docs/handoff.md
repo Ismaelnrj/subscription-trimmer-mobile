@@ -84,9 +84,9 @@ records of build 43 (source tag `build-43` at `4940f4bb`, on the phone).
 0. Build 44 on Codemagic from master; on the phone, Build Info should read
    1.0.7, native build 44, runtime 1.0.6, and "Play updates: up to date".
    Watch the dashboard open: the total counts once the launch screen fades.
-1. Build 44's purchase and restore: done, owner's report 2026-12-16. Next:
-   promote 44 to production at 20% for 3 days at 99.5% crash free, then 100%;
-   `MIN_ANDROID_VERSION_CODE` to 44 two weeks after 100%, once Play Console's
+1. BUILD 44 IS LIVE AT 100% (owner's report 2026-12-16, meant 20%). Watch
+   Android vitals (99.5% crash free or better) and Sentry until 2026-12-19;
+   `MIN_ANDROID_VERSION_CODE` to 44 on or after 2026-12-30, once Play Console's
    installs by app version show who is left.
 2. Every later publish needs a What's new entry dated at the publish and is
    confirmed on a build 43 phone.
