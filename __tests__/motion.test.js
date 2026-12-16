@@ -61,6 +61,39 @@ describe("the count keeps the screen's own format", () => {
   });
 });
 
+describe("timed to the launch screen", () => {
+  const launch = () => {
+    let mod;
+    jest.isolateModules(() => { mod = require("../lib/launch"); });
+    return mod;
+  };
+
+  test("motion starts when the screen underneath is mostly visible", () => {
+    const l = launch();
+    expect(l.untilVisible()).toBe(0);
+    const t0 = Date.now();
+    l.markLaunchShown(320);
+    const wait = l.untilVisible(t0);
+    expect(wait).toBeGreaterThanOrEqual(240);
+    expect(wait).toBeLessThan(260);
+    expect(l.untilVisible(t0 + 1000)).toBe(0);
+    // Marked once: the safety path at the end of the fade changes nothing.
+    l.markLaunchShown(0);
+    expect(l.untilVisible(t0)).toBe(wait);
+  });
+
+  test("the launch screen passes its own fade length", () => {
+    const splash = code(read("components/AnimatedSplash.tsx"));
+    expect(splash).toMatch(/markLaunchShown\(FADE_OUT_MS\);\s*containerOpacity\.value = withTiming\(0/);
+  });
+
+  test("a waiting screen resets while covered, then counts once visible", () => {
+    expect(motion).toMatch(/const wait = untilVisible\(\);/);
+    expect(motion).toMatch(/if \(wait > 0\) setShown\(formatLike\(target, from\)\);/);
+    for (const v of ["p, 1", "w, clamped", "w, 100"]) expect(motion).toContain(`settleLater(${v},`);
+  });
+});
+
 describe("the movements", () => {
   test("the stage figure counts, and says only the final value", () => {
     const stage = code(read("components/ScreenStage.tsx"));
@@ -85,7 +118,7 @@ describe("the movements", () => {
     expect(motion).toMatch(/const w = useSharedValue\(allowed \? 0 : clamped\);/);
     expect(motion).toMatch(/const w = useSharedValue\(allowed \? 0 : 100\);/);
     const splash = code(read("components/AnimatedSplash.tsx"));
-    expect(splash).toMatch(/const timer = setTimeout\(\(\) => \{\s*markLaunchShown\(\);/);
+    expect(splash).toMatch(/const timer = setTimeout\(\(\) => \{\s*markLaunchShown\(FADE_OUT_MS\);/);
     expect(splash).toMatch(/finished\.current = true;\s*markLaunchShown\(\);/);
   });
 
@@ -100,6 +133,13 @@ describe("the movements", () => {
     expect(MOTION.riseMs).toBeLessThanOrEqual(400);
     expect(MOTION.figureMs).toBeLessThanOrEqual(900);
     expect(MOTION.maxSteps * MOTION.stepMs).toBeLessThanOrEqual(400);
+  });
+
+  test("a single price stays still; totals count", () => {
+    expect(code(read("app/subscription-details.tsx"))).toMatch(/figure=\{fmtC\(sub\.price, sub\.currency\)\}\s*countUp=\{false\}/);
+    for (const f of ["app/(tabs)/index.tsx", "app/(tabs)/analytics.tsx", "app/(tabs)/subscriptions.tsx", "app/(tabs)/calendar.tsx"]) {
+      expect(code(read(f))).not.toMatch(/countUp=\{false\}/);
+    }
   });
 
   test("where it is used", () => {

@@ -146,6 +146,7 @@ export default function SubscriptionDetailsScreen() {
           onBack={onBack}
           label={cycleAdjective(sub.billingCycle)}
           figure={fmtC(sub.price, sub.currency)}
+          countUp={false}
           aside={<LogoImage name={sub.name} category={sub.category} size={48} />}
         />
         <View style={styles.scrollContent}>

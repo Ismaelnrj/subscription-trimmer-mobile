@@ -22,6 +22,10 @@ type Props = {
   label?: string;
   /** The one figure the screen is about, already formatted. */
   figure?: string;
+  /** A total counts up when the screen first shows (components/Motion.tsx).
+   *  A single price is a fact, not a summary: the details screen keeps it
+   *  still, or it would count again on every visit. */
+  countUp?: boolean;
   /** The line under the figure. */
   meta?: string;
   lens?: boolean;
@@ -46,7 +50,7 @@ type Props = {
    8.7:1 and 6.3:1 at the foot). Anything coloured, a budget over its limit, a
    warning, stays below it on the ground, where the theme's own colours were
    measured. */
-export function ScreenStage({ title, lead, label, figure, meta, lens = false, aside, onBack, children }: Props) {
+export function ScreenStage({ title, lead, label, figure, countUp = true, meta, lens = false, aside, onBack, children }: Props) {
   const { width } = useWindowDimensions();
   const { t } = useTranslation();
   const lensSize = Math.round(width * LENS_SHARE);
@@ -92,7 +96,11 @@ export function ScreenStage({ title, lead, label, figure, meta, lens = false, as
             {lead ? <Text style={styles.lead}>{lead}</Text> : null}
             {label ? <Text style={[styles.label, lead ? styles.afterLead : null]}>{label}</Text> : null}
             {figure ? (
-              <CountUpText text={figure} style={styles.figure} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} />
+              countUp ? (
+                <CountUpText text={figure} style={styles.figure} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} />
+              ) : (
+                <Text style={styles.figure} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{figure}</Text>
+              )
             ) : null}
           </View>
           {aside}

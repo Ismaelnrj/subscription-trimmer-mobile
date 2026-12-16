@@ -1,5 +1,6 @@
 <en-US>
 • New versions of Trimio can now download while you use it and install when you leave the app
+• Your totals now count up smoothly when a screen opens
 • Trimio now runs on a newer technical foundation
 • Add a subscription with its renewal date right in the main form
 • Changing your password signs out your other devices
@@ -8,6 +9,7 @@
 </en-US>
 <de-DE>
 • Neue Trimio Versionen laden jetzt im Hintergrund und werden installiert, sobald du die App verlässt
+• Deine Summen zählen jetzt sanft hoch, wenn sich ein Bildschirm öffnet
 • Trimio läuft jetzt auf einer neueren technischen Grundlage
 • Füge ein Abo direkt im Hauptformular mit seinem Verlängerungsdatum hinzu
 • Eine Passwortänderung meldet deine anderen Geräte ab

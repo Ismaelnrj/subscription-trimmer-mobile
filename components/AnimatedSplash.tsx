@@ -199,8 +199,9 @@ export function AnimatedSplash({ ready, onFinish }: Props) {
     if (!ready) return;
     let safety: ReturnType<typeof setTimeout> | null = null;
     const timer = setTimeout(() => {
-      // The screen underneath starts to show: its motion may play now.
-      markLaunchShown();
+      // The screen underneath starts to show: its motion may play now,
+      // timed to the end of this fade (lib/launch.ts).
+      markLaunchShown(FADE_OUT_MS);
       containerOpacity.value = withTiming(0, { duration: FADE_OUT_MS }, (didFinish) => {
         if (didFinish) runOnJS(finishOnce)();
       });

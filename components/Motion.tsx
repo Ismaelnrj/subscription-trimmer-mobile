@@ -9,7 +9,7 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 import { splitFigure, formatLike } from "../lib/count-up";
-import { useLaunchShown } from "../lib/launch";
+import { untilVisible, useLaunchShown } from "../lib/launch";
 
 /* MOTION ON THE STILL SCREENS, 2026-12-16, the owner's ask: "use motions for
    the static screens like the money ... an improvement that makes the app look
@@ -32,7 +32,7 @@ import { useLaunchShown } from "../lib/launch";
    changed value moves anything. No Intl, no new dependency. */
 
 export const MOTION = {
-  figureMs: 700,
+  figureMs: 800,
   riseMs: 360,
   stepMs: 45,
   maxSteps: 8,
@@ -50,6 +50,15 @@ function useMotionAllowed(): boolean {
 }
 
 const stepDelay = (i: number) => Math.min(Math.max(i, 0), MOTION.maxSteps) * MOTION.stepMs;
+
+/* A shared value animated on the UI thread is set to its end here if, for any
+   reason, it has not got there a little after it should have: content that
+   rises in must never be left invisible. */
+function settleLater(v: { value: number }, end: number, afterMs: number) {
+  return setTimeout(() => {
+    if (v.value !== end) v.value = end;
+  }, afterMs + 600);
+}
 
 /* The stage figure. A screen reader is given the final value only. */
 export function CountUpText({ text, ...props }: TextProps & { text: string }) {
@@ -76,8 +85,12 @@ export function CountUpText({ text, ...props }: TextProps & { text: string }) {
       return;
     }
     const from = at.current;
-    const start = Date.now();
+    // Waiting for the launch screen: show the starting frame at once, while
+    // still covered, and start counting once the screen is visible.
+    const wait = untilVisible();
+    let start = 0;
     let frame = 0;
+    if (wait > 0) setShown(formatLike(target, from));
     const step = () => {
       const p = Math.min(1, (Date.now() - start) / MOTION.figureMs);
       const e = 1 - Math.pow(1 - p, 3);
@@ -91,8 +104,14 @@ export function CountUpText({ text, ...props }: TextProps & { text: string }) {
         setShown(text);
       }
     };
-    frame = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(frame);
+    const timer = setTimeout(() => {
+      start = Date.now();
+      frame = requestAnimationFrame(step);
+    }, wait);
+    return () => {
+      clearTimeout(timer);
+      cancelAnimationFrame(frame);
+    };
   }, [text, allowed]);
 
   return (
@@ -114,8 +133,11 @@ export function Rise({ index = 0, style, children }: { index?: number; style?: S
     }
     if (played.current) return;
     played.current = true;
+    const delay = untilVisible() + stepDelay(index);
     p.value = 0;
-    p.value = withDelay(stepDelay(index), withTiming(1, { duration: MOTION.riseMs, easing: ease }));
+    p.value = withDelay(delay, withTiming(1, { duration: MOTION.riseMs, easing: ease }));
+    const safety = settleLater(p, 1, delay + MOTION.riseMs);
+    return () => clearTimeout(safety);
   }, [allowed]);
   const animated = useAnimatedStyle(() => ({
     opacity: p.value,
@@ -139,7 +161,10 @@ export function FillBar({ pct, style }: { pct: number; style: StyleProp<ViewStyl
       played.current = true;
       w.value = 0;
     }
-    w.value = withDelay(stepDelay(2), withTiming(clamped, { duration: MOTION.fillMs, easing: ease }));
+    const delay = untilVisible() + stepDelay(2);
+    w.value = withDelay(delay, withTiming(clamped, { duration: MOTION.fillMs, easing: ease }));
+    const safety = settleLater(w, clamped, delay + MOTION.fillMs);
+    return () => clearTimeout(safety);
   }, [clamped, allowed]);
   const animated = useAnimatedStyle(() => ({ width: `${w.value}%` }));
   return <Animated.View style={[style, animated]} />;
@@ -158,8 +183,11 @@ export function RevealBar({ style, children }: { style: StyleProp<ViewStyle>; ch
     }
     if (played.current) return;
     played.current = true;
+    const delay = untilVisible() + stepDelay(2);
     w.value = 0;
-    w.value = withDelay(stepDelay(2), withTiming(100, { duration: MOTION.fillMs, easing: ease }));
+    w.value = withDelay(delay, withTiming(100, { duration: MOTION.fillMs, easing: ease }));
+    const safety = settleLater(w, 100, delay + MOTION.fillMs);
+    return () => clearTimeout(safety);
   }, [allowed]);
   const animated = useAnimatedStyle(() => ({ width: `${w.value}%` }));
   return <Animated.View style={[style, animated]}>{children}</Animated.View>;
