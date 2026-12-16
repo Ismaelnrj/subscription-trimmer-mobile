@@ -26,7 +26,7 @@ iPhone build and the security fixes that need a native build can happen.
   screens (count up, rise, bars), 1.0.7 / 44, runtimeVersion kept 1.0.6
   (history: BUILD 44 PREPARED; BUILD 44 READY WITH MOTION). The owner builds
   it on Codemagic from master, then internal testing, then production instead
-  of 43 (recommended, not yet decided by the owner).
+  of 43 (owner's yes, 2026-12-16; history: BUILD 44 REPLACES 43).
 - THE TRIMIO JOURNAL: C01 live on Instagram (`Dg9OA8bAPPE`); S02 live since
   2026-12-15 09:50Z (`Dg9vumNm6VX`); the C01 reel recut waits for the owner's
   yes; S01 not before 2026-12-22.
@@ -75,10 +75,11 @@ records of build 43 (source tag `build-43` at `4940f4bb`, on the phone).
 0. Build 44 on Codemagic from master; on the phone, Build Info should read
    1.0.7, native build 44, runtime 1.0.6, and "Play updates: up to date".
    Watch the dashboard open: the total counts once the launch screen fades.
-1. Before promoting build 43: confirm a license tester purchase and a restore
-   on it, and read Play's pre-launch report. Then production at 20% for 3 days
-   at 99.5% crash free, then 100%; `MIN_ANDROID_VERSION_CODE` to 43 two weeks
-   after 100%, once Play Console's installs by app version show who is left.
+1. Before promoting build 44: confirm a license tester purchase and a restore
+   on it (asked twice, not yet answered), and read Play's pre-launch report.
+   Then production at 20% for 3 days at 99.5% crash free, then 100%;
+   `MIN_ANDROID_VERSION_CODE` to 44 two weeks after 100%, once Play Console's
+   installs by app version show who is left.
 2. Every later publish needs a What's new entry dated at the publish and is
    confirmed on a build 43 phone.
 3. Read C01 and S02 (`Dg9vumNm6VX`) on 2026-12-22, C01 against 5 saves and

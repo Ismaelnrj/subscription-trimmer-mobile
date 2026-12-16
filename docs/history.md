@@ -9356,3 +9356,13 @@ covered by the standing rule above: ask first.
 - The motion commit lived briefly as a branch called `motion-pending`; that
   name no longer exists. Video page (second cut):
   https://claude.ai/artifact/2ym1Sc5eByPuGLEEMN39eh.
+
+## 2026-12-16: BUILD 44 REPLACES 43 FOR PRODUCTION (owner)
+
+- The owner's yes (2026-12-16) to the recommendation: build 44, not 43, goes
+  to production after its internal test, since 44 carries Play's update flow
+  for every build after it. 43 stays on internal testing only. The owner is
+  building 44 on Codemagic from master and uploading it. Release notes:
+  `store-assets/release-notes/1.0.7.txt` as written (they count from build 42).
+  Rollout as planned: 20% for 3 days at 99.5% crash free, then 100%;
+  `MIN_ANDROID_VERSION_CODE` to 44 two weeks after 100%.
