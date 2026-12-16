@@ -9407,3 +9407,20 @@ covered by the standing rule above: ask first.
   here (the sandbox cannot reach subtrimio.com): the owner loads the site. The
   measure, two weeks either side: clicks on "Get it on Google Play" in the
   site's PostHog events.
+
+## 2026-12-16: THE PAYWALL MONEY PUBLISH LANDED ON BUILD 44
+
+- Read off the owner's build 44 screenshot with `tools/read-image.py` (once its
+  stamp parser took a T read as 1, fixed the same day): app 1.0.7, native build
+  44, runtime 1.0.6, embedded launch false, Update ID
+  `01a27fd5-4de3-7e06-b05d-3385dfe0c558`, published 2026-12-16T17:10:15.267Z,
+  NEW against the age check. Age signals "not required here", PLAY UPDATES "up
+  to date" (build 44's module answers Play), notifications on, channel
+  importance 6, 3 reminders queued, the next "Your free Premium ends in 2 days"
+  on 2026-12-28 09:00. Published from `bda1d003`: the yearly plan in money and
+  the What's new card. Reaches runtime 1.0.6 only (builds 43 and 44, internal
+  testing); builds 40 to 42 stay on the age check.
+- New in Expo's CLI: `eas update` asks "Select environment". The app reads no
+  EAS variables (its config is `app.json` extra), so the answer changes nothing;
+  the publish command now carries `--environment production` so it never asks.
+- THE SITE: the owner checked the redesign on their phone, "looks right".

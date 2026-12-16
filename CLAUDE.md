@@ -116,8 +116,11 @@ sends `expo-channel-name: production` as a request header, so the correct
 publish command is:
 
 ```bash
-eas update --channel production --message "..."
+eas update --channel production --environment production --message "..."
 ```
+
+`--environment production` answers the "Select environment" question newer
+Expo CLIs ask; the app reads no EAS variables, so it changes nothing else.
 
 `--branch production` happens to work too since EAS auto-links a same-named
 branch to a channel on first publish, but `--channel` is the one that
@@ -333,14 +336,13 @@ history. It had reached 505 KB, about 126,000 tokens read into every session.
 
 Keep this short and current. As of 2026-12-15.
 
-- PHONES run the update published `2026-12-15T14:17:53.999Z`, `Update ID:
-  01a27a11-264f-7109-ba5e-faee8d035ff2`, read off the owner's build 42 screenshot
-  2026-12-15 (1.0.5, runtime 1.0.1, not embedded): the age check. It is THE LAST
-  update builds 40 to 42 get; master is runtime 1.0.6 from the same day, so the
-  next confirmation is read off build 43 [grep: THE AGE CHECK PUBLISH LANDED].
-  The owner's own phone runs BUILD 43 from internal testing since 2026-12-15,
-  embedded bundle `e624d72e` (14:24:50Z): the first publish for runtime 1.0.6
-  is confirmed there [grep: BUILD 43 RUNS ON THE OWNER'S PHONE].
+- PHONES run the update published `2026-12-16T17:10:15.267Z`, `Update ID:
+  01a27fd5-4de3-7e06-b05d-3385dfe0c558`, read off the owner's build 44 screenshot
+  2026-12-16 (1.0.7, runtime 1.0.6, not embedded, Play updates up to date): the
+  yearly plan in money, on runtime 1.0.6 (builds 43 and 44, internal testing)
+  [grep: THE PAYWALL MONEY PUBLISH LANDED]. Builds 40 to 42 (production) stay on
+  the age check, `01a27a11-264f-7109-ba5e-faee8d035ff2` of 2026-12-15T14:17:53.999Z,
+  their last [grep: THE AGE CHECK PUBLISH LANDED].
   The owner reported setting `MIN_ANDROID_VERSION_CODE=42` in Railway (not
   read from here), so builds 40 and 41 are asked to update.
 - BUILD 42 IS LIVE ON PLAY (owner's report 2026-11-26; versionCode 42 SPENT,
@@ -361,10 +363,12 @@ Keep this short and current. As of 2026-12-15.
   one exception, for Play's internal track [grep: THE AGE CHECK PUBLISH LANDED];
   internal testing done by the owner's report the same day [grep: INTERNAL TESTING DONE, AND THE FIVE MONEY STYLES].
   BUILD 44 (1.0.7, Play in-app updates, motion on the still screens, runtimeVersion
-  KEPT 1.0.6) is on master since 2026-12-16, ready for Codemagic
+  KEPT 1.0.6) was built on Codemagic 2026-12-16 and runs on the owner's phone; it
+  replaces 43 for production after its internal test
   [grep: BUILD 44 PREPARED, PLAY IN-APP UPDATES] [grep: BUILD 44 READY WITH MOTION].
 - THE SITE shows the real app (Android frame, real screenshots in `backend/site/`)
-  since 2026-12-16, pass 20 of `tools/build-landing.py` [grep: THE SITE SHOWS THE REAL APP].
+  since 2026-12-16, pass 20 of `tools/build-landing.py`, checked on the owner's
+  phone [grep: THE SITE SHOWS THE REAL APP].
 - PRICES: Premium 3.99 a month, 24.99 a year, lifetime in Play Console. Every
   new account gets 14 days of Premium free. Free tier 5 active rows.
 - STORY REELS: Parts 1 to 6 are public on YouTube and on Instagram (Part 5

@@ -376,7 +376,7 @@ def main():
             print("  (owner, 2026-11-28). Add one at the top of ANNOUNCEMENTS in")
             print("  lib/whats-new.ts, its lines in both locale files, then publish.")
         print("\n  Publish with:")
-        print('    eas update --channel production --message "..."')
+        print('    eas update --channel production --environment production --message "..."')
         print("\n  Channel, not branch. app.json sends expo-channel-name: "
               "production\n  as a request header, and that is what the app "
               "actually asks for.\n")

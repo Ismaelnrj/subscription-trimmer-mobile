@@ -38,13 +38,13 @@ iPhone build and the security fixes that need a native build can happen.
   those posts.
 
 - THE SITE REDESIGN (real app screenshots, history: THE SITE SHOWS THE REAL
-  APP) is on master since 17:48Z 2026-12-16 at the owner's yes; the owner
-  checks it loads. Open ideas, the owner's call: shorten the page's end (the
+  APP) is on master since 17:48Z 2026-12-16 at the owner's yes, checked on
+  their phone. Open ideas, the owner's call: shorten the page's end (the
   final call to action and the account section ask twice), Google Play as the
   main button. Measure Play button clicks two weeks either side.
-- THE `eas update` FOR BUILDS 43/44 (yearly plan in money, What's new card) was
-  being published by the owner from `bda1d003`; confirm it from their Build
-  Info text, then record it.
+- THE `eas update` FOR BUILDS 43/44 (yearly plan in money, What's new card)
+  LANDED: `01a27fd5-...`, 2026-12-16T17:10:15Z, read off build 44 (history:
+  THE PAYWALL MONEY PUBLISH LANDED). Publish with `--environment production`.
 
 ## 3. Active files
 

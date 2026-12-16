@@ -104,7 +104,7 @@ the old one.
 ## Publishing an OTA
 
 ```bash
-eas update --channel production --message "what changed"
+eas update --channel production --environment production --message "what changed"
 ```
 
 **Channel, not branch.** `app.json` sends `expo-channel-name: production` as a
