@@ -675,6 +675,8 @@
   "whatsNew": {
     "title": "What's new in Trimio",
     "ageCheck": "Where the law requires it, Trimio now asks Google Play for your age range. It stays on your phone.",
+    "motion": "Your totals now count up smoothly when a screen opens",
+    "yearlyValue": "The yearly plan now shows what it costs a month and how much you save",
     "shareInfo": "Help and support can now share the app's build details, handy when you contact us",
     "privacy": "The privacy policy now names every service your data passes through",
     "screens": "Now every screen has the new look, each subscription's page included",

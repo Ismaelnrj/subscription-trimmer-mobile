@@ -28,6 +28,19 @@ export type Announcement = { id: string; date: string; items: { icon: string; ke
 
 export const ANNOUNCEMENTS: Announcement[] = [
   {
+    // Build 44's look and the paywall's money, 2026-12-16: the motion ships
+    // inside build 44 and reaches build 43 with this publish, the yearly
+    // plan's price a month and saving come with this publish to both. Dated
+    // just AFTER the owner's publish (see the entry below for why); re-date
+    // it first if the publish happens later.
+    id: "2026-12-16-motion-yearly",
+    date: "2026-12-16T23:00:00Z",
+    items: [
+      { icon: "trending-up", key: "whatsNew.motion" },
+      { icon: "piggy-bank-outline", key: "whatsNew.yearlyValue" },
+    ],
+  },
+  {
     // The age policy (lib/age-gate.ts) and its privacy policy line. Re-dated
     // 2026-12-15 for the owner's publish that evening: set just AFTER it, so
     // no phone that had the old version is skipped (one installed between the
