@@ -461,7 +461,9 @@ Keep this short and current. As of 2026-12-15.
 - INSTAGRAM CLEANUP is the owner's call, advised 2026-11-18: seven posts with
   invented UI and two avatar testimonials (`Deb0LEtgvBV`, `DetTd7Nj70M`) were
   still live. Do not nag.
-- SCHEDULED TASKS: none live. `trig_01Mmpqc5cXXyUmtsxZm6tkmp` (the German
+- SCHEDULED TASKS: one live, `trig_01UnCeR8VS6EXyKRXZhF5g3r`, a one-off check-in
+  into this session at 2026-12-17 14:00Z, the owner's yes, to read whether The Tap
+  went live on Instagram; no push notification [grep: A ONE-OFF CHECK-IN FOR THE TAP]. `trig_01Mmpqc5cXXyUmtsxZm6tkmp` (the German
   Instagram post) fired once and ended, `run_once_fired`. The Part 2 and Part 3 posts
   (`trig_01GQy8Cut5TJYTWJ4LMZYscZ`, `trig_01BjGYp1RZ22eLJYRzwfHDSW`) are
   disabled, the 22 Nov reminder fired and ended.

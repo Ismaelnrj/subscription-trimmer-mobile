@@ -9513,3 +9513,11 @@ covered by the standing rule above: ask first.
   on, publication `cdaa82b9`. It is scheduled, not posted: read
   `vidiq_social_post_status` after that time before calling it live.
 - vidIQ's free plan: 1 YouTube upload left today, reset 2026-12-18 08:00Z.
+
+## 2026-12-17: A ONE-OFF CHECK-IN FOR THE TAP
+
+- Offered a single check-in after The Tap's Instagram time; the owner: "I you
+  find it appropriate then yes." Created `trig_01UnCeR8VS6EXyKRXZhF5g3r`
+  (send_later, fires once 2026-12-17T14:00:00Z into this session). It reads the
+  vidIQ post status, records the link if live, and reports a failure without
+  reposting. It sends no push notification and creates nothing further.
