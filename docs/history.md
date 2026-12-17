@@ -9479,3 +9479,16 @@ covered by the standing rule above: ask first.
 - NOT ON YOUTUBE: every video goes to both platforms, and the owner's yes named
   Instagram only, so YouTube waits for its own yes (private upload, the owner
   ticks Uso de IA and makes it public).
+
+## 2026-12-17: DAY SIX ON YOUTUBE, PRIVATE
+
+- The owner: "Post it on YouTube as well". Added as a second destination of the
+  same vidIQ post `3e3a43c5`, the same upload (`0812245a`), to @gettrimio
+  `UCfVu2GhQf1cSnq9RsRzkFiA`, PRIVATE, with the review page's title "The free
+  trial that had to leave: the subscription trap, avoided" and its YouTube
+  description; tags free trial, subscription trap, free trial reminder,
+  subscriptions, Trimio. Live as https://www.youtube.com/watch?v=SO_l8_k3Nt8
+  (publication `10a69796`). The owner ticks Uso de IA and makes it public, as
+  for E01 A and C.
+- vidIQ's free plan allows 3 YouTube uploads a day through vidIQ; 2 were left
+  after this one, reset at midnight Pacific.
