@@ -439,16 +439,17 @@ Keep this short and current. As of 2026-12-17.
   Tap" (`e01-b-tap.html`, Higgsfield footage, Lily narrating) after the owner's
   watch [grep: E01 B REPLACED BY THE TAP]. AI label on for all three. POSTING, the owner's order A, C,
   then B once they have watched it: A on Instagram 2026-12-14 (`Dg7_AMLty_R`,
-  AI label on), on YouTube PRIVATE `qp_v_CiL8hs` until the owner ticks Uso de
-  IA and makes it public [grep: E01 POSTING STARTED, A FIRST]; C on Instagram
+  AI label on), on YouTube PRIVATE `qp_v_CiL8hs` by the owner's choice
+  [grep: E01 POSTING STARTED, A FIRST]; C on Instagram
   2026-12-14 (`Dg8dHtDB-NY`, AI label on), YouTube PRIVATE `lAKDrmRFb60`, the
-  same two owner steps [grep: E01 C POSTED]. B, THE TAP: YouTube PRIVATE
+  same [grep: E01 C POSTED]. B, THE TAP: YouTube PRIVATE
   `kyB0G_w2Oog`, on Instagram since 2026-12-17 13:40Z (`DhDT17kQG0j`, AI label
   on), read from vidIQ [grep: THE TAP IS ON INSTAGRAM]. Committee EPISODE 2
   "Day Six" made with the Codex pass [grep: THE CODEX PASS AND EPISODE 2], on
   Instagram since 2026-12-17 (`DhCrkPzNhQH`, AI label on)
-  [grep: DAY SIX IS ON INSTAGRAM], on YouTube PRIVATE `SO_l8_k3Nt8` until the
-  owner ticks Uso de IA and makes it public [grep: DAY SIX ON YOUTUBE, PRIVATE].
+  [grep: DAY SIX IS ON INSTAGRAM], on YouTube PRIVATE `SO_l8_k3Nt8`, the same
+  [grep: DAY SIX ON YOUTUBE, PRIVATE]. All four stay private on YouTube, the
+  owner did not like them there [grep: THE FOUR PRIVATE YOUTUBE UPLOADS ARE THE OWNER'S CHOICE].
 - THE TRIMIO JOURNAL (`store-assets/social/trimio-journal/`, ChatGPT's brief V3):
   the pilot, posts S01 and S02 and carousel C01, made 2026-12-14 for 6.25
   Higgsfield credits, Nano Banana 3 the default at 0.75 an image. C01 is LIVE
@@ -654,6 +655,8 @@ A rule a test can enforce lives in a test, not here (pstack's no-prose): see
   before it is shown: objects that work, no leftovers, on brand. [grep: DIRECTED BEFORE IT IS SHOWN]
 - Every video goes to both YouTube and Instagram; the order no longer matters
   (owner, 2026-12-12). [grep: THE YOUTUBE FIRST ORDER IS LIFTED]
+- A private YouTube upload is the owner's choice, not a step waiting on them:
+  never list it as an owner's item. [grep: WHAT IS NOT PUBLIC IS NOT PUBLIC ON PURPOSE]
 - Every video script follows the story loop (stakes, question, head fake, re-hook,
   payoff) and passes `story_loop.py`. [grep: THE STORY LOOP IS THE RULE FOR EVERY VIDEO]
 - Every video and reel has music or audio, checked with `has_audio.py`; made in

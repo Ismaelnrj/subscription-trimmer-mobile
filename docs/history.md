@@ -9630,3 +9630,17 @@ covered by the standing rule above: ask first.
   anymore ! Just you!" (owner's report, not read from here). From now on Claude
   is the only one posting to Trimio's Instagram: a post that is not in vidIQ's
   post list is an anomaly to tell the owner about, not something to work around.
+
+## 2026-12-17: THE FOUR PRIVATE YOUTUBE UPLOADS ARE THE OWNER'S CHOICE
+
+- Listed again as an owner's item ("Uso de IA on the four YouTube videos"),
+  the owner: "The ones from YouTube that are in private are because I decide
+  not to post it, didn't like it. So you can forget those and focus on the
+  futures one." E01 A `qp_v_CiL8hs`, C `lAKDrmRFb60`, Day Six `SO_l8_k3Nt8`
+  and The Tap `kyB0G_w2Oog` stay private on YouTube; nothing waits on them.
+- WHY IT KEPT COMING BACK: the 2026-12-06 rule (WHAT IS NOT PUBLIC IS NOT
+  PUBLIC ON PURPOSE) lived only in this file, while CLAUDE.md, the handoff and
+  step 3 of `trimio-social` said "the owner sets Uso de IA and makes it
+  public", so every posting session wrote that line again. Now a "Do not
+  undo" line in CLAUDE.md, and the skill says a private upload is the owner's
+  call, never a prompt.

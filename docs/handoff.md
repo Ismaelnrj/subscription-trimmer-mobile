@@ -28,8 +28,8 @@ tried a cheaper one before: worse quality cost more). Levers: `trimio-lean`,
     E01 A `Dg7_AMLty_R` and C `Dg8dHtDB-NY` (12-14), week 1 checklist
     `Dg-haYryp9i`, carousel C01, S02. The Tap read from vidIQ (THE TAP IS ON
     INSTAGRAM); YouTube private `kyB0G_w2Oog`.
-  - YOUTUBE PRIVATE, waiting for the owner to tick Uso de IA and make public:
-    `qp_v_CiL8hs` (A), `lAKDrmRFb60` (C), `SO_l8_k3Nt8` (Day Six), `kyB0G_w2Oog` (The Tap).
+  - YOUTUBE: A, C, Day Six and The Tap stay PRIVATE by the owner's choice
+    (did not like them there). Forget them; work on the next ones.
   - `DhDBnitN8Il` (2026-12-17 11:03Z) and every outside post since 13 Nov came
     from Holo (tryholo), cancelled and no longer posting by the owner's report
     (THE OUTSIDE POSTS WERE HOLO). Leave Holo's reels out of the scoreboard.
@@ -102,7 +102,7 @@ One task per chat.
    script through `story_loop.py`, voices about 2 vidIQ credits, the new
    closing card, checks, review page; post only on the owner's yes naming the
    platforms.
-3. Owner's items: Linktree first button; Uso de IA on the four YouTube videos.
+3. Owner's item: Linktree first button.
 4. Reads: 12-21 E01 A and C at 7 days; 12-22 C01 and S02; 12-24 The Tap and
    Day Six (bar: the character median, 211 views, skip under 50%); Linktree at
    least 42 views and 5 clicks by 12-31. A results read costs 5 vidIQ credits:

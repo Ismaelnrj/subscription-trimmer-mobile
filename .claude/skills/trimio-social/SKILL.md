@@ -22,8 +22,9 @@ apply to posts exactly as they apply to the app.
    2026-12-12, lifting the 2026-11-23 YouTube first rule: "doesn't matter and
    post it anyway the order it comes". Both platforms still get every video.
 3. **YouTube goes only to @gettrimio, `UCfVu2GhQf1cSnq9RsRzkFiA`.** vidIQ also
-   lists the owner's personal channel; never post there. Upload private; the
-   owner sets "Uso de IA" and makes it public.
+   lists the owner's personal channel; never post there. Upload private;
+   whether it goes public (with "Uso de IA" set) is the owner's call alone, and
+   a private upload is never listed as an owner's item or asked about.
 4. **Instagram is account `29062187126774065`**, with `isAiGenerated: true`
    whenever a generated person or voice appears. The label cannot be changed
    after posting. Since 2026-12-17 `vidiq_instagram_publish_reel` is gone and
