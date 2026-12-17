@@ -9598,3 +9598,14 @@ covered by the standing rule above: ask first.
   chat's first step (`docs/handoff.md`) reads The Tap's status instead. The
   owner also ruled out a cheaper model: tried before, the lower quality cost
   more. The handoff was rewritten for the new chat.
+
+## 2026-12-17: THE TAP IS ON INSTAGRAM
+
+- Read with `vidiq_social_post_status` for post `2e6ffb0c` (0 credits), the
+  first step of the new chat's handoff: Instagram `completed`, scheduled for
+  13:40Z, https://www.instagram.com/reel/DhDT17kQG0j/ (`DhDT17kQG0j`, platform
+  post id `17877328734640344`), one attempt, no failure; AI label on as drafted.
+  YouTube `completed` too, `kyB0G_w2Oog`, still PRIVATE until the owner ticks
+  Uso de IA and makes it public.
+- E01 is now on Instagram in full, the owner's order A, C, B. Its read is due
+  2026-12-24 with Day Six (bar: the character median, 211 views, skip under 50%).

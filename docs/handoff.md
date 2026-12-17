@@ -1,7 +1,8 @@
 # Session handoff
 
 Written: 2026-12-17 about 13:00Z, by the Claude session on `claude/calendar-dot-4riizs`,
-which the owner closed to save Claude Code usage (long chats cost more).
+which the owner closed to save Claude Code usage (long chats cost more). Updated
+the same day by the session on `claude/tender-johnson-o9n236`, which did step 1.
 Read this right after CLAUDE.md. It can be stale: check `git log --since=2026-12-17`
 before trusting it, and REWRITE it (do not append) before a session ends.
 `docs/history.md` stays the append only log; this file is only "where we are".
@@ -23,11 +24,10 @@ tried a cheaper one before: worse quality cost more). Levers: `trimio-lean`,
   free); `MIN_ANDROID_VERSION_CODE` to 44 on or after 2026-12-30.
 - SITE: the redesign with real app screenshots is live (THE SITE SHOWS THE REAL APP).
 - INSTAGRAM, run by Claude until 2026-12-31:
-  - Live: Day Six `DhCrkPzNhQH` (12-17), E01 A `Dg7_AMLty_R` and C
-    `Dg8dHtDB-NY` (12-14), week 1 checklist `Dg-haYryp9i`, carousel C01, S02.
-  - THE TAP (E01 B): Instagram SCHEDULED for 2026-12-17 13:40Z in vidIQ (post
-    `2e6ffb0c-2b2f-48ec-97d8-b603d022c62c`, publication `cdaa82b9`), NOT YET
-    CONFIRMED. YouTube private `kyB0G_w2Oog`.
+  - Live: The Tap (E01 B) `DhDT17kQG0j` and Day Six `DhCrkPzNhQH` (12-17),
+    E01 A `Dg7_AMLty_R` and C `Dg8dHtDB-NY` (12-14), week 1 checklist
+    `Dg-haYryp9i`, carousel C01, S02. The Tap read from vidIQ (THE TAP IS ON
+    INSTAGRAM); YouTube private `kyB0G_w2Oog`.
   - YOUTUBE PRIVATE, waiting for the owner to tick Uso de IA and make public:
     `qp_v_CiL8hs` (A), `lAKDrmRFb60` (C), `SO_l8_k3Nt8` (Day Six), `kyB0G_w2Oog` (The Tap).
   - A reel Claude did not post went up 2026-12-17 11:03Z (`DhDBnitN8Il`,
@@ -52,8 +52,8 @@ tried a cheaper one before: worse quality cost more). Levers: `trimio-lean`,
 - vidIQ: 187 credits on 2026-12-17, renewing 2027-01-13; 3 YouTube uploads a
   day through vidIQ. Higgsfield: December cap 145.
 - SCHEDULED TASKS: none live. The 14:00Z check-in for The Tap
-  (`trig_01UnCeR8VS6EXyKRXZhF5g3r`) was switched off, not deleted, so it does
-  not wake the old long chat; step 1 below does its job.
+  (`trig_01UnCeR8VS6EXyKRXZhF5g3r`) was switched off, not deleted; the new
+  chat read the status instead.
 
 ## 3. Active files
 
@@ -72,8 +72,8 @@ tried a cheaper one before: worse quality cost more). Levers: `trimio-lean`,
 
 On 2026-12-16 and 17, all on master with CI green on each SHA: build 44 and the paywall money publish recorded; the site redesign; the
 `read-image.py` OCR fix; `--environment production` in the publish command;
-Day Six posted (Instagram, YouTube private); The Tap scheduled and on YouTube
-private; the posting steps rewritten for the draft tool's AI label; the
+Day Six posted (Instagram, YouTube private); The Tap on YouTube private and
+on Instagram (read 2026-12-17); the posting steps rewritten for the draft tool's AI label; the
 scoreboard and the paused formats; the closing card ask; the weekly budget
 rules; the Ripping teardown and the environment changes.
 
@@ -95,10 +95,7 @@ rules; the Ripping teardown and the environment changes.
 
 One task per chat.
 
-1. FIRST, cheap: `vidiq_social_post_status` for post `2e6ffb0c` (free). If
-   The Tap is live, add its link to the history (THE TAP IS ON INSTAGRAM) and
-   replace "SCHEDULED, NOT YET POSTED" in CLAUDE.md, one line grep phrase. If it
-   failed, tell the owner the reason; do not repost.
+1. DONE 2026-12-17: The Tap is live on Instagram (`DhDT17kQG0j`).
 2. Renewal Committee episode 3, one version: copy Day Six's html and json,
    script through `story_loop.py`, voices about 2 vidIQ credits, the new
    closing card, checks, review page; post only on the owner's yes naming the

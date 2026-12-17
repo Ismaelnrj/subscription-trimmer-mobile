@@ -443,8 +443,8 @@ Keep this short and current. As of 2026-12-17.
   IA and makes it public [grep: E01 POSTING STARTED, A FIRST]; C on Instagram
   2026-12-14 (`Dg8dHtDB-NY`, AI label on), YouTube PRIVATE `lAKDrmRFb60`, the
   same two owner steps [grep: E01 C POSTED]. B, THE TAP: YouTube PRIVATE
-  `kyB0G_w2Oog`, Instagram SCHEDULED in vidIQ for 2026-12-17 13:40Z (post
-  `2e6ffb0c`), not yet read [grep: THE TAP SCHEDULED, NOT YET POSTED]. Committee EPISODE 2
+  `kyB0G_w2Oog`, on Instagram since 2026-12-17 13:40Z (`DhDT17kQG0j`, AI label
+  on), read from vidIQ [grep: THE TAP IS ON INSTAGRAM]. Committee EPISODE 2
   "Day Six" made with the Codex pass [grep: THE CODEX PASS AND EPISODE 2], on
   Instagram since 2026-12-17 (`DhCrkPzNhQH`, AI label on)
   [grep: DAY SIX IS ON INSTAGRAM], on YouTube PRIVATE `SO_l8_k3Nt8` until the
@@ -463,7 +463,7 @@ Keep this short and current. As of 2026-12-17.
   still live. Do not nag.
 - SCHEDULED TASKS: none live. `trig_01UnCeR8VS6EXyKRXZhF5g3r`, the one-off check-in
   for The Tap, was switched off (not deleted) 2026-12-17 when the owner moved to a
-  new chat; the handoff's step 1 does its job [grep: A ONE-OFF CHECK-IN FOR THE TAP]. `trig_01Mmpqc5cXXyUmtsxZm6tkmp` (the German
+  new chat; the new chat read the status instead [grep: A ONE-OFF CHECK-IN FOR THE TAP]. `trig_01Mmpqc5cXXyUmtsxZm6tkmp` (the German
   Instagram post) fired once and ended, `run_once_fired`. The Part 2 and Part 3 posts
   (`trig_01GQy8Cut5TJYTWJ4LMZYscZ`, `trig_01BjGYp1RZ22eLJYRzwfHDSW`) are
   disabled, the 22 Nov reminder fired and ended.
