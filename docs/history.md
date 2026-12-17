@@ -9626,3 +9626,7 @@ covered by the standing rule above: ask first.
   scheduled there. Not yet confirmed.
 - Holo's reels are not Claude's work: leave them out of the scoreboard and of
   any format read. Cleanup of what it posted stays the owner's call.
+- CONFIRMED the same day, the owner: "Everything is ok. Holo Will not posting
+  anymore ! Just you!" (owner's report, not read from here). From now on Claude
+  is the only one posting to Trimio's Instagram: a post that is not in vidIQ's
+  post list is an anomaly to tell the owner about, not something to work around.
