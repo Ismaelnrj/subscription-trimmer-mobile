@@ -443,8 +443,9 @@ Keep this short and current. As of 2026-12-15.
   IA and makes it public [grep: E01 POSTING STARTED, A FIRST]; C on Instagram
   2026-12-14 (`Dg8dHtDB-NY`, AI label on), YouTube PRIVATE `lAKDrmRFb60`, the
   same two owner steps [grep: E01 C POSTED]. Committee EPISODE 2
-  "Day Six" made with the Codex pass (big lit subtitles, the camera on the
-  speaker), B's and C's supers enlarged; NOT POSTED [grep: THE CODEX PASS AND EPISODE 2].
+  "Day Six" made with the Codex pass [grep: THE CODEX PASS AND EPISODE 2], on
+  Instagram since 2026-12-17 (`DhCrkPzNhQH`, AI label on), NOT on YouTube yet
+  [grep: DAY SIX IS ON INSTAGRAM].
 - THE TRIMIO JOURNAL (`store-assets/social/trimio-journal/`, ChatGPT's brief V3):
   the pilot, posts S01 and S02 and carousel C01, made 2026-12-14 for 6.25
   Higgsfield credits, Nano Banana 3 the default at 0.75 an image. C01 is LIVE

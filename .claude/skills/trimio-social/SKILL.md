@@ -24,10 +24,14 @@ apply to posts exactly as they apply to the app.
 3. **YouTube goes only to @gettrimio, `UCfVu2GhQf1cSnq9RsRzkFiA`.** vidIQ also
    lists the owner's personal channel; never post there. Upload private; the
    owner sets "Uso de IA" and makes it public.
-4. **Instagram is account `29062187126774065`**, posted with
-   `vidiq_instagram_publish_reel` and `isAiGenerated: true` whenever a
-   generated person appears. The label cannot be changed after posting, and
-   the draft tool cannot set it.
+4. **Instagram is account `29062187126774065`**, with `isAiGenerated: true`
+   whenever a generated person or voice appears. The label cannot be changed
+   after posting. Since 2026-12-17 `vidiq_instagram_publish_reel` is gone and
+   the draft tool sets the label itself: `vidiq_video_upload` (localFile, then
+   the same call with the uploadId), read the stored copy back by sha256,
+   `vidiq_social_post_draft_create` with `isAiGenerated` on the Instagram
+   destination and no `trialParams` (a regular reel), check the draft echoes
+   the label, then `vidiq_social_post_publish` and `vidiq_social_post_status`.
 5. **Never publish vidIQ draft `c06ef544-6043-4487-b7dd-84941ebe7eae` whole**:
    it posts a reel that is already live a second time.
 6. **Nothing scheduled without asking first**, per CLAUDE.md. Until

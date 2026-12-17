@@ -9457,3 +9457,25 @@ covered by the standing rule above: ask first.
   (`v/e002-day-six.mp4`), "The announcement" (`v/announce-en-esr.mp4`, public
   on YouTube since 2026-11-23), the C01 reel recut (`j/C01-reel.mp4`) and S01
   (`j/S01.png`, not before 2026-12-22).
+
+## 2026-12-17: DAY SIX IS ON INSTAGRAM
+
+- The owner: "The episode 2 you can upload it to Instagram", answering the list
+  of made and unposted reels in which episode 2 was "Day Six", the committee's
+  episode 2 (the code made episode 2, `trial.html`, stays private on purpose).
+- Checked before posting: the caption on the review page equals
+  `tools/reels/committee/e002-caption.txt`; caption.py READY, check_copy clean,
+  has_audio PASS (-20.0 dB over 20.0 s). safe_zone fails on three prop lines
+  only, the ticket "No 0007" at 5.5 to 6 s and the Trial's "TRIAL" header at
+  the top for about a second, the same class accepted on A and C; every
+  subtitle is inside.
+- Posted: vidIQ upload `0812245a-0d25-4447-b2cb-d0098e09b4c7` (11,761,323
+  bytes, the stored copy read back with the same sha256 `77496747…`), post
+  `3e3a43c5-3864-4122-8692-9af02f5ea3f7`, a regular reel with the AI label on,
+  live as https://www.instagram.com/reel/DhCrkPzNhQH/ (media 18031744166875233).
+- `vidiq_instagram_publish_reel` no longer exists in vidIQ's tool list; the
+  draft tool now takes `isAiGenerated` and echoed it back on the draft. The
+  posting steps in `trimio-social` were rewritten to match.
+- NOT ON YOUTUBE: every video goes to both platforms, and the owner's yes named
+  Instagram only, so YouTube waits for its own yes (private upload, the owner
+  ticks Uso de IA and makes it public).
