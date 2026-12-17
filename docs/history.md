@@ -9568,3 +9568,10 @@ covered by the standing rule above: ask first.
   as reels paused; the scoreboard and the reasoning are in the README.
 - A reel I did not post went up 2026-12-17 11:03Z (`DhDBnitN8Il`, "Which
   yearly charge do you forget?", 10 s); left alone, the owner told.
+- LINKTREE, the owner's read 2026-12-17 (lifetime): 21 views, 2 clicks, 9.5%
+  click rate, 0 contacts. Against 2,708 reel views in 30 days, under 1% reach
+  the bio link. Recommended: one line on the reels' closing card saying it is
+  free on Google Play and the link is in the bio (the card in
+  `committee/signature.js` names Trimio but asks nothing), and the first
+  Linktree button pointed at the tagged "Instagram bio, FIRST (Play)" link in
+  `marketing-links.md`, which keeps Linktree and adds install attribution.

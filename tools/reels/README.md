@@ -881,7 +881,11 @@ SLIDES AS REELS ARE PAUSED; December's slots go to character pieces. The bars:
 median 45 MET (new posts' median 177), 3+ saves MET (17 since 12 Dec), link
 taps and the tagged install UNREAD (Linktree and Play Console are the owner's).
 THE LEAK is after the view: nobody follows, comments or taps. That, not reach,
-is what the next posts must fix.
+is what the next posts must fix. LINKTREE, lifetime, the owner's read the same
+day: 21 views, 2 clicks (9.5%), 0 contacts. So under 1% of 30 days' reel views
+ever reach the bio link: the first leak is the reel itself, whose closing card
+says "Know before you pay" and the name, and never what to do or that it is
+free; the ask lives only in captions most viewers never open.
 HIGGSFIELD, "do it properly": one planned take per reel, start frame and script
 fixed before paying, no exploratory generations; credits were 0.59 on 2026-12-12.
 
