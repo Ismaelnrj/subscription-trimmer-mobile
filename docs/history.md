@@ -9492,3 +9492,24 @@ covered by the standing rule above: ask first.
   for E01 A and C.
 - vidIQ's free plan allows 3 YouTube uploads a day through vidIQ; 2 were left
   after this one, reset at midnight Pacific.
+
+## 2026-12-17: THE TAP SCHEDULED, NOT YET POSTED
+
+- Asked whether to post The Tap (E01 B) on both platforms the same way once
+  watched, the owner: "Yes, but today in 5 hours" (about 08:38Z).
+- Checked: the review page captions (`cap-e01b-ig`, `cap-e01b-yt`) equal
+  `committee/e01-b-caption.txt` for Instagram; caption.py READY, check_copy
+  clean, has_audio PASS (-19.1 dB, 18.0 s). safe_zone flagged one line at
+  4.5 s only, "So what happens on day 7?" read as spanning x 87 to 1056; the
+  frames at 4.0, 4.3, 4.8 and 5.2 s show the same subtitle in the same place
+  and pass, so it is the OCR merging the box with the window frame, not an
+  overflow. vidIQ upload `f01ed8af-630f-4fa1-ac53-2fd42f893a4b` (5,693,929
+  bytes), read back with the same sha256 `8d190bb3…`.
+- vidIQ post `2e6ffb0c-2b2f-48ec-97d8-b603d022c62c`: YouTube @gettrimio
+  PRIVATE, uploaded at once, https://www.youtube.com/watch?v=kyB0G_w2Oog, "Free
+  trial, then it pours: the subscription trap" (no publish time, so it stays
+  private until the owner ticks Uso de IA and makes it public). Instagram
+  SCHEDULED for 2026-12-17T13:40:00Z (14:40 Berlin), a regular reel, AI label
+  on, publication `cdaa82b9`. It is scheduled, not posted: read
+  `vidiq_social_post_status` after that time before calling it live.
+- vidIQ's free plan: 1 YouTube upload left today, reset 2026-12-18 08:00Z.

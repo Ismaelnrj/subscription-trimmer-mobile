@@ -442,7 +442,9 @@ Keep this short and current. As of 2026-12-15.
   AI label on), on YouTube PRIVATE `qp_v_CiL8hs` until the owner ticks Uso de
   IA and makes it public [grep: E01 POSTING STARTED, A FIRST]; C on Instagram
   2026-12-14 (`Dg8dHtDB-NY`, AI label on), YouTube PRIVATE `lAKDrmRFb60`, the
-  same two owner steps [grep: E01 C POSTED]. Committee EPISODE 2
+  same two owner steps [grep: E01 C POSTED]. B, THE TAP: YouTube PRIVATE
+  `kyB0G_w2Oog`, Instagram SCHEDULED in vidIQ for 2026-12-17 13:40Z (post
+  `2e6ffb0c`), not yet read [grep: THE TAP SCHEDULED, NOT YET POSTED]. Committee EPISODE 2
   "Day Six" made with the Codex pass [grep: THE CODEX PASS AND EPISODE 2], on
   Instagram since 2026-12-17 (`DhCrkPzNhQH`, AI label on)
   [grep: DAY SIX IS ON INSTAGRAM], on YouTube PRIVATE `SO_l8_k3Nt8` until the
