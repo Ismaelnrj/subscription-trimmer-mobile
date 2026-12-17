@@ -20,6 +20,8 @@ What changed from it, and why, is at the bottom.
 - Text stays inside 288 to 1248 px down and 65 to 888 px across, so overlays
   centre on x 500, not 540.
 - No AI generated text or UI. Every word on screen is typeset in code.
+- The closing card ends on the ask, "Free on Google Play. Link in bio.",
+  shown with the Trimio lockup (`signature.js`, 2026-12-17).
 
 ## The cast (`cast.js`, `world.js`)
 

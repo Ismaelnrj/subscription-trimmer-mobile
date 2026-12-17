@@ -9575,3 +9575,10 @@ covered by the standing rule above: ask first.
   `committee/signature.js` names Trimio but asks nothing), and the first
   Linktree button pointed at the tagged "Instagram bio, FIRST (Play)" link in
   `marketing-links.md`, which keeps Linktree and adds install attribution.
+- THE CLOSING CARD NOW ASKS, the owner's yes the same day ("yes, do that !"):
+  `committee/signature.js` adds "Free on Google Play. Link in bio." under the
+  Trimio lockup, appearing with it, so it reads for the card's last second;
+  German episodes pass "Kostenlos bei Google Play. Link in der Bio.". Checked on
+  Day Six's last frame: inside the clear area (safe_zone PASS), 7.9:1 and 12:1
+  on the measured ground. Applies to reels rendered from now on; nothing
+  already posted changes. The rule is step 4 of `trimio-social`'s reel order.

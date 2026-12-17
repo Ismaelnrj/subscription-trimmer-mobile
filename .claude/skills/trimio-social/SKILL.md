@@ -148,6 +148,11 @@ Origin and local changes: `scripts/UPSTREAM.md`.
    than either platform's guide: Episode 6 met it and has eight lines outside.
 4. Footage and sound: the method in `tools/reels/README.md`, and music or
    audio under all of it, checked with `scripts/has_audio.py` (gate item 8).
+   THE LAST SECOND SAYS WHAT TO DO, on screen, not only in the caption: "Free
+   on Google Play. Link in bio." (German: "Kostenlos bei Google Play. Link in
+   der Bio."). The owner's yes, 2026-12-17, after the first scoreboard showed
+   under 1% of viewers ever reached the bio link. The committee card,
+   `tools/reels/committee/signature.js`, carries it for every episode.
 5. Caption through `caption.py` and `check_copy.py`.
 6. Show the owner the video (on the review page with a Download button under
    it, never as a bare MP4), the
