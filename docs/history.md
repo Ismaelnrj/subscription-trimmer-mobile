@@ -9655,3 +9655,17 @@ covered by the standing rule above: ask first.
   Committee episodes (and reels in The Tap's style) go to Instagram only, with
   no YouTube upload, which also saves a vidIQ upload slot each. Every other
   video still goes to both. Episode 3 still starts from Day Six's template.
+
+## 2026-12-17: FOUR SKILLS ARE USED, NOT OFFERED
+
+- The owner, after asking which skills were active: "Ok, use grilling,
+  code-review, security-review, dataviz when you need it . Just let me know
+  and tell why, but use it."
+- So each loads without asking when its trigger in CLAUDE.md's skill table
+  fires, and the reply names the skill and why: grilling for an owner decision
+  with several open branches; code-review before a code diff (app, backend,
+  tools) merges to master, not for docs only commits; security-review for a
+  change to auth, payments, secrets, rate limits or a backend endpoint;
+  dataviz for any chart. It sits inside the weekly budget: code-review at its
+  default level, never max unless the owner asks, and no skill for a docs only
+  change. Today's commits were docs only, so none ran.

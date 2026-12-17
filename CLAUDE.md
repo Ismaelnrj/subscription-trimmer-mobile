@@ -505,6 +505,8 @@ A rule a test can enforce lives in a test, not here (pstack's no-prose): see
 ### Working
 - Claude Code usage is the owner's weekly budget: one version, one task per
   session, no unasked passes; the levers are in `trimio-lean`. [grep: THE WEEKLY BUDGET]
+- grilling, code-review, security-review and dataviz load without asking when
+  their table trigger fires; the reply says which and why. [grep: FOUR SKILLS ARE USED, NOT OFFERED]
 
 ### Release and over the air
 
