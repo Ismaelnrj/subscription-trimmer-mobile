@@ -9609,3 +9609,20 @@ covered by the standing rule above: ask first.
   Uso de IA and makes it public.
 - E01 is now on Instagram in full, the owner's order A, C, B. Its read is due
   2026-12-24 with Day Six (bar: the character median, 211 views, skip under 50%).
+
+## 2026-12-17: THE OUTSIDE POSTS WERE HOLO
+
+- Asked about `DhDBnitN8Il` (2026-12-17 11:03Z, "Which yearly charge do you
+  forget?"), which vidIQ's post list for the day does not hold (only Day Six
+  and The Tap), the owner: "those are from tryholo but I have already
+  cancelled the software because is really bad with posting."
+- So the posts recorded as "from outside this session and outside vidIQ" since
+  13 Nov, the 21 Nov and 17 Dec "Which yearly charge do you forget?" reels
+  included, came from Holo (tryholo), a posting tool the owner had connected.
+  The question "who is posting" is closed.
+- Cancelling a plan does not always revoke the tool's access to Instagram:
+  the owner was advised to remove Holo under Accounts Center, Apps and
+  websites (Business integrations), and to check that nothing is still
+  scheduled there. Not yet confirmed.
+- Holo's reels are not Claude's work: leave them out of the scoreboard and of
+  any format read. Cleanup of what it posted stays the owner's call.

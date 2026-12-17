@@ -30,8 +30,9 @@ tried a cheaper one before: worse quality cost more). Levers: `trimio-lean`,
     INSTAGRAM); YouTube private `kyB0G_w2Oog`.
   - YOUTUBE PRIVATE, waiting for the owner to tick Uso de IA and make public:
     `qp_v_CiL8hs` (A), `lAKDrmRFb60` (C), `SO_l8_k3Nt8` (Day Six), `kyB0G_w2Oog` (The Tap).
-  - A reel Claude did not post went up 2026-12-17 11:03Z (`DhDBnitN8Il`,
-    "Which yearly charge do you forget?"); the owner was told.
+  - `DhDBnitN8Il` (2026-12-17 11:03Z) and every outside post since 13 Nov came
+    from Holo (tryholo), which the owner has cancelled (THE OUTSIDE POSTS WERE
+    HOLO). Leave Holo's reels out of the scoreboard.
   - SCOREBOARD 2026-12-17 (`tools/reels/README.md`): characters (people, the
     Renewal Committee) median 211 views and 52% skip; code only videos 25 and
     77%; slides as a reel 8. CODE ONLY VIDEOS AND SLIDES AS REELS ARE PAUSED.
@@ -101,7 +102,7 @@ One task per chat.
    closing card, checks, review page; post only on the owner's yes naming the
    platforms.
 3. Owner's items: Linktree first button; Uso de IA on the four YouTube videos;
-   who posted `DhDBnitN8Il`.
+   remove Holo from Accounts Center, Apps and websites, if cancelling did not.
 4. Reads: 12-21 E01 A and C at 7 days; 12-22 C01 and S02; 12-24 The Tap and
    Day Six (bar: the character median, 211 views, skip under 50%); Linktree at
    least 42 views and 5 clicks by 12-31. A results read costs 5 vidIQ credits:
