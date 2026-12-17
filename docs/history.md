@@ -9550,3 +9550,21 @@ covered by the standing rule above: ask first.
   playbook. NOT YET USED: Trial Reels (`trialParams` on the vidIQ Instagram
   draft), a standing research feed, the day 1/3/7 read fed back into the next
   script, and a pre-post score (Higgsfield `virality_predictor`, untried).
+
+## 2026-12-17: THE RIPPING PLAN, RETHOUGHT, AND THE FIRST SCOREBOARD
+
+- The owner: "Rethink what you just said and if you still saying the same, then
+  do it!" I was not saying the same. Two of my claims were wrong: outlier
+  research WAS run (2026-12-12, in `tools/reels/README.md`), and Trial Reels
+  WERE weighed and turned down (A went out regular because the grid matters).
+  Trial Reels also need about 1,000 followers and the account has 9, all reach
+  already comes from non-followers. So step 1 was dropped, and step 2 (a new
+  outlier search, 20 credits) was swapped for the read the 2026-12-12 plan
+  owed on 15 Dec and nobody did: 10 credits, 197 left before.
+- RESULT, every reel of 30 days: characters (people or the committee) median
+  211 views and 52% skip; code made videos 25 and 77%; the slides reel 8.
+  Account: 2,708 views, 42 saves, 3 shares, 0 comments, 0 clicks, 9 followers
+  flat. Decision, under the run-Instagram mandate: code only videos and slides
+  as reels paused; the scoreboard and the reasoning are in the README.
+- A reel I did not post went up 2026-12-17 11:03Z (`DhDBnitN8Il`, "Which
+  yearly charge do you forget?", 10 s); left alone, the owner told.

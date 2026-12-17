@@ -865,6 +865,23 @@ KILL TEST: the 15 Dec read of episodes 4, 5 and 6. All three under 22 views with
 no comment means no more code videos; week 2 moves to people on screen.
 BY 31 DEC IT WORKED IF: new posts' median views reach 45 (twice the 22
 baseline), 3+ shares or saves in total, 5+ link taps, 1 tagged install.
+
+SCOREBOARD, read 2026-12-17 (vidIQ, every reel of the last 30 days, lifetime):
+| Kind | Reels | Median views | Median skip | Median watched |
+|---|---|---|---|---|
+| Characters: story reels with people, the Renewal Committee | 10 | 211 | 52% | 37% |
+| Code made text and motion (episodes 1, 3, 4, 5, 6) | 5 | 25 | 77% | 19% |
+| Slides as a reel (week 1 checklist) | 1 | 8 | 67% | 17% |
+Best: E01 C 222 views, 48% watched; Day Six 212 in its first 4 hours; Part 7
+235. Account, 30 days: 2,708 views, 42 saves, 3 shares, 0 comments, 0 clicks,
+followers 9 and flat since 12 Dec. The kill test above was missed on 15 Dec and
+its literal bar (all three under 22) was not met (25, 47, 81), but against the
+character pieces the code videos lose eight to one, so CODE ONLY VIDEOS AND
+SLIDES AS REELS ARE PAUSED; December's slots go to character pieces. The bars:
+median 45 MET (new posts' median 177), 3+ saves MET (17 since 12 Dec), link
+taps and the tagged install UNREAD (Linktree and Play Console are the owner's).
+THE LEAK is after the view: nobody follows, comments or taps. That, not reach,
+is what the next posts must fix.
 HIGGSFIELD, "do it properly": one planned take per reel, start frame and script
 fixed before paying, no exploratory generations; credits were 0.59 on 2026-12-12.
 

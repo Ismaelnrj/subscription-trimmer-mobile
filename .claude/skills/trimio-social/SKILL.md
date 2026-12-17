@@ -200,8 +200,13 @@ tool, and that section is ignored.
 ## Reading results
 
 - **Against the account's own median**, never raw views: the reel median was
-  22 views on 2026-11-13. Shares, saves, follows and taps outweigh views. Skip
-  rate ran 57 to 87% until the story reel's 45.7%.
+  22 views on 2026-11-13 and 166 over the 30 days to 2026-12-17, but split in
+  two: pieces with characters (people or the committee) median 211 views and
+  52% skip, code made text and motion 25 views and 77% skip. Compare a reel
+  with its own kind. Shares, saves, follows and taps outweigh views.
+- **Trial Reels are not for this account yet**: they need about 1,000
+  followers, and at 9 followers every reel already goes to non-followers. A
+  trial also stays off the grid, which profile visitors see. Revisit at 1,000.
 - **Views are not customers.** The chain is view, profile, link tap, install
   (Play Console, by tagged source), signup, trial, paid (`/api/admin/funnel`).
   Instagram's `profile_links_taps` counts the call, email and address buttons,
