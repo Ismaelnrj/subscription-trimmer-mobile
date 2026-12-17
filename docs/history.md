@@ -9582,3 +9582,13 @@ covered by the standing rule above: ask first.
   Day Six's last frame: inside the clear area (safe_zone PASS), 7.9:1 and 12:1
   on the measured ground. Applies to reels rendered from now on; nothing
   already posted changes. The rule is step 4 of `trimio-social`'s reel order.
+
+## 2026-12-17: THE WEEKLY BUDGET
+
+- The owner: "we need to save in tokens, just on monday we burn almost the
+  whole week amount of tokens... and that should not happening in the future."
+  Claude Code usage, not credits. Monday 2026-12-14 made E01 A, B and C, recast
+  their voices, split and rebuilt B twice, and the Journal pilot, in one long
+  thread. The levers (one version, one task per session, reuse the reel kit,
+  no unasked passes or subagents, a cheaper model for routine work) are in
+  `trimio-lean`, with one line in CLAUDE.md.

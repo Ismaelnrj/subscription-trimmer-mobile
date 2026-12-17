@@ -501,6 +501,10 @@ One line each; the grep phrase finds the full reasoning in `docs/history.md`.
 A rule a test can enforce lives in a test, not here (pstack's no-prose): see
 `__tests__/do-not-undo-guards.test.js`, whose failures name the grep phrase.
 
+### Working
+- Claude Code usage is the owner's weekly budget: one version, one task per
+  session, no unasked passes; the levers are in `trimio-lean`. [grep: THE WEEKLY BUDGET]
+
 ### Release and over the air
 
 - Codemagic builds master, always; a runtimeVersion change reaches master right

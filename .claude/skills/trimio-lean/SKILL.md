@@ -67,6 +67,23 @@ Both were written for a generic repo. Here, in a conflict:
 - A new dated entry goes at the end of `docs/history.md`, a few lines. CLAUDE.md
   gains at most one "Do not undo" line; it is read into every session.
 
+## The weekly budget (the owner, 2026-12-17)
+
+Monday 2026-12-14 used almost the whole week's Claude Code usage, and "that
+should not happen in the future". The big levers come before the habits above:
+
+- One version per piece. No sets of variants, no unasked "second look" or
+  rethink pass: the owner asks for another round when they want one.
+- One task per session, started fresh. A thread that was compacted carries
+  context the task no longer needs, and every turn pays for it again.
+- A reel reuses the kit: copy the last episode's JSON and HTML, change only
+  the shots. No new world, cast, sound system or format unless asked.
+- No subagents, no reading my own renders as images unless the check needs
+  eyes, no results reads unasked (they also cost 5 vidIQ credits each).
+- Name a big job as big before starting it, and offer the cheaper path.
+- Routine work (reels, posts, docs, reads) suits a cheaper model than code on
+  the money path; the owner picks it with `/model`.
+
 ## The reply
 
 Lead with the answer. End with one or two lines: what was skipped or not
