@@ -9521,3 +9521,32 @@ covered by the standing rule above: ask first.
   (send_later, fires once 2026-12-17T14:00:00Z into this session). It reads the
   vidIQ post status, records the link if live, and reports a failure without
   reposting. It sends no push notification and creates nothing further.
+
+## 2026-12-17: RIPPING, TORN DOWN
+
+- The owner sent getripping.com (from an Instagram bio, `utm_content=link_in_bio`)
+  and asked to reverse engineer it and make something for Trimio to use.
+- NETWORK, at the owner's yes: a personal environment `subscription-trimmer-mobile`
+  (`env_01FxQkPHxaR31Tmk533UmN4n`, saved for this repository: the Default's hosts
+  plus getripping.com) was created, but a running session cannot move to it, so
+  `www.getripping.com` and `getripping.com` were ALSO added to the Default. Both
+  are sandbox settings only: nothing about the app, backend or site changed.
+- WHAT IT IS: not a fitness app. "Ripping", a $99 a month (7 day trial, "was
+  $199") Next.js and Supabase service that runs on the buyer's own Claude Code
+  (Max) and turns Instagram into a sales channel for software. Six stages:
+  Swipe (reels winning in your niche, ranked by multiple of the creator's usual,
+  e.g. "31×"), Script (hook, one idea a line, ends on "comment PLAYBOOK"),
+  Produce (your voice, HeyGen avatar or motion graphics, 25 themes, custom
+  styles from a pasted reel), Post (feed or Instagram Trial Reels, one click),
+  Analyze (each reel against your typical one, day 1, 3, 7), Repurpose (winners
+  into new hooks and carousels). Plus "Virality Brain" (a score out of 100 and
+  fixes pinned to the second before posting), coaching with the founder, ranks.
+  Its own account: 2.9M views and +13,358 followers in 30 days, a reel on 26 of
+  31 days. Done for you tier $2,500 a month.
+- WHAT TRIMIO ALREADY HAS of it: outlier search (`vidiq_instagram_tiktok_outlier_search`),
+  the story loop, hooks and caption checks, code made and generated production,
+  voices, scheduling (vidIQ), analytics against our median
+  (`vidiq_instagram_my_post_analytics` with `includeBenchmarks`), the repurpose
+  playbook. NOT YET USED: Trial Reels (`trialParams` on the vidIQ Instagram
+  draft), a standing research feed, the day 1/3/7 read fed back into the next
+  script, and a pre-post score (Higgsfield `virality_predictor`, untried).
