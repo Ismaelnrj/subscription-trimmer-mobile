@@ -9669,3 +9669,19 @@ covered by the standing rule above: ask first.
   dataviz for any chart. It sits inside the weekly budget: code-review at its
   default level, never max unless the owner asks, and no skill for a docs only
   change. Today's commits were docs only, so none ran.
+
+## 2026-12-17: THE FOUNDER VIDEO IS PLANNED
+
+- The owner proposed a 3 minute video on how Trimio was made, with saving
+  tips, for reach and credibility. Advised (trimio-founder, then one grilling
+  round): aim it at people with the problem, not at app makers, and test the
+  first minute before making three. The owner: YouTube for the 3 minutes,
+  Instagram in smaller portions; "I using it myself, for myself" as the
+  reason; Higgsfield or a mix if code is expensive, "great or amazing quality
+  but as cheap as possible"; yes to the audience, the first minute test,
+  English with euros and their real numbers; no to recording their own voice
+  ("don't feel comfortable"). Then yes to the opening as their words in text
+  on screen, a new vidIQ narrator from the tips on, and a screenshot of their
+  Stats screen for three approved figures.
+- The whole plan, gate and bars: `tools/reels/README.md`, "The founder video".
+  Not made yet; the next chat makes the first minute.

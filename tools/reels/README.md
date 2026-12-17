@@ -936,3 +936,55 @@ meet in a wallet to make sure nobody gets cancelled. Everything is in
 world, one cast, the sound engine, and one JSON per episode that the picture and
 the sound both read. A new episode reuses all of it and costs no credits.
 Episode 1, "Seven Days", is made and on the review page for the owner's yes.
+
+## The founder video (2026-12-17): 3 minutes on YouTube, cut for Instagram
+
+Decided with the owner in one grilling round, 2026-12-17 (history: THE FOUNDER
+VIDEO IS PLANNED). Not made yet.
+
+THE DECISIONS
+- Audience: people who lose money to subscriptions. Not a build guide for app
+  makers (that idea is parked). The app is the last beat, as in every post.
+- Platform: one 3 minute video on YouTube, a normal video, not a Short.
+  Instagram gets short portions cut from it, each standing on its own and
+  ending on the closing card ("Free on Google Play. Link in bio.").
+- Language: English, prices in euros.
+- The opening (about 30 s): the owner's own reason, "I built Trimio for
+  myself", as FIRST PERSON TEXT ON SCREEN, written by the owner, over music
+  and the real app. No voice says "I": the owner will not record, and a
+  generated voice claiming to be the founder would cost the credibility the
+  video exists for.
+- Real numbers: the owner sends a screenshot of their own Stats or dashboard
+  screen; only the three figures they approve go in (how many subscriptions,
+  the yearly total, one they had forgotten). Never invent or round them up.
+- The narrator starts at the tips: a NEW calm voice through vidIQ
+  (ElevenLabs), not one of the Renewal Committee's cast. The owner approves it
+  on the review page with the first minute.
+- Tips: only from checked material in the repo (the cancel guides, trial
+  reminders, checked catalogue prices, the history's findings). No claim a
+  post may not make (`trimio-social`).
+
+PRODUCTION, top quality for the least money
+- Code (free): every app screen, from real screenshots, with the existing
+  motion kit (`tools/reels/motion`, `committee/` for sound and the closing card).
+- Higgsfield: only one to three hero shots of people and everyday moments,
+  quoted before generating, never showing the app or a screen.
+- Voice: up to about 28 vidIQ credits for the first minute, up to about 84
+  more for the rest (vidIQ had 187 on 2026-12-17).
+- Checks as for every reel: `story_loop.py` (stakes, question, head fake,
+  re-hook, payoff), `has_audio.py`, `safe_zone.py`, `check_copy`, caption.py.
+
+THE GATE: make the first minute first (the opening plus the first tip), post
+it on Instagram as the first portion, and read it at 7 days. Finish the other
+two minutes only if it beats the character median (211 views) with under 50%
+skipping. If it misses, rewrite the opening once; a second miss stops the
+format.
+
+THE FULL VIDEO'S BAR (proposed; this channel has no long video baseline yet):
+at 28 days, average view duration at least 35%, at least 5 taps on the
+description's tagged Play link, and at least 1 Play install tagged `youtube`.
+
+PUBLISHING: YouTube upload private through vidIQ; the owner makes it public
+when happy and ticks "altered or synthetic content" (Uso de IA), since the
+voice and any Higgsfield shots are generated. Instagram portions carry the AI
+label through the draft.

@@ -99,14 +99,19 @@ rules; the Ripping teardown and the environment changes.
 One task per chat.
 
 1. DONE 2026-12-17: The Tap is live on Instagram (`DhDT17kQG0j`).
-2. Renewal Committee episode 3, one version: copy Day Six's html and json,
+2. THE FOUNDER VIDEO, first minute only (plan: `tools/reels/README.md`, "The
+   founder video"): ask the owner for the Stats screenshot first, script the
+   opening text and tip 1 through `story_loop.py`, quote any Higgsfield shot,
+   narrator about 28 vidIQ credits, checks, review page; Instagram portion on
+   the owner's yes; read at 7 days against 211 views and under 50% skip.
+3. Renewal Committee episode 3, one version: copy Day Six's html and json,
    script through `story_loop.py`, voices about 2 vidIQ credits, the new
    closing card, checks, review page; Instagram only; post only on the owner's yes naming the
    platforms.
-3. Owner's item: Linktree first button.
-4. Reads: 12-21 E01 A and C at 7 days; 12-22 C01 and S02; 12-24 The Tap and
+4. Owner's item: Linktree first button.
+5. Reads: 12-21 E01 A and C at 7 days; 12-22 C01 and S02; 12-24 The Tap and
    Day Six (bar: the character median, 211 views, skip under 50%); Linktree at
    least 42 views and 5 clicks by 12-31. A results read costs 5 vidIQ credits:
    one call covers every reel.
-5. App: the owner's crash free read 12-19; `MIN_ANDROID_VERSION_CODE` 44 on or
+6. App: the owner's crash free read 12-19; `MIN_ANDROID_VERSION_CODE` 44 on or
    after 12-30.
