@@ -20,7 +20,10 @@ apply to posts exactly as they apply to the app.
    post it" was read as Instagram and was meant for YouTube.)
 2. **Every video goes to both YouTube and Instagram, in any order.** The owner,
    2026-12-12, lifting the 2026-11-23 YouTube first rule: "doesn't matter and
-   post it anyway the order it comes". Both platforms still get every video.
+   post it anyway the order it comes". Both platforms still get every video,
+   with one exception: Renewal Committee episodes (and reels in The Tap's
+   style) go to Instagram only, the owner 2026-12-17: "the format would not
+   work at all there. On youtube".
 3. **YouTube goes only to @gettrimio, `UCfVu2GhQf1cSnq9RsRzkFiA`.** vidIQ also
    lists the owner's personal channel; never post there. Upload private;
    whether it goes public (with "Uso de IA" set) is the owner's call alone, and

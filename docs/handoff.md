@@ -28,8 +28,9 @@ tried a cheaper one before: worse quality cost more). Levers: `trimio-lean`,
     E01 A `Dg7_AMLty_R` and C `Dg8dHtDB-NY` (12-14), week 1 checklist
     `Dg-haYryp9i`, carousel C01, S02. The Tap read from vidIQ (THE TAP IS ON
     INSTAGRAM); YouTube private `kyB0G_w2Oog`.
-  - YOUTUBE: A, C, Day Six and The Tap stay PRIVATE by the owner's choice
-    (did not like them there). Forget them; work on the next ones.
+  - YOUTUBE: A, C, Day Six and The Tap stay PRIVATE: the videos are fine, the
+    format does not work on YouTube (THE COMMITTEE FORMAT IS INSTAGRAM ONLY).
+    New committee episodes go to Instagram only.
   - `DhDBnitN8Il` (2026-12-17 11:03Z) and every outside post since 13 Nov came
     from Holo (tryholo), cancelled and no longer posting by the owner's report
     (THE OUTSIDE POSTS WERE HOLO). Leave Holo's reels out of the scoreboard.
@@ -100,7 +101,7 @@ One task per chat.
 1. DONE 2026-12-17: The Tap is live on Instagram (`DhDT17kQG0j`).
 2. Renewal Committee episode 3, one version: copy Day Six's html and json,
    script through `story_loop.py`, voices about 2 vidIQ credits, the new
-   closing card, checks, review page; post only on the owner's yes naming the
+   closing card, checks, review page; Instagram only; post only on the owner's yes naming the
    platforms.
 3. Owner's item: Linktree first button.
 4. Reads: 12-21 E01 A and C at 7 days; 12-22 C01 and S02; 12-24 The Tap and

@@ -448,8 +448,8 @@ Keep this short and current. As of 2026-12-17.
   "Day Six" made with the Codex pass [grep: THE CODEX PASS AND EPISODE 2], on
   Instagram since 2026-12-17 (`DhCrkPzNhQH`, AI label on)
   [grep: DAY SIX IS ON INSTAGRAM], on YouTube PRIVATE `SO_l8_k3Nt8`, the same
-  [grep: DAY SIX ON YOUTUBE, PRIVATE]. All four stay private on YouTube, the
-  owner did not like them there [grep: THE FOUR PRIVATE YOUTUBE UPLOADS ARE THE OWNER'S CHOICE].
+  [grep: DAY SIX ON YOUTUBE, PRIVATE]. All four stay private on YouTube: the
+  format does not work there, the videos are fine [grep: THE COMMITTEE FORMAT IS INSTAGRAM ONLY].
 - THE TRIMIO JOURNAL (`store-assets/social/trimio-journal/`, ChatGPT's brief V3):
   the pilot, posts S01 and S02 and carousel C01, made 2026-12-14 for 6.25
   Higgsfield credits, Nano Banana 3 the default at 0.75 an image. C01 is LIVE
@@ -655,6 +655,8 @@ A rule a test can enforce lives in a test, not here (pstack's no-prose): see
   before it is shown: objects that work, no leftovers, on brand. [grep: DIRECTED BEFORE IT IS SHOWN]
 - Every video goes to both YouTube and Instagram; the order no longer matters
   (owner, 2026-12-12). [grep: THE YOUTUBE FIRST ORDER IS LIFTED]
+- Renewal Committee episodes go to Instagram only: the format does not work
+  on YouTube (owner, 2026-12-17). [grep: THE COMMITTEE FORMAT IS INSTAGRAM ONLY]
 - A private YouTube upload is the owner's choice, not a step waiting on them:
   never list it as an owner's item. [grep: WHAT IS NOT PUBLIC IS NOT PUBLIC ON PURPOSE]
 - Every video script follows the story loop (stakes, question, head fake, re-hook,

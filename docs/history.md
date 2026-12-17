@@ -9644,3 +9644,14 @@ covered by the standing rule above: ask first.
   public", so every posting session wrote that line again. Now a "Do not
   undo" line in CLAUDE.md, and the skill says a private upload is the owner's
   call, never a prompt.
+
+## 2026-12-17: THE COMMITTEE FORMAT IS INSTAGRAM ONLY
+
+- Correcting the entry above, the owner: "I didn't meant that i don't like the
+  videos, but the format would not work at all there. On youtube". So A, C, The
+  Tap and Day Six are fine as videos and stay live on Instagram; they stay
+  private on YouTube because the format does not work there.
+- WHAT FOLLOWS, Claude's reading of those words, easy to reverse: new Renewal
+  Committee episodes (and reels in The Tap's style) go to Instagram only, with
+  no YouTube upload, which also saves a vidIQ upload slot each. Every other
+  video still goes to both. Episode 3 still starts from Day Six's template.
