@@ -1,98 +1,111 @@
 # Session handoff
 
-Written: 2026-12-15 (evening), by the Claude session on `claude/calendar-dot-4riizs`.
-Read this right after CLAUDE.md. It can be stale: check `git log --since=2026-12-15`
+Written: 2026-12-17 about 13:00Z, by the Claude session on `claude/calendar-dot-4riizs`,
+which the owner closed to save Claude Code usage (long chats cost more).
+Read this right after CLAUDE.md. It can be stale: check `git log --since=2026-12-17`
 before trusting it, and REWRITE it (do not append) before a session ends.
 `docs/history.md` stays the append only log; this file is only "where we are".
 
 ## 1. The goal
 
 Find out whether people who have the problem install Trimio and pay, and make
-posts and videos that bring them. Alongside: move the app to Expo SDK 58 so the
-iPhone build and the security fixes that need a native build can happen.
+posts and videos that bring them. THE BUDGET RULE (owner, 2026-12-17): keep the
+quality, or better it, with as few Claude Code tokens as possible. One task per
+chat, one version per piece, no unasked passes, stay on this model (the owner
+tried a cheaper one before: worse quality cost more). Levers: `trimio-lean`,
+"The weekly budget".
 
 ## 2. Current state
 
-- SDK 58 IS ON MASTER (runtimeVersion 1.0.6, version 1.0.6, versionCode 43,
-  `allowBackup: false`, SYSTEM_ALERT_WINDOW blocked, purchases 10.16.2, paywall
-  Phase 1). Builds 40 to 42 get no more over the air updates; their last is the
-  age check (Update ID `01a27a11-...`, confirmed on build 42).
-- BUILD 43 is on Play's internal track and on the owner's phone (embedded
-  `e624d72e`, nothing published for 1.0.6 yet). Internal testing done by the
-  owner's report; production rollout not started.
-- MONEY STYLES: all five declined by the owner; wait for their vision, do not
-  re-pitch (history: INTERNAL TESTING DONE, AND THE FIVE MONEY STYLES).
-- BUILD 44 is on master: Play in-app updates and the motion on the still
-  screens (count up, rise, bars), 1.0.7 / 44, runtimeVersion kept 1.0.6
-  (history: BUILD 44 PREPARED; BUILD 44 READY WITH MOTION). The owner builds
-  it on Codemagic from master, then internal testing, then production instead
-  of 43 (owner's yes, 2026-12-16; history: BUILD 44 REPLACES 43).
-- THE TRIMIO JOURNAL: C01 live on Instagram (`Dg9OA8bAPPE`); S02 live since
-  2026-12-15 09:50Z (`Dg9vumNm6VX`); the C01 reel recut waits for the owner's
-  yes; S01 not before 2026-12-22.
-- E01: A and C posted on Instagram, private on YouTube until the owner ticks
-  Uso de IA and makes them public (`qp_v_CiL8hs`, `lAKDrmRFb60`). B ("The Tap")
-  waits for the owner's watch.
-- INSTAGRAM IS RUN BY CLAUDE UNTIL 2026-12-31 (owner, 2026-12-12): weekly
-  batches on the review page; the owner's "yes, schedule week N" covers exactly
-  those posts.
-
-- THE SITE REDESIGN (real app screenshots, history: THE SITE SHOWS THE REAL
-  APP) is on master since 17:48Z 2026-12-16 at the owner's yes, checked on
-  their phone. Open ideas, the owner's call: shorten the page's end (the
-  final call to action and the account section ask twice), Google Play as the
-  main button. Measure Play button clicks two weeks either side.
-- THE `eas update` FOR BUILDS 43/44 (yearly plan in money, What's new card)
-  LANDED: `01a27fd5-...`, 2026-12-16T17:10:15Z, read off build 44 (history:
-  THE PAYWALL MONEY PUBLISH LANDED). Publish with `--environment production`.
+- APP: build 44 (1.0.7, runtime 1.0.6) live on Play at 100% since 2026-12-16;
+  phones on update `01a27fd5-...` (2026-12-16T17:10:15Z). Next versionCode 45.
+  The owner reads Sentry and Android vitals on 2026-12-19 (bar: 99.5% crash
+  free); `MIN_ANDROID_VERSION_CODE` to 44 on or after 2026-12-30.
+- SITE: the redesign with real app screenshots is live (THE SITE SHOWS THE REAL APP).
+- INSTAGRAM, run by Claude until 2026-12-31:
+  - Live: Day Six `DhCrkPzNhQH` (12-17), E01 A `Dg7_AMLty_R` and C
+    `Dg8dHtDB-NY` (12-14), week 1 checklist `Dg-haYryp9i`, carousel C01, S02.
+  - THE TAP (E01 B): Instagram SCHEDULED for 2026-12-17 13:40Z in vidIQ (post
+    `2e6ffb0c-2b2f-48ec-97d8-b603d022c62c`, publication `cdaa82b9`), NOT YET
+    CONFIRMED. YouTube private `kyB0G_w2Oog`.
+  - YOUTUBE PRIVATE, waiting for the owner to tick Uso de IA and make public:
+    `qp_v_CiL8hs` (A), `lAKDrmRFb60` (C), `SO_l8_k3Nt8` (Day Six), `kyB0G_w2Oog` (The Tap).
+  - A reel Claude did not post went up 2026-12-17 11:03Z (`DhDBnitN8Il`,
+    "Which yearly charge do you forget?"); the owner was told.
+  - SCOREBOARD 2026-12-17 (`tools/reels/README.md`): characters (people, the
+    Renewal Committee) median 211 views and 52% skip; code only videos 25 and
+    77%; slides as a reel 8. CODE ONLY VIDEOS AND SLIDES AS REELS ARE PAUSED.
+  - THE LEAK: 30 days, 2,708 views, 0 comments, 0 clicks, followers 9 and flat.
+    Linktree lifetime 21 views, 2 clicks. Fix made: the committee closing card
+    now ends "Free on Google Play. Link in bio." (`signature.js`). The owner was
+    asked to point Linktree's first button at the tagged Play link
+    (`marketing-links.md`, "Instagram bio, FIRST (Play)"): not yet confirmed.
+  - Trial Reels: not for this account until about 1,000 followers.
+  - Made, not on Instagram: "The announcement" (on YouTube since 11-23); the
+    C01 reel cut (do not propose, slides as reels are paused); S01 still post
+    not before 2026-12-22.
+- RIPPING (getripping.com) torn down (history: RIPPING, TORN DOWN): a $99 a
+  month content engine on Claude Code; Trimio already has most of it. Not bought.
+- ENVIRONMENTS: the Default now also allows getripping.com; a personal
+  environment `subscription-trimmer-mobile` (Default's hosts plus that site)
+  exists for this repository. Both are sandbox settings only.
+- vidIQ: 187 credits on 2026-12-17, renewing 2027-01-13; 3 YouTube uploads a
+  day through vidIQ. Higgsfield: December cap 145.
+- SCHEDULED TASKS: none live. The 14:00Z check-in for The Tap
+  (`trig_01UnCeR8VS6EXyKRXZhF5g3r`) was switched off, not deleted, so it does
+  not wake the old long chat; step 1 below does its job.
 
 ## 3. Active files
 
-- `lib/paywall.ts`, `app/upgrade.tsx`, `__tests__/paywall-phase1.test.js`.
-- `components/KeyboardSafe.tsx` (KeyboardSafe, ModalFrame) and the eight Modals.
-- `store-assets/release-notes/1.0.6.txt`.
-- `store-assets/social/trimio-journal/` (templates/build.py, qa.js, copy/).
-- Review page: https://claude.ai/artifact/R5vegjSzPLfYxZRsy4u6QW.
+- `tools/reels/committee/`: `e002-day-six.html` and `.json` are the template
+  for the next episode; `signature.js` (the closing card with the ask);
+  `sound.py`; `voices/VOICES.md` (the British cast). Render needs three@0.170.0
+  installed outside the app and `assets/icon.png` (README, "Render, sound, mux").
+- `tools/reels/README.md` (the December plan, the scoreboard, the leak).
+- `.claude/skills/trimio-social/SKILL.md` (posting: `vidiq_video_upload`, read
+  back by sha256, `vidiq_social_post_draft_create` with `isAiGenerated`, then
+  publish and status; the closing card rule; reading results by kind).
+- `.claude/skills/trimio-lean/SKILL.md` (the weekly budget).
+- `marketing-links.md`. Review page: https://claude.ai/artifact/R5vegjSzPLfYxZRsy4u6QW.
 
-## 4. Changes made
+## 4. Changes made (2026-12-16 and 17, all on master, CI green on each SHA)
 
-All on master, CI green on each SHA, fast forwarded: the SDK 58 upgrade and
-its fixes (autolinking output race, AndroidImportance import,
-SYSTEM_ALERT_WINDOW), purchases 10.16.2, paywall Phase 1, the age check card
-re-dated to its publish, the funnel leaving out `@inbox.testmail.app`, and the
-records of build 43 (source tag `build-43` at `4940f4bb`, on the phone).
+Build 44 and the paywall money publish recorded; the site redesign; the
+`read-image.py` OCR fix; `--environment production` in the publish command;
+Day Six posted (Instagram, YouTube private); The Tap scheduled and on YouTube
+private; the posting steps rewritten for the draft tool's AI label; the
+scoreboard and the paused formats; the closing card ask; the weekly budget
+rules; the Ripping teardown and the environment changes.
 
 ## 5. What failed + why
 
-- `expo install` against `api.expo.dev`: refused by the sandbox network. Use
-  `EXPO_OFFLINE=1 npx expo install --fix`.
-- TypeScript 5.3 cannot read React Native 0.88's types: 5.9 is required.
-- The plugins `expo install` appended: the Sentry one would have broken every
-  release build without a token. Read what a plugin does with no options before
-  keeping it.
-- A local Gradle build against Maven Central: 429 Too Many Requests from the
-  sandbox's shared egress. A Gradle init script in `~/.gradle/init.d` that puts
-  Google's mirror of Central first (and keeps the plugin portal after it) gets
-  through. Never commit it.
-- The autolinking block read its script's stdout with `consumeProcessOutput`
-  then `waitFor`: an empty read. Fixed; do not "simplify" it back.
-- The Journal's first S02 trap (bait under the metal) and the teal bell recolour:
-  the owner's catch, re-shot and regraded.
+- A `[grep: ...]` phrase split over two lines failed `claude-md-size.test.js`:
+  keep each one on one line.
+- Claimed outlier research and Trial Reels were "never done" without grepping
+  the history; both had been. Grep before saying never.
+- `vidiq_instagram_publish_reel` is gone; the draft tool carries the label now.
+- `safe_zone.py` OCR merged a subtitle with the window frame on one frame of
+  The Tap: compare the frames either side before calling it an overflow.
+- getripping.com was refused by the sandbox network, and a running session
+  cannot move environments, so the host went on the Default too.
+- Monday 2026-12-14 used most of the week's Claude Code usage: many versions in
+  one long chat. Hence the budget rule.
 
-## 6. Next step
+## 6. Next step (one per chat)
 
-0. Build 44 on Codemagic from master; on the phone, Build Info should read
-   1.0.7, native build 44, runtime 1.0.6, and "Play updates: up to date".
-   Watch the dashboard open: the total counts once the launch screen fades.
-1. BUILD 44 IS LIVE AT 100% (owner's report 2026-12-16, meant 20%). Watch
-   Android vitals (99.5% crash free or better) and Sentry until 2026-12-19;
-   `MIN_ANDROID_VERSION_CODE` to 44 on or after 2026-12-30, once Play Console's
-   installs by app version show who is left.
-2. Every later publish needs a What's new entry dated at the publish and is
-   confirmed on a build 43 phone.
-3. Read C01 and S02 (`Dg9vumNm6VX`) on 2026-12-22, C01 against 5 saves and
-   2 shares. Week 1's Instagram post (vidIQ `fe95dc25`, 17:00Z 2026-12-15):
-   read and record it.
-4. Owner's dashboard items: Railway healthcheck path `/health`; PostHog
-   "Discard client IP data"; the backup restore test; Apple Developer
-   enrollment; the demo account in Play Console App access.
+1. FIRST, cheap: `vidiq_social_post_status` for post `2e6ffb0c` (free). If
+   The Tap is live, add its link to the history (THE TAP IS ON INSTAGRAM) and
+   replace "SCHEDULED, NOT YET POSTED" in CLAUDE.md, one line grep phrase. If it
+   failed, tell the owner the reason; do not repost.
+2. Renewal Committee episode 3, one version: copy Day Six's html and json,
+   script through `story_loop.py`, voices about 2 vidIQ credits, the new
+   closing card, checks, review page; post only on the owner's yes naming the
+   platforms.
+3. Owner's items: Linktree first button; Uso de IA on the four YouTube videos;
+   who posted `DhDBnitN8Il`.
+4. Reads: 12-21 E01 A and C at 7 days; 12-22 C01 and S02; 12-24 The Tap and
+   Day Six (bar: the character median, 211 views, skip under 50%); Linktree at
+   least 42 views and 5 clicks by 12-31. A results read costs 5 vidIQ credits:
+   one call covers every reel.
+5. App: the owner's crash free read 12-19; `MIN_ANDROID_VERSION_CODE` 44 on or
+   after 12-30.

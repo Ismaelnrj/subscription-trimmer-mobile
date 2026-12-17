@@ -9592,3 +9592,9 @@ covered by the standing rule above: ask first.
   thread. The levers (one version, one task per session, reuse the reel kit,
   no unasked passes or subagents, a cheaper model for routine work) are in
   `trimio-lean`, with one line in CLAUDE.md.
+- SWITCHED OFF, 2026-12-17 about 12:56Z: the owner closed the long chat to save
+  usage ("Longer chats tends to be expensier"), so the 14:00Z check-in would
+  have woken it for one free status call. Disabled, not deleted; the new
+  chat's first step (`docs/handoff.md`) reads The Tap's status instead. The
+  owner also ruled out a cheaper model: tried before, the lower quality cost
+  more. The handoff was rewritten for the new chat.

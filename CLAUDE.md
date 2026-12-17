@@ -334,7 +334,7 @@ history. It had reached 505 KB, about 126,000 tokens read into every session.
 
 ## Current state
 
-Keep this short and current. As of 2026-12-15.
+Keep this short and current. As of 2026-12-17.
 
 - PHONES run the update published `2026-12-16T17:10:15.267Z`, `Update ID:
   01a27fd5-4de3-7e06-b05d-3385dfe0c558`, read off the owner's build 44 screenshot
@@ -461,9 +461,9 @@ Keep this short and current. As of 2026-12-15.
 - INSTAGRAM CLEANUP is the owner's call, advised 2026-11-18: seven posts with
   invented UI and two avatar testimonials (`Deb0LEtgvBV`, `DetTd7Nj70M`) were
   still live. Do not nag.
-- SCHEDULED TASKS: one live, `trig_01UnCeR8VS6EXyKRXZhF5g3r`, a one-off check-in
-  into this session at 2026-12-17 14:00Z, the owner's yes, to read whether The Tap
-  went live on Instagram; no push notification [grep: A ONE-OFF CHECK-IN FOR THE TAP]. `trig_01Mmpqc5cXXyUmtsxZm6tkmp` (the German
+- SCHEDULED TASKS: none live. `trig_01UnCeR8VS6EXyKRXZhF5g3r`, the one-off check-in
+  for The Tap, was switched off (not deleted) 2026-12-17 when the owner moved to a
+  new chat; the handoff's step 1 does its job [grep: A ONE-OFF CHECK-IN FOR THE TAP]. `trig_01Mmpqc5cXXyUmtsxZm6tkmp` (the German
   Instagram post) fired once and ended, `run_once_fired`. The Part 2 and Part 3 posts
   (`trig_01GQy8Cut5TJYTWJ4LMZYscZ`, `trig_01BjGYp1RZ22eLJYRzwfHDSW`) are
   disabled, the 22 Nov reminder fired and ended.
