@@ -68,9 +68,9 @@ tried a cheaper one before: worse quality cost more). Levers: `trimio-lean`,
 - `.claude/skills/trimio-lean/SKILL.md` (the weekly budget).
 - `marketing-links.md`. Review page: https://claude.ai/artifact/R5vegjSzPLfYxZRsy4u6QW.
 
-## 4. Changes made (2026-12-16 and 17, all on master, CI green on each SHA)
+## 4. Changes made
 
-Build 44 and the paywall money publish recorded; the site redesign; the
+On 2026-12-16 and 17, all on master with CI green on each SHA: build 44 and the paywall money publish recorded; the site redesign; the
 `read-image.py` OCR fix; `--environment production` in the publish command;
 Day Six posted (Instagram, YouTube private); The Tap scheduled and on YouTube
 private; the posting steps rewritten for the draft tool's AI label; the
@@ -91,7 +91,9 @@ rules; the Ripping teardown and the environment changes.
 - Monday 2026-12-14 used most of the week's Claude Code usage: many versions in
   one long chat. Hence the budget rule.
 
-## 6. Next step (one per chat)
+## 6. Next step
+
+One task per chat.
 
 1. FIRST, cheap: `vidiq_social_post_status` for post `2e6ffb0c` (free). If
    The Tap is live, add its link to the history (THE TAP IS ON INSTAGRAM) and
