@@ -1,0 +1,48 @@
+{
+ "id": "E003",
+ "series": "The Renewal Committee",
+ "title": "One Show",
+ "duration": 21.5,
+ "fps": 12,
+ "note": "Episode 3, outlier pattern C (a yearly price, a verdict): the committee reviews the Streamer's renewal. Fictional example: illustrative €12.99 a month, €155.88 a year (arithmetic only), no service named. Script: e003-script.txt (story_loop READY). The verdict is the viewer's: the bell warns, the ledger is stamped REMINDED, nothing is cancelled for them.",
+ "caption_file": "e003-caption.txt",
+ "score": "committee",
+ "score_thin": [0.0, 14.0],
+ "score_hold": [0, 0],
+ "score_hits": [17.35],
+ "score_resolve": 14.6,
+ "shots": [
+  { "id": "W1", "start": 0.0, "end": 4.4 },
+  { "id": "Q", "start": 4.4, "end": 5.9 },
+  { "id": "St", "start": 5.9, "end": 8.7 },
+  { "id": "Gy", "start": 8.7, "end": 11.0 },
+  { "id": "Wf", "start": 11.0, "end": 14.0 },
+  { "id": "R", "start": 14.0, "end": 14.5 },
+  { "id": "F1", "start": 14.5, "end": 17.0 },
+  { "id": "F2", "start": 17.0, "end": 19.2 },
+  { "id": "S9", "start": 19.2, "end": 21.5 }
+ ],
+ "lines": [
+  { "who": "wallet", "start": 0.0, "end": 4.3, "syllables": 18, "text": "€155.88 a year. For one show.", "voice": "e3-wallet-stakes.wav", "voice_len": 4.19, "hi": "€155.88" },
+  { "who": "wallet", "start": 4.45, "end": 5.7, "syllables": 5, "text": "Do we renew it?", "voice": "e3-wallet-renew.wav", "voice_len": 1.14, "hi": "renew" },
+  { "who": "streamer", "start": 6.0, "end": 8.65, "syllables": 8, "text": "They watch me every single night.", "voice": "e3-streamer-every-night.wav", "voice_len": 2.59, "hi": "every single night" },
+  { "who": "gym", "start": 8.8, "end": 10.95, "syllables": 8, "text": "Not since the finale in March.", "voice": "e3-gym-march.wav", "voice_len": 2.11, "hi": "March" },
+  { "who": "wallet", "start": 11.05, "end": 13.95, "syllables": 7, "text": "And it renews on Friday.", "voice": "e3-wallet-friday.wav", "voice_len": 2.88, "hi": "Friday" }
+ ],
+ "murmurs": [],
+ "labels": [
+  { "start": 0.0, "end": 4.4, "text": "€12.99 a month", "small": "FICTIONAL EXAMPLE" }
+ ],
+ "events": [
+  { "t": 4.42, "kind": "flip" },
+  { "t": 14.05, "kind": "bell", "gain": 0.3 },
+  { "t": 17.05, "kind": "rustle" },
+  { "t": 17.35, "kind": "stamp" },
+  { "t": 19.2, "kind": "end" }
+ ],
+ "voiceovers": [
+  { "t": 14.6, "voice": "n8-reminds.wav", "text": "Trimio reminds you before it renews.", "hi": "before it renews", "sub": 2.4 },
+  { "t": 17.1, "voice": "n9-your-call.wav", "text": "Then one show is your call.", "hi": "your call", "sub": 2.1 },
+  { "t": 19.45, "voice": "n7-know-before.wav", "text": "Know before you pay." }
+ ]
+}

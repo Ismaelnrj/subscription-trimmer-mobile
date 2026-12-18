@@ -32,7 +32,7 @@ What changed from it, and why, is at the bottom.
 | The Gym | Charcoal membership card, yellow stripe, stooped, eye bags, "LAST VISIT: MARCH" | tuba, low, sagging; voiced by Brian (American) | Has not seen the owner in months |
 | The Wallet | Cognac leather coin purse, brass kiss lock (its knobs part on each syllable), stitched seam | bassoon, tired; voiced by Lily (British) | Chairs the meeting, knows what left the account. "Of course you did." |
 | The Reminder | Brass desk bell on walnut, teal light ring, dusty, a cobweb | its own ring | The room freezes when it rings |
-| The Cloud, The Annual | Not built yet. The Annual is minuted "Absent: see you next year" in episode 1 | | Episode 3 |
+| The Cloud, The Annual | Not built yet. The Annual is minuted "Absent: see you next year" in episode 1 | | Episode 3 went to the Streamer instead (2026-12-18); still unbuilt |
 
 Eyes are cut paper whites with ink pupils; the upper lid is the character's own
 material, so a lid level and tilt make every expression. A speaker bobs on each
@@ -119,6 +119,22 @@ slippers, a framed photo of itself), peels FREE to show €19.99 PER MONTH, the
 minutes stamp RENEWED, the committee makes room, and the Streamer admits "We
 all said seven days." The dusty bell rings by itself; everyone freezes; the end
 card sits over the opening frame so the loop restarts the cycle.
+
+## Episode 3, "One Show" (21.5 s, 2026-12-18)
+
+Outlier pattern C, a yearly price and a verdict, chosen over a faceless list on
+the account's own scoreboard. Hook: the Wallet to camera, "€155.88 a year. For
+one show." under the slip "€12.99 a month, FICTIONAL EXAMPLE", on frame 0.
+"Do we renew it?"; the Streamer: "They watch me every single night."; the Gym,
+whose card already says LAST VISIT: MARCH: "Not since the finale in March.";
+the Wallet sighs: "And it renews on Friday." The bell rings; the narrator says
+the payoff ("Trimio reminds you before it renews.", "Then one show is your
+call.") while the year goes into the minutes, stamped REMINDED, never
+CANCELLED: the call is the owner's. No Trial, no luggage. The narrator's lines
+are voiceovers with subtitles (`sub` in the JSON). The ledger shot is wider than
+Day Six's so the amounts clear Instagram's buttons. safe_zone flags only print
+on the props (ADMIT ONE, SEASON 2, LAST VISIT: MARCH, RENEWALS), which the
+subtitles do not need. Instagram only.
 
 ## Experiment E01: pilots B and C live here too
 

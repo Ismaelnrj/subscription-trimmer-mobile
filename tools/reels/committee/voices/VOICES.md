@@ -30,7 +30,12 @@ voice: job `job_d519eb4b-caad-48d0-98ef-92a3136cd964`, voiceover `934da595-94f7-
 14 credits; t1 fitted at 1.06x, t3 at 1.10x, the rest unstretched. Episode 2, "Day Six": one dialogue
 (Alice, Brian, Lily; job `job_f07d4353-496c-4127-ba72-3d8d5dd291d5`, voiceover
 `05b70f63-4a89-402c-8904-9b83ba4b2c22`, 2 credits), cut at its turn times into `e2-*.wav`; the Trial's
-first line at 1.05x. Total: 46 vidIQ credits.
+first line at 1.05x. Episode 3, "One Show": one dialogue (Lily, Daniel, Brian, George; job
+`job_982aee62-d41a-4d47-87db-7abe80cfcb0f`, voiceover `3a7860c1-3656-468a-bbc9-d04e10aff822`, 3
+credits), cut into `e3-*.wav`, `n8-reminds.wav` and `n9-your-call.wav`. vidIQ's reported turn
+times clipped the first 70 ms of the Gym's and the narrator's first word, so each turn was cut at
+the quietest 10 ms frame within 0.35 s before its reported start instead. The Wallet's opening line
+at 1.10x. Total: 49 vidIQ credits.
 
 | File | Words | Stretch |
 |---|---|---|
@@ -48,6 +53,13 @@ first line at 1.05x. Total: 46 vidIQ credits.
 | n5-total.wav | Two hundred and thirty-nine euros, eighty-eight. | 1.05x |
 | n6-decide.wav | Decide before the trial ends. (spare: no pilot speaks it since B and C were split) | 1.14x |
 | n7-know-before.wav | Know before you pay. | 1.06x |
+| e3-wallet-stakes.wav | [deadpan] One hundred and fifty-five euros eighty-eight a year. For one show. | 1.10x |
+| e3-wallet-renew.wav | [dryly] Do we renew it? | none |
+| e3-streamer-every-night.wav | [smugly] They watch me every single night. | none |
+| e3-gym-march.wav | [tired] Not since the finale in March. | none |
+| e3-wallet-friday.wav | [sighs] And it renews on Friday. | none |
+| n8-reminds.wav | Trimio reminds you before it renews. | none |
+| n9-your-call.wav | Then one show is your call. | none |
 | b1-only-seven.wav | [whispers] It was only seven days. | none |
 | b2-where-start.wav | [whispers] So where did it start? | none |
 | b3-just-free.wav | [softly] Just a free trial. | none |

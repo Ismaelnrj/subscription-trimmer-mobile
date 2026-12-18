@@ -3,7 +3,7 @@
 Written: 2026-12-17 about 13:00Z, by the Claude session on `claude/calendar-dot-4riizs`,
 which the owner closed to save Claude Code usage (long chats cost more). Updated
 the same day by the session on `claude/tender-johnson-o9n236`, which did step 1,
-and on 2026-12-18 by the same session, which drafted episode 3's script.
+and on 2026-12-18 by the same session, which made episode 3.
 Read this right after CLAUDE.md. It can be stale: check `git log --since=2026-12-17`
 before trusting it, and REWRITE it (do not append) before a session ends.
 `docs/history.md` stays the append only log; this file is only "where we are".
@@ -105,14 +105,14 @@ One task per chat.
    opening text and tip 1 through `story_loop.py`, quote any Higgsfield shot,
    narrator about 28 vidIQ credits, checks, review page; Instagram portion on
    the owner's yes; read at 7 days against 211 views and under 50% skip.
-3. Renewal Committee episode 3, one version, NOW FIRST (2026-12-18, chosen over
-   the faceless list on the account's own scoreboard). SCRIPT DRAFTED, READY in
-   `story_loop.py`, loops on "show": `tools/reels/committee/e003-script.txt`
-   (outlier pattern C, a yearly price and a verdict; fictional €12.99 a month,
-   no service named). Waiting for the owner's yes on the script; then copy Day
-   Six's html and json, one dialogue job for the voices (about 2 vidIQ credits),
-   the closing card, checks, review page; Instagram only; post only on the
-   owner's yes naming the platform.
+3. Renewal Committee episode 3, "One Show", MADE 2026-12-18 and on the review
+   page (history: COMMITTEE EPISODE 3 IS MADE). Waiting for the owner's yes
+   naming Instagram. Then, per `trimio-social` gate 4: `vidiq_video_upload`,
+   read back by sha256, draft with `isAiGenerated: true` on Instagram only, no
+   YouTube, publish, status, history and Current state. The mp4 is not in the
+   repo: re-render from `e003-one-show.html` (README "Making an episode") or
+   take it from the review page. Read at 7 days: 211 views and skip under 50%
+   to keep pattern C; under 211 with skip over 52% drops it.
 4. Owner's item: Linktree first button.
 5. Reads: 12-21 E01 A and C at 7 days; 12-22 C01 and S02; 12-24 The Tap and
    Day Six (bar: the character median, 211 views, skip under 50%); Linktree at

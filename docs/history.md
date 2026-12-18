@@ -9721,3 +9721,25 @@ covered by the standing rule above: ask first.
   `story_loop.py` READY, `beats.py` about 17 s plus the closing card, the last
   line repeats "show" from the hook. Fictional €12.99 a month (€155.88 a year,
   arithmetic only), no service named, like Day Six. Waiting for the owner's yes.
+
+## 2026-12-18: COMMITTEE EPISODE 3 IS MADE, "ONE SHOW"
+
+- The owner's yes to the script the same day ("Go ahead ! Yes!"). Files:
+  `tools/reels/committee/e003-one-show.{html,json}`, `e003-caption.txt`,
+  `e003-cover.jpg`, voices `e3-*.wav`, `n8-reminds.wav`, `n9-your-call.wav`.
+  21.5 s, Instagram only, AI label on (generated voices and plates).
+- VOICES: one vidIQ dialogue, 3 credits, not the 2 quoted to the owner (the
+  narrator's two payoff lines added the third); 154 left after. vidIQ's turn
+  times clipped the first 70 ms of two turns; cut at the real silences instead.
+- CHECKS: story_loop READY, beats loop on "show", caption.py READY,
+  check_copy clean, has_audio PASS (21.5 of 21.5 s, -19.7 dB). safe_zone FAIL
+  on 11 lines: nine are print on the props (ADMIT ONE, SEASON 2, the Gym's
+  LAST VISIT: MARCH, No. 0007), one is OCR gluing a prop scrap to the subtitle
+  at 13 s (the box is inside), one is the ledger row at x 64 against 65 on the
+  left, where Instagram draws nothing. The ledger shot was widened first: its
+  amounts had run under Instagram's buttons. Contrast: subtitles 15.3:1, lit
+  words 9.56:1, slip 15:1, slip small print 6.08:1.
+- DIRECTED: the REMINDED stamp first covered the €155.88 entry and then "1
+  year"; moved twice until both read. The 64 MB first encode was cut to 17 MB
+  (crf 23) for the review page's file limit.
+- On the review page, waiting for the owner's yes naming Instagram.
