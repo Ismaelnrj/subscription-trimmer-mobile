@@ -2,7 +2,8 @@
 
 Written: 2026-12-17 about 13:00Z, by the Claude session on `claude/calendar-dot-4riizs`,
 which the owner closed to save Claude Code usage (long chats cost more). Updated
-the same day by the session on `claude/tender-johnson-o9n236`, which did step 1.
+the same day by the session on `claude/tender-johnson-o9n236`, which did step 1,
+and on 2026-12-18 by the same session, which drafted episode 3's script.
 Read this right after CLAUDE.md. It can be stale: check `git log --since=2026-12-17`
 before trusting it, and REWRITE it (do not append) before a session ends.
 `docs/history.md` stays the append only log; this file is only "where we are".
@@ -104,10 +105,14 @@ One task per chat.
    opening text and tip 1 through `story_loop.py`, quote any Higgsfield shot,
    narrator about 28 vidIQ credits, checks, review page; Instagram portion on
    the owner's yes; read at 7 days against 211 views and under 50% skip.
-3. Renewal Committee episode 3, one version: copy Day Six's html and json,
-   script through `story_loop.py`, voices about 2 vidIQ credits, the new
-   closing card, checks, review page; Instagram only; post only on the owner's yes naming the
-   platforms.
+3. Renewal Committee episode 3, one version, NOW FIRST (2026-12-18, chosen over
+   the faceless list on the account's own scoreboard). SCRIPT DRAFTED, READY in
+   `story_loop.py`, loops on "show": `tools/reels/committee/e003-script.txt`
+   (outlier pattern C, a yearly price and a verdict; fictional €12.99 a month,
+   no service named). Waiting for the owner's yes on the script; then copy Day
+   Six's html and json, one dialogue job for the voices (about 2 vidIQ credits),
+   the closing card, checks, review page; Instagram only; post only on the
+   owner's yes naming the platform.
 4. Owner's item: Linktree first button.
 5. Reads: 12-21 E01 A and C at 7 days; 12-22 C01 and S02; 12-24 The Tap and
    Day Six (bar: the character median, 211 views, skip under 50%); Linktree at

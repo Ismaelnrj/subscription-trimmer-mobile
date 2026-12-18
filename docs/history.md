@@ -9707,3 +9707,17 @@ covered by the standing rule above: ask first.
   day of that format in weekly batches is plausible; and the earlier advice of
   1 character reel a day may itself exceed the weekly budget if each is made in
   its own session. Per reel token cost is not measured.
+
+## 2026-12-18: THE FACELESS LIST IS NOT THE FIRST BET
+
+- Rethinking my own advice the same morning: the outlier research's idea A (a
+  text list over an ambient clip, "2 a day is plausible") belongs to the family
+  the 17 December scoreboard already paused: code made text and motion median
+  25 views, slides as a reel 8, against 211 for character pieces. Making it at
+  volume would repeat a measured loss. It stays one possible single test, with
+  generated footage, never a batch.
+- FIRST INSTEAD: Renewal Committee episode 3 on outlier pattern C (a yearly
+  price, a verdict), Instagram only. Script `tools/reels/committee/e003-script.txt`,
+  `story_loop.py` READY, `beats.py` about 17 s plus the closing card, the last
+  line repeats "show" from the hook. Fictional €12.99 a month (€155.88 a year,
+  arithmetic only), no service named, like Day Six. Waiting for the owner's yes.
