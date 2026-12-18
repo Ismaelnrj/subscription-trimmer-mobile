@@ -511,6 +511,8 @@ A rule a test can enforce lives in a test, not here (pstack's no-prose): see
   session, no unasked passes; the levers are in `trimio-lean`. [grep: THE WEEKLY BUDGET]
 - grilling, code-review, security-review and dataviz load without asking when
   their table trigger fires; the reply says which and why. [grep: FOUR SKILLS ARE USED, NOT OFFERED]
+- Before telling the owner something is ok, fine or plausible, rethink it once
+  and say if the answer changed (owner, 2026-12-18). [grep: RETHINK BEFORE SAYING OK]
 
 ### Release and over the air
 

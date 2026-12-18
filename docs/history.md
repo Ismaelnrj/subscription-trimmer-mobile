@@ -9685,3 +9685,25 @@ covered by the standing rule above: ask first.
   Stats screen for three approved figures.
 - The whole plan, gate and bars: `tools/reels/README.md`, "The founder video".
   Not made yet; the next chat makes the first minute.
+
+## 2026-12-18: RETHINK BEFORE SAYING OK, AND THE OUTLIER RESEARCH
+
+- The owner shared an "App Growth" strategy (rank formats by bio link taps per
+  1,000 views, installs counted apart; adapt 10x outliers with original copy;
+  app last, call to action under 2 s; 4 posts a day, Trial Reels if available).
+  Asked to apply it, then: "Do that and also, every time you want to tell me
+  something about what you thought was ok, please rethink it and see if you
+  will say the same thing." A standing rule, in CLAUDE.md's Working section.
+- The research ran: one outlier search, 5 vidIQ credits, 25 Reels and 25
+  TikToks (research only), all at 10 times their creator's median or more.
+  Links, hooks, patterns and six ideas: `tools/reels/research-2026-12-18-outliers.md`.
+  The search gives the first three seconds, not transcripts.
+- 4 A DAY, RETHOUGHT: not plausible with the formats made so far (each a
+  session; the owner reported Monday's four videos used almost the week), the
+  December Higgsfield cap of 145 (the account had 954.05 credits, the cap is
+  the owner's), 28 reels a week for the owner to review, and taps at zero so
+  the ranking cannot form until the bio link is tagged. What the rethink
+  changed: the faceless list over ambient footage (8 outliers) is cheap, so 2 a
+  day of that format in weekly batches is plausible; and the earlier advice of
+  1 character reel a day may itself exceed the weekly budget if each is made in
+  its own session. Per reel token cost is not measured.
