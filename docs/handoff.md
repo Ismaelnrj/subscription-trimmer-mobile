@@ -3,7 +3,7 @@
 Written: 2026-12-17 about 13:00Z, by the Claude session on `claude/calendar-dot-4riizs`,
 which the owner closed to save Claude Code usage (long chats cost more). Updated
 the same day by the session on `claude/tender-johnson-o9n236`, which did step 1,
-and on 2026-12-18 by the same session, which made episode 3.
+and on 2026-12-18 and 19 by the same session, which made and posted episode 3.
 Read this right after CLAUDE.md. It can be stale: check `git log --since=2026-12-17`
 before trusting it, and REWRITE it (do not append) before a session ends.
 `docs/history.md` stays the append only log; this file is only "where we are".
@@ -25,7 +25,8 @@ tried a cheaper one before: worse quality cost more). Levers: `trimio-lean`,
   free); `MIN_ANDROID_VERSION_CODE` to 44 on or after 2026-12-30.
 - SITE: the redesign with real app screenshots is live (THE SITE SHOWS THE REAL APP).
 - INSTAGRAM, run by Claude until 2026-12-31:
-  - Live: The Tap (E01 B) `DhDT17kQG0j` and Day Six `DhCrkPzNhQH` (12-17),
+  - Live: committee episode 3 "One Show" `DhH_c0LzRIJ` (12-19, AI label on,
+    Instagram only); The Tap (E01 B) `DhDT17kQG0j` and Day Six `DhCrkPzNhQH` (12-17),
     E01 A `Dg7_AMLty_R` and C `Dg8dHtDB-NY` (12-14), week 1 checklist
     `Dg-haYryp9i`, carousel C01, S02. The Tap read from vidIQ (THE TAP IS ON
     INSTAGRAM); YouTube private `kyB0G_w2Oog`.
@@ -77,7 +78,8 @@ tried a cheaper one before: worse quality cost more). Levers: `trimio-lean`,
 On 2026-12-16 and 17, all on master with CI green on each SHA: build 44 and the paywall money publish recorded; the site redesign; the
 `read-image.py` OCR fix; `--environment production` in the publish command;
 Day Six posted (Instagram, YouTube private); The Tap on YouTube private and
-on Instagram (read 2026-12-17); the posting steps rewritten for the draft tool's AI label; the
+on Instagram (read 2026-12-17); on 12-18 and 19, committee episode 3 made and
+posted to Instagram (3 vidIQ credits for its voices); the posting steps rewritten for the draft tool's AI label; the
 scoreboard and the paused formats; the closing card ask; the weekly budget
 rules; the Ripping teardown and the environment changes.
 
@@ -105,17 +107,13 @@ One task per chat.
    opening text and tip 1 through `story_loop.py`, quote any Higgsfield shot,
    narrator about 28 vidIQ credits, checks, review page; Instagram portion on
    the owner's yes; read at 7 days against 211 views and under 50% skip.
-3. Renewal Committee episode 3, "One Show", MADE 2026-12-18 and on the review
-   page (history: COMMITTEE EPISODE 3 IS MADE). Waiting for the owner's yes
-   naming Instagram. Then, per `trimio-social` gate 4: `vidiq_video_upload`,
-   read back by sha256, draft with `isAiGenerated: true` on Instagram only, no
-   YouTube, publish, status, history and Current state. The mp4 is not in the
-   repo: re-render from `e003-one-show.html` (README "Making an episode") or
-   take it from the review page. Read at 7 days: 211 views and skip under 50%
-   to keep pattern C; under 211 with skip over 52% drops it.
+3. DONE 2026-12-19: Renewal Committee episode 3, "One Show", is live on
+   Instagram (`DhH_c0LzRIJ`, AI label on; history: COMMITTEE EPISODE 3 IS ON
+   INSTAGRAM). Read it about 12-26 with the others: 211 views and skip under
+   50% keeps pattern C; under 211 with skip over 52% drops it.
 4. Owner's item: Linktree first button.
 5. Reads: 12-21 E01 A and C at 7 days; 12-22 C01 and S02; 12-24 The Tap and
-   Day Six (bar: the character median, 211 views, skip under 50%); Linktree at
+   Day Six; 12-26 episode 3 (bar: the character median, 211 views, skip under 50%); Linktree at
    least 42 views and 5 clicks by 12-31. A results read costs 5 vidIQ credits:
    one call covers every reel.
 6. App: the owner's crash free read 12-19; `MIN_ANDROID_VERSION_CODE` 44 on or

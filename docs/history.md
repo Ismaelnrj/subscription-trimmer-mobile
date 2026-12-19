@@ -9743,3 +9743,21 @@ covered by the standing rule above: ask first.
   year"; moved twice until both read. The 64 MB first encode was cut to 17 MB
   (crf 23) for the review page's file limit.
 - On the review page, waiting for the owner's yes naming Instagram.
+
+## 2026-12-19: COMMITTEE EPISODE 3 IS ON INSTAGRAM
+
+- The owner's yes naming Instagram ("Yes please. !", to "post episode 3 to
+  Instagram only, with the AI label on"). Posted 2026-12-19 through vidIQ,
+  Instagram only (trimio.subscriptiontracker), no YouTube upload: the committee
+  format is Instagram only.
+- LIVE: https://www.instagram.com/reel/DhH_c0LzRIJ/, platformPostId
+  `18199543450404346`, status completed on the first attempt, read from vidIQ.
+  vidIQ ids: upload `8e3e8cdf-9cf8-457e-9191-e9ffc13bb023` (stored copy's
+  sha256 `9d9302d8...96f9` matches the review page's file), post
+  `9b7805a6-5248-40b0-9f84-f81e6dda8dc4`, publication
+  `21ee69c9-b4e3-44b6-8640-86774d5445c7`. AI label ON (`isAiGenerated: true`
+  echoed by the draft). Caption: `tools/reels/committee/e003-caption.txt`.
+  0 vidIQ credits for the post.
+- READ about 2026-12-26 (7 days), with The Tap and Day Six if the dates fit:
+  211 views and skip under 50% keeps pattern C (a yearly price, a verdict);
+  under 211 with skip over 52% drops it.

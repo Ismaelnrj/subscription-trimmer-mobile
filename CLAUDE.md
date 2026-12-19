@@ -450,8 +450,9 @@ Keep this short and current. As of 2026-12-17.
   [grep: DAY SIX IS ON INSTAGRAM], on YouTube PRIVATE `SO_l8_k3Nt8`, the same
   [grep: DAY SIX ON YOUTUBE, PRIVATE]. All four stay private on YouTube: the
   format does not work there, the videos are fine [grep: THE COMMITTEE FORMAT IS INSTAGRAM ONLY].
-  EPISODE 3 "One Show" made 2026-12-18, on the review page, Instagram only,
-  waiting for the owner's yes [grep: COMMITTEE EPISODE 3 IS MADE].
+  EPISODE 3 "One Show" made 2026-12-18 [grep: COMMITTEE EPISODE 3 IS MADE], on
+  Instagram since 2026-12-19 (`DhH_c0LzRIJ`, AI label on), Instagram only,
+  read about 2026-12-26 [grep: COMMITTEE EPISODE 3 IS ON INSTAGRAM].
 - THE FOUNDER VIDEO, planned 2026-12-17, not made: 3 minutes on YouTube for people
   with the problem, the owner's reason as text on screen, a vidIQ narrator for the
   tips, the first minute tested on Instagram first; plan in `tools/reels/README.md`
