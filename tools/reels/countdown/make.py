@@ -86,8 +86,15 @@ mus *= np.clip((end - t) / 1.5, 0, 1)
 mus = mus / np.abs(mus).max() * .22
 voice = subprocess.run(["ffmpeg", "-v", "error", "-i", str(W / "voice-tight.wav"), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
                        capture_output=True, check=True).stdout
-v = np.frombuffer(voice, np.float32)
-mix = mus.copy(); mix[:len(v)] += v[:len(mix)] * .9
+v = np.frombuffer(voice, np.float32)[:len(t)] * .9
+# duck the music about 10 dB while anyone speaks: undocked it sat a median 9 dB
+# under the voice and level with it in the quietest tenth of the speech
+hop = SR // 100
+rms = np.sqrt(np.convolve(np.pad(v, (0, len(t) - len(v))) ** 2, np.ones(hop) / hop, "same"))[::hop]
+talk = np.convolve((rms > .015).astype(float), np.ones(31), "same") > 0          # held 150 ms either side
+duck = 1 - .68 * np.convolve(talk, np.ones(12) / 12, "same")                       # 120 ms ramps
+mus *= np.interp(t, np.arange(len(duck)) * hop / SR, duck)
+mix = mus.copy(); mix[:len(v)] += v
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", str(W / "sound.wav")],
                input=mix.astype(np.float32).tobytes(), check=True)
 

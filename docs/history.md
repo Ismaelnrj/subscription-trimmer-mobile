@@ -9867,3 +9867,8 @@ covered by the standing rule above: ask first.
 - 29 s, on the review page with the Instagram caption and a YouTube title and
   description (the Comment LIST line left off YouTube, which has no DMs). AI
   label on. Waiting for the owner's yes naming each platform.
+- Same day, asked "are you happy with the video?": measured before answering.
+  The music sat a median 9.1 dB under the voice and level with it (0.8 dB) in
+  the quietest tenth of the speech, too loud. `make.py` now ducks it about 10 dB
+  while anyone speaks: 19.0 dB median, 10.7 dB worst tenth. Swapped on the
+  review page; still waiting for the owner's yes naming each platform.
