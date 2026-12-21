@@ -453,6 +453,10 @@ Keep this short and current. As of 2026-12-17.
   EPISODE 3 "One Show" made 2026-12-18 [grep: COMMITTEE EPISODE 3 IS MADE], on
   Instagram since 2026-12-19 (`DhH_c0LzRIJ`, AI label on), Instagram only,
   read about 2026-12-26 [grep: COMMITTEE EPISODE 3 IS ON INSTAGRAM].
+- COUNTDOWN REELS (`tools/reels/countdown/`), from the owner's cardinal.io
+  screenshot, not parked (owner, 2026-12-21): C01 "4 places your subscriptions
+  hide" scripted and checked, Muse Video 2.0, both platforms, waiting for the
+  owner's yes to generate [grep: COUNTDOWN C01 IS SCRIPTED].
 - THE FOUNDER VIDEO, planned 2026-12-17, not made: 3 minutes on YouTube for people
   with the problem, the owner's reason as text on screen, a vidIQ narrator for the
   tips, the first minute tested on Instagram first; plan in `tools/reels/README.md`
@@ -679,6 +683,8 @@ A rule a test can enforce lives in a test, not here (pstack's no-prose): see
   commercial licence. [grep: THE MUSIC MUST BE FREE TO USE]
 - Higgsfield at the highest quality, then the fewest credits and tokens; quote
   first, premium only for the shot a video stands on. [grep: HIGGSFIELD AT THE HIGHEST QUALITY]
+  The best AND the cheapest: Muse Video 2.0 (1 credit a second) is the default
+  clip model (owner, 2026-12-21). [grep: MUSE VIDEO 2.0 IS THE DEFAULT]
 - No TikTok: do not recommend or plan for it unless the owner raises it.
   [grep: NO TIKTOK, the owner]
 - Generated video never shows the app, a screen or a wordmark; real

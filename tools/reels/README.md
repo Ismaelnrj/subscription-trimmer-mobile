@@ -517,6 +517,14 @@ python3 tools/brand-video.py build/announce-captioned.mp4 --out build/announce-e
     stands on, tried first on its cheap preview; the rest on MAGI-2 or Wan.
     Stay inside the month's allowance (120; 145 for December 2026 only, the
     owner's word) and ask before passing it.
+    BEST AND CHEAPEST, the owner 2026-12-21: "try to use the best and also the
+    cheapest one, like muse video 2.0 or similar". Quotes that day, 8 s
+    vertical at 720p: Muse Video 2.0 8 (native sound), Grok Imagine 1.5 Lite 8,
+    Seedance 2.6 Flash 12, Wan 2.6 15 (10 s), MiniMax H3 16, MAGI-2 20,
+    Seedance 2.6 56. So Muse Video 2.0 is the default clip model. It takes
+    reference images, not a start frame: a still steers its look rather than
+    fixing its first frame. A premium model only where Muse visibly falls short
+    on the one shot a video stands on.
 
 ### Part 8, "her ex's Netflix" (2026-11-23)
 

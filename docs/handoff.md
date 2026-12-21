@@ -119,6 +119,13 @@ One task per chat.
 4. Owner's items: Linktree first button; read Search Console (Performance, 28
    days; Pages, indexed); add the site to Bing Webmaster Tools by importing the
    Search Console property.
+3b. COUNTDOWN C01, "4 places your subscriptions hide" (`tools/reels/countdown/README.md`,
+   history: COUNTDOWN C01 IS SCRIPTED): script, caption and shot list checked.
+   On the owner's yes: one Nano Banana 3 style still, five Muse Video 2.0 clips
+   (quote each, about 27 credits, stop at 36), two narrators in one vidIQ
+   dialogue, code music, the card with a real screenshot, the checks, the
+   review page; then both platforms on the owner's yes naming each.
+   Higgsfield default is now Muse Video 2.0 (history: MUSE VIDEO 2.0 IS THE DEFAULT).
 4b. January: re-check the five web guides' steps against each service's help
    pages, then change "(2026)" and the checked date in `tools/build-guides.mjs`
    data. Blog articles (reader's problem, not Trimio) only after the Search

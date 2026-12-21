@@ -9809,3 +9809,29 @@ covered by the standing rule above: ask first.
   Germany with checked prices), made with the guides generator, after the
   Search Console read; no to posts about Trimio itself, and never mass written
   AI posts (Google's scaled content policy).
+
+## 2026-12-21: MUSE VIDEO 2.0 IS THE DEFAULT
+
+- The owner: "when you use higgsfield try to use the best and also the cheapest
+  one, like muse video 2.0 or similar." Muse Video 2.0 (Meta) is on Higgsfield
+  as `muse_video_2_0`. Quotes the same day, 8 s vertical at 720p: Muse 8
+  credits with native sound, Grok Imagine 1.5 Lite 8, Seedance 2.6 Flash 12,
+  Wan 2.6 15 (10 s), MiniMax H3 16, MAGI-2 20, Seedance 2.6 (the default) 56.
+  Muse becomes the default clip model, a premium one only where Muse visibly
+  falls short on the shot a video stands on (rule 41 in `tools/reels/README.md`).
+  It takes reference images, not a start frame. Balance 954.05.
+
+## 2026-12-21: COUNTDOWN C01 IS SCRIPTED
+
+- The owner, on the cardinal.io countdown reel: "don't park the reel format for
+  after December". Taken: the countdown, one illustrated world with one
+  metaphor, a comment keyword in the caption. Not their look. Plan in
+  `tools/reels/countdown/README.md`.
+- C01 "4 places your subscriptions hide": phone bill, inbox, Google Play, bank
+  app a full year back, from the checked carousel `DgnniGSFOEW`. `story_loop.py`
+  READY, `beats.py` about 25 s and loops on "hide"; caption READY with
+  "subscription tracker", `check_copy.py` clean. Ask: Comment LIST, answered by
+  the owner's DM with all six places and the tagged Play link.
+- Cost if made: about 27 Higgsfield credits (five Muse clips, 27 s) plus a 0.75
+  still, about 4 vidIQ credits for two narrators, code music. Both platforms,
+  AI label on. Waiting for the owner's yes to generate.

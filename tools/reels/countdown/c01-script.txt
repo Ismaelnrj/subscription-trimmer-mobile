@@ -1,0 +1,9 @@
+STAKES: 4 places your subscriptions hide from you.
+QUESTION: Which one have you never checked?
+FAKE: Your bank shows them all, right? Not quite.
+FAKE: Number 4, your phone bill. Some apps charge your number.
+FAKE: Number 3, your inbox. Search for receipt.
+FAKE: Number 2, Google Play. Payments and subscriptions.
+REHOOK: But number 1 is where the yearly ones hide.
+PAYOFF: Your bank app, a full year back.
+PAYOFF: Keep them in Trimio, where none can hide.
