@@ -515,8 +515,8 @@ python3 tools/brand-video.py build/announce-captioned.mp4 --out build/announce-e
     1080p, 40 at 720p; Seedance 2.5 128 at 1080p, 24 as a 480p draft; MAGI-2
     20 and Wan 3.0 24 at 1080p. The premium tier is for the one shot a video
     stands on, tried first on its cheap preview; the rest on MAGI-2 or Wan.
-    Stay inside the month's allowance (120; 145 for December 2026 only, the
-    owner's word) and ask before passing it.
+    Stay inside the month's allowance (120; 400 for December 2026 only, the
+    owner's word on 2026-12-21, up from 145) and ask before passing it.
     BEST AND CHEAPEST, the owner 2026-12-21: "try to use the best and also the
     cheapest one, like muse video 2.0 or similar". Quotes that day, 8 s
     vertical at 720p: Muse Video 2.0 8 (native sound), Grok Imagine 1.5 Lite 8,

@@ -5,7 +5,7 @@ which the owner closed to save Claude Code usage (long chats cost more). Updated
 the same day by the session on `claude/tender-johnson-o9n236`, which did step 1,
 on 2026-12-18 and 19 by the same session, which made and posted episode 3,
 and on 2026-12-21, which tagged the site's Play buttons (history: THE SITE'S
-PLAY BUTTONS ARE TAGGED).
+PLAY BUTTONS ARE TAGGED) and made countdown C01 (history: COUNTDOWN C01 IS MADE).
 Read this right after CLAUDE.md. It can be stale: check `git log --since=2026-12-17`
 before trusting it, and REWRITE it (do not append) before a session ends.
 `docs/history.md` stays the append only log; this file is only "where we are".
@@ -120,11 +120,10 @@ One task per chat.
    days; Pages, indexed); add the site to Bing Webmaster Tools by importing the
    Search Console property.
 3b. COUNTDOWN C01, "4 places your subscriptions hide" (`tools/reels/countdown/README.md`,
-   history: COUNTDOWN C01 IS SCRIPTED): script, caption and shot list checked.
-   On the owner's yes: one Nano Banana 3 style still, five Muse Video 2.0 clips
-   (quote each, about 27 credits, stop at 36), two narrators in one vidIQ
-   dialogue, code music, the card with a real screenshot, the checks, the
-   review page; then both platforms on the owner's yes naming each.
+   history: COUNTDOWN C01 IS MADE): MADE 2026-12-21, 29 s, every check passed,
+   on the review page with both captions. NEXT: post to YouTube and Instagram,
+   each only on the owner's yes naming it (trimio-social), AI label on; then read
+   at 7 days. December's Higgsfield cap is 400 (owner, 2026-12-21).
    Higgsfield default is now Muse Video 2.0 (history: MUSE VIDEO 2.0 IS THE DEFAULT).
 4b. January: re-check the five web guides' steps against each service's help
    pages, then change "(2026)" and the checked date in `tools/build-guides.mjs`

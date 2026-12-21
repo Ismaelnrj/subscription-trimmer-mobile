@@ -1,6 +1,6 @@
 STAKES: 4 places your subscriptions hide from you.
 QUESTION: Which one have you never checked?
-FAKE: Your bank shows them all, right? Not quite.
+FAKE: Last month's statement shows them all, right? Not quite.
 FAKE: Number 4, your phone bill. Some apps charge your number.
 FAKE: Number 3, your inbox. Search for receipt.
 FAKE: Number 2, Google Play. Payments and subscriptions.

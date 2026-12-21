@@ -9835,3 +9835,35 @@ covered by the standing rule above: ask first.
 - Cost if made: about 27 Higgsfield credits (five Muse clips, 27 s) plus a 0.75
   still, about 4 vidIQ credits for two narrators, code music. Both platforms,
   AI label on. Waiting for the owner's yes to generate.
+
+## 2026-12-21: COUNTDOWN C01 IS MADE
+
+- The owner's yes: "Yes, you can use this time, because is December, a 400
+  credit max. For the month." So DECEMBER 2026's Higgsfield cap is 400 (was
+  145), December only; 120 a month again from January. Then: "before do
+  anything rethink it, and see if you still saying the same and keep the
+  quality 10x and reduce the amount of tokens used."
+- The rethink changed one line: "Your bank shows them all, right? Not quite."
+  contradicted number 1 being the bank, so the fake is now "Last month's
+  statement shows them all, right? Not quite." It also made the opening clip
+  alone first, to judge Muse before spending on the other four.
+- Made: one Nano Banana 3 style still (0.75), S1 8 s, then S2 to S5 (4, 4, 4,
+  6 s), all Muse Video 2.0 at 720p with the still as `image_references`. S2
+  failed on Higgsfield's side ("Something went wrong") and was refunded; the
+  one retry passed. Higgsfield spend 26.75, balance 954.05 to 927.3, read
+  after. Voices: one vidIQ dialogue, George and Lily, 5 credits (told 4
+  beforehand: the quote was 5), pauses cut to about 0.2 s, 27.17 s.
+- `tools/reels/countdown/make.py` + `c01.json` build it: clips fitted to the
+  voice onsets, labels and subtitles drawn in Montserrat, the card with the
+  real `app-dashboard-en.webp`, music from sine waves. Three defects the dry
+  run caught, all fixed in the script: a `setContent` page cannot load
+  `file://` fonts or images (it rendered serif with a broken screenshot), so
+  each overlay is a file opened by URL and the run fails if Montserrat or an
+  image did not load; a looped image reads at 25 fps, so the card needs
+  `-framerate 30`; the card's push in moves its edges about 23 px out, so its
+  text starts at 316. Checks: `has_audio.py` PASS (29.0 of 29.0 s, -15.9 dB),
+  `safe_zone.py` PASS, contrast 5.23 (deep mint on white), 4.78 (on the card
+  ground), 13.37 and 14.62 (navy), the director's sheet of every shot.
+- 29 s, on the review page with the Instagram caption and a YouTube title and
+  description (the Comment LIST line left off YouTube, which has no DMs). AI
+  label on. Waiting for the owner's yes naming each platform.

@@ -424,7 +424,7 @@ Keep this short and current. As of 2026-12-17.
 - INSTAGRAM IS RUN BY CLAUDE UNTIL 2026-12-31 (owner, 2026-12-12): a weekly
   batch on the review page, the owner's "yes, schedule week N" is the consent
   for exactly those posts, scheduled in vidIQ on both platforms in any order;
-  Higgsfield up to 120 credits a month, 145 for December (owner, 2026-12-14); comments and DMs stay the owner's.
+  Higgsfield up to 120 credits a month, 400 for December (owner, 2026-12-21); comments and DMs stay the owner's.
   Plan, research and bars: `tools/reels/README.md` [grep: CLAUDE RUNS INSTAGRAM UNTIL 31 DECEMBER].
   WEEK 1: the free trial checklist reel, YouTube `P1wKTSMVVDc` PUBLIC (read
   2026-12-14 about 17:35Z, oEmbed 200), Instagram LIVE since 2026-12-15 17:04Z
@@ -455,8 +455,8 @@ Keep this short and current. As of 2026-12-17.
   read about 2026-12-26 [grep: COMMITTEE EPISODE 3 IS ON INSTAGRAM].
 - COUNTDOWN REELS (`tools/reels/countdown/`), from the owner's cardinal.io
   screenshot, not parked (owner, 2026-12-21): C01 "4 places your subscriptions
-  hide" scripted and checked, Muse Video 2.0, both platforms, waiting for the
-  owner's yes to generate [grep: COUNTDOWN C01 IS SCRIPTED].
+  hide" MADE 2026-12-21 (26.75 Higgsfield, 5 vidIQ), on the review page, both
+  platforms, waiting for the owner's yes naming each [grep: COUNTDOWN C01 IS MADE].
 - THE FOUNDER VIDEO, planned 2026-12-17, not made: 3 minutes on YouTube for people
   with the problem, the owner's reason as text on screen, a vidIQ narrator for the
   tips, the first minute tested on Instagram first; plan in `tools/reels/README.md`

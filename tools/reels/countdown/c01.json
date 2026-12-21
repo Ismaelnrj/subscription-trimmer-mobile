@@ -1,0 +1,26 @@
+{
+  "_note": "C01, 4 places your subscriptions hide. Onsets and voice_end come from the tightened voice track (vidIQ dialogue ab6e8a35, George and Lily, pauses cut to about 0.2 s).",
+  "onsets": [0, 2.91, 4.65, 8.24, 12.04, 15.3, 19.0, 21.77, 24.52],
+  "voice_end": 27.17,
+  "tail": 1.8,
+  "bpm": 100,
+  "lines": [
+    "4 places your subscriptions hide from you.",
+    "Which one have you never checked?",
+    "Last month's statement shows them all, right? Not quite.",
+    "Number 4, your phone bill. Some apps charge your number.",
+    "Number 3, your inbox. Search for receipt.",
+    "Number 2, Google Play. Payments and subscriptions.",
+    "But number 1 is where the yearly ones hide.",
+    "Your bank app, a full year back.",
+    "Keep them in Trimio, where none can hide."
+  ],
+  "labels": [["4", "places your<br>subscriptions hide"], ["4", "Your phone bill"], ["3", "Your inbox"], ["2", "Google Play"], ["1", "?"], ["1", "Your bank app,<br>a year back"]],
+  "label_times": [[0, 8.24], [8.24, 12.04], [12.04, 15.3], [15.3, 19.0], [19.0, 21.77], [21.77, 24.52]],
+  "ticks": [8.24, 12.04, 15.3, 21.77],
+  "chimes": [24.2],
+  "shots": [["s1.mp4", 0, 8.24], ["s2.mp4", 8.24, 12.04], ["s3.mp4", 12.04, 15.3], ["s4.mp4", 15.3, 19.0], ["s5.mp4", 19.0, 24.52]],
+  "card_at": 24.52,
+  "card_shot": "app-dashboard-en.webp",
+  "ask": "Free on Google Play. Link in bio."
+}

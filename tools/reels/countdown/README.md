@@ -31,7 +31,7 @@ numbers and words are drawn in code, Montserrat, inside the safe zone.
 | S2 | number 4 | 4 | Close on the mast: a paper bill unrolls from its foot and coins drip off its end |
 | S3 | number 3 | 4 | The mailbox overflows; envelopes sealed with a coin slide out one by one |
 | S4 | number 2 | 4 | The kiosk: coloured app blocks, each with a tiny coin tag, coins sliding off the shelf. No logo |
-| S5 | rehook, number 1 | 7 | A long paper statement unrolls across twelve calendar tiles; the camera tracks along the year; under the last tile one big coin is revealed |
+| S5 | rehook, number 1 | 6 | A long paper statement unrolls across twelve calendar tiles; the camera tracks along the year; under the last tile one big coin is revealed |
 | card | payoff | 3 | Code: a real Trimio screenshot from `backend/site/`, then "Free on Google Play. Link in bio." |
 
 MODEL: Muse Video 2.0 on Higgsfield (`muse_video_2_0`), the owner's "best and
@@ -43,11 +43,14 @@ Read December's spend from the transaction log before the first clip (about
 46 of 145 on 2026-12-15; the balance read 954.05 on 2026-12-18 and 2026-12-21).
 
 VOICES: two narrators alternating, George and Lily
-(`committee/voices/VOICES.md`), one vidIQ dialogue, about 4 credits. MUSIC:
+(`committee/voices/VOICES.md`), one vidIQ dialogue, 5 credits. MUSIC:
 made in code, as the committee's `sound.py`. AI LABEL: on (generated footage
 and voices).
 
 CHECKS before the review page: `has_audio.py`, `safe_zone.py`, contrast of the
-drawn text, the director's pass (gate 9). READ at 7 days against the character
+drawn text, the director's pass (gate 9). BUILD: `python3 tools/reels/countdown/make.py tools/reels/countdown/c01.json
+<workdir>`, the workdir holding s1.mp4 to s5.mp4 and voice-tight.wav. C01 was
+made 2026-12-21 for 26.75 Higgsfield credits and 5 vidIQ (history: COUNTDOWN
+C01 IS MADE). READ at 7 days against the character
 median (211 views, skip under 50%) and the comments: 10+ LIST comments means
 the keyword works; under 3 means it does not.
