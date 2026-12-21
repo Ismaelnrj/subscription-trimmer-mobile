@@ -732,7 +732,21 @@ for bad, good in CONTRAST_FIXES.items():
     s = re.sub(re.escape(bad), good, s, flags=re.I)
     print(f"contrast: {bad} -> {good} ({n} rule{'s' if n != 1 else ''})")
 
-en_page = fill(s, EN_META)
+# 21. THE STORE BUTTONS CARRY A SOURCE TAG, 2026-12-21. Untagged, an install
+#     that started on this page reached Play Console as one with no tag, so the
+#     site (and the cancel guides behind it) could never show up as a source.
+#     PostHog already counts the click (landing_play_store_click); the tag is
+#     what lets Play count the install. Same shape as marketing-links.md, with
+#     %3D and %26 kept, and & written &amp; inside the attribute. installUrl in
+#     the JSON-LD stays bare: it is the app's address for crawlers, not a button.
+PLAY_HREF = 'href="https://play.google.com/store/apps/details?id=com.trimio.app"'
+def tag_play(page, lang):
+    n = page.count(PLAY_HREF)
+    assert n == 4, f"expected 4 Play buttons to tag, found {n}"
+    return page.replace(PLAY_HREF, PLAY_HREF[:-1] + "&amp;referrer=utm_source%3Dsite"
+                        f'%26utm_medium%3Dlanding%26utm_campaign%3D{lang}"')
+
+en_page = tag_play(fill(s, EN_META), "en")
 out = pathlib.Path("backend/landing.html")
 out.write_text(en_page, encoding="utf-8")
 # Only the raw upload is meaningfully larger than the output; the committed
@@ -743,7 +757,7 @@ delta = (f" ({100 - len(en_page) * 100 // before}% smaller)"
 print(f"wrote {out}: {before:,} -> {len(en_page):,} bytes{delta}")
 
 table = json.loads(pathlib.Path("tools/landing-de.json").read_text(encoding="utf-8"))
-de_page = fill(s, DE_META)
+de_page = tag_play(fill(s, DE_META), "de")
 de_page, hits = germanise(de_page, table)
 de_page = de_page.replace('<html lang="en"', '<html lang="de"', 1)
 # The German page must point at the German legal documents. Translating only

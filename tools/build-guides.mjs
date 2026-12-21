@@ -26,6 +26,13 @@ const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(REPO, "backend", "guides");
 const SITE = "https://www.subtrimio.com";
 const PLAY = "https://play.google.com/store/apps/details?id=com.trimio.app";
+// The button carries a source tag so Play Console counts an install that began
+// on a guide under `site` / `guide`, the campaign naming the page and language
+// (netflix-de, index-en). Untagged it arrived as an install with no tag, which
+// made the guides invisible as a source. %3D and %26 stay encoded, as in
+// marketing-links.md; & is &amp; inside the attribute.
+const playLink = (lang, page) =>
+  `${PLAY}&amp;referrer=utm_source%3Dsite%26utm_medium%3Dguide%26utm_campaign%3D${page}-${lang}`;
 
 // The pilot set, 2026-10-11: four of the biggest DACH subscriptions plus
 // YouTube Premium. `name` is what a person types into a search box.
@@ -237,13 +244,13 @@ ${body}
 `;
 }
 
-function cta(lang) {
+function cta(lang, page) {
   const c = COPY[lang];
   return `      <section class="cta" aria-labelledby="cta-title">
         <h2 id="cta-title">${esc(c.ctaTitle)}</h2>
         <p>${esc(c.ctaText)}</p>
         <div class="actions">
-          <a class="button button-light" href="${PLAY}" data-track="guide_play_store_click">${esc(c.ctaPlay)}</a>
+          <a class="button button-light" href="${playLink(lang, page)}" data-track="guide_play_store_click">${esc(c.ctaPlay)}</a>
           <a class="button button-ghost" href="${PATHS[lang].home}">${esc(c.ctaMore)}</a>
         </div>
       </section>`;
@@ -264,7 +271,7 @@ ${steps.map((s) => `        <li>${esc(c.quote(s))}</li>`).join("\n")}
       </ol>
       ${url ? `<a class="button button-dark" href="${esc(url)}" rel="nofollow noopener" target="_blank">${esc(c.open(entry.name))}</a>` : ""}
 ${g.note ? `      <aside class="note"><h2>${c.goodToKnow}</h2><p>${esc(c.quote(g.note[lang]))}</p></aside>` : ""}
-${cta(lang)}
+${cta(lang, entry.slug)}
       <section class="more" aria-labelledby="more-title">
         <h2 id="more-title">${esc(c.more)}</h2>
         <ul>
@@ -291,7 +298,7 @@ function indexPage(lang) {
 ${PAGES.map((o) => `          <li><a href="${PATHS[lang].page(o.slug)}">${esc(c.h1(o.name))}</a></li>`).join("\n")}
         </ul>
       </nav>
-${cta(lang)}`;
+${cta(lang, "index")}`;
   return shell({
     lang,
     title: c.indexTitle,

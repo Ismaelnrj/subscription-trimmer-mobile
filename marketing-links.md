@@ -9,15 +9,18 @@ Copy these as they are. Written 2026-10-15. App id checked against
   grouped by `utm_source` and `utm_campaign`.
 - Website links: PostHog `$pageview`, whose `$current_url` carries the
   `utm_` values.
-- Nothing joins the two. A visitor who goes website then Play shows up in Play
-  as an install with no tag. Ads and posts seen on a phone go straight to Play.
+- Nothing joins the two by visitor. Since 2026-12-21 the site's own Play buttons
+  carry `utm_source=site` (section 4), so an install that began on the site is
+  counted under `site` in Play; before that it arrived with no tag. Ads and
+  posts seen on a phone go straight to Play.
 - Installs are counted ONLY in Play Console and PostHog. An ad platform's own
   install figure is not an install (see the zeely.ai entry in CLAUDE.md).
 
 ## Rules
 
 1. Sources are always lowercase and spelled exactly: `instagram`, `tiktok`,
-   `youtube`, `reddit`, `whatsapp`, `meta`.
+   `youtube`, `reddit`, `whatsapp`, `meta`, and `site` for the website's own
+   buttons.
 2. In Play links keep `%3D` and `%26` as written. A plain `=` or `&` makes
    Play drop everything after it.
 3. Change `oct26` for each new push (`nov26` and so on).
@@ -81,6 +84,19 @@ sticker, or a pinned link in a YouTube channel. Swap `tiktok` for that channel.
 | disney-plus | https://www.subtrimio.com/cancel/disney-plus?utm_source=tiktok&utm_medium=post | https://www.subtrimio.com/de/kuendigen/disney-plus?utm_source=tiktok&utm_medium=post |
 | amazon-prime | https://www.subtrimio.com/cancel/amazon-prime?utm_source=tiktok&utm_medium=post | https://www.subtrimio.com/de/kuendigen/amazon-prime?utm_source=tiktok&utm_medium=post |
 | youtube-premium | https://www.subtrimio.com/cancel/youtube-premium?utm_source=tiktok&utm_medium=post | https://www.subtrimio.com/de/kuendigen/youtube-premium?utm_source=tiktok&utm_medium=post |
+
+## 4. The website's own Play buttons (written by the generators)
+
+Not for copying: `tools/build-landing.py` and `tools/build-guides.mjs` write
+them, so change them there. In Play Console, source `site`:
+
+| Where | utm_medium | utm_campaign |
+|---|---|---|
+| Home page, English and German (4 buttons each) | `landing` | `en`, `de` |
+| A cancel guide | `guide` | `<slug>-<lang>`, e.g. `netflix-de` |
+| The guide index | `guide` | `index-en`, `index-de` |
+
+The JSON-LD `installUrl` stays untagged on purpose: it is for crawlers.
 
 ## Is it working
 

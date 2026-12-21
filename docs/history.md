@@ -9761,3 +9761,51 @@ covered by the standing rule above: ask first.
 - READ about 2026-12-26 (7 days), with The Tap and Day Six if the dates fit:
   211 views and skip under 50% keeps pattern C (a yearly price, a verdict);
   under 211 with skip over 52% drops it.
+
+## 2026-12-21: THE SITE'S PLAY BUTTONS ARE TAGGED, AND THE ADS, SEO AND AEO READ
+
+- Asked "Google Ads, should we? SEO and AEO, are ours correctly done?", and the
+  same day to rethink the answer. ADVICE, nothing decided by the owner:
+  GOOGLE ADS NOT YET. Both settled bars are unmet (one paying customer from
+  organic; a proven organic clip), and the value of an install is not known:
+  the "€0.60 to €0.80" figure assumed 3% paying, while the last measured trial
+  to paid was 0 of 5 (2026-12-05). Start only after a first organic payer or 1
+  in 15 trials paying, then €100 to €150 in Germany for 2 weeks, judged on
+  trial to paid, not on cost per install.
+- SEO: the repo's pages are built correctly (server rendered, www canonical,
+  en/de hreflang with x-default, sitemap with alternates, robots, unique titles,
+  SoftwareApplication with no rating). Not measured: the Search Console read
+  (100 guide impressions a week by end of November) is still overdue. The guide
+  titles say "(2026)" and "Last checked 11 October 2026": re-check the steps in
+  January before changing the year, never bump it unchecked.
+- AEO: on the site, fine (crawlable, AI crawlers not blocked, numbered steps,
+  dated). MISSED IN THE FIRST ANSWER, found on the rethink: the site was never
+  added to Bing Webmaster Tools (nothing in this history), and ChatGPT search
+  and Copilot draw on Bing. Owner's item, a few minutes: import the Search
+  Console property there. The larger gap is off the site: AI answers cite
+  Reddit threads and "best apps" lists, where Trimio is absent. Not worth
+  doing: llms.txt; HowTo and FAQ markup (Google stopped those rich results in
+  2023, FAQ kept only for government and health sites).
+- ALSO CORRECTED ON THE RETHINK: "installs from the site cannot be seen" was too
+  strong. PostHog already counted site visits and Play button clicks
+  (`landing_play_store_click`, `guide_play_store_click`); what was missing was
+  Play counting the install by source.
+- FIX, at the owner's yes: pass 21 of `tools/build-landing.py` and
+  `playLink()` in `tools/build-guides.mjs` tag every site Play button with
+  `utm_source=site`, medium `landing` (campaign `en` / `de`) or `guide`
+  (campaign `<slug>-<lang>`, `index-<lang>`). Checked in Chromium: the decoded
+  referrer reads `utm_source=site&utm_medium=landing&utm_campaign=en`. The
+  JSON-LD `installUrl` stays bare. `marketing-links.md` section 4.
+- THE OWNER'S SCREENSHOT, a cardinal.io reel (Agent Skills, OmniRoute,
+  Graphify; 12.7K saves): OmniRoute (cheaper-inference/OmniRoute) routes coding
+  tools to free models from 541 providers: NO, the owner already found a
+  cheaper model worse and dearer, a cloud session cannot use it, and all code
+  would pass through outside providers. Graphify (Graphify-Labs/graphify) turns
+  a codebase into a knowledge graph for fewer exploration tokens: most of this
+  repo's spend is reels and docs, not code reading, so not now; worth one
+  measured try on the next code heavy task. Agent Skills: already in use.
+- BLOG POSTS: yes to a few articles about the reader's problem (finding every
+  subscription, what a trial does on its last day, what streaming costs in
+  Germany with checked prices), made with the guides generator, after the
+  Search Console read; no to posts about Trimio itself, and never mass written
+  AI posts (Google's scaled content policy).

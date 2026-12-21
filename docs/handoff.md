@@ -3,7 +3,9 @@
 Written: 2026-12-17 about 13:00Z, by the Claude session on `claude/calendar-dot-4riizs`,
 which the owner closed to save Claude Code usage (long chats cost more). Updated
 the same day by the session on `claude/tender-johnson-o9n236`, which did step 1,
-and on 2026-12-18 and 19 by the same session, which made and posted episode 3.
+on 2026-12-18 and 19 by the same session, which made and posted episode 3,
+and on 2026-12-21, which tagged the site's Play buttons (history: THE SITE'S
+PLAY BUTTONS ARE TAGGED).
 Read this right after CLAUDE.md. It can be stale: check `git log --since=2026-12-17`
 before trusting it, and REWRITE it (do not append) before a session ends.
 `docs/history.md` stays the append only log; this file is only "where we are".
@@ -24,6 +26,9 @@ tried a cheaper one before: worse quality cost more). Levers: `trimio-lean`,
   The owner reads Sentry and Android vitals on 2026-12-19 (bar: 99.5% crash
   free); `MIN_ANDROID_VERSION_CODE` to 44 on or after 2026-12-30.
 - SITE: the redesign with real app screenshots is live (THE SITE SHOWS THE REAL APP).
+  Since 2026-12-21 every site Play button carries `utm_source=site`
+  (`marketing-links.md` section 4). Google Ads: not yet, advice only (bars in
+  the history entry). Search Console never read; Bing Webmaster Tools never set up.
 - INSTAGRAM, run by Claude until 2026-12-31:
   - Live: committee episode 3 "One Show" `DhH_c0LzRIJ` (12-19, AI label on,
     Instagram only); The Tap (E01 B) `DhDT17kQG0j` and Day Six `DhCrkPzNhQH` (12-17),
@@ -111,7 +116,13 @@ One task per chat.
    Instagram (`DhH_c0LzRIJ`, AI label on; history: COMMITTEE EPISODE 3 IS ON
    INSTAGRAM). Read it about 12-26 with the others: 211 views and skip under
    50% keeps pattern C; under 211 with skip over 52% drops it.
-4. Owner's item: Linktree first button.
+4. Owner's items: Linktree first button; read Search Console (Performance, 28
+   days; Pages, indexed); add the site to Bing Webmaster Tools by importing the
+   Search Console property.
+4b. January: re-check the five web guides' steps against each service's help
+   pages, then change "(2026)" and the checked date in `tools/build-guides.mjs`
+   data. Blog articles (reader's problem, not Trimio) only after the Search
+   Console read shows impressions.
 5. Reads: 12-21 E01 A and C at 7 days; 12-22 C01 and S02; 12-24 The Tap and
    Day Six; 12-26 episode 3 (bar: the character median, 211 views, skip under 50%); Linktree at
    least 42 views and 5 clicks by 12-31. A results read costs 5 vidIQ credits:
