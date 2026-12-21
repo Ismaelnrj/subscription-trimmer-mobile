@@ -9933,3 +9933,38 @@ covered by the standing rule above: ask first.
   `3f62e1a2`, publication `aec0360b-a60e-4af2-ba5d-4c22e80ac384`, AI label
   echoed, 0 credits. Not published: vidIQ counts the request that led to a
   draft as no approval, so it waits for the owner's yes to this draft.
+
+## 2026-12-21: ANIME EPISODE 1 IS MADE, ITS YOUTUBE DRAFT WAITS FOR A YES
+
+- The owner: "vertical shorts, make episode 1 on Muse, before you do it, think
+  twice keeping the token cost low and the quality really high 10x. Once you do
+  it and the final decision is the same, please go ahead and post it on YouTube."
+- Made cheaply: ONE new 14 s Muse scene (job `1a49811c`, 14 credits), the
+  opening frame as its image reference and Mia's pilot line as its audio
+  reference (upload `10c32a3b`), joined to the pilot's Muse clip. 25.2 s,
+  1080 x 1920, built by `tools/reels/anime/make.py` from `e01.json`. The story:
+  her free trial is charged, "I forgot to cancel it. Again.", "Okay. How many
+  am I actually paying for?", "Netflix. Spotify. That's it. Just two.", then the
+  phone keeps buzzing and a counter climbs 3 to 8, one number on each buzz, the
+  music cut so they land in silence. Card: "Get reminded before it renews.",
+  the real dashboard screenshot, "Free on Google Play. Link on the channel."
+- Checked: the lines READ by an offline recognizer (pocketsphinx from PyPI, its
+  model bundled; whisper and vosk models sit on blocked hosts), all three
+  match. Voice 188 Hz in the pilot, 195 to 205 in the new scene. has_audio,
+  safe_zone (after lifting the subtitle box 20 px: OCR merged a hoodie
+  drawstring into the text and read 1259), story_loop READY, check_copy clean,
+  caption READY once `caption.py` learned "link on the channel" as an ask.
+- vidIQ upload `ce22bdea-0566-4f32-bff8-90fe511b4e5e`, read back: 12,776,378
+  bytes, sha256 `555a0189...`, the local file's. Draft
+  `22bfaea3-dbc7-4327-ba81-117e82ad0d07` rev `c82e9264`: YouTube @gettrimio
+  only, private, AI disclosure (`containsSyntheticMedia`) true, Film &
+  Animation, title "Forgotten subscriptions: she thought she only paid for
+  two". NOT PUBLISHED: vidIQ's publish tool and the gate both want a yes given
+  after the exact draft is seen, and the ask that led to it is not that. On the
+  owner's yes: `vidiq_social_post_publish` with that postId and revision, read
+  the status, record the link here.
+- Page: https://claude.ai/artifact/C8ZhyYtLKk8idqNvFujAMt, episode 1 on top.
+- Credits: 14. Balance 866.05 read 20:2xZ, which also carries a 25 credit
+  Anime Studio spend at 20:13:56Z that THIS SESSION DID NOT MAKE (its four
+  generation calls are the pilot's three and the 20:07Z scene); likely the
+  pilot clip's 1080p finish, by the owner or another session.

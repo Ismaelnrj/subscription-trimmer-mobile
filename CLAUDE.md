@@ -457,6 +457,9 @@ Keep this short and current. As of 2026-12-17.
   screenshot, not parked (owner, 2026-12-21): C01 "4 places your subscriptions
   hide" MADE 2026-12-21 (26.75 Higgsfield, 5 vidIQ), on the review page, Instagram
   only, draft `cb8940c2` ready, waiting for the owner's yes [grep: COUNTDOWN C01 IS MADE].
+- THE ANIME SERIES (Mia, YouTube only): pilot 2026-12-21, Muse won; EPISODE 1
+  "Just two" MADE the same day, 25 s, vidIQ draft `22bfaea3` private to
+  @gettrimio, waiting for the owner's yes to the draft [grep: ANIME EPISODE 1 IS MADE].
 - THE FOUNDER VIDEO, planned 2026-12-17, not made: 3 minutes on YouTube for people
   with the problem, the owner's reason as text on screen, a vidIQ narrator for the
   tips, the first minute tested on Instagram first; plan in `tools/reels/README.md`

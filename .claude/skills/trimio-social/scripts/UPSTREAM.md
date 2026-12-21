@@ -35,6 +35,9 @@ upstream data:
 - "tell us" was not an ask, only "tell me", so "Tell us in the comments" read
   as a post with no call to action (2026-12-09, two January captions); the
   question pattern takes both now.
+- a YouTube Short's description cannot carry a tappable link, so its ask is
+  "link on the channel page", which no pattern knew (2026-12-21, the anime
+  episode 1 description read as no ask); it counts now.
 
 `__tests__/social-skill.test.js` fails if any of those changes is undone,
 for example by copying a newer upstream file over this one.

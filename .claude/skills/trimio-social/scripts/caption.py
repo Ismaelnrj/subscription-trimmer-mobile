@@ -49,6 +49,8 @@ ASKS = [
     (re.compile(r"(?i)\bshare (?:this|it)\b"), "share this"),
     (re.compile(r"(?i)\bfollow (?:me|for)\b"), "follow"),
     (re.compile(r"(?i)\blink in (?:my )?bio\b"), "link in bio"),
+    # YouTube: a Short's description links cannot be tapped, so the ask points at the channel page.
+    (re.compile(r"(?i)\blink (?:is )?on the channel\b"), "link on the channel"),
     (re.compile(r"(?i)\b(?:swipe|tap) (?:through|left|right|for|to)\b"), "swipe or tap"),
     # Trimio: the same asks in German, since half the audience reads German.
     (re.compile(r"(?i)\blink (?:im|in meinem|in der) (?:profil|bio)\b"), "link in bio"),

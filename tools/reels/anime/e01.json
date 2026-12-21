@@ -1,0 +1,23 @@
+{
+  "_about": "Episode 1, 'Just two'. Clips: pilot-muse.mp4 is the pilot's Muse clip (job 6689b6c9), e01-scene2.mp4 is job 1a49811c. Times measured off the clips' own speech and buzz onsets; the counter lands on each buzz.",
+  "clips": [["pilot-muse.mp4", 1.2, 9.5], ["e01-scene2.mp4", 0.25, 13.6]],
+  "top": [
+    ["Her free trial just cost $12.99.", 0.0, 4.8],
+    ["3", 15.90, 16.90, 150], ["4", 16.90, 17.75, 150], ["5", 17.75, 18.90, 150],
+    ["6", 18.90, 19.90, 150], ["7", 19.90, 20.85, 150], ["8", 20.85, 21.65, 150]
+  ],
+  "subs": [
+    ["I forgot to cancel it. Again.", 5.55, 8.20],
+    ["Okay. How many am I", 8.60, 10.15],
+    ["actually paying for?", 10.15, 11.30],
+    ["Netflix. Spotify.", 11.60, 13.75],
+    ["That's it. Just two.", 14.10, 15.50]
+  ],
+  "music_off": [[15.5, 21.65]],
+  "card_line": "Get reminded before it renews.",
+  "ask": "Free on Google Play.<br>Link on the channel.",
+  "card_shot": "app-dashboard-en.webp",
+  "card_len": 3.5,
+  "bpm": 80,
+  "music_level": 0.12
+}
