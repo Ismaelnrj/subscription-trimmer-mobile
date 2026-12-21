@@ -123,8 +123,9 @@ One task per chat.
    Search Console property.
 3b. COUNTDOWN C01, "4 places your subscriptions hide" (`tools/reels/countdown/README.md`,
    history: COUNTDOWN C01 IS MADE): MADE 2026-12-21, 29 s, every check passed,
-   on the review page with both captions. NEXT: post to YouTube and Instagram,
-   each only on the owner's yes naming it (trimio-social), AI label on; then read
+   on the review page. INSTAGRAM ONLY (history: YOUTUBE IS THE ANIME CHAT'S,
+   INSTAGRAM IS OURS). Draft `cb8940c2-ceba-483a-899a-9b7b392b2598` rev
+   `3f62e1a2` is ready, AI label on: publish on the owner's yes to it, then read
    at 7 days. December's Higgsfield cap is 400 (owner, 2026-12-21).
    Higgsfield default is now Muse Video 2.0 (history: MUSE VIDEO 2.0 IS THE DEFAULT).
 3c. THE ANIME PILOT (history: THE ANIME PILOT): one 10 s vertical scene on Anime

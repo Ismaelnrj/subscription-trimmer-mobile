@@ -9914,3 +9914,22 @@ covered by the standing rule above: ask first.
   be tapped (see the channel link entry of November), so the way to the app is
   the channel page's tagged Play link and the video's own last beat. Measured
   by installs tagged `utm_source=youtube`, `utm_campaign=channel` in Play Console.
+
+## 2026-12-21: YOUTUBE IS THE ANIME CHAT'S, INSTAGRAM IS OURS
+
+- The owner, in the reels chat, answering whether C01 should go to YouTube and
+  Instagram: "From this time, the upload of video to YouTube will be from
+  another chat and another style. You keep posting on Instagram!" The other
+  chat is the anime series (THE ANIME SERIES IS YOUTUBE ONLY). So reels made
+  for Instagram (countdowns, the Renewal Committee, the rest) go to Instagram
+  only, with no YouTube upload or title; YouTube gets the anime series from its
+  own chat. This replaces "every video goes to both" (THE YOUTUBE FIRST ORDER IS
+  LIFTED). Rule 2 of `trimio-social` and the memory note say the same.
+- C01 accordingly: Instagram only. Before answering, the "Trimio" worry was
+  checked: George, C01's first voice, is the committee narrator who already
+  said "Trimio reminds you before it renews" in episode 3, approved and live.
+  Uploaded to vidIQ `98b9cc5b-7499-4996-ab41-6d0070af43b5` (read back, sha256
+  a362b744... matches), draft `cb8940c2-ceba-483a-899a-9b7b392b2598` revision
+  `3f62e1a2`, publication `aec0360b-a60e-4af2-ba5d-4c22e80ac384`, AI label
+  echoed, 0 credits. Not published: vidIQ counts the request that led to a
+  draft as no approval, so it waits for the owner's yes to this draft.

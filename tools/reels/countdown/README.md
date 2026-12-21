@@ -6,7 +6,7 @@ cardinal.io reel counting down AI tools: 12.7K saves, 2,061 shares, 4,215
 comments on "comment STACK"). What we take is the shape: the countdown, one
 world with one metaphor, the keyword. Not their look, characters or train:
 ours is Trimio's palette and our own world. The owner: do not park it, make it
-now. Both YouTube and Instagram (it is not the committee format).
+now. Instagram only: YouTube is the anime chat's (owner, 2026-12-21).
 
 ## C01, "4 places your subscriptions hide"
 

@@ -423,7 +423,7 @@ Keep this short and current. As of 2026-12-17.
   Comment LIST), files in `store-assets/social/2026-12-06-find-subscriptions/`.
 - INSTAGRAM IS RUN BY CLAUDE UNTIL 2026-12-31 (owner, 2026-12-12): a weekly
   batch on the review page, the owner's "yes, schedule week N" is the consent
-  for exactly those posts, scheduled in vidIQ on both platforms in any order;
+  for exactly those posts, scheduled in vidIQ on Instagram (YouTube is the anime chat's since 2026-12-21);
   Higgsfield up to 120 credits a month, 400 for December (owner, 2026-12-21); comments and DMs stay the owner's.
   Plan, research and bars: `tools/reels/README.md` [grep: CLAUDE RUNS INSTAGRAM UNTIL 31 DECEMBER].
   WEEK 1: the free trial checklist reel, YouTube `P1wKTSMVVDc` PUBLIC (read
@@ -455,8 +455,8 @@ Keep this short and current. As of 2026-12-17.
   read about 2026-12-26 [grep: COMMITTEE EPISODE 3 IS ON INSTAGRAM].
 - COUNTDOWN REELS (`tools/reels/countdown/`), from the owner's cardinal.io
   screenshot, not parked (owner, 2026-12-21): C01 "4 places your subscriptions
-  hide" MADE 2026-12-21 (26.75 Higgsfield, 5 vidIQ), on the review page, both
-  platforms, waiting for the owner's yes naming each [grep: COUNTDOWN C01 IS MADE].
+  hide" MADE 2026-12-21 (26.75 Higgsfield, 5 vidIQ), on the review page, Instagram
+  only, draft `cb8940c2` ready, waiting for the owner's yes [grep: COUNTDOWN C01 IS MADE].
 - THE FOUNDER VIDEO, planned 2026-12-17, not made: 3 minutes on YouTube for people
   with the problem, the owner's reason as text on screen, a vidIQ narrator for the
   tips, the first minute tested on Instagram first; plan in `tools/reels/README.md`
@@ -668,8 +668,8 @@ A rule a test can enforce lives in a test, not here (pstack's no-prose): see
   never the subject. [grep: THE CUSTOMER'S PROBLEM IS THE SUBJECT]
 - Every post and reel is judged as its director, content creator and art director
   before it is shown: objects that work, no leftovers, on brand. [grep: DIRECTED BEFORE IT IS SHOWN]
-- Every video goes to both YouTube and Instagram; the order no longer matters
-  (owner, 2026-12-12). [grep: THE YOUTUBE FIRST ORDER IS LIFTED]
+- Reels made for Instagram go to Instagram only; YouTube gets only the anime
+  series, from its own chat (owner, 2026-12-21). [grep: YOUTUBE IS THE ANIME CHAT'S, INSTAGRAM IS OURS]
 - Renewal Committee episodes go to Instagram only: the format does not work
   on YouTube (owner, 2026-12-17). [grep: THE COMMITTEE FORMAT IS INSTAGRAM ONLY]
 - The anime series (Mia, the style of the 2026-12-21 pilot) goes to YouTube only,

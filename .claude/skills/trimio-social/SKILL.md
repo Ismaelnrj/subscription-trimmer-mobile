@@ -18,12 +18,13 @@ apply to posts exactly as they apply to the app.
 1. **The owner said yes to this exact draft, naming the platform.** A yes that
    names no platform is a yes for none: ask which one. (2026-11-16: "you can
    post it" was read as Instagram and was meant for YouTube.)
-2. **Every video goes to both YouTube and Instagram, in any order.** The owner,
-   2026-12-12, lifting the 2026-11-23 YouTube first rule: "doesn't matter and
-   post it anyway the order it comes". Both platforms still get every video,
-   with one exception: Renewal Committee episodes (and reels in The Tap's
-   style) go to Instagram only, the owner 2026-12-17: "the format would not
-   work at all there. On youtube".
+2. **Instagram reels go to Instagram only; YouTube is the anime chat's.** The
+   owner, 2026-12-21: "From this time, the upload of video to YouTube will be
+   from another chat and another style. You keep posting on Instagram!" So
+   countdowns, Renewal Committee episodes and every other reel go to Instagram
+   only, with no YouTube upload or title. YouTube gets only the anime series
+   (Mia), made and uploaded from its own chat, never Instagram. This replaces
+   "every video goes to both" (2026-12-12).
 3. **YouTube goes only to @gettrimio, `UCfVu2GhQf1cSnq9RsRzkFiA`.** vidIQ also
    lists the owner's personal channel; never post there. Upload private;
    whether it goes public (with "Uso de IA" set) is the owner's call alone, and
