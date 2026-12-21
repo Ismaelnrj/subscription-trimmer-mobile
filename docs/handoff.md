@@ -129,8 +129,9 @@ One task per chat.
    Higgsfield default is now Muse Video 2.0 (history: MUSE VIDEO 2.0 IS THE DEFAULT).
 3c. THE ANIME PILOT (history: THE ANIME PILOT): one 10 s vertical scene on Anime
    Studio and on Muse, 22.25 credits, page https://claude.ai/artifact/C8ZhyYtLKk8idqNvFujAMt.
-   Muse won on frames. NEXT: the owner's verdict on whether a series is worth it;
-   nothing more is made or posted without it.
+   Muse won on frames. NEXT: the owner watches and decides whether a series is worth
+   it; nothing more is made or posted without it. YOUTUBE ONLY (owner, 2026-12-21):
+   these anime videos are for YouTube, to bring people to the app, never Instagram.
 4b. January: re-check the five web guides' steps against each service's help
    pages, then change "(2026)" and the checked date in `tools/build-guides.mjs`
    data. Blog articles (reader's problem, not Trimio) only after the Search

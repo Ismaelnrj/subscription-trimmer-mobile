@@ -9900,3 +9900,17 @@ covered by the standing rule above: ask first.
   1080p, against 120 a month from January. Page with both clips:
   https://claude.ai/artifact/C8ZhyYtLKk8idqNvFujAMt. Waiting for the owner's
   verdict; nothing posted.
+
+## 2026-12-21: THE ANIME SERIES IS YOUTUBE ONLY
+
+- The owner, after the anime pilot page: "I will watch and decide, and also,
+  all of the videos from this chat will be just for YouTube to bring more
+  people to the app using this style." So the anime videos in the pilot's
+  style (Mia) go to YouTube only, never Instagram: an exception to "every
+  video goes to both", like the Committee's Instagram only rule. Each upload
+  still needs the owner's yes naming YouTube. Nothing more is made until the
+  owner has watched the two pilot clips and decided.
+- What this means on YouTube: a Short's description and comment links cannot
+  be tapped (see the channel link entry of November), so the way to the app is
+  the channel page's tagged Play link and the video's own last beat. Measured
+  by installs tagged `utm_source=youtube`, `utm_campaign=channel` in Play Console.

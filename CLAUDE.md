@@ -672,6 +672,8 @@ A rule a test can enforce lives in a test, not here (pstack's no-prose): see
   (owner, 2026-12-12). [grep: THE YOUTUBE FIRST ORDER IS LIFTED]
 - Renewal Committee episodes go to Instagram only: the format does not work
   on YouTube (owner, 2026-12-17). [grep: THE COMMITTEE FORMAT IS INSTAGRAM ONLY]
+- The anime series (Mia, the style of the 2026-12-21 pilot) goes to YouTube only,
+  to bring people to the app (owner, 2026-12-21). [grep: THE ANIME SERIES IS YOUTUBE ONLY]
 - A private YouTube upload is the owner's choice, not a step waiting on them:
   never list it as an owner's item. [grep: WHAT IS NOT PUBLIC IS NOT PUBLIC ON PURPOSE]
 - Every video script follows the story loop (stakes, question, head fake, re-hook,
