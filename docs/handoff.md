@@ -5,7 +5,8 @@ which the owner closed to save Claude Code usage (long chats cost more). Updated
 the same day by the session on `claude/tender-johnson-o9n236`, which did step 1,
 on 2026-12-18 and 19 by the same session, which made and posted episode 3,
 and on 2026-12-21, which tagged the site's Play buttons (history: THE SITE'S
-PLAY BUTTONS ARE TAGGED) and made countdown C01 (history: COUNTDOWN C01 IS MADE).
+PLAY BUTTONS ARE TAGGED), made countdown C01 (history: COUNTDOWN C01 IS MADE)
+and ran the anime pilot (history: THE ANIME PILOT).
 Read this right after CLAUDE.md. It can be stale: check `git log --since=2026-12-17`
 before trusting it, and REWRITE it (do not append) before a session ends.
 `docs/history.md` stays the append only log; this file is only "where we are".
@@ -60,7 +61,8 @@ tried a cheaper one before: worse quality cost more). Levers: `trimio-lean`,
   environment `subscription-trimmer-mobile` (Default's hosts plus that site)
   exists for this repository. Both are sandbox settings only.
 - vidIQ: 187 credits on 2026-12-17, renewing 2027-01-13; 3 YouTube uploads a
-  day through vidIQ. Higgsfield: December cap 145.
+  day through vidIQ. Higgsfield: December cap 400, 120 a month from January;
+  balance 905.05 on 2026-12-21.
 - SCHEDULED TASKS: none live. The 14:00Z check-in for The Tap
   (`trig_01UnCeR8VS6EXyKRXZhF5g3r`) was switched off, not deleted; the new
   chat read the status instead.
@@ -125,6 +127,10 @@ One task per chat.
    each only on the owner's yes naming it (trimio-social), AI label on; then read
    at 7 days. December's Higgsfield cap is 400 (owner, 2026-12-21).
    Higgsfield default is now Muse Video 2.0 (history: MUSE VIDEO 2.0 IS THE DEFAULT).
+3c. THE ANIME PILOT (history: THE ANIME PILOT): one 10 s vertical scene on Anime
+   Studio and on Muse, 22.25 credits, page https://claude.ai/artifact/C8ZhyYtLKk8idqNvFujAMt.
+   Muse won on frames. NEXT: the owner's verdict on whether a series is worth it;
+   nothing more is made or posted without it.
 4b. January: re-check the five web guides' steps against each service's help
    pages, then change "(2026)" and the checked date in `tools/build-guides.mjs`
    data. Blog articles (reader's problem, not Trimio) only after the Search

@@ -9872,3 +9872,31 @@ covered by the standing rule above: ask first.
   the quietest tenth of the speech, too loud. `make.py` now ducks it about 10 dB
   while anyone speaks: 19.0 dB median, 10.7 dB worst tenth. Swapped on the
   review page; still waiting for the owner's yes naming each platform.
+
+## 2026-12-21: THE ANIME PILOT
+
+- The owner asked what an anime series would cost on Higgsfield, then: "do the
+  22 credit pilot, just to see." Quotes the same day: Anime Studio video
+  (`animation_studio_video`) 1 credit a second at 480p draft, 2.5 at 1080p
+  (a draft finishes to 1080p at the 1080p price for its seconds); Muse 2.0
+  1 a second at 720p; Anime Cast sheet 1.75; Anime Locations 1.75.
+- VERTICAL NEEDS A START FRAME: with `image_references` Anime Studio draws a
+  sheet the clip opens on and forces 16:9, and Anime Cast sheets are 16:9 only.
+  So the pipeline is sheet (Anime Cast, Modern TV Anime) then a 9:16 opening
+  frame drawn from it (Nano Banana 3, 0.5) then the clip, the frame as
+  `start_image` for Anime Studio and as `image_references` for Muse.
+- Made: Mia's sheet (job `f8e0e22e`), the opening frame (`5eb0ac87`), one
+  10 s take each, same scene and prompt: Anime Studio `4d83fa6c` (480 x 848)
+  and Muse `6689b6c9` (720 x 1280). Spend 22.25, balance 927.3 to 905.05,
+  read after. Rereading the prompt against the frame before rendering caught
+  two faults: the phone lay by her other foot, and both hands were full when
+  she had to pick it up.
+- MUSE WON THIS TAKE, judged from frames: both kept her face, hair and clip
+  and followed the three shots, but Anime Studio's shot 3 moved her under a
+  big window and dropped the lamp light, and its draft is soft until a 25
+  credit finish. Sound checked by level only, not by ear. One take each.
+- A season of six 30 s episodes, half again for retakes, plus designs and one
+  opening frame a scene: about 290 credits on Muse, about 695 on Anime Studio
+  1080p, against 120 a month from January. Page with both clips:
+  https://claude.ai/artifact/C8ZhyYtLKk8idqNvFujAMt. Waiting for the owner's
+  verdict; nothing posted.
