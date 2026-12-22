@@ -30,6 +30,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 
 # Reels: 14% to 65% down, 6% to 94% across. Shorts: 288 to 1248 down,
 # 48 to 888 across, on 1080x1920. Both at once:
@@ -68,7 +69,8 @@ def report(lines, width, height):
 def frame_lines(png, t):
     """Lines of words tesseract is sure of, as boxes in frame pixels."""
     tsv = subprocess.run(["tesseract", png, "-", "-l", "eng+deu", "--psm", "11", "tsv"],
-                         capture_output=True, text=True).stdout.splitlines()[1:]
+                         capture_output=True, text=True,
+                         env={**os.environ, "OMP_THREAD_LIMIT": "1"}).stdout.splitlines()[1:]
     groups = {}
     for row in tsv:
         f = row.split("\t")
@@ -107,8 +109,12 @@ def video_lines(path, every):
     with tempfile.TemporaryDirectory() as d:
         subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vf", f"fps=1/{every}",
                         os.path.join(d, "f%05d.png")], check=True)
-        for i, name in enumerate(sorted(os.listdir(d))):
-            lines += frame_lines(os.path.join(d, name), i * every)
+        # One thread per frame, frames side by side: tesseract's own threads
+        # starve each other when several run at once.
+        frames = [os.path.join(d, name) for name in sorted(os.listdir(d))]
+        with ThreadPoolExecutor(os.cpu_count()) as pool:
+            for found in pool.map(frame_lines, frames, [i * every for i in range(len(frames))]):
+                lines += found
     return lines, width, height
 
 
