@@ -68,6 +68,20 @@ STEPS, the same for any countdown: one style still, five Muse clips with it as
 for `voice-tight.wav` and the onsets, then `make.py`. `make.py` refuses a spec
 whose number 4 starts after 4 s.
 
+## C03, "4 free trial traps that charge you"
+
+Script `c03-script.txt`, spec `c03.json`, caption `c03-caption.txt` (TRIAL,
+answered with the reply below; search phrase "subscription trap", ~24,900 at
+47). Made 2026-12-22 with the same creature as C02 (its still passed as the
+reference for C03's), now a free trial springing out of a gift box: 4 the
+yearly plan, 3 card required, 2 cancelling early, 1 forgetting the day. The
+sources: Spotify's early cancel is in `lib/cancellation-guides.ts` ("A free
+trial cancelled early ends at once"), the day before reminder is
+`lib/notification-scheduler.ts` (trial end minus one day, 09:00), the rest is
+the checked carousel `carousel/free-trial-checklist.html`. The card is a crop of
+`store-assets/screenshots/en/01-dashboard.png` with its "Trials ending soon"
+card. 22.5 Higgsfield credits, 4 vidIQ.
+
 ## The DMs, ready to paste (the audit, 2026-12-22)
 
 A keyword in a caption is a promise, and before this there was nothing written
@@ -90,6 +104,18 @@ Here are all 6 places your subscriptions hide:
 6. Your phone bill: any line that is not your plan.
 Trimio keeps them in one list and reminds you before every renewal. Free on Google Play:
 https://play.google.com/store/apps/details?id=com.trimio.app&referrer=utm_source%3Dinstagram%26utm_medium%3Ddm%26utm_campaign%3Dlist
+```
+
+TRIAL (C03, and the free trial checklist reel):
+```
+Before a free trial starts, check these 5 things:
+1. The day it charges: note the end date, not the start date. A 7 day trial started on the 24th charges on the 31st.
+2. Monthly or yearly? A yearly plan charges the whole year at once when the trial ends.
+3. Where you pay: started it through Google Play? Cancel it in Google Play, not in the app.
+4. Deleting the app does not cancel it. Signing out does not either.
+5. Cancelling early can end it at once: Spotify ends a free trial the moment you cancel it.
+Trimio reminds you the day before a trial ends. Free on Google Play:
+https://play.google.com/store/apps/details?id=com.trimio.app&referrer=utm_source%3Dinstagram%26utm_medium%3Ddm%26utm_campaign%3Dtrial
 ```
 
 CANCEL (C02, and the cancel checklist carousel):

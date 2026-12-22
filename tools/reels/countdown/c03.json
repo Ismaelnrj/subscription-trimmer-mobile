@@ -1,0 +1,18 @@
+{
+  "onsets": [0.0, 2.63, 3.5, 8.04, 12.38, 17.06, 19.43, 22.19],
+  "voice_end": 25.24,
+  "tail": 1.8,
+  "bpm": 100,
+  "labels": [["4", "free trial traps<br>that charge you"], ["4", "The yearly plan"], ["3", "Card required"], ["2", "Cancelling early"], ["1", "?"], ["1", "Forgetting the day"]],
+  "label_times": [[0, 3.5], [3.5, 8.04], [8.04, 12.38], [12.38, 17.06], [17.06, 19.43], [19.43, 22.19]],
+  "lines": ["4 free trial traps that charge you.", "Got one running?", "Number 4, the yearly plan. A whole year, charged at once.", "Number 3, card required. It turns into a charge by itself.", "Number 2, cancelling early. Spotify ends the trial at once.", "But number 1 is the one they count on.", "Forgetting the day. Then it charges.", "Trimio reminds you the day before a trial ends."],
+  "ticks": [3.5, 8.04, 12.38, 19.43],
+  "chimes": [21.93],
+  "shots": [["s1.mp4", 0, 3.5], ["s2.mp4", 3.5, 8.04], ["s3.mp4", 8.04, 12.38], ["s4.mp4", 12.38, 17.06], ["s5.mp4", 17.06, 22.19]],
+  "card_at": 22.19,
+  "card_shot": "store-assets/screenshots/en/01-dashboard.png",
+  "card_shot_width": 1080,
+  "card_crop": [245, 490, 590, 600],
+  "ask": "Free on Google Play. Link in bio.",
+  "subs_skip": [0]
+}

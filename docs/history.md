@@ -10271,3 +10271,34 @@ covered by the standing rule above: ask first.
 - After it goes out: read the link from `vidiq_social_post_status`, then at 7
   days the bar: under 50% skipped, average watch over C01's 4.9 s, 3+ CANCEL
   comments.
+
+## 2026-12-22: COUNTDOWN C03 IS MADE
+
+- The owner: "make the next countdown reel, C03". "4 free trial traps that
+  charge you": 4 the yearly plan (a whole year charged at once), 3 card required
+  (it turns into a charge by itself), 2 cancelling early (Spotify ends the trial
+  at once), 1 forgetting the day. Sources: `lib/cancellation-guides.ts` for
+  Spotify ("A free trial cancelled early ends at once"),
+  `lib/notification-scheduler.ts` for the payoff (the trial reminder fires the
+  day before the trial end, 09:00), the checked carousel
+  `carousel/free-trial-checklist.html` for the rest. The card is a crop of the
+  real dashboard (`store-assets/screenshots/en/01-dashboard.png`, "Trials ending
+  soon, 4d left").
+- The same mint creature as C02, so the countdowns read as one series: C02's
+  still (`25ac1bb5`) was the reference for C03's (Nano Banana 3, 0.5, job
+  `c18a6060`), which then went to five Muse Video 2.0 clips (4, 4, 4, 4, 6 s,
+  jobs `49df10fb`, `5413de76`, `3880bead`, `d19bdfb3`, `8e9c6d4c`), all first
+  takes. In S5 the silent clock is small and at the edge; the line carries the
+  beat, so no retake. Higgsfield 755.55 to 733.05 (22.5, quoted); December
+  267.0 of the 400 cap, both chats. Voices: one vidIQ dialogue, George and Lily,
+  4 credits as quoted, 29.9 s raw, 25.2 s tightened; number 4 at 3.50 s.
+- Checks: `story_loop.py` READY, `hookscore.py` 81.4 STRONG for the hook,
+  `has_audio.py` PASS (27.0 of 27.0 s, -16.5 dB), `safe_zone.py` PASS,
+  `caption.py` READY with "subscription trap", `check_copy.py` clean on the
+  script, the caption and the TRIAL reply; the director's sheet of every shot.
+- A new keyword, TRIAL: the reply in `tools/reels/countdown/README.md`, the
+  tagged link (`utm_campaign=trial`) in `marketing-links.md`.
+- vidIQ upload `c74c66db-6961-4e54-9ef5-338bffbd4b55`, sha256 c1a5e943… read
+  back and matching. Instagram draft `de51a9ce-8b50-463b-a8cc-da0ea45f9056` rev
+  `1b2ff6e8`, publication `d90f7518-2988-4ca7-be66-68bc5ac7b1a7`, regular reel,
+  AI label on (echoed), no time. Waiting for the owner's yes.

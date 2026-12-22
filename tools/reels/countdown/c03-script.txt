@@ -1,0 +1,8 @@
+STAKES: 4 free trial traps that charge you.
+QUESTION: Got one running?
+FAKE: Number 4, the yearly plan. A whole year, charged at once.
+FAKE: Number 3, card required. It turns into a charge by itself.
+FAKE: Number 2, cancelling early. Spotify ends the trial at once.
+REHOOK: But number 1 is the one they count on.
+PAYOFF: Forgetting the day. Then it charges.
+PAYOFF: Trimio reminds you the day before a trial ends.
