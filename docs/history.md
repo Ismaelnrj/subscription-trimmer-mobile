@@ -10352,3 +10352,59 @@ covered by the standing rule above: ask first.
   limiter, now -0.7 dB, and `make.py` ends in that limiter for every later render.
 - Bar, per video at 14 days: 30 views from YouTube search. If Chess.com and
   ChatGPT both read under 10, stop posting and rethink the format.
+
+## 2026-12-22: C03 IS RESCHEDULED FOR 23 DECEMBER
+
+- The owner: "change the post C03 instead of 26.12 , should be posted
+  tomorrow". Draft `de51a9ce-8b50-463b-a8cc-da0ea45f9056` updated with
+  `replaceScheduled` to 2026-12-23T17:15:00Z (rev `65cf2f48`) and published:
+  new publication `f7596add-5c13-41dc-9a6b-f2f658b73661` SCHEDULED for
+  2026-12-23T17:15:00Z, Instagram only, AI label on; the old publication
+  `d90f7518` (26 December) reads `cancelled`. Both read back from
+  `vidiq_social_post_status`. 17:15 because C02 holds 07:15 the same day; the
+  owner can move it before then.
+
+## 2026-12-22: COUNTDOWNS C04, C05 AND C06 ARE MADE
+
+- The owner: "Do three more !", one a day after C03. Made in one pass, notes in
+  `tools/reels/countdown/README.md`: C04 "4 ways to stop overpaying for
+  subscriptions you keep" (keyword SAVE), C05 "4 subscriptions you might pay
+  for twice without knowing" (TWICE), C06 "4 signs you're paying for something
+  you don't use" (KEEP). Each DM reply is written there with its tagged link
+  (`utm_campaign` save, twice, keep) in `marketing-links.md`.
+- Higgsfield: stills `d7c00cf3`, `355b0bb6`, `b8ce1b1a` (Nano Banana 3, C03's
+  still `c18a6060` as the reference), 15 Muse Video 2.0 clips, 71.5 credits in
+  all, read from the transaction log. vidIQ: three dialogues, 13 credits.
+- Checks: story_loop READY for all three, hooks 81.4 to 84.4 STRONG after
+  rewrites (the first drafts scored 47.6 to 59.6), number 4 at 3.85 s in all
+  three, has_audio and safe_zone PASS, captions READY, copy clean.
+- The director's pass found two end card faults, both fixed before upload: C05's
+  three line headline hid its last word behind the screenshot (`make.py` now
+  stacks the screenshot under the headline and balances its lines), and C06's
+  card said "in a year" over a crop where the yearly figure was unreadable (now
+  a tight crop). C04's card shows the price list, not the price alert, because
+  no screenshot of the alert is stored; accepted and told to the owner.
+- `tighten.py` now speeds up the opening alone (pitch kept, at most 1.25x) when
+  number 4 would land after 3.9 s: C04 and C05 needed 1.18x.
+- vidIQ uploads `47297fba`, `3ad75815`, `df8c1beb`, each read back and its
+  sha256 matching. Instagram drafts, regular reels, AI label on, planned (not
+  scheduled) for 07:15 UTC: C04 `525b8ea8-1ee8-47c0-8f6a-ddc527606597` rev
+  `a9b447ec` on 24 December, C05 `2e401ced-fa91-4190-8bd5-e2538f9bfc47` rev
+  `b1f750e8` on 25 December, C06 `a8258c0f-611e-453e-90ac-be0ced5641b8` rev
+  `676400df` on 26 December. Waiting for the owner's yes.
+
+## 2026-12-22: DECEMBER'S HIGGSFIELD CAP WAS CROSSED
+
+- The owner's cap for December is 400 credits, both chats together. The balance
+  read 733.05 after C03 (December 267.0) and 540.05 after this pass: 193 more,
+  so December stands at 459.95 (1000 granted, 540.05 left, the anime chat's
+  reading too). In order from the transaction log: the anime chat
+  17.5 (16:40Z), 10 and 5 in stills, 17 and 68 in clips (to 20:11Z), this chat
+  71.5 (stills 20:10Z, clips 20:12Z), the anime chat 4 (20:14Z). The anime
+  chat's 68 at 20:11Z took it to 386, and this chat's clip batch a minute later
+  took it to 456: this chat's batch is the one that crossed 400.
+- The cause: the plan used the 267 recorded after C03 and did not read the
+  balance before the batch, while the anime chat was spending in parallel.
+- The rule this leaves: read the balance right before any batch, and stop when
+  December's spend plus the quote passes the cap. No more Higgsfield spend this
+  month without the owner's word.

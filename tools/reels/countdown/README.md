@@ -82,6 +82,40 @@ the checked carousel `carousel/free-trial-checklist.html`. The card is a crop of
 `store-assets/screenshots/en/01-dashboard.png` with its "Trials ending soon"
 card. 22.5 Higgsfield credits, 4 vidIQ.
 
+## C04, C05 and C06 (2026-12-22)
+
+Made in one pass at the owner's "Do three more", the same creature (C03's still
+as the reference for three new ones), 15 Muse Video 2.0 clips, three George and
+Lily dialogues. 71.5 Higgsfield credits (three stills 1.5, clips 70) and 13
+vidIQ. Each card is a crop of a real screenshot.
+
+- C04 "4 ways to stop overpaying for subscriptions you keep" (`c04-*`, SAVE):
+  go yearly, a lower tier, rotate, check your price. Hedged as the app's own
+  tips are ("often cheaper", `locales/en.json` insights; "may have gone up",
+  `marketPriceTitle`). The card shows the dashboard's Upcoming prices, not the
+  price alert: no screenshot of the alert is stored. A real one would be
+  better, from a demo account like `howto/demo-account.js`.
+- C05 "4 subscriptions you might pay for twice without knowing" (`c05-*`,
+  TWICE): YouTube Premium includes YouTube Music, Microsoft 365 Personal
+  includes a terabyte of OneDrive, Prime Video is part of Amazon Prime, and two
+  plans in one home. Said as "might": a bundle the service sells itself, never
+  a claim about the viewer. Card: the Stats category list.
+- C06 "4 signs you're paying for something you don't use" (`c06-*`, KEEP):
+  judgement, no prices to go stale. Card: a tight crop of the Stats total so
+  "$1,403.40 a year" reads at feed size and matches "in a year".
+
+What this pass changed in the tools: `tighten.py` speeds up only the opening,
+pitch kept, when a narrator would land number 4 after 3.9 s (1.18x for C04 and
+C05; it refuses past 1.25x, because that sounds rushed: shorten the script
+instead). `make.py` puts the card screenshot in a column under the headline,
+so a three line headline (C05's first render hid its last word "out." behind
+the screenshot) pushes it down, and balances the headline's lines.
+
+READ THE BALANCE BEFORE THE CLIP BATCH, not the figure from the last entry.
+The anime chat spends from the same account in parallel: between C03 and this
+pass it spent 121.5, and this batch took December from 386 to 456, past the
+owner's cap of 400, because the plan used the 267 recorded after C03.
+
 ## The DMs, ready to paste (the audit, 2026-12-22)
 
 A keyword in a caption is a promise, and before this there was nothing written
@@ -116,6 +150,45 @@ Before a free trial starts, check these 5 things:
 5. Cancelling early can end it at once: Spotify ends a free trial the moment you cancel it.
 Trimio reminds you the day before a trial ends. Free on Google Play:
 https://play.google.com/store/apps/details?id=com.trimio.app&referrer=utm_source%3Dinstagram%26utm_medium%3Ddm%26utm_campaign%3Dtrial
+```
+
+SAVE (C04):
+
+```
+5 ways to pay less for subscriptions you keep:
+1. Go yearly where it is offered: a yearly plan is often cheaper a month. Only for the ones you are sure to keep.
+2. A lower tier: a plan with ads, fewer screens or lower quality usually costs less.
+3. Rotate: keep one streaming service at a time, and switch when you have watched what you wanted.
+4. Share: a family or duo plan can cost less than two single plans, where the service allows it.
+5. Check your price: prices go up, and the email is easy to miss. Compare what you pay with what you signed up for.
+Trimio tells you when a price may have gone up, and reminds you before every renewal. Free on Google Play:
+https://play.google.com/store/apps/details?id=com.trimio.app&referrer=utm_source%3Dinstagram%26utm_medium%3Ddm%26utm_campaign%3Dsave
+```
+
+TWICE (C05):
+
+```
+Subscriptions you might pay for twice, worth a check:
+1. YouTube Premium includes YouTube Music Premium. Paying for both? One can go.
+2. Microsoft 365 Personal and Family include OneDrive storage, 1 TB a person. A separate cloud storage plan may be a double.
+3. Amazon Prime includes Prime Video. A separate Prime Video subscription may be a double.
+4. Two people, two plans: a family or duo plan can cover both for less.
+5. The same service paid twice: once through Google Play and once on the website. Check Google Play, then your card statement.
+Trimio puts every subscription in one list, so a double stands out. Free on Google Play:
+https://play.google.com/store/apps/details?id=com.trimio.app&referrer=utm_source%3Dinstagram%26utm_medium%3Ddm%26utm_campaign%3Dtwice
+```
+
+KEEP (C06):
+
+```
+Before you keep a subscription, ask these 5 questions:
+1. When did I last open it?
+2. Would I sign up again today, at today's price?
+3. Am I keeping it just in case? You can usually sign up again later.
+4. Did I sign up for one thing that has now ended?
+5. What does it cost me in a year? Multiply the monthly price by 12.
+Trimio shows what your subscriptions cost you in a year, with cancel guides for over 30 services. Free on Google Play:
+https://play.google.com/store/apps/details?id=com.trimio.app&referrer=utm_source%3Dinstagram%26utm_medium%3Ddm%26utm_campaign%3Dkeep
 ```
 
 CANCEL (C02, and the cancel checklist carousel):

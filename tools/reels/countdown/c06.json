@@ -1,0 +1,126 @@
+{
+  "onsets": [
+    0.0,
+    3.14,
+    3.85,
+    6.62,
+    9.5,
+    12.49,
+    15.18,
+    17.45
+  ],
+  "voice_end": 20.35,
+  "tail": 1.8,
+  "bpm": 100,
+  "labels": [
+    [
+      "4",
+      "signs it's not<br>worth paying for"
+    ],
+    [
+      "4",
+      "Not opened in a month"
+    ],
+    [
+      "3",
+      "Just in case"
+    ],
+    [
+      "2",
+      "The show ended"
+    ],
+    [
+      "1",
+      "?"
+    ],
+    [
+      "1",
+      "You don't know the cost"
+    ]
+  ],
+  "label_times": [
+    [
+      0,
+      3.85
+    ],
+    [
+      3.85,
+      6.62
+    ],
+    [
+      6.62,
+      9.5
+    ],
+    [
+      9.5,
+      12.49
+    ],
+    [
+      12.49,
+      15.18
+    ],
+    [
+      15.18,
+      17.45
+    ]
+  ],
+  "lines": [
+    "4 signs you're paying for something you don't use.",
+    "Got one?",
+    "Number 4, you haven't opened it in a month.",
+    "Number 3, you keep it just in case.",
+    "Number 2, you signed up for one show. It ended.",
+    "But number 1 is the one nobody admits.",
+    "You don't know what it costs you.",
+    "Trimio shows what they cost you in a year."
+  ],
+  "ticks": [
+    3.85,
+    6.62,
+    9.5,
+    15.18
+  ],
+  "chimes": [
+    17.19
+  ],
+  "shots": [
+    [
+      "s1.mp4",
+      0,
+      3.85
+    ],
+    [
+      "s2.mp4",
+      3.85,
+      6.62
+    ],
+    [
+      "s3.mp4",
+      6.62,
+      9.5
+    ],
+    [
+      "s4.mp4",
+      9.5,
+      12.49
+    ],
+    [
+      "s5.mp4",
+      12.49,
+      17.45
+    ]
+  ],
+  "card_at": 17.45,
+  "card_shot": "store-assets/screenshots/en/05-stats.png",
+  "card_shot_width": 1080,
+  "card_crop": [
+    250,
+    675,
+    250,
+    165
+  ],
+  "ask": "Free on Google Play. Link in bio.",
+  "subs_skip": [
+    0
+  ]
+}

@@ -37,17 +37,18 @@ def card(line, ask):
     shot = f"file://{REPO}/{cs if '/' in cs else 'backend/site/' + cs}"
     if "card_crop" in spec:
         # the part of the real screen that carries the point, 560 px wide: the whole phone at 256 px
-        # (C01) could not be read at feed size, the audit of 2026-12-22
+        # (C01) could not be read at feed size, the audit of 2026-12-22. It sits in a column under the headline,
+        # so a headline of three lines (C05's) pushes it down rather than hiding its last line behind it.
         x, y, w, h = spec["card_crop"]; s = 560 / w; full = spec["card_shot_width"] * s
-        img = f'<div style="position:absolute;left:{476-280}px;top:466px;width:560px;height:{h*s:.0f}px;overflow:hidden;' \
+        img = f'<div style="position:relative;flex:none;margin-top:17px;width:560px;height:{h*s:.0f}px;overflow:hidden;' \
               f'border-radius:30px;box-shadow:0 18px 44px rgba(20,43,58,.22)"><img src="{shot}" style="position:absolute;' \
               f'left:{-x*s:.0f}px;top:{-y*s:.0f}px;width:{full:.0f}px"></div>'
     else:
-        img = f'<img src="{shot}" style="position:absolute;left:{476-128}px;top:476px;width:256px;border-radius:30px;' \
+        img = f'<img src="{shot}" style="flex:none;margin-top:27px;width:256px;border-radius:30px;' \
               f'box-shadow:0 18px 44px rgba(20,43,58,.22)">'
     return BASE.replace("background:transparent", f"background:{GROUND}") + \
-        f'<div style="position:absolute;left:72px;width:808px;top:316px;text-align:center;color:{NAVY};font:700 58px/1.15 M">{line}</div>' \
-        + img + \
+        f'<div style="position:absolute;left:72px;width:808px;top:316px;display:flex;flex-direction:column;align-items:center">' \
+        f'<div style="text-align:center;text-wrap:balance;color:{NAVY};font:700 58px/1.15 M">{line}</div>' + img + '</div>' + \
         f'<div style="position:absolute;left:72px;width:808px;top:1080px;display:flex;justify-content:center;align-items:center;gap:18px">' \
         f'<div style="width:72px;height:72px">{mark.replace("<svg ", "<svg width=72 height=72 ")}</div>' \
         f'<b style="color:{NAVY};font:800 58px M">Trimio</b></div>' \

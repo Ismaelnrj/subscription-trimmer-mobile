@@ -39,5 +39,20 @@ def landing(t):  # first kept sample at or after t, so a start never falls insid
     while k < len(x) and not keep[k]: k += 1
     return round(float(pos[min(k, len(x) - 1)]), 2)
 loud = np.nonzero(~quiet)[0]
-print("onsets", [landing(s) for s in starts])
-print("voice_end", landing(loud[-1] * HOP / SR), "of", round(len(y) / SR, 2))
+onsets, end, total = [landing(s) for s in starts], landing(loud[-1] * HOP / SR), len(y) / SR
+# make.py refuses a number 4 (the third line) after 4 s. When the narrator is too slow for
+# that, the opening lines alone are sped up, pitch kept, to land it at 3.85 s; past 1.25x the
+# speech sounds rushed, so the script needs a shorter opening instead (C04 and C05, 2026-12-22).
+if len(onsets) > 2 and onsets[2] > 3.9:
+    o2 = onsets[2]; f = o2 / 3.85
+    assert f <= 1.25, f"the opening needs {f:.2f}x to reach number 4 by 3.85 s: shorten the first two lines"
+    out = W / "voice-tight.wav"; tmp = W / "voice-tight-slow.wav"; out.rename(tmp)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(tmp), "-filter_complex",
+                    f"[0]atrim=0:{o2},asetpts=N/SR/TB,atempo={f:.4f}[a];[0]atrim={o2},asetpts=N/SR/TB[b];[a][b]concat=n=2:v=0:a=1",
+                    str(out)], check=True)
+    tmp.unlink()
+    shift = lambda t: round(t / f if t < o2 else t - (o2 - o2 / f), 2)
+    onsets, end, total = [shift(t) for t in onsets], shift(end), shift(total)
+    print(f"opening sped up {f:.3f}x so number 4 starts at {onsets[2]} s")
+print("onsets", onsets)
+print("voice_end", end, "of", round(total, 2))

@@ -142,12 +142,21 @@ One task per chat.
 3d. COUNTDOWN C03, "4 free trial traps that charge you", MADE 2026-12-22
    (history: COUNTDOWN C03 IS MADE), on the review page. Instagram draft
    `de51a9ce-8b50-463b-a8cc-da0ea45f9056` rev `1b2ff6e8` (publication
-   `d90f7518`), regular reel, AI label on: SCHEDULED in vidIQ for 2026-12-26
-   07:15 UTC at the owner's yes (history: C03 IS SCHEDULED FOR INSTAGRAM).
+   `d90f7518`, cancelled), regular reel, AI label on: SCHEDULED in vidIQ for
+   2026-12-23 17:15 UTC, publication `f7596add`, moved from 26 December at the
+   owner's word (history: C03 IS RESCHEDULED FOR 23 DECEMBER).
    After it: read the link from `vidiq_social_post_status`, then at 7 days
    against C01 and C02. New
-   keyword TRIAL, reply in the countdown README. December's Higgsfield spend
-   267.0 of 400.
+   keyword TRIAL, reply in the countdown README.
+3e. COUNTDOWNS C04, C05 AND C06, MADE 2026-12-22 (history: COUNTDOWNS C04, C05
+   AND C06 ARE MADE), on the review page. Instagram drafts, regular reels, AI
+   label on, planned 07:15 UTC: C04 `525b8ea8` rev `a9b447ec` for 24 December,
+   C05 `2e401ced` rev `b1f750e8` for 25 December, C06 `a8258c0f` rev `676400df`
+   for 26 December. NOT SCHEDULED: each needs the owner's yes, then
+   `vidiq_social_post_publish` with its postId, revision and publicationId.
+   Keywords SAVE, TWICE, KEEP, replies in the countdown README. DECEMBER'S
+   HIGGSFIELD SPEND IS 459.95 OF 400, past the cap; no more this month without the
+   owner's word (history: DECEMBER'S HIGGSFIELD CAP WAS CROSSED).
 3c. THE ANIME PILOT (history: THE ANIME PILOT): one 10 s vertical scene on Anime
    Studio and on Muse, 22.25 credits, page https://claude.ai/artifact/C8ZhyYtLKk8idqNvFujAMt.
    Muse won on frames. YOUTUBE ONLY (owner, 2026-12-21). EPISODE 1 "Just two" is

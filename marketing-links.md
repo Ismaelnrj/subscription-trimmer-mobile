@@ -42,6 +42,9 @@ TikTok only allows a bio link from 1,000 followers or on a business account.
 | Instagram DM, answering Comment LIST | https://play.google.com/store/apps/details?id=com.trimio.app&referrer=utm_source%3Dinstagram%26utm_medium%3Ddm%26utm_campaign%3Dlist |
 | Instagram DM, answering Comment CANCEL | https://play.google.com/store/apps/details?id=com.trimio.app&referrer=utm_source%3Dinstagram%26utm_medium%3Ddm%26utm_campaign%3Dcancel |
 | Instagram DM, answering Comment TRIAL | https://play.google.com/store/apps/details?id=com.trimio.app&referrer=utm_source%3Dinstagram%26utm_medium%3Ddm%26utm_campaign%3Dtrial |
+| Instagram DM, answering Comment SAVE | https://play.google.com/store/apps/details?id=com.trimio.app&referrer=utm_source%3Dinstagram%26utm_medium%3Ddm%26utm_campaign%3Dsave |
+| Instagram DM, answering Comment TWICE | https://play.google.com/store/apps/details?id=com.trimio.app&referrer=utm_source%3Dinstagram%26utm_medium%3Ddm%26utm_campaign%3Dtwice |
+| Instagram DM, answering Comment KEEP | https://play.google.com/store/apps/details?id=com.trimio.app&referrer=utm_source%3Dinstagram%26utm_medium%3Ddm%26utm_campaign%3Dkeep |
 | Reddit post or comment | https://play.google.com/store/apps/details?id=com.trimio.app&referrer=utm_source%3Dreddit%26utm_medium%3Dpost%26utm_campaign%3Doct26 |
 | WhatsApp or friends | https://play.google.com/store/apps/details?id=com.trimio.app&referrer=utm_source%3Dwhatsapp%26utm_medium%3Dshare%26utm_campaign%3Doct26 |
 | Meta paid ad | https://play.google.com/store/apps/details?id=com.trimio.app&referrer=utm_source%3Dmeta%26utm_medium%3Dpaid%26utm_campaign%3Doct26 |

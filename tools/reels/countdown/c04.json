@@ -1,0 +1,126 @@
+{
+  "onsets": [
+    0.0,
+    3.01,
+    3.85,
+    7.57,
+    12.18,
+    16.91,
+    19.18,
+    21.84
+  ],
+  "voice_end": 24.27,
+  "tail": 1.8,
+  "bpm": 100,
+  "labels": [
+    [
+      "4",
+      "ways to stop<br>overpaying"
+    ],
+    [
+      "4",
+      "Go yearly"
+    ],
+    [
+      "3",
+      "A lower tier"
+    ],
+    [
+      "2",
+      "Rotate"
+    ],
+    [
+      "1",
+      "?"
+    ],
+    [
+      "1",
+      "Check your price"
+    ]
+  ],
+  "label_times": [
+    [
+      0,
+      3.85
+    ],
+    [
+      3.85,
+      7.57
+    ],
+    [
+      7.57,
+      12.18
+    ],
+    [
+      12.18,
+      16.91
+    ],
+    [
+      16.91,
+      19.18
+    ],
+    [
+      19.18,
+      21.84
+    ]
+  ],
+  "lines": [
+    "4 ways to stop overpaying for subscriptions you keep.",
+    "Full price?",
+    "Number 4, go yearly. It's often cheaper a month.",
+    "Number 3, a lower tier. Ads or fewer screens cost less.",
+    "Number 2, rotate. One streaming service at a time, not three.",
+    "But number 1 takes ten seconds.",
+    "Check your price. Prices creep up.",
+    "Trimio tells you when a price may have gone up."
+  ],
+  "ticks": [
+    3.85,
+    7.57,
+    12.18,
+    19.18
+  ],
+  "chimes": [
+    21.58
+  ],
+  "shots": [
+    [
+      "s1.mp4",
+      0,
+      3.85
+    ],
+    [
+      "s2.mp4",
+      3.85,
+      7.57
+    ],
+    [
+      "s3.mp4",
+      7.57,
+      12.18
+    ],
+    [
+      "s4.mp4",
+      12.18,
+      16.91
+    ],
+    [
+      "s5.mp4",
+      16.91,
+      21.84
+    ]
+  ],
+  "card_at": 21.84,
+  "card_shot": "store-assets/screenshots/en/01-dashboard.png",
+  "card_shot_width": 1080,
+  "card_crop": [
+    245,
+    1105,
+    590,
+    480
+  ],
+  "ask": "Free on Google Play. Link in bio.",
+  "subs_skip": [
+    0
+  ]
+}

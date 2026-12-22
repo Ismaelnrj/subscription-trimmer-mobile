@@ -466,8 +466,13 @@ Keep this short and current. As of 2026-12-17.
   SCHEDULED in vidIQ for Instagram 2026-12-23 07:15 UTC at the owner's yes, post
   `842512b8` [grep: C02 IS SCHEDULED FOR INSTAGRAM]. C03 "4 free trial traps"
   MADE the same day, 22.5 Higgsfield, 4 vidIQ, keyword TRIAL [grep: COUNTDOWN C03 IS MADE],
-  SCHEDULED in vidIQ for Instagram 2026-12-26 07:15 UTC at the owner's yes, post
-  `de51a9ce` [grep: C03 IS SCHEDULED FOR INSTAGRAM].
+  SCHEDULED in vidIQ for Instagram 2026-12-23 17:15 UTC, moved from 26 December
+  at the owner's word, post `de51a9ce` [grep: C03 IS RESCHEDULED FOR 23 DECEMBER].
+  C04, C05 and C06 MADE the same day, 71.5 Higgsfield, drafted for Instagram on
+  24, 25 and 26 December 07:15 UTC, waiting for the owner's yes
+  [grep: COUNTDOWNS C04, C05 AND C06 ARE MADE]. DECEMBER'S HIGGSFIELD SPEND IS
+  459.95 OF 400 (both chats); none more this month without the owner's word
+  [grep: DECEMBER'S HIGGSFIELD CAP WAS CROSSED].
 - THE ANIME SERIES (Mia, YouTube only): pilot 2026-12-21, Muse won; EPISODE 1
   "Just two" MADE the same day [grep: ANIME EPISODE 1 IS MADE], PUBLIC on
   @gettrimio with the AI disclosure at the owner's word, 2026-12-22, `jsuWmnUPEig`; read at

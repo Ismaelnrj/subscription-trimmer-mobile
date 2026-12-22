@@ -1,0 +1,126 @@
+{
+  "onsets": [
+    0.0,
+    3.02,
+    3.85,
+    8.36,
+    14.21,
+    17.64,
+    20.27,
+    24.22
+  ],
+  "voice_end": 27.89,
+  "tail": 1.8,
+  "bpm": 100,
+  "labels": [
+    [
+      "4",
+      "subscriptions you<br>might pay twice"
+    ],
+    [
+      "4",
+      "YouTube Music"
+    ],
+    [
+      "3",
+      "Cloud storage"
+    ],
+    [
+      "2",
+      "Prime Video"
+    ],
+    [
+      "1",
+      "?"
+    ],
+    [
+      "1",
+      "Two plans, one home"
+    ]
+  ],
+  "label_times": [
+    [
+      0,
+      3.85
+    ],
+    [
+      3.85,
+      8.36
+    ],
+    [
+      8.36,
+      14.21
+    ],
+    [
+      14.21,
+      17.64
+    ],
+    [
+      17.64,
+      20.27
+    ],
+    [
+      20.27,
+      24.22
+    ]
+  ],
+  "lines": [
+    "4 subscriptions you might pay for twice without knowing.",
+    "Checked yours?",
+    "Number 4, YouTube Music. YouTube Premium already includes it.",
+    "Number 3, cloud storage. Microsoft 365 Personal includes a terabyte.",
+    "Number 2, Prime Video. It's part of Amazon Prime.",
+    "But number 1 lives under your own roof.",
+    "Two of you, two plans. One family plan covers both.",
+    "Trimio puts them in one list, so a double stands out."
+  ],
+  "ticks": [
+    3.85,
+    8.36,
+    14.21,
+    20.27
+  ],
+  "chimes": [
+    23.96
+  ],
+  "shots": [
+    [
+      "s1.mp4",
+      0,
+      3.85
+    ],
+    [
+      "s2.mp4",
+      3.85,
+      8.36
+    ],
+    [
+      "s3.mp4",
+      8.36,
+      14.21
+    ],
+    [
+      "s4.mp4",
+      14.21,
+      17.64
+    ],
+    [
+      "s5.mp4",
+      17.64,
+      24.22
+    ]
+  ],
+  "card_at": 24.22,
+  "card_shot": "store-assets/screenshots/en/05-stats.png",
+  "card_shot_width": 1080,
+  "card_crop": [
+    245,
+    860,
+    590,
+    445
+  ],
+  "ask": "Free on Google Play. Link in bio.",
+  "subs_skip": [
+    0
+  ]
+}
