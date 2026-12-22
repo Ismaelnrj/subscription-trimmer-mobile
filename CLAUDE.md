@@ -468,11 +468,12 @@ Keep this short and current. As of 2026-12-17.
   PUBLIC the same day with the AI disclosure, `_16T_IkzvN0`; read both about
   2026-12-29 [grep: ANIME EPISODE 2 IS PUBLIC].
   EPISODE 3 "Day 29" (how to cancel an Amazon Prime trial) MADE 2026-12-22, 24
-  credits, draft `4e203234` ready, waiting for the owner's yes; YouTube search only
-  brings views to a title naming one service [grep: ANIME EPISODE 3 IS MADE].
+  credits; YouTube search only brings views to a title naming one service
+  [grep: ANIME EPISODE 3 IS MADE], PUBLIC the same day with the AI disclosure, `ybE7lAuKiq8`;
+  bar: 30 search views by 2027-01-05, under 10 rethink [grep: ANIME EPISODE 3 IS PUBLIC].
   EPISODE 4 "Free Trial, Hidden Dragon", the owner's two Isekai clips made with Codex
   mixed with Mia, MADE 2026-12-22, 9.5 credits, not posted, no draft
-  [grep: THE ISEKAI CROSSOVER, IS MADE]. POSTING ORDER (owner, 2026-12-22): episode 3, the
+  [grep: THE ISEKAI CROSSOVER, IS MADE]. POSTING ORDER (owner, 2026-12-22): episode 3 (done), the
   dragon on its own (`dragon.json`, made the same day, not watched yet), then episode 4;
   each still needs the owner's yes [grep: THE ANIME POSTING ORDER, AND THE DRAGON].
 - THE FOUNDER VIDEO, planned 2026-12-17, not made: 3 minutes on YouTube for people

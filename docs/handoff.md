@@ -139,14 +139,13 @@ One task per chat.
    can it be?" is MADE (history: ANIME EPISODE 2 IS MADE), 24.5 credits, and PUBLIC with the
    AI disclosure since 2026-12-22 (history: ANIME EPISODE 2 IS PUBLIC),
    https://www.youtube.com/watch?v=_16T_IkzvN0. Read it with episode 1 about 2026-12-29.
-   Episode 3, "Day 29", MADE 2026-12-22 (history: ANIME EPISODE 3 IS MADE), 24 credits,
-   vidIQ draft `4e203234` rev `02ad2175` private and unpublished: publish only on the
-   owner's yes to it, with the visibility they name. The owner: "the best sofar! I'll let
-   you know when to post it!" Its "in January" lines hold for a post up to 1 January.
+   Episode 3, "Day 29", 24 credits, is PUBLIC with the AI disclosure since 2026-12-22
+   (history: ANIME EPISODE 3 IS PUBLIC), https://www.youtube.com/watch?v=ybE7lAuKiq8. Bar: 30
+   views from YouTube search by 2027-01-05, under 10 rethink the format.
    Episode 4, "Free Trial, Hidden Dragon", mixes the owner's two Isekai clips made with
    Codex and Mia (history: THE ISEKAI CROSSOVER, IS MADE), 9.5 credits, on the review page,
    watched and liked ("Really great this one"). THE OWNER'S ORDER (history: THE ANIME
-   POSTING ORDER): episode 3, then the dragon on its own (`tools/reels/anime/dragon.json`,
+   POSTING ORDER): episode 3 (done), then the dragon on its own (`tools/reels/anime/dragon.json`,
    on the review page, not watched yet), then episode 4. An order, not a yes: ask before
    each post. Neither the dragon nor episode 4 has a vidIQ draft yet.
 4b. January: re-check the five web guides' steps against each service's help

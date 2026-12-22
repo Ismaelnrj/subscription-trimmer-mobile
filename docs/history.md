@@ -10172,3 +10172,19 @@ covered by the standing rule above: ask first.
   seconds of dragon footage, so leave a few days between the two.
 - Read the same hour (5 vidIQ credits): episode 1 had 3 views and episode 2 had 7,
   about 8 and 6.5 hours after going public. Too early to judge; the read stays 2026-12-29.
+
+## 2026-12-22: ANIME EPISODE 3 IS PUBLIC
+
+- The owner, after asking "Do you think is a good idea?": "yes, post it public with the
+  AI label". Draft `4e203234-c990-483d-a65f-0c682cd053b9`, visibility switched to public
+  (rev `ce74bf2a`), publication `860d09b5-50c6-424f-8074-dc8522c964dd`: COMPLETED, read
+  from vidIQ, about 14:33Z, 0 credits. https://www.youtube.com/watch?v=ybE7lAuKiq8 ,
+  "How to cancel Amazon Prime free trial before it charges you", @gettrimio, AI
+  disclosure true on the draft that went out, oEmbed 200 with the right title and
+  channel at 14:34Z. YouTube only.
+- Bar, told to the owner: 30 views from YouTube SEARCH by 2027-01-05 means more Mia
+  episodes that each name one service; under 10 means rethink the format before another
+  24 credits. The YouTube Premium Short with the same title shape had 496 views in all
+  on this date, 416 of 479 from search at the last read.
+- Next in the owner's order: the dragon on its own, once watched and approved (about
+  26 December suggested), then the crossover a few days later. Neither is approved.
