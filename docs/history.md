@@ -10115,3 +10115,40 @@ covered by the standing rule above: ask first.
   18177894823460375, regular reel, AI label on, 0 credits. Instagram only.
 - Read at 7 days, about 2026-12-29: the character median (211 views, skip under
   50%) and the comments (10+ LIST works, under 3 does not).
+
+## 2026-12-22: ANIME EPISODE 4, THE ISEKAI CROSSOVER, IS MADE
+
+- The owner: "I Spoke to codex and we made some other anime video for trimio ! As
+  ISEKAI , are you able to mix both to make it work together?!" Yes: "Free Trial,
+  Hidden Dragon", 34.9 s, `tools/reels/anime/e04.json`. NOT POSTED, no vidIQ draft:
+  posting needs the owner's yes naming YouTube, and it goes out after episode 3,
+  whose letter slot it calls back to.
+- WHERE THE ISEKAI CLIPS CAME FROM: Higgsfield Anime Studio, made by the owner with
+  Codex, found in the generation history: job `4a3bcf30-2387-4989-940b-45461e62ad9a`
+  (10 s, 25 credits, 2026-12-21; Leo, the dragon Vell, "If he forgets, I get paid for a
+  year.") and job `66ec2f6d-d879-4fc6-bd08-d202e7ceb562` (12 s, 30 credits,
+  2026-12-22; "Happy renewal day." "You remembered?" "Trimio did."). These are the two
+  Anime Studio spends the entries above recorded as not this session's.
+- WHY THEY FIT: both casts have the same villain, someone who is paid only if you
+  forget. Vell loses, the man at Mia's door loses, and a new shared scene has the two
+  of them in the snow with Leo's cupcake: "Mine remembered, too." "Trimio?" "Trimio."
+  Both Codex clips are used nearly whole, dead gaps cut, plus 3.7 s of episode 3.
+- NEW FOOTAGE: key frame job `8b9972e6-90fa-4b13-8b55-96adae903db1` (gpt_image_2_6, 1
+  credit), then Muse Video 2.0 job `ee1facea-6ab5-4424-9bc4-bebb52fc145e` (8 s, 8
+  credits, first take used). The same frame on Nano Banana 3, job
+  `889c2eb8-bd19-473b-97e9-bae75269e03c` (0.5), sat queued for over seven minutes and
+  finished too late, unused. 9.5 credits, balance 787.55 to 778.05. One vidIQ keyword
+  read for the title.
+- Checked: `safe_zone.py` (after moving one caption down), `has_audio.py` (34.9 of
+  34.9 s, mean -16.9 dB), `story_loop.py` READY after the dragon's year got a number on
+  screen (12 x $9.99 = $119.88, an example price, no service named), `check_copy.py`
+  clean. `caption.py` says REVIEW, no number or name before the fold, kept: the dragon
+  is the hook. An offline recogniser heard every line in the final mix; "Trimio" comes
+  back as "trim me you" and "trim your", in the Codex clips too. Phones in those clips
+  show a back, dark glass and a mint glow, no invented screen.
+- NOT PROVEN: that Vell's one new word sounds like the same dragon. The source clips
+  put that voice anywhere from 138 to 314 Hz and the new word is at 247 Hz, so the owner's
+  ear decides. The drawing style changes three times; two captions carry the jumps.
+- Final file sha256 `6e7e07959dea23aa3283d3598779ff9c623b4e629fbb28e3c9974731fb6b0885`,
+  17,609,381 bytes, on the review page (episode 4 on top). It is a Shorts feed piece,
+  not a search piece: read it against Day Six's 219 feed views, never the search Shorts.

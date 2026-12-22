@@ -1,0 +1,39 @@
+{
+  "_about": "Episode 4, 'Free Trial, Hidden Dragon': the owner's two Isekai clips made with Codex on Anime Studio (e04-a.mp4 is job 4a3bcf30, e04-b.mp4 is job 66ec2f6d) joined to Mia's world. e03-b.mp4 is episode 3's letter slot shot, e04-c.mp4 is Muse job ee1facea, drawn from the shared key frame (job 8b9972e6): the man and the dragon in the snow. Times measured off the clips' own speech and cuts. Post it after episode 3, whose letter slot it calls back to.",
+  "clips": [
+    ["e04-a.mp4", 0.0, 9.95],
+    ["e04-b.mp4", 0.25, 3.4], ["e04-b.mp4", 3.5, 4.95], ["e04-b.mp4", 5.3, 7.3], ["e04-b.mp4", 7.5, 9.0], ["e04-b.mp4", 9.3, 11.9],
+    ["e03-b.mp4", 7.6, 11.3],
+    ["e04-c.mp4", 0.2, 7.85]
+  ],
+  "top": [
+    ["Free Trial,<br>Hidden Dragon", 0.0, 2.0, 64, 306],
+    ["12 × $9.99 = $119.88", 3.35, 4.95, 56, 306],
+    ["One year later", 9.98, 12.2, 64, 306],
+    ["Meanwhile, next door", 20.68, 22.6, 56, 336],
+    ["After work", 24.38, 26.2, 64, 306]
+  ],
+  "subs": [
+    ["If he forgets,", 2.1, 3.2],
+    ["I get paid for a year.", 3.35, 4.95],
+    ["Free trial ends tomorrow.", 6.0, 7.4],
+    ["Who reminded you?", 8.6, 9.9],
+    ["A whole year.", 10.15, 11.25],
+    ["He must've forgotten.", 11.5, 12.65],
+    ["Happy renewal day.", 15.1, 16.35],
+    ["You remembered?", 16.9, 18.0],
+    ["Trimio did.", 18.75, 19.8],
+    ["One last offer?", 20.87, 22.0],
+    ["Continue to cancel.", 22.4, 23.5],
+    ["Mine remembered, too.", 24.55, 26.1],
+    ["Trimio?", 26.5, 27.5],
+    ["Trimio.", 28.0, 28.95]
+  ],
+  "music_off": [[18.05, 20.5], [26.2, 29.3]],
+  "card_line": "Get reminded before it renews.",
+  "ask": "Free on Google Play.<br>Link on the channel.",
+  "card_shot": "app-dashboard-en.webp",
+  "card_len": 2.9,
+  "bpm": 104,
+  "music_level": 0.12
+}

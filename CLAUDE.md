@@ -470,6 +470,9 @@ Keep this short and current. As of 2026-12-17.
   EPISODE 3 "Day 29" (how to cancel an Amazon Prime trial) MADE 2026-12-22, 24
   credits, draft `4e203234` ready, waiting for the owner's yes; YouTube search only
   brings views to a title naming one service [grep: ANIME EPISODE 3 IS MADE].
+  EPISODE 4 "Free Trial, Hidden Dragon", the owner's two Isekai clips made with Codex
+  mixed with Mia, MADE 2026-12-22, 9.5 credits, not posted, no draft; goes after
+  episode 3 [grep: THE ISEKAI CROSSOVER, IS MADE].
 - THE FOUNDER VIDEO, planned 2026-12-17, not made: 3 minutes on YouTube for people
   with the problem, the owner's reason as text on screen, a vidIQ narrator for the
   tips, the first minute tested on Instagram first; plan in `tools/reels/README.md`

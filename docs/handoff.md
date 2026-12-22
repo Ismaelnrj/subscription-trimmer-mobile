@@ -143,6 +143,9 @@ One task per chat.
    vidIQ draft `4e203234` rev `02ad2175` private and unpublished: publish only on the
    owner's yes to it, with the visibility they name. The owner: "the best sofar! I'll let
    you know when to post it!" Its "in January" lines hold for a post up to 1 January.
+   Episode 4, "Free Trial, Hidden Dragon", mixes the owner's two Isekai clips made with
+   Codex and Mia (history: THE ISEKAI CROSSOVER, IS MADE), 9.5 credits, on the review page,
+   waiting for the owner to watch it. No vidIQ draft yet; it goes out after episode 3.
 4b. January: re-check the five web guides' steps against each service's help
    pages, then change "(2026)" and the checked date in `tools/build-guides.mjs`
    data. Blog articles (reader's problem, not Trimio) only after the Search
