@@ -146,8 +146,9 @@ One task per chat.
    Codex and Mia (history: THE ISEKAI CROSSOVER, IS MADE), 9.5 credits, on the review page,
    watched and liked ("Really great this one"). THE OWNER'S ORDER (history: THE ANIME
    POSTING ORDER): episode 3 (done), then the dragon on its own (`tools/reels/anime/dragon.json`,
-   on the review page, not watched yet), then episode 4. An order, not a yes: ask before
-   each post. Neither the dragon nor episode 4 has a vidIQ draft yet.
+   done: PUBLIC since 2026-12-22, https://www.youtube.com/watch?v=--jGZdv6z5w, bar over 50
+   views by 2026-12-29), then episode 4. An order, not a yes: ask before posting it. It has
+   no vidIQ draft yet and opens with the dragon's 21 seconds, so not before about 12-26.
 4b. January: re-check the five web guides' steps against each service's help
    pages, then change "(2026)" and the checked date in `tools/build-guides.mjs`
    data. Blog articles (reader's problem, not Trimio) only after the Search

@@ -10188,3 +10188,21 @@ covered by the standing rule above: ask first.
   on this date, 416 of 479 from search at the last read.
 - Next in the owner's order: the dragon on its own, once watched and approved (about
   26 December suggested), then the crossover a few days later. Neither is approved.
+
+## 2026-12-22: THE DRAGON IS PUBLIC ON YOUTUBE
+
+- The owner: "post the dragon one, public with the AI label". New draft
+  `d00394f0-5d3d-493e-bee8-54dbc0cd5933` (rev `f530ff90`), upload
+  `7b750cdb-33ee-4724-96e6-cfa8fbb13003`, the stored copy equal to the review page's file
+  by sha256 (`2a36141c`), title and description equal to the page. Publication
+  `18c43eb3-f846-4dd8-9721-13acf66209d8`: COMPLETED, read from vidIQ, about 14:57Z, 0
+  credits. https://www.youtube.com/watch?v=--jGZdv6z5w , "I got isekai'd, but my free
+  trial ends tomorrow", @gettrimio, AI disclosure true on the draft that went out, oEmbed
+  200 with the right title and channel at 14:57Z. YouTube only. Posted the same day as
+  episodes 1 to 3, against the suggested 26 December, at the owner's word.
+- Bar: over 50 views by 2026-12-29. The 12 older videos on the public feed had a median of
+  52 on this date (0 to 262, at 5 to 27 days old). "isekai" is a feed topic, not a search
+  for a problem, so judge it on views, not on search traffic. Feed counts the same minute:
+  episode 1 had 3 views, episode 2 had 7, episode 3 had 1 (24 minutes old).
+- Next: the crossover (episode 4), which opens with the same 21 seconds, so not before
+  about 26 December, on its own yes.

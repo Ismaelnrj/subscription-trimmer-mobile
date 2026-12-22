@@ -92,7 +92,7 @@ something the app does not do.
 | Anime episode 1, "Just two" | Forgotten subscriptions: her free trial just cost $12.99. So how many is she actually paying for? | forgotten subscriptions (~5,000, 44), subscription trap, free trial | YouTube only, public 2026-12-22 (`jsuWmnUPEig`, title "Forgotten subscriptions: she thought she only paid for two", read back off oEmbed) |
 | Anime episode 2, "How hard can it be?" | Cancel subscriptions before midnight: how hard can it be? | cancel subscriptions (~10,000, 49), subscription trap | YouTube only, public 2026-12-22 (`_16T_IkzvN0`, read back off oEmbed) |
 | Anime episode 3, "Day 29" | How to cancel Amazon Prime free trial before it charges you $14.99. | amazon prime cancel, how to cancel amazon prime, free trial | YouTube only, public 2026-12-22 (`ybE7lAuKiq8`, title "How to cancel Amazon Prime free trial before it charges you", read back off oEmbed) |
-| The dragon on its own, "I got isekai'd" | I got isekai'd, but my free trial ends tomorrow. | isekai (~1,503,600, 52), isekai anime, free trial | YouTube only, proposed 2026-12-22, posts before episode 4 |
+| The dragon on its own, "I got isekai'd" | I got isekai'd, but my free trial ends tomorrow. | isekai (~1,503,600, 52), isekai anime, free trial | YouTube only, public 2026-12-22 (`--jGZdv6z5w`, title "I got isekai'd, but my free trial ends tomorrow", read back off oEmbed) |
 | Anime episode 4, "Free Trial, Hidden Dragon" | An isekai anime short about a free trial, and the dragon who gets paid for a year if he forgets it. | isekai (~1,503,600, 52), isekai anime (~397,300, 42), free trial | YouTube only, proposed 2026-12-22, for the Shorts feed and not for search |
 
 Change "proposed" to "live" only once the title is read back off
