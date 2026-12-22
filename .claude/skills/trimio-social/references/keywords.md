@@ -86,7 +86,7 @@ something the app does not do.
 | How-to long video, YouTube Premium (EN, 16:9) | How to cancel YouTube Premium subscription in 4 steps | how to cancel youtube premium subscription (~4,300, 51) | Made 2026-12-03, YouTube only, tagged Play link in the description, not posted |
 | Episode 6, code made | Subscription trap: free for 7 days, card required. | subscription trap (~24,900, 47), free trial | YouTube public 2026-12-12 (`huqBntrzYmk`, title "Subscription trap: why a free trial needs your card"); Instagram live 2026-12-12 (`Dg1skFvvh52`) |
 | Anime episode 1, "Just two" | Forgotten subscriptions: her free trial just cost $12.99. So how many is she actually paying for? | forgotten subscriptions (~5,000, 44), subscription trap, free trial | YouTube only, public 2026-12-22 (`jsuWmnUPEig`, title "Forgotten subscriptions: she thought she only paid for two", read back off oEmbed) |
-| Anime episode 2, "How hard can it be?" | Cancel subscriptions before midnight: how hard can it be? | cancel subscriptions (~10,000, 49), subscription trap | YouTube only, draft 2026-12-22, not published |
+| Anime episode 2, "How hard can it be?" | Cancel subscriptions before midnight: how hard can it be? | cancel subscriptions (~10,000, 49), subscription trap | YouTube only, public 2026-12-22 (`_16T_IkzvN0`, read back off oEmbed) |
 
 Change "proposed" to "live" only once the title is read back off
 `vidiq_get_videos_by_ids` or the caption off the post.

@@ -461,8 +461,9 @@ Keep this short and current. As of 2026-12-17.
   "Just two" MADE the same day [grep: ANIME EPISODE 1 IS MADE], PUBLIC on
   @gettrimio with the AI disclosure at the owner's word, 2026-12-22, `jsuWmnUPEig`; read at
   7 days against the channel's Shorts median [grep: ANIME EPISODE 1 IS PUBLIC].
-  EPISODE 2 "How hard can it be?" MADE 2026-12-22, 24.5 credits, draft `45abd042` ready,
-  waiting for the owner's yes [grep: ANIME EPISODE 2 IS MADE].
+  EPISODE 2 "How hard can it be?" MADE 2026-12-22, 24.5 credits [grep: ANIME EPISODE 2 IS MADE],
+  PUBLIC the same day with the AI disclosure, `_16T_IkzvN0`; read both about
+  2026-12-29 [grep: ANIME EPISODE 2 IS PUBLIC].
 - THE FOUNDER VIDEO, planned 2026-12-17, not made: 3 minutes on YouTube for people
   with the problem, the owner's reason as text on screen, a vidIQ narrator for the
   tips, the first minute tested on Instagram first; plan in `tools/reels/README.md`

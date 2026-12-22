@@ -10018,3 +10018,17 @@ covered by the standing rule above: ask first.
   before midnight: how hard can it be?". NOT PUBLISHED.
 - Credits: a 30 credit Anime Studio spend at 2026-12-22T05:51:41Z is not this
   session's (its transcript holds no such call), like the 25 on 2026-12-21.
+
+## 2026-12-22: ANIME EPISODE 2 IS PUBLIC
+
+- The owner, after the exact draft was shown: "yes, post it public with the AI
+  label". Draft `45abd042-8d9a-4bf3-affe-d48793d7a22a` changed to public,
+  `containsSyntheticMedia` true kept (revision `c44fdf31`), published to
+  @gettrimio: completed, https://www.youtube.com/watch?v=_16T_IkzvN0, about
+  07:04Z. Read back: oEmbed answers 200 with the title and author Trimio; the AI
+  disclosure reads true in the published post. The label as viewers see it is
+  not readable from a sandbox. Two episodes went public within about 80 minutes,
+  so their first days overlap: compare each with the channel's Shorts median.
+- READ about 2026-12-29, with episode 1: views against that median, then installs
+  tagged `utm_source=youtube`, `utm_campaign=channel`. Episode 3 is advised only
+  if one of the two beats the median or brings an install; the owner decides.
