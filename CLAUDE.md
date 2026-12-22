@@ -457,8 +457,9 @@ Keep this short and current. As of 2026-12-17.
   read about 2026-12-26 [grep: COMMITTEE EPISODE 3 IS ON INSTAGRAM].
 - COUNTDOWN REELS (`tools/reels/countdown/`), from the owner's cardinal.io
   screenshot, not parked (owner, 2026-12-21): C01 "4 places your subscriptions
-  hide" MADE 2026-12-21 (26.75 Higgsfield, 5 vidIQ), on the review page, Instagram
-  only, draft `cb8940c2` ready, waiting for the owner's yes [grep: COUNTDOWN C01 IS MADE].
+  hide" MADE 2026-12-21 (26.75 Higgsfield, 5 vidIQ) [grep: COUNTDOWN C01 IS MADE], on
+  Instagram since 2026-12-22 (`DhPs4wEhw1z`, regular reel, AI label on; a trial
+  reel was refused), read about 2026-12-29 [grep: COUNTDOWN C01 IS ON INSTAGRAM].
 - THE ANIME SERIES (Mia, YouTube only): pilot 2026-12-21, Muse won; EPISODE 1
   "Just two" MADE the same day [grep: ANIME EPISODE 1 IS MADE], PUBLIC on
   @gettrimio with the AI disclosure at the owner's word, 2026-12-22, `jsuWmnUPEig`; read at

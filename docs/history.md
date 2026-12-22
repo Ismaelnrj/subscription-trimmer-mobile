@@ -10105,3 +10105,13 @@ covered by the standing rule above: ask first.
 - Same post switched back to a regular reel, AI label on: draft `cb8940c2`,
   revision `ee77bc7a`, new publication `50cebc78-833e-4437-8de1-c37178772e68`.
   Waiting for the owner's yes to post it as a regular reel.
+
+## 2026-12-22: COUNTDOWN C01 IS ON INSTAGRAM
+
+- The owner: "Yes, post it as a regular reel". Published from draft
+  `cb8940c2-ceba-483a-899a-9b7b392b2598` rev `ee77bc7a`, publication
+  `50cebc78-833e-4437-8de1-c37178772e68`: COMPLETED, read from vidIQ,
+  https://www.instagram.com/reel/DhPs4wEhw1z/ (`DhPs4wEhw1z`), platformPostId
+  18177894823460375, regular reel, AI label on, 0 credits. Instagram only.
+- Read at 7 days, about 2026-12-29: the character median (211 views, skip under
+  50%) and the comments (10+ LIST works, under 3 does not).
