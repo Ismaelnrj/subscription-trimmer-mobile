@@ -460,6 +460,10 @@ Keep this short and current. As of 2026-12-17.
   hide" MADE 2026-12-21 (26.75 Higgsfield, 5 vidIQ) [grep: COUNTDOWN C01 IS MADE], on
   Instagram since 2026-12-22 (`DhPs4wEhw1z`, regular reel, AI label on; a trial
   reel was refused), read about 2026-12-29 [grep: COUNTDOWN C01 IS ON INSTAGRAM].
+  AUDITED 2026-12-22: number 4 came at 8.2 s, viewers left at 4.9 s; `make.py`
+  now refuses a late count [grep: THE COUNTDOWN AUDIT, AS A RIVAL WOULD]. C02 "4
+  cancel mistakes" MADE the same day, 22.5 Higgsfield, 4 vidIQ, Instagram draft
+  `842512b8` waiting for the owner's yes [grep: COUNTDOWN C02 IS MADE].
 - THE ANIME SERIES (Mia, YouTube only): pilot 2026-12-21, Muse won; EPISODE 1
   "Just two" MADE the same day [grep: ANIME EPISODE 1 IS MADE], PUBLIC on
   @gettrimio with the AI disclosure at the owner's word, 2026-12-22, `jsuWmnUPEig`; read at

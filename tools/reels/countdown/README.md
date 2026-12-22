@@ -54,3 +54,54 @@ made 2026-12-21 for 26.75 Higgsfield credits and 5 vidIQ (history: COUNTDOWN
 C01 IS MADE). READ at 7 days against the character
 median (211 views, skip under 50%) and the comments: 10+ LIST comments means
 the keyword works; under 3 means it does not.
+
+## C02, "4 cancel mistakes that keep you paying"
+
+Script `c02-script.txt`, spec `c02.json`, caption `c02-caption.txt` (CANCEL,
+answered with the reply below). Made 2026-12-22 after the audit (history: THE
+COUNTDOWN AUDIT, AS A RIVAL WOULD): the count starts at 3.5 s, the subscription
+is a character (a mint clay creature that survives every mistake), the card is
+a readable crop of the real cancel guide. 22.5 Higgsfield credits, 4 vidIQ.
+STEPS, the same for any countdown: one style still, five Muse clips with it as
+`image_references`, one vidIQ dialogue, then
+`python3 tools/reels/countdown/tighten.py voice.mp3 <workdir> <line starts>`
+for `voice-tight.wav` and the onsets, then `make.py`. `make.py` refuses a spec
+whose number 4 starts after 4 s.
+
+## The DMs, ready to paste (the audit, 2026-12-22)
+
+A keyword in a caption is a promise, and before this there was nothing written
+to keep it: every reply would have been typed by hand, and an install from it
+would have reached Play with no tag. These are the replies, each with its own
+tagged link from `marketing-links.md`, so Play Console counts which keyword
+brought the install (`utm_medium=dm`, campaign `list` or `cancel`). DMs stay
+the owner's to send. Each fact comes from the checked carousels
+(`carousel/find-subscriptions.html`, `carousel/cancel-checklist.html`).
+
+LIST (C01, and the find subscriptions carousel):
+
+```
+Here are all 6 places your subscriptions hide:
+1. Your bank app, a full year back: search for amounts that repeat.
+2. Google Play: your profile, then Payments and subscriptions, then Subscriptions.
+3. PayPal: Settings, then Payments, then Automatic payments.
+4. Amazon: Your Memberships and Subscriptions.
+5. Your inbox: search for receipt, renewal and free trial.
+6. Your phone bill: any line that is not your plan.
+Trimio keeps them in one list and reminds you before every renewal. Free on Google Play:
+https://play.google.com/store/apps/details?id=com.trimio.app&referrer=utm_source%3Dinstagram%26utm_medium%3Ddm%26utm_campaign%3Dlist
+```
+
+CANCEL (C02, and the cancel checklist carousel):
+
+```
+Before you cancel, check these 6 things:
+1. Deleting the app does not cancel. Cancel in your account.
+2. Paid through Google Play? Cancel in the Play Store app: your profile, then Payments and subscriptions.
+3. You usually keep access until the period ends.
+4. Some free trials end the moment you cancel (Spotify's does). Set a reminder for the day before instead.
+5. Keep the confirmation email. It is your proof.
+6. They may offer a pause first. On YouTube, tap Continue to cancel.
+Trimio has step by step cancel guides for over 30 services. Free on Google Play:
+https://play.google.com/store/apps/details?id=com.trimio.app&referrer=utm_source%3Dinstagram%26utm_medium%3Ddm%26utm_campaign%3Dcancel
+```

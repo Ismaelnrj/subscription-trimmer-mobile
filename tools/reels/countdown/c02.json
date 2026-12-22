@@ -1,0 +1,27 @@
+{
+  "onsets": [0.0, 2.74, 3.49, 7.6, 11.94, 16.35, 19.46, 22.46],
+  "voice_end": 25.51,
+  "tail": 1.8,
+  "bpm": 100,
+  "labels": [["4", "cancel mistakes<br>that keep you paying"], ["4", "Tapping pause"], ["3", "No confirmation<br>email"], ["2", "The wrong place"], ["1", "?"], ["1", "Deleting the app"]],
+  "label_times": [[0, 3.49], [3.49, 7.6], [7.6, 11.94], [11.94, 16.35], [16.35, 19.46], [19.46, 22.46]],
+  "lines": [
+    "4 cancel mistakes that keep you paying.",
+    "Made one?",
+    "Number 4, tapping pause. A pause is not a cancel.",
+    "Number 3, no confirmation email. No proof you cancelled.",
+    "Number 2, wrong place. Billed by Google Play? Cancel there.",
+    "But number 1 feels exactly like cancelling.",
+    "Deleting the app. The subscription keeps running.",
+    "Cancel it right, with over 30 guides in Trimio."
+  ],
+  "ticks": [3.49, 7.6, 11.94, 19.46],
+  "chimes": [22.2],
+  "shots": [["s1.mp4", 0, 3.49], ["s2.mp4", 3.49, 7.6], ["s3.mp4", 7.6, 11.94], ["s4.mp4", 11.94, 16.35], ["s5.mp4", 16.35, 22.46]],
+  "card_at": 22.46,
+  "card_shot": "store-assets/screenshots/en/02-cancel.png",
+  "card_shot_width": 1080,
+  "card_crop": [245, 650, 590, 590],
+  "ask": "Free on Google Play. Link in bio.",
+  "subs_skip": [0]
+}

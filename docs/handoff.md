@@ -6,7 +6,8 @@ the same day by the session on `claude/tender-johnson-o9n236`, which did step 1,
 on 2026-12-18 and 19 by the same session, which made and posted episode 3,
 and on 2026-12-21, which tagged the site's Play buttons (history: THE SITE'S
 PLAY BUTTONS ARE TAGGED), made countdown C01 (history: COUNTDOWN C01 IS MADE)
-and ran the anime pilot (history: THE ANIME PILOT) and made and posted its episode 1
+and on 2026-12-22, which posted C01, audited it and made C02 (history: THE
+COUNTDOWN AUDIT, AS A RIVAL WOULD), and ran the anime pilot (history: THE ANIME PILOT) and made and posted its episode 1
 (history: ANIME EPISODE 1 IS MADE, ANIME EPISODE 1 IS PUBLIC).
 Read this right after CLAUDE.md. It can be stale: check `git log --since=2026-12-17`
 before trusting it, and REWRITE it (do not append) before a session ends.
@@ -129,6 +130,13 @@ One task per chat.
    regular reel, AI label on (a trial reel was refused: history INSTAGRAM REFUSES
    TRIAL REELS). Read about 2026-12-29 (history: COUNTDOWN C01 IS ON INSTAGRAM). December's Higgsfield cap is 400 (owner, 2026-12-21).
    Higgsfield default is now Muse Video 2.0 (history: MUSE VIDEO 2.0 IS THE DEFAULT).
+3c. COUNTDOWN C02, "4 cancel mistakes that keep you paying", MADE 2026-12-22
+   after the audit (history: THE COUNTDOWN AUDIT, AS A RIVAL WOULD; COUNTDOWN
+   C02 IS MADE). On the review page. Instagram draft `842512b8-a059-497a-865a-31383e8974d4`
+   rev `3ae08eb9` (publication `dbbad4fc`), regular reel, AI label on: publish
+   on the owner's yes, then read at 7 days against C01. The CANCEL and LIST DM
+   replies are in `tools/reels/countdown/README.md`. December's Higgsfield spend
+   244.45 of 400.
 3c. THE ANIME PILOT (history: THE ANIME PILOT): one 10 s vertical scene on Anime
    Studio and on Muse, 22.25 credits, page https://claude.ai/artifact/C8ZhyYtLKk8idqNvFujAMt.
    Muse won on frames. YOUTUBE ONLY (owner, 2026-12-21). EPISODE 1 "Just two" is

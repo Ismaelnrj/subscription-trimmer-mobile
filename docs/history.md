@@ -10206,3 +10206,55 @@ covered by the standing rule above: ask first.
   episode 1 had 3 views, episode 2 had 7, episode 3 had 1 (24 minutes old).
 - Next: the crossover (episode 4), which opens with the same 21 seconds, so not before
   about 26 December, on its own yes.
+
+## 2026-12-22: THE COUNTDOWN AUDIT, AS A RIVAL WOULD
+
+- The owner: "make the next countdown reel, C02 but before that make an audit
+  deep as you were the competition and fix bugs, problems and things that needs
+  to be fix". Read as the countdown reels and what they lead to (the reel, the
+  comment keyword, the DM, the profile), judged the way a rival account would.
+- C01 SIX HOURS IN (read from vidIQ 15:10Z, 5 credits): 113 views, 2 saves, 0
+  comments, average watch 4.9 s of 29 (16.8%), 65.1% skipped. The reels with
+  characters skip 30.5% (committee episode 3) to 50.7%; the code made text
+  reels 71 to 78%. C01's NUMBER 4 ARRIVED AT 8.2 s, after three setup lines, so
+  the average viewer left before the count the format promises began.
+- FIXED: `make.py` now refuses a spec whose number 4 starts after 4 s (C01
+  itself fails it, on purpose); the end card can show a crop of a real screen at
+  560 px wide (C01's whole phone at 256 px could not be read at feed size, with
+  the card's lower half empty); a subtitle that repeats the title box can be
+  skipped. `tighten.py` cuts the voice's pauses and prints the onsets, a step
+  C01 did by hand.
+- FIXED: the comment keyword had nothing written to keep its promise, and an
+  install from a DM would have reached Play untagged. `marketing-links.md` now
+  has `utm_medium=dm` links (campaign `list` and `cancel`), and the countdown
+  README has the LIST and CANCEL replies ready to paste, `check_copy.py` clean.
+- THE OWNER'S, not fixable from here: the profile's name field reads "Ismael",
+  so the bold name on the profile is not Trimio (bio and link are fine:
+  Linktree, "Know before you pay", 9 followers, 53 posts).
+- Left alone: the title box's big 4 doubles as the count's 4 (read as one
+  idea, not a defect).
+
+## 2026-12-22: COUNTDOWN C02 IS MADE
+
+- "4 cancel mistakes that keep you paying": 4 tapping pause, 3 no confirmation
+  email, 2 the wrong place (billed by Google Play, cancel there), 1 deleting the
+  app. Every claim is in the app's own cancel guide or the checked carousel
+  `carousel/cancel-checklist.html`; the end card is a crop of the real guide
+  (`store-assets/screenshots/en/02-cancel.png`), which says both of the last two.
+- The audit's fixes in it: number 4 at 3.49 s (C01 8.24); a character, a mint
+  clay creature that is the subscription and survives each mistake; the card
+  readable. `story_loop.py` READY, `hookscore.py` 81.4 STRONG for the hook.
+- Made: one Nano Banana 3 still (0.5, job `25ac1bb5`) as `image_references`
+  for five Muse Video 2.0 clips (4, 4, 4, 4, 6 s), all first takes. Higgsfield
+  778.05 to 755.55 (22.5), read before and after; December so far 244.45 of the
+  400 cap, both chats together. Voices: one vidIQ dialogue, George and Lily, 4
+  credits as quoted, 29.0 s raw, 25.5 s tightened.
+- Checks: `has_audio.py` PASS (27.3 of 27.3 s, -16.1 dB), `safe_zone.py` PASS,
+  the same colours as C01 (contrast measured then), `caption.py` READY with
+  "cancel subscriptions", `check_copy.py` clean, the director's sheet of every
+  shot (one cut inside S3, while the envelope flies off, kept).
+- vidIQ upload `164fe9e8-34f8-4f93-b0a8-4a4556ebf484`, sha256 a71e285e… read
+  back and matching. Instagram draft `842512b8-a059-497a-865a-31383e8974d4` rev
+  `3ae08eb9`, publication `dbbad4fc-912a-4849-9b49-0872f119b33f`, regular reel,
+  AI label on (echoed). Waiting for the owner's yes. The CANCEL reply and its
+  tagged link are in the countdown README.

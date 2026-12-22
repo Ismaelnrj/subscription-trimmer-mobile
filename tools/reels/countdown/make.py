@@ -33,17 +33,30 @@ def subtitle(text):
 
 def card(line, ask):
     mark = (REPO / "backend/mark.svg").read_text()
-    shot = f"file://{REPO}/backend/site/{spec['card_shot']}"
+    cs = spec["card_shot"]  # a bare name is in backend/site/, a path is from the repo root
+    shot = f"file://{REPO}/{cs if '/' in cs else 'backend/site/' + cs}"
+    if "card_crop" in spec:
+        # the part of the real screen that carries the point, 560 px wide: the whole phone at 256 px
+        # (C01) could not be read at feed size, the audit of 2026-12-22
+        x, y, w, h = spec["card_crop"]; s = 560 / w; full = spec["card_shot_width"] * s
+        img = f'<div style="position:absolute;left:{476-280}px;top:466px;width:560px;height:{h*s:.0f}px;overflow:hidden;' \
+              f'border-radius:30px;box-shadow:0 18px 44px rgba(20,43,58,.22)"><img src="{shot}" style="position:absolute;' \
+              f'left:{-x*s:.0f}px;top:{-y*s:.0f}px;width:{full:.0f}px"></div>'
+    else:
+        img = f'<img src="{shot}" style="position:absolute;left:{476-128}px;top:476px;width:256px;border-radius:30px;' \
+              f'box-shadow:0 18px 44px rgba(20,43,58,.22)">'
     return BASE.replace("background:transparent", f"background:{GROUND}") + \
         f'<div style="position:absolute;left:72px;width:808px;top:316px;text-align:center;color:{NAVY};font:700 58px/1.15 M">{line}</div>' \
-        f'<img src="{shot}" style="position:absolute;left:{476-128}px;top:476px;width:256px;border-radius:30px;' \
-        f'box-shadow:0 18px 44px rgba(20,43,58,.22)">' \
+        + img + \
         f'<div style="position:absolute;left:72px;width:808px;top:1080px;display:flex;justify-content:center;align-items:center;gap:18px">' \
         f'<div style="width:72px;height:72px">{mark.replace("<svg ", "<svg width=72 height=72 ")}</div>' \
         f'<b style="color:{NAVY};font:800 58px M">Trimio</b></div>' \
         f'<div style="position:absolute;left:72px;width:808px;top:1176px;text-align:center;color:{DEEP};font:700 44px M">{ask}</div>'
 
 on = spec["onsets"]
+# the count is the format's promise: C01 reached number 4 at 8.2 s and its viewers left at 4.9 s on
+# average (65% skipped, against 47% for the reels with characters), the audit of 2026-12-22
+assert spec["label_times"][1][0] <= 4.0, f"number 4 starts at {spec['label_times'][1][0]} s: start the count by 4 s"
 end = spec["voice_end"] + spec["tail"]
 pages = {}
 for i, (num, text) in enumerate(spec["labels"]):
@@ -113,7 +126,8 @@ chains.append(f"[{ci}:v]scale=1188:2112,zoompan=z='1+0.035*on/{int(cd * 30)}':x=
 chains.append("".join(f"[v{i}]" for i in range(ci)) + f"[vc]concat=n={ci + 1}:v=1:a=0[base]")
 last, n = "base", ci + 1
 overlays = [(f"label{i}", a, b) for i, (a, b) in enumerate(spec["label_times"])] + \
-           [(f"sub{i}", on[i], on[i + 1]) for i in range(len(spec["lines"]) - 1)]
+           [(f"sub{i}", on[i], on[i + 1]) for i in range(len(spec["lines"]) - 1)
+            if i not in spec.get("subs_skip", [])]  # a line the title box already says word for word
 for j, (name, a, b) in enumerate(overlays):
     inputs += ["-i", str(W / f"{name}.png")]
     chains.append(f"[{last}][{n}:v]overlay=0:0:enable='between(t,{a:.2f},{b - 0.02:.2f})'[o{j}]")
