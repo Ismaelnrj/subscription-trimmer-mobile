@@ -10092,3 +10092,16 @@ covered by the standing rule above: ask first.
   started up to 1 January. Posted later than that, change the two January boxes in
   `tools/reels/anime/e03.json`, render, upload again and make a new draft; it costs
   no Higgsfield credits.
+
+## 2026-12-22: INSTAGRAM REFUSES TRIAL REELS FOR THIS ACCOUNT
+
+- The owner: "Yes please, do it as a trial reel" for C01. The draft got
+  `trialParams.graduationStrategy: SS_PERFORMANCE` (share to followers if it
+  performs well, chosen here as the one needing no action from the owner) and
+  was published: FAILED `rejected`, "This Instagram account doesn't meet
+  Instagram's follower requirement for trial Reels yet; publish it as a regular
+  Reel instead". Nothing posted, 0 credits. A trial reel will be refused again
+  until the account has more followers.
+- Same post switched back to a regular reel, AI label on: draft `cb8940c2`,
+  revision `ee77bc7a`, new publication `50cebc78-833e-4437-8de1-c37178772e68`.
+  Waiting for the owner's yes to post it as a regular reel.
