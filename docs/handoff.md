@@ -133,8 +133,10 @@ One task per chat.
 3c. COUNTDOWN C02, "4 cancel mistakes that keep you paying", MADE 2026-12-22
    after the audit (history: THE COUNTDOWN AUDIT, AS A RIVAL WOULD; COUNTDOWN
    C02 IS MADE). On the review page. Instagram draft `842512b8-a059-497a-865a-31383e8974d4`
-   rev `3ae08eb9` (publication `dbbad4fc`), regular reel, AI label on: publish
-   on the owner's yes, then read at 7 days against C01. The CANCEL and LIST DM
+   (publication `dbbad4fc`), regular reel, AI label on: SCHEDULED in vidIQ for
+   2026-12-23 07:15 UTC at the owner's yes (history: C02 IS SCHEDULED FOR
+   INSTAGRAM). After it: read the link from `vidiq_social_post_status`, then at
+   7 days against C01. The CANCEL and LIST DM
    replies are in `tools/reels/countdown/README.md`. December's Higgsfield spend
    244.45 of 400.
 3c. THE ANIME PILOT (history: THE ANIME PILOT): one 10 s vertical scene on Anime

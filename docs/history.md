@@ -10258,3 +10258,16 @@ covered by the standing rule above: ask first.
   `3ae08eb9`, publication `dbbad4fc-912a-4849-9b49-0872f119b33f`, regular reel,
   AI label on (echoed). Waiting for the owner's yes. The CANCEL reply and its
   tagged link are in the countdown README.
+
+## 2026-12-22: C02 IS SCHEDULED FOR INSTAGRAM
+
+- The owner, asked whether to post C02 to Instagram as a regular reel with the AI
+  label, now or tomorrow: "Yes, schedule it for tomorrow 07:15 UTC". Draft
+  `842512b8-a059-497a-865a-31383e8974d4` moved to that time (rev `2f88ed70`) and
+  published: publication `dbbad4fc-912a-4849-9b49-0872f119b33f` SCHEDULED in
+  vidIQ for 2026-12-23T07:15:00Z, Instagram only, AI label on, 0 credits. Not on
+  Instagram until then; vidIQ sends it, nothing here wakes. To change or cancel it
+  before then: `vidiq_social_post_draft_update` with `replaceScheduled`.
+- After it goes out: read the link from `vidiq_social_post_status`, then at 7
+  days the bar: under 50% skipped, average watch over C01's 4.9 s, 3+ CANCEL
+  comments.
