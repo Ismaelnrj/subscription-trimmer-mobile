@@ -145,7 +145,10 @@ One task per chat.
    you know when to post it!" Its "in January" lines hold for a post up to 1 January.
    Episode 4, "Free Trial, Hidden Dragon", mixes the owner's two Isekai clips made with
    Codex and Mia (history: THE ISEKAI CROSSOVER, IS MADE), 9.5 credits, on the review page,
-   waiting for the owner to watch it. No vidIQ draft yet; it goes out after episode 3.
+   watched and liked ("Really great this one"). THE OWNER'S ORDER (history: THE ANIME
+   POSTING ORDER): episode 3, then the dragon on its own (`tools/reels/anime/dragon.json`,
+   on the review page, not watched yet), then episode 4. An order, not a yes: ask before
+   each post. Neither the dragon nor episode 4 has a vidIQ draft yet.
 4b. January: re-check the five web guides' steps against each service's help
    pages, then change "(2026)" and the checked date in `tools/build-guides.mjs`
    data. Blog articles (reader's problem, not Trimio) only after the Search

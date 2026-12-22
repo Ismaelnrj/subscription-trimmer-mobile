@@ -1,5 +1,5 @@
 {
-  "_about": "Episode 4, 'Free Trial, Hidden Dragon': the owner's two Isekai clips made with Codex on Anime Studio (e04-a.mp4 is job 4a3bcf30, e04-b.mp4 is job 66ec2f6d) joined to Mia's world. e03-b.mp4 is episode 3's letter slot shot, e04-c.mp4 is Muse job ee1facea, drawn from the shared key frame (job 8b9972e6): the man and the dragon in the snow. Times measured off the clips' own speech and cuts. Post it after episode 3, whose letter slot it calls back to.",
+  "_about": "Episode 4, 'Free Trial, Hidden Dragon': the owner's two Isekai clips made with Codex on Anime Studio (e04-a.mp4 is job 4a3bcf30, e04-b.mp4 is job 66ec2f6d) joined to Mia's world. e03-b.mp4 is episode 3's letter slot shot, e04-c.mp4 is Muse job ee1facea, drawn from the shared key frame (job 8b9972e6): the man and the dragon in the snow. Times measured off the clips' own speech and cuts. Post it third, the owner's order: episode 3, the dragon on its own (dragon.json), then this one.",
   "clips": [
     ["e04-a.mp4", 0.0, 9.95],
     ["e04-b.mp4", 0.25, 3.4], ["e04-b.mp4", 3.5, 4.95], ["e04-b.mp4", 5.3, 7.3], ["e04-b.mp4", 7.5, 9.0], ["e04-b.mp4", 9.3, 11.9],

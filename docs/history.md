@@ -10152,3 +10152,23 @@ covered by the standing rule above: ask first.
 - Final file sha256 `6e7e07959dea23aa3283d3598779ff9c623b4e629fbb28e3c9974731fb6b0885`,
   17,609,381 bytes, on the review page (episode 4 on top). It is a Shorts feed piece,
   not a search piece: read it against Day Six's 219 feed views, never the search Shorts.
+
+## 2026-12-22: THE ANIME POSTING ORDER, AND THE DRAGON ON ITS OWN
+
+- The owner, after watching episode 4: "The video is really good, thank you! Needs to
+  be done after those two! First the one with the woman, then the one with the dragon
+  and then this one here. Really great this one." So on YouTube: episode 3 "Day 29",
+  then the dragon on its own, then the crossover "Free Trial, Hidden Dragon". This is an
+  order, not a yes to post: nothing was posted or scheduled.
+- THE DRAGON HAD NO FINISHED VIDEO: only the two raw Codex clips, no captions, music or
+  app card (checked: vidIQ's post list, the channel's Shorts, Higgsfield's history, every
+  branch). Cut the same day as `tools/reels/anime/dragon.json`, "I got isekai'd, but my
+  free trial ends tomorrow", 23.75 s, 0 Higgsfield credits, on the review page as number
+  2. `safe_zone.py` (after moving the first caption down), `has_audio.py` (mean -16.7
+  dB), `story_loop.py` and `caption.py` READY, `check_copy.py` clean. sha256
+  `2a36141c37df24e908d4c13214be5cc009f5bbbc7f2b54855a491b5022c96fe5`, 11,604,257 bytes.
+  Not watched by the owner yet, no vidIQ draft.
+- THE COST OF THE ORDER, told to the owner: the crossover opens with the same 21
+  seconds of dragon footage, so leave a few days between the two.
+- Read the same hour (5 vidIQ credits): episode 1 had 3 views and episode 2 had 7,
+  about 8 and 6.5 hours after going public. Too early to judge; the read stays 2026-12-29.
