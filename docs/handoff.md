@@ -152,8 +152,9 @@ One task per chat.
    AND C06 ARE MADE), on the review page. Instagram drafts, regular reels, AI
    label on, planned 07:15 UTC: C04 `525b8ea8` rev `a9b447ec` for 24 December,
    C05 `2e401ced` rev `b1f750e8` for 25 December, C06 `a8258c0f` rev `676400df`
-   for 26 December. NOT SCHEDULED: each needs the owner's yes, then
-   `vidiq_social_post_publish` with its postId, revision and publicationId.
+   for 26 December. SCHEDULED at the owner's yes, each read back as
+   `scheduled` (history: C04, C05 AND C06 ARE SCHEDULED FOR INSTAGRAM). After
+   each goes out: read its link, then at 7 days against C01.
    Keywords SAVE, TWICE, KEEP, replies in the countdown README. DECEMBER'S
    HIGGSFIELD SPEND IS 459.95 OF 400, past the cap; no more this month without the
    owner's word (history: DECEMBER'S HIGGSFIELD CAP WAS CROSSED).

@@ -10408,3 +10408,24 @@ covered by the standing rule above: ask first.
 - The rule this leaves: read the balance right before any batch, and stop when
   December's spend plus the quote passes the cap. No more Higgsfield spend this
   month without the owner's word.
+
+## 2026-12-22: C04, C05 AND C06 ARE SCHEDULED FOR INSTAGRAM
+
+- The owner, asked whether to schedule C04, C05 and C06 on Instagram for 24, 25
+  and 26 December at 07:15 UTC: "Yes, schedule all three and force push".
+  Published as drafted, regular reels, AI label on, 0 credits, each read back
+  from `vidiq_social_post_status` as `scheduled`: C04 post `525b8ea8`,
+  publication `3ed09bc1-b04c-49ad-bcec-b2812d56a902`, 2026-12-24T07:15:00Z; C05
+  post `2e401ced`, publication `574e52fe-0d4f-4c67-ba1c-205bc96bbadc`,
+  2026-12-25T07:15:00Z; C06 post `a8258c0f`, publication
+  `9d242194-3e81-4a1a-b899-1b8da0d7d9a3`, 2026-12-26T07:15:00Z. Not on
+  Instagram until then; vidIQ sends them, nothing here wakes. To change or
+  cancel one: `vidiq_social_post_draft_update` with `replaceScheduled`.
+- The same yes covered a force push of `claude/tender-johnson-o9n236`: the
+  anime chat moved master while Checks ran on `91d93076`, so that commit was
+  rebased onto master and replaced on the branch with `--force-with-lease`
+  pinned to `91d93076`. Only this session's own commit was replaced; master
+  was never forced.
+- After each goes out: read the link from `vidiq_social_post_status`, then at
+  7 days: under 50% skipped, average watch over C01's 4.9 s, 3+ comments with
+  its keyword (SAVE, TWICE, KEEP).
