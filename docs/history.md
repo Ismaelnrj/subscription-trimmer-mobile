@@ -10348,5 +10348,7 @@ covered by the standing rule above: ask first.
   clip. `safe_zone.py` read frames one at a time with four threads each, and five
   side by side ran over five minutes without finishing; now one thread per frame,
   frames in parallel, 9 s a video, and it still fails a copy with the text moved up.
+- Episode 7's sound peaked 0.4 dB over full scale after AAC: remuxed with a
+  limiter, now -0.7 dB, and `make.py` ends in that limiter for every later render.
 - Bar, per video at 14 days: 30 views from YouTube search. If Chess.com and
   ChatGPT both read under 10, stop posting and rethink the format.

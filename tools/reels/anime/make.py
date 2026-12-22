@@ -146,5 +146,5 @@ for j, (name, a, b) in enumerate(overlays):
 inputs += ["-i", str(W / "sound.wav")]
 subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", ";".join(chains), "-map", f"[{last}]", "-map", f"{n}:a",
                 "-c:v", "libx264", "-preset", "ultrafast" if DRAFT else "slow", "-crf", "23" if DRAFT else "19", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
-                "-c:a", "aac", "-b:a", "192k", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-t", f"{end:.3f}", str(OUT)], check=True)
+                "-c:a", "aac", "-b:a", "192k", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,alimiter=limit=0.8:level=false", "-t", f"{end:.3f}", str(OUT)], check=True)
 print(f"wrote {OUT}: {end:.2f} s")
