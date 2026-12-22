@@ -142,8 +142,10 @@ One task per chat.
 3d. COUNTDOWN C03, "4 free trial traps that charge you", MADE 2026-12-22
    (history: COUNTDOWN C03 IS MADE), on the review page. Instagram draft
    `de51a9ce-8b50-463b-a8cc-da0ea45f9056` rev `1b2ff6e8` (publication
-   `d90f7518`), regular reel, AI label on, no time yet: publish or schedule
-   only on the owner's yes, then read at 7 days against C01 and C02. New
+   `d90f7518`), regular reel, AI label on: SCHEDULED in vidIQ for 2026-12-26
+   07:15 UTC at the owner's yes (history: C03 IS SCHEDULED FOR INSTAGRAM).
+   After it: read the link from `vidiq_social_post_status`, then at 7 days
+   against C01 and C02. New
    keyword TRIAL, reply in the countdown README. December's Higgsfield spend
    267.0 of 400.
 3c. THE ANIME PILOT (history: THE ANIME PILOT): one 10 s vertical scene on Anime

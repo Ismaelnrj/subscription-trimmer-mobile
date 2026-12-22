@@ -10302,3 +10302,17 @@ covered by the standing rule above: ask first.
   back and matching. Instagram draft `de51a9ce-8b50-463b-a8cc-da0ea45f9056` rev
   `1b2ff6e8`, publication `d90f7518-2988-4ca7-be66-68bc5ac7b1a7`, regular reel,
   AI label on (echoed), no time. Waiting for the owner's yes.
+
+## 2026-12-22: C03 IS SCHEDULED FOR INSTAGRAM
+
+- The owner, asked whether to schedule C03 for Instagram on 26 December at
+  07:15 UTC as a regular reel with the AI label: "Yes, schedule it for 26
+  December 07:15 UTC". Draft `de51a9ce-8b50-463b-a8cc-da0ea45f9056` moved to
+  that time (rev `4b848aa7`) and published: publication
+  `d90f7518-2988-4ca7-be66-68bc5ac7b1a7` SCHEDULED in vidIQ for
+  2026-12-26T07:15:00Z, Instagram only, AI label on, 0 credits. Not on Instagram
+  until then; vidIQ sends it, nothing here wakes. To change or cancel it before
+  then: `vidiq_social_post_draft_update` with `replaceScheduled`.
+- After it goes out: read the link from `vidiq_social_post_status`, then at 7
+  days against C01 and C02: under 50% skipped, average watch over C01's 4.9 s,
+  3+ TRIAL comments.

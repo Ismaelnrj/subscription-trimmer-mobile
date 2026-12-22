@@ -465,8 +465,9 @@ Keep this short and current. As of 2026-12-17.
   cancel mistakes" MADE the same day, 22.5 Higgsfield, 4 vidIQ [grep: COUNTDOWN C02 IS MADE],
   SCHEDULED in vidIQ for Instagram 2026-12-23 07:15 UTC at the owner's yes, post
   `842512b8` [grep: C02 IS SCHEDULED FOR INSTAGRAM]. C03 "4 free trial traps"
-  MADE the same day, 22.5 Higgsfield, 4 vidIQ, keyword TRIAL, Instagram draft
-  `de51a9ce` waiting for the owner's yes [grep: COUNTDOWN C03 IS MADE].
+  MADE the same day, 22.5 Higgsfield, 4 vidIQ, keyword TRIAL [grep: COUNTDOWN C03 IS MADE],
+  SCHEDULED in vidIQ for Instagram 2026-12-26 07:15 UTC at the owner's yes, post
+  `de51a9ce` [grep: C03 IS SCHEDULED FOR INSTAGRAM].
 - THE ANIME SERIES (Mia, YouTube only): pilot 2026-12-21, Muse won; EPISODE 1
   "Just two" MADE the same day [grep: ANIME EPISODE 1 IS MADE], PUBLIC on
   @gettrimio with the AI disclosure at the owner's word, 2026-12-22, `jsuWmnUPEig`; read at
