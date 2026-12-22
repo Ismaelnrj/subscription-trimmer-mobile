@@ -10079,3 +10079,16 @@ covered by the standing rule above: ask first.
   `kyB0G_w2Oog` still answer 403. Day Six has 219 views from the Shorts feed, the
   fourth most of any Short, which is evidence against "the format does not work
   there". Whether they stay public is the owner's choice.
+
+## 2026-12-22: THE OWNER ON ANIME EPISODE 3, "THE BEST SO FAR", POSTING ON HOLD
+
+- The owner, after the review page: "This one is the best sofar! I'll let you know
+  when to post it!" So the draft `4e203234` rev `02ad2175` stays unpublished until
+  they say so. They did not mention the man's voice or the third lock.
+- For episode 4: this one named a single service and made its real cancel steps the
+  story. The owner's taste and the search numbers point the same way; the public's
+  answer is still unread.
+- THE OPENING LINE HAS A DATE IN IT: "$14.99 in January." is true for a 30 day trial
+  started up to 1 January. Posted later than that, change the two January boxes in
+  `tools/reels/anime/e03.json`, render, upload again and make a new draft; it costs
+  no Higgsfield credits.
