@@ -9968,3 +9968,21 @@ covered by the standing rule above: ask first.
   Anime Studio spend at 20:13:56Z that THIS SESSION DID NOT MAKE (its four
   generation calls are the pilot's three and the 20:07Z scene); likely the
   pilot clip's 1080p finish, by the owner or another session.
+
+## 2026-12-22: ANIME EPISODE 1 IS PUBLIC
+
+- The owner, after watching it and asking its cost (14 new credits; 26.25 with
+  the pilot footage it reuses): "yes you can post it, but post it public with
+  the AI label as well". So the draft `22bfaea3-dbc7-4327-ba81-117e82ad0d07`
+  was changed to public, `containsSyntheticMedia` true kept (revision
+  `eb5e9504`), and published to @gettrimio: status completed,
+  https://www.youtube.com/watch?v=jsuWmnUPEig, about 05:45Z. Read back: YouTube's oEmbed
+  answers 200 with the title and author Trimio (@gettrimio), which a private
+  video does not. The AI disclosure was read back as saved in the published
+  draft; YouTube's watch page sits behind its cookie wall from a sandbox, so
+  the label as viewers see it is not read here. vidIQ's free plan: 2 of 3
+  YouTube uploads left that day (resets 08:00Z).
+- READ about 2026-12-29: views against the channel's Shorts median, then
+  installs tagged `utm_source=youtube`, `utm_campaign=channel` in Play Console.
+  Episode 2 needs all new footage (about 26 to 30 credits, 40 to 45 with a
+  retake) and waits for the owner's word.

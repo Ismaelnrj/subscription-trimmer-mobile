@@ -6,8 +6,8 @@ the same day by the session on `claude/tender-johnson-o9n236`, which did step 1,
 on 2026-12-18 and 19 by the same session, which made and posted episode 3,
 and on 2026-12-21, which tagged the site's Play buttons (history: THE SITE'S
 PLAY BUTTONS ARE TAGGED), made countdown C01 (history: COUNTDOWN C01 IS MADE)
-and ran the anime pilot (history: THE ANIME PILOT) and made its episode 1
-(history: ANIME EPISODE 1 IS MADE).
+and ran the anime pilot (history: THE ANIME PILOT) and made and posted its episode 1
+(history: ANIME EPISODE 1 IS MADE, ANIME EPISODE 1 IS PUBLIC).
 Read this right after CLAUDE.md. It can be stale: check `git log --since=2026-12-17`
 before trusting it, and REWRITE it (do not append) before a session ends.
 `docs/history.md` stays the append only log; this file is only "where we are".
@@ -132,10 +132,11 @@ One task per chat.
 3c. THE ANIME PILOT (history: THE ANIME PILOT): one 10 s vertical scene on Anime
    Studio and on Muse, 22.25 credits, page https://claude.ai/artifact/C8ZhyYtLKk8idqNvFujAMt.
    Muse won on frames. YOUTUBE ONLY (owner, 2026-12-21). EPISODE 1 "Just two" is
-   MADE (history: ANIME EPISODE 1 IS MADE), 14 credits, on the same page. NEXT: the
-   owner's yes to vidIQ draft `22bfaea3-dbc7-4327-ba81-117e82ad0d07` rev `c82e9264`
-   (private upload), then publish, read the status, record the link. Episode 2 only
-   after the owner decides the series is worth it.
+   MADE (history: ANIME EPISODE 1 IS MADE), 14 credits, and PUBLIC on @gettrimio
+   with the AI disclosure since 2026-12-22 (history: ANIME EPISODE 1 IS PUBLIC),
+   https://www.youtube.com/watch?v=jsuWmnUPEig. NEXT: read it about 2026-12-29 against
+   the channel's Shorts median and installs tagged youtube / channel. Episode 2 needs
+   all new footage, about 26 to 30 credits; make it only on the owner's word.
 4b. January: re-check the five web guides' steps against each service's help
    pages, then change "(2026)" and the checked date in `tools/build-guides.mjs`
    data. Blog articles (reader's problem, not Trimio) only after the Search
