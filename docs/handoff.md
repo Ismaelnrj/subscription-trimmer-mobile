@@ -135,8 +135,10 @@ One task per chat.
    MADE (history: ANIME EPISODE 1 IS MADE), 14 credits, and PUBLIC on @gettrimio
    with the AI disclosure since 2026-12-22 (history: ANIME EPISODE 1 IS PUBLIC),
    https://www.youtube.com/watch?v=jsuWmnUPEig. NEXT: read it about 2026-12-29 against
-   the channel's Shorts median and installs tagged youtube / channel. Episode 2 needs
-   all new footage, about 26 to 30 credits; make it only on the owner's word.
+   the channel's Shorts median and installs tagged youtube / channel. EPISODE 2 "How hard
+   can it be?" is MADE (history: ANIME EPISODE 2 IS MADE), 24.5 credits, vidIQ draft
+   `45abd042` private and unpublished: publish only on the owner's yes to it, with the
+   visibility they name. Episode 3 only on the owner's word.
 4b. January: re-check the five web guides' steps against each service's help
    pages, then change "(2026)" and the checked date in `tools/build-guides.mjs`
    data. Blog articles (reader's problem, not Trimio) only after the Search

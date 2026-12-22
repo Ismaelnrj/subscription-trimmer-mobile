@@ -9986,3 +9986,35 @@ covered by the standing rule above: ask first.
   installs tagged `utm_source=youtube`, `utm_campaign=channel` in Play Console.
   Episode 2 needs all new footage (about 26 to 30 credits, 40 to 45 with a
   retake) and waits for the owner's word.
+
+## 2026-12-22: ANIME EPISODE 2 IS MADE, ITS YOUTUBE DRAFT WAITS FOR A YES
+
+- The owner: "Got it, go ahead with the new one". Episode 2, "How hard can it
+  be?", 26.1 s, all new footage, 24.5 Higgsfield credits, no retakes: a corridor
+  key frame on Nano Banana 3 (job `0c6e47f1`, 0.5, used mirrored, upload
+  `823bea9d`), then two 12 s Muse Video 2.0 clips, `9bd1d11d` and `177d313e`.
+  Built by `make.py` from `e02.json`. The story: "Cancel by midnight or pay
+  $12.99.", Mia, "How hard can it be?", door 1 and door 47 with the same polite
+  clerk ("Are you sure?", "But are you really, really sure?"), 11:58, 11:59, the
+  last door, midnight, confetti, "Welcome back!", her stare, "That's another
+  $12.99." Card: "Get reminded days before it renews." The clerk is a cancel flow
+  as a person, so no screen or UI is ever generated.
+- THE CLERK'S REFERENCES for a later episode: voice upload `74af4d1b`, close up
+  frame `8fb52da6`. Two reference voices in one Muse prompt kept each speaker
+  in their own voice.
+- Checked: all seven lines recognised offline, has_audio, safe_zone, story_loop,
+  check_copy and caption pass. Fixed before showing it: the hook box sat on
+  Mia's eyes in the first second (a "top" box now takes its own y), "door." alone
+  on a line, a box hiding a clerk. KNOWN AND LEFT: the clerk's bow tie is missing
+  behind door 1, and he calls out at about 297 Hz against 100 Hz when calm; Praat
+  puts F4 at 3629 to 3730 Hz against his 3445 to 3654 and Mia's 3957 to 4042, so
+  the same man louder, but nobody here can hear it: the owner's ear decides.
+- `make.py --draft` encodes in about 17 s for layout passes; only out.mp4 is
+  checked and posted.
+- vidIQ upload `9c07c505-f773-453c-9b5a-8dd2c57839a5`, read back: 16,610,156
+  bytes, sha256 `58d129ca...`, the local file's. Draft
+  `45abd042-8d9a-4bf3-affe-d48793d7a22a` rev `aa7e0fee`: @gettrimio only,
+  private until the owner says, AI disclosure true, title "Cancel subscriptions
+  before midnight: how hard can it be?". NOT PUBLISHED.
+- Credits: a 30 credit Anime Studio spend at 2026-12-22T05:51:41Z is not this
+  session's (its transcript holds no such call), like the 25 on 2026-12-21.

@@ -1,6 +1,6 @@
 """Builds an anime Short (the Mia series) from its clips and a JSON spec.
 
-  python3 tools/reels/anime/make.py tools/reels/anime/e01.json <workdir>
+  python3 tools/reels/anime/make.py tools/reels/anime/e01.json <workdir> [--draft]
 
 <workdir> holds the clips the spec names. Unlike the countdown's make.py, the
 clips' own sound IS the voice (Muse speaks the lines), so it is kept. On top:
@@ -9,7 +9,8 @@ subtitles at the bottom, drawn in Montserrat in the countdown's checked box
 style, the countdown's card with a real app screenshot, and music made here
 from sine waves (ours, no licence), ducked under every subtitled line and cut
 to nothing in each "music_off" range, so a beat can land in silence.
-Output: <workdir>/out.mp4, 1080x1920, 30 fps.
+Output: <workdir>/out.mp4, 1080x1920, 30 fps. --draft encodes fast to
+<workdir>/draft.mp4 for layout passes; only out.mp4 is checked and posted.
 """
 import json, pathlib, subprocess, sys
 import numpy as np
@@ -17,6 +18,8 @@ import numpy as np
 REPO = pathlib.Path(__file__).resolve().parents[3]
 spec = json.loads(pathlib.Path(sys.argv[1]).read_text())
 W = pathlib.Path(sys.argv[2])
+DRAFT = "--draft" in sys.argv[3:]
+OUT = W / ("draft.mp4" if DRAFT else "out.mp4")
 NAVY, DEEP, GROUND = "#142B3A", "#1F7A62", "#F3F5F6"
 FONTS = "".join(
     f"@font-face{{font-family:M;src:url(file://{REPO}/backend/fonts/Montserrat-{n}.woff2);font-weight:{w}}}"
@@ -26,8 +29,8 @@ BASE = f"<style>{FONTS}html,body{{margin:0;width:1080px;height:1920px;background
 # Text stays inside x 65 to 888, y 288 to 1248, where Reels and Shorts draw nothing.
 # A subtitle must fit one line (about 20 characters at 46px): two lines cross 1248.
 
-def top(text, px=64):
-    return BASE + f'<div class="box" style="left:72px;top:300px;max-width:780px;padding:26px 40px;' \
+def top(text, px=64, y=300):
+    return BASE + f'<div class="box" style="left:72px;top:{y}px;max-width:780px;padding:26px 40px;' \
                   f'color:{NAVY};font:800 {px}px/1.1 M">{text}</div>'
 
 def subtitle(text):
@@ -51,7 +54,7 @@ lens = [b - a for _, a, b in segs]
 card_at = sum(lens)
 end = card_at + spec["card_len"]
 pages = {"card": card(spec["card_line"], spec["ask"])}
-for i, (text, a, b, *px) in enumerate(spec["top"]):        # [text, from, to] or [text, from, to, font px]
+for i, (text, a, b, *px) in enumerate(spec["top"]):        # [text, from, to], then optionally font px and y
     pages[f"top{i}"] = top(text, *px)
 for i, (text, a, b) in enumerate(spec["subs"]):
     pages[f"sub{i}"] = subtitle(text)
@@ -129,6 +132,6 @@ for j, (name, a, b) in enumerate(overlays):
     last, n = f"o{j}", n + 1
 inputs += ["-i", str(W / "sound.wav")]
 subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", ";".join(chains), "-map", f"[{last}]", "-map", f"{n}:a",
-                "-c:v", "libx264", "-preset", "slow", "-crf", "19", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
-                "-c:a", "aac", "-b:a", "192k", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-t", f"{end:.3f}", str(W / "out.mp4")], check=True)
-print(f"wrote {W / 'out.mp4'}: {end:.2f} s")
+                "-c:v", "libx264", "-preset", "ultrafast" if DRAFT else "slow", "-crf", "23" if DRAFT else "19", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+                "-c:a", "aac", "-b:a", "192k", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-t", f"{end:.3f}", str(OUT)], check=True)
+print(f"wrote {OUT}: {end:.2f} s")

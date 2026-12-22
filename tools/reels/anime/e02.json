@@ -1,0 +1,30 @@
+{
+  "_about": "Episode 2, 'How hard can it be?'. Clips: e02-a.mp4 is Muse job 9bd1d11d, e02-b.mp4 is job 177d313e, both drawn from the corridor key frame (job 0c6e47f1, mirrored). Times measured off the clips' own speech, cuts and the clock chime; the clip sound goes on into silence under her stare.",
+  "clips": [["e02-a.mp4", 0.6, 11.6], ["e02-b.mp4", 0.3, 11.9]],
+  "top": [
+    ["Cancel by midnight<br>or pay $12.99.", 0.0, 3.1, 64, 870],
+    ["Door 1", 3.35, 5.3],
+    ["Door 47", 6.98, 9.0],
+    ["11:58 PM", 11.0, 12.2],
+    ["11:59 PM.<br>One last door.", 14.95, 17.65, 64, 330],
+    ["12:00 AM", 18.2, 20.5]
+  ],
+  "subs": [
+    ["How hard can it be?", 0.6, 2.1],
+    ["Are you sure?", 3.95, 5.1],
+    ["Yes.", 5.65, 6.6],
+    ["But are you really,", 7.55, 9.0],
+    ["really sure?", 9.25, 10.8],
+    ["Just one more question!", 12.2, 13.9],
+    ["Last one.", 15.55, 16.7],
+    ["Welcome back!", 19.4, 20.6],
+    ["That's another $12.99.", 21.1, 22.6]
+  ],
+  "music_off": [[18.1, 22.6]],
+  "card_line": "Get reminded days before it renews.",
+  "ask": "Free on Google Play.<br>Link on the channel.",
+  "card_shot": "app-dashboard-en.webp",
+  "card_len": 3.5,
+  "bpm": 104,
+  "music_level": 0.12
+}
