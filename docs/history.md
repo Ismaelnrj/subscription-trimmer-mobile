@@ -10032,3 +10032,50 @@ covered by the standing rule above: ask first.
 - READ about 2026-12-29, with episode 1: views against that median, then installs
   tagged `utm_source=youtube`, `utm_campaign=channel`. Episode 3 is advised only
   if one of the two beats the median or brings an install; the owner decides.
+
+## 2026-12-22: ANIME EPISODE 3 IS MADE, ITS YOUTUBE DRAFT WAITS FOR A YES
+
+- The owner: "Got it, go ahead with episode 3, rethink how you want to do it
+  before do anything in order to know if you really think that is the best
+  approach." The rethink CHANGED THE PLAN, on the channel's own numbers.
+- WHAT YOUTUBE SEARCH BRINGS (YouTube Analytics through vidIQ, 1 November to 22
+  December, views from search of all views): "How to cancel YouTube Premium free
+  trial before it charges you" 416 of 479, "Amazon Prime kündigen in 4 Schritten"
+  250 of 252, "YouTube Premium free trial ends in 3 days?" 107 of 118, "How to
+  cancel Amazon Prime membership in 4 steps" 83 of 112. The best Short, the gym
+  (754), had 11: its views were one feed burst. Titles built on `forgotten
+  subscriptions` and `cancel subscriptions`, which episodes 1 and 2 also use, got
+  11 to 57. So a title that names one service and answers "how to cancel" is the
+  only repeatable source of views there. Episodes 1 and 2 had 0 and 1 views at
+  about two and one hours: too early to say anything.
+- THE GYM SHORT'S DROP was not simply the app: viewers leave from 4.4 s to 8 s,
+  and the app appears at 6.1 s. Kept as: something must change by second 4.
+- EPISODE 3, "Day 29", 24.0 s, 24 Higgsfield credits (two Nano Banana 3 frames,
+  `0e7a2071` the doorway and `b878abb4` the locks, 0.5 each; Muse clips
+  `2d2aa978` 11 and `1513d5ec` 12), no retakes, `tools/reels/anime/e03.json`. The
+  man hands Mia a free delivery ("It's free for thirty days!", "Free? Deal."),
+  then waits outside: day 3, day 20 buried in snow ("Oh, I can wait."). Day 29,
+  the app's real reminder text, "Amazon Prime trial ends tomorrow". She shuts
+  three locks and the letter slot, one real cancel step each (from
+  `lib/cancellation-guides.ts`, verified 2026-10-11): Account & Lists, Prime
+  Membership, End membership, Continue to cancel. "$0.00 in January."
+- A FALSE CLAIM CAUGHT BEFORE IT SHIPPED: a trial reminder fires ONE day before
+  the trial ends (`lib/notification-scheduler.ts`), not "days before" like a
+  renewal, so the card says "Get reminded the day before your trial ends."
+- Checked: 30 days free then $14.99 a month, automatic, on Amazon's own US pages
+  (search results of amazon.com and aboutamazon.com, the pages themselves are not
+  reachable here); has_audio, safe_zone (failed once, the first line sat 7 px too
+  high), story_loop, check_copy and caption pass. KNOWN AND LEFT: her hand closes
+  the third lock on the door knob; "Deal" was only the best of the sound-alikes for
+  the recognizer; the man's first line is at 204 Hz against 124 to 128 calm.
+- vidIQ upload `660486d3-467f-4f65-a4e1-8dc0076d90ca`, read back: sha256
+  `b30e3f2d...`, the local file's. Draft `4e203234-c990-483d-a65f-0c682cd053b9` rev
+  `02ad2175`: @gettrimio only, private until the owner says, AI disclosure true,
+  title "How to cancel Amazon Prime free trial before it charges you". NOT
+  PUBLISHED.
+- THREE VIDEOS RECORDED AS PRIVATE ARE NOT: `SO_l8_k3Nt8` (Day Six),
+  `qp_v_CiL8hs` (E01 A) and `UF-vAfdNFFA` (episode 2 of the code made ones) answer
+  oEmbed 200 and stand in the channel's public list; `lAKDrmRFb60` and
+  `kyB0G_w2Oog` still answer 403. Day Six has 219 views from the Shorts feed, the
+  fourth most of any Short, which is evidence against "the format does not work
+  there". Whether they stay public is the owner's choice.

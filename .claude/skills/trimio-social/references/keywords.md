@@ -37,6 +37,9 @@ a fresh `vidiq_keyword_research` call, never from a guess.
 | why gym memberships are a waste of money | ~4,100 | 48 | Part 2 of the story reel |
 | netflix subscription | ~4,800 | 41 | anything showing Netflix |
 | how to cancel amazon prime membership | ~6,500 | not read | the Amazon Prime Short (2026-11-15) |
+| amazon prime cancel | ~43,200 | 39 | an Amazon Prime cancel post; US 20% of the searches (read 2026-12-22) |
+| how to cancel amazon prime | ~26,800 | 59 | the same, over the line but the exact words; 83 search views on one Short here (read 2026-12-22) |
+| how to cancel amazon prime free trial membership | ~3,700 | 33 | a Prime free trial; the shorter `how to cancel amazon prime free trial` reads <750 (34) (read 2026-12-22) |
 | personal finance tips | ~85,000 | 46 | tags and hashtags, too broad for a title |
 | how to cancel youtube premium free trial | ~8,300 | 55 | Part 3 of the story reel (read 2026-11-17); just over the line, but the exact topic |
 | how to cancel youtube premium subscription | ~4,300 | 51 | a YouTube Premium cancel guide post |
@@ -87,6 +90,7 @@ something the app does not do.
 | Episode 6, code made | Subscription trap: free for 7 days, card required. | subscription trap (~24,900, 47), free trial | YouTube public 2026-12-12 (`huqBntrzYmk`, title "Subscription trap: why a free trial needs your card"); Instagram live 2026-12-12 (`Dg1skFvvh52`) |
 | Anime episode 1, "Just two" | Forgotten subscriptions: her free trial just cost $12.99. So how many is she actually paying for? | forgotten subscriptions (~5,000, 44), subscription trap, free trial | YouTube only, public 2026-12-22 (`jsuWmnUPEig`, title "Forgotten subscriptions: she thought she only paid for two", read back off oEmbed) |
 | Anime episode 2, "How hard can it be?" | Cancel subscriptions before midnight: how hard can it be? | cancel subscriptions (~10,000, 49), subscription trap | YouTube only, public 2026-12-22 (`_16T_IkzvN0`, read back off oEmbed) |
+| Anime episode 3, "Day 29" | How to cancel Amazon Prime free trial before it charges you $14.99. | amazon prime cancel, how to cancel amazon prime, free trial | YouTube only, draft 2026-12-22, not published |
 
 Change "proposed" to "live" only once the title is read back off
 `vidiq_get_videos_by_ids` or the caption off the post.
@@ -102,3 +106,11 @@ rescue Part 1. Keep writing them (free long tail), but before crediting a
 title with a result, read the video's traffic sources in Studio: "YouTube
 search" is the only row a title moves. The API returns them about two days
 late.
+
+2026-12-22, YouTube Analytics, 1 November to 22 December: search brought 416 of
+479 views to "How to cancel YouTube Premium free trial before it charges you",
+250 of 252 to "Amazon Prime kündigen in 4 Schritten", 107 of 118 to "YouTube
+Premium free trial ends in 3 days?" and 83 of 112 to the English Amazon Prime
+Short; 11 of 754 to the gym. A title that names one service and answers "how to
+cancel" is found by search. A general phrase (`forgotten subscriptions`,
+`cancel subscriptions`) was not: those Shorts got 11 to 57 views in all.

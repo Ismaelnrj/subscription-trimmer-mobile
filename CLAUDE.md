@@ -450,6 +450,8 @@ Keep this short and current. As of 2026-12-17.
   [grep: DAY SIX IS ON INSTAGRAM], on YouTube PRIVATE `SO_l8_k3Nt8`, the same
   [grep: DAY SIX ON YOUTUBE, PRIVATE]. All four stay private on YouTube: the
   format does not work there, the videos are fine [grep: THE COMMITTEE FORMAT IS INSTAGRAM ONLY].
+  BUT READ 2026-12-22: Day Six, E01 A and `UF-vAfdNFFA` are public there
+  [grep: THREE VIDEOS RECORDED AS PRIVATE ARE NOT].
   EPISODE 3 "One Show" made 2026-12-18 [grep: COMMITTEE EPISODE 3 IS MADE], on
   Instagram since 2026-12-19 (`DhH_c0LzRIJ`, AI label on), Instagram only,
   read about 2026-12-26 [grep: COMMITTEE EPISODE 3 IS ON INSTAGRAM].
@@ -464,6 +466,9 @@ Keep this short and current. As of 2026-12-17.
   EPISODE 2 "How hard can it be?" MADE 2026-12-22, 24.5 credits [grep: ANIME EPISODE 2 IS MADE],
   PUBLIC the same day with the AI disclosure, `_16T_IkzvN0`; read both about
   2026-12-29 [grep: ANIME EPISODE 2 IS PUBLIC].
+  EPISODE 3 "Day 29" (how to cancel an Amazon Prime trial) MADE 2026-12-22, 24
+  credits, draft `4e203234` ready, waiting for the owner's yes; YouTube search only
+  brings views to a title naming one service [grep: ANIME EPISODE 3 IS MADE].
 - THE FOUNDER VIDEO, planned 2026-12-17, not made: 3 minutes on YouTube for people
   with the problem, the owner's reason as text on screen, a vidIQ narrator for the
   tips, the first minute tested on Instagram first; plan in `tools/reels/README.md`

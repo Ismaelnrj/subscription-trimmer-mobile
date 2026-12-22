@@ -1,0 +1,32 @@
+{
+  "_about": "Episode 3, 'Day 29'. Clips: e03-a.mp4 is Muse job 2d2aa978, e03-b.mp4 is job 1513d5ec, drawn from the doorway frame (job 0e7a2071) and the locks frame (job b878abb4). Times measured off the clips' own speech, cuts and lock sounds. Each step appears on a lock's sound; steps from lib/cancellation-guides.ts, verified 2026-10-11.",
+  "clips": [["e03-a.mp4", 0.1, 7.15], ["e03-a.mp4", 7.52, 10.15], ["e03-b.mp4", 0.0, 6.4], ["e03-b.mp4", 7.3, 11.95]],
+  "top": [
+    ["Free Prime trial?<br>$14.99 in January.", 0.0, 3.3, 50, 306],
+    ["Day 3", 3.7, 5.4, 60, 300],
+    ["Day 20", 7.15, 9.6, 52, 300],
+    ["<span style='color:#1F7A62'>Day 29</span><br>Amazon Prime trial<br>ends tomorrow", 9.73, 12.43, 52, 830],
+    ["<div style='width:600px'><span style='font-weight:600'>Cancel on amazon.com:</span><br><span style='color:#1F7A62'>1</span>&nbsp; Account &amp; Lists</div>", 13.18, 14.08, 44, 976],
+    ["<div style='width:600px'><span style='font-weight:600'>Cancel on amazon.com:</span><br><span style='color:#1F7A62'>1</span>&nbsp; Account &amp; Lists<br><span style='color:#1F7A62'>2</span>&nbsp; Prime Membership</div>", 14.08, 15.58, 44, 976],
+    ["<div style='width:600px'><span style='font-weight:600'>Cancel on amazon.com:</span><br><span style='color:#1F7A62'>1</span>&nbsp; Account &amp; Lists<br><span style='color:#1F7A62'>2</span>&nbsp; Prime Membership<br><span style='color:#1F7A62'>3</span>&nbsp; End membership</div>", 15.58, 16.08, 44, 976],
+    ["<div style='width:600px'><span style='font-weight:600'>Cancel on amazon.com:</span><br><span style='color:#1F7A62'>1</span>&nbsp; Account &amp; Lists<br><span style='color:#1F7A62'>2</span>&nbsp; Prime Membership<br><span style='color:#1F7A62'>3</span>&nbsp; End membership</div>", 16.08, 18.16, 44, 300],
+    ["<div style='width:600px'><span style='font-weight:600'>Cancel on amazon.com:</span><br><span style='color:#1F7A62'>1</span>&nbsp; Account &amp; Lists<br><span style='color:#1F7A62'>2</span>&nbsp; Prime Membership<br><span style='color:#1F7A62'>3</span>&nbsp; End membership<br><span style='color:#1F7A62'>4</span>&nbsp; Continue to cancel</div>", 18.16, 19.33, 44, 300],
+    ["$0.00 in January.", 19.38, 20.72, 60, 1090]
+  ],
+  "subs": [
+    ["It's free for 30 days!", 0.12, 2.0],
+    ["Free? Deal.", 2.1, 3.3],
+    ["Why is he still here?", 5.45, 6.85],
+    ["Oh, I can wait.", 7.73, 9.28],
+    ["Not this time.", 11.18, 12.28],
+    ["One last offer?", 16.6, 17.78],
+    ["Continue to cancel.", 18.16, 19.28]
+  ],
+  "music_off": [[16.08, 19.68]],
+  "card_line": "Get reminded the day before your trial ends.",
+  "ask": "Free on Google Play.<br>Link on the channel.",
+  "card_shot": "app-dashboard-en.webp",
+  "card_len": 3.3,
+  "bpm": 104,
+  "music_level": 0.12
+}

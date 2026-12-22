@@ -139,7 +139,9 @@ One task per chat.
    can it be?" is MADE (history: ANIME EPISODE 2 IS MADE), 24.5 credits, and PUBLIC with the
    AI disclosure since 2026-12-22 (history: ANIME EPISODE 2 IS PUBLIC),
    https://www.youtube.com/watch?v=_16T_IkzvN0. Read it with episode 1 about 2026-12-29.
-   Episode 3 only on the owner's word.
+   Episode 3, "Day 29", MADE 2026-12-22 (history: ANIME EPISODE 3 IS MADE), 24 credits,
+   vidIQ draft `4e203234` rev `02ad2175` private and unpublished: publish only on the
+   owner's yes to it, with the visibility they name.
 4b. January: re-check the five web guides' steps against each service's help
    pages, then change "(2026)" and the checked date in `tools/build-guides.mjs`
    data. Blog articles (reader's problem, not Trimio) only after the Search
