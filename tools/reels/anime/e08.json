@@ -1,0 +1,99 @@
+{
+ "_about": "Episode 8, 'I didn't paint him' (Canva Pro). Clips: e08-a.mp4 is Muse job d3a172cb, e08-b.mp4 is job 57145132, drawn from the lake frame (1b2d78e7) and the canvas frame (fef24723). Each step lands on a stroke of white paint. Steps and 'at least one day before your trial ends': canva.com, read through search 2026-12-22. No trial length or price on screen: Canva's pages give none.",
+ "clips": [
+  [
+   "e08-a.mp4",
+   0.0,
+   6.8
+  ],
+  [
+   "e08-b.mp4",
+   0.0,
+   9.96
+  ]
+ ],
+ "top": [
+  [
+   "Canva Pro trial: cancel<br>1 day late and you pay.",
+   0.0,
+   3.2,
+   48,
+   306
+  ],
+  [
+   "<span style='color:#1F7A62'>Canva Pro</span> trial<br>ends tomorrow",
+   7.1,
+   9.45,
+   54,
+   300
+  ],
+  [
+   "<div style='width:600px'><span style='font-weight:600'>Cancel on canva.com:</span><br><span style='color:#1F7A62'>1</span>&nbsp; Settings</div>",
+   9.65,
+   10.55,
+   44,
+   300
+  ],
+  [
+   "<div style='width:600px'><span style='font-weight:600'>Cancel on canva.com:</span><br><span style='color:#1F7A62'>1</span>&nbsp; Settings<br><span style='color:#1F7A62'>2</span>&nbsp; Billing</div>",
+   10.55,
+   11.85,
+   44,
+   300
+  ],
+  [
+   "<div style='width:600px'><span style='font-weight:600'>Cancel on canva.com:</span><br><span style='color:#1F7A62'>1</span>&nbsp; Settings<br><span style='color:#1F7A62'>2</span>&nbsp; Billing<br><span style='color:#1F7A62'>3</span>&nbsp; Cancel plan</div>",
+   11.85,
+   13.05,
+   44,
+   300
+  ],
+  [
+   "$0.00 charged.",
+   15.6,
+   16.72,
+   56,
+   800,
+   310
+  ]
+ ],
+ "subs": [
+  [
+   "I didn't paint him.",
+   1.05,
+   2.45
+  ],
+  [
+   "Enjoying your free trial?",
+   3.75,
+   5.8
+  ],
+  [
+   "Trial's over.",
+   8.15,
+   9.2
+  ],
+  [
+   "May I keep the frame?",
+   13.25,
+   14.65
+  ],
+  [
+   "No.",
+   15.0,
+   15.52
+  ]
+ ],
+ "music_off": [
+  [
+   13.05,
+   16.0
+  ]
+ ],
+ "card_line": "Get reminded the day before your trial ends.",
+ "bpm": 108,
+ "ask": "Free on Google Play.<br>Link on the channel.",
+ "card_shot": "app-dashboard-en.webp",
+ "card_len": 3.3,
+ "music_level": 0.12
+}

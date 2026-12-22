@@ -51,6 +51,18 @@ a fresh `vidiq_keyword_research` call, never from a guess.
 | save money | ~113,000 | 40 | what cancelling keeps you; a word for the text and tags, too broad for a title (read 2026-11-18) |
 | saving money | ~109,000 | 34 | the same; tags (read 2026-11-18) |
 
+### One service, "how to cancel": read 2026-12-22 (monthly est., competition)
+
+how to cancel chatgpt 145,117 (39) and chatgpt subscription 110,834 (34); how to
+cancel capcut subscription 98,519 (55), "capcut how to cancel subscription" the
+same volume (36), capcut pro 38,479 (55); adobe subscription 58,868 (44), adobe
+subscription without fee 14,976 (26), adobe alone falling 78%; canva subscription
+27,718 (42), canva pro 11,831 (33), canva alone up 51%; chess.com subscription
+14,650 (8 to 12, the least crowded); elevenlabs 90,836 (24); suno 56,213 (26);
+youtube premium 35,044 (57); spotify premium 29,432 (50); amazon prime 26,817
+(58); discord nitro 19,541 (47); netflix subscription 17,773 (64); apple tv free
+trial 12,250 (19 to 34). Not made yet: ElevenLabs, Suno, Discord Nitro, Apple TV.
+
 ## Searched but crowded or off topic
 
 `subscriptions` (~35,000, competition 70), `cancel subscription` (~5,500,
@@ -94,6 +106,11 @@ something the app does not do.
 | Anime episode 3, "Day 29" | How to cancel Amazon Prime free trial before it charges you $14.99. | amazon prime cancel, how to cancel amazon prime, free trial | YouTube only, public 2026-12-22 (`ybE7lAuKiq8`, title "How to cancel Amazon Prime free trial before it charges you", read back off oEmbed) |
 | The dragon on its own, "I got isekai'd" | I got isekai'd, but my free trial ends tomorrow. | isekai (~1,503,600, 52), isekai anime, free trial | YouTube only, public 2026-12-22 (`--jGZdv6z5w`, title "I got isekai'd, but my free trial ends tomorrow", read back off oEmbed) |
 | Anime episode 4, "Free Trial, Hidden Dragon" | An isekai anime short about a free trial, and the dragon who gets paid for a year if he forgets it. | isekai (~1,503,600, 52), isekai anime (~397,300, 42), free trial | YouTube only, proposed 2026-12-22, for the Shorts feed and not for search |
+| Anime episode 5, "Great question!" | How to cancel ChatGPT subscription before the next $20 goes out. | how to cancel chatgpt subscription, how to cancel chatgpt plus | YouTube only, proposed 2026-12-22, title "How to cancel ChatGPT subscription before it renews" |
+| Anime episode 6, "Cut." | How to cancel CapCut subscription before the free trial turns into a bill. | how to cancel capcut subscription, how to cancel capcut pro, free trial | YouTube only, proposed 2026-12-22, title "How to cancel CapCut subscription before the free trial ends" |
+| Anime episode 7, "Billed monthly!" | How to cancel Adobe subscription without fee: do it before the free trial ends. | how to cancel adobe subscription without fee, adobe free trial | YouTube only, proposed 2026-12-22, title "How to cancel Adobe subscription without fee: stop the trial in time" |
+| Anime episode 8, "I didn't paint him" | How to cancel Canva subscription before the free trial charges you. | how to cancel canva subscription, canva pro, free trial | YouTube only, proposed 2026-12-22, title "How to cancel Canva subscription before the free trial charges you" |
+| Anime episode 9, "Checkmate" | How to cancel Chess.com subscription before the free trial ends. | how to cancel chess.com subscription, chess.com free trial | YouTube only, proposed 2026-12-22, title "How to cancel Chess.com subscription before the free trial ends" |
 
 Change "proposed" to "live" only once the title is read back off
 `vidiq_get_videos_by_ids` or the caption off the post.

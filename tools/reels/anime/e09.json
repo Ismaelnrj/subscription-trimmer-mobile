@@ -1,0 +1,130 @@
+{
+ "_about": "Episode 9, 'Checkmate' (Chess.com). Clips: e09-a.mp4 is Muse job b8eb140b, e09-b.mp4 is job 99a2a143, drawn from the hall frame (c12e1e72) and the last move frame (25837cca). Each step lands on a chess piece. 7 day trial, renews unless cancelled, and the steps: support.chess.com, read through search 2026-12-22. No price on screen: none was confirmed.",
+ "clips": [
+  [
+   "e09-a.mp4",
+   0.0,
+   6.7
+  ],
+  [
+   "e09-b.mp4",
+   0.0,
+   9.96
+  ]
+ ],
+ "top": [
+  [
+   "Chess.com free trial?<br>Day 8 costs money.",
+   0.0,
+   3.45,
+   48,
+   306
+  ],
+  [
+   "<span style='color:#1F7A62'>Chess.com</span> trial<br>ends tomorrow",
+   7.0,
+   9.45,
+   54,
+   300
+  ],
+  [
+   "<div style='width:670px'><span style='font-weight:600'>Cancel on chess.com:</span><br><span style='color:#1F7A62'>1</span>&nbsp; Settings, All Settings</div>",
+   9.9,
+   10.95,
+   36,
+   960
+  ],
+  [
+   "<div style='width:670px'><span style='font-weight:600'>Cancel on chess.com:</span><br><span style='color:#1F7A62'>1</span>&nbsp; Settings, All Settings<br><span style='color:#1F7A62'>2</span>&nbsp; Membership</div>",
+   10.95,
+   11.9,
+   36,
+   960
+  ],
+  [
+   "<div style='width:670px'><span style='font-weight:600'>Cancel on chess.com:</span><br><span style='color:#1F7A62'>1</span>&nbsp; Settings, All Settings<br><span style='color:#1F7A62'>2</span>&nbsp; Membership<br><span style='color:#1F7A62'>3</span>&nbsp; Cancel Premium Membership</div>",
+   11.9,
+   13.05,
+   36,
+   960
+  ],
+  [
+   "$0.00 charged.",
+   15.35,
+   16.62,
+   56,
+   1090
+  ]
+ ],
+ "subs": [
+  [
+   "Your first seven days",
+   0.18,
+   1.3
+  ],
+  [
+   "are free.",
+   1.3,
+   2.05
+  ],
+  [
+   "Then I'll win in six.",
+   2.12,
+   3.45
+  ],
+  [
+   "No rush.",
+   3.8,
+   4.7
+  ],
+  [
+   "I always renew.",
+   4.78,
+   6.05
+  ],
+  [
+   "Day six.",
+   8.2,
+   9.1
+  ],
+  [
+   "Oh.",
+   13.2,
+   13.7
+  ],
+  [
+   "Checkmate.",
+   14.25,
+   15.25
+  ]
+ ],
+ "hits": [
+  [
+   9.9,
+   "thud",
+   0.6
+  ],
+  [
+   10.95,
+   "thud",
+   0.6
+  ],
+  [
+   11.9,
+   "thud",
+   0.75
+  ]
+ ],
+ "music_off": [
+  [
+   13.05,
+   15.8
+  ]
+ ],
+ "card_line": "Get reminded the day before your trial ends.",
+ "bpm": 92,
+ "ask": "Free on Google Play.<br>Link on the channel.",
+ "card_shot": "app-dashboard-en.webp",
+ "card_len": 3.3,
+ "music_level": 0.12
+}

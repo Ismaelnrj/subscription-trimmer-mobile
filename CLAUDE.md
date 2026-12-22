@@ -485,6 +485,10 @@ Keep this short and current. As of 2026-12-17.
   dragon on its own (done: PUBLIC with the AI disclosure 2026-12-22, `--jGZdv6z5w`, bar over 50
   views by 2026-12-29 [grep: THE DRAGON IS PUBLIC ON YOUTUBE]), then episode 4, on its own yes,
   not before about 2026-12-26 [grep: THE ANIME POSTING ORDER, AND THE DRAGON].
+  EPISODES 5 TO 9 (ChatGPT, CapCut, Adobe, Canva, Chess.com, one service each) MADE
+  2026-12-22, 94 credits, on the review page, NOT posted: each waits for the owner's yes
+  [grep: ANIME EPISODES 5 TO 9 ARE MADE]. DECEMBER'S 400 HIGGSFIELD CREDITS ARE SPENT,
+  459.95 over all chats: nothing more is generated this month without the owner's yes.
 - THE FOUNDER VIDEO, planned 2026-12-17, not made: 3 minutes on YouTube for people
   with the problem, the owner's reason as text on screen, a vidIQ narrator for the
   tips, the first minute tested on Instagram first; plan in `tools/reels/README.md`

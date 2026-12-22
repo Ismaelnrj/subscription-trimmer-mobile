@@ -10316,3 +10316,37 @@ covered by the standing rule above: ask first.
 - After it goes out: read the link from `vidiq_social_post_status`, then at 7
   days against C01 and C02: under 50% skipped, average watch over C01's 4.9 s,
   3+ TRIAL comments.
+
+## 2026-12-22: ANIME EPISODES 5 TO 9 ARE MADE, one service each
+
+- The owner: "Do the next 5 please !" Read as: make them and put them on the
+  review page; posting still waits for a yes to each. Nothing is on YouTube, no
+  vidIQ draft exists. One service per episode because YouTube search brought
+  views almost only to titles that name one (`keywords.md`, 2026-12-22).
+- 5 ChatGPT "Great question!" (19.6 s), 6 CapCut "Cut." (20.4 s), 7 Adobe
+  "Billed monthly!" (20.2 s), 8 Canva "I didn't paint him" (20.1 s), 9 Chess.com
+  "Checkmate" (20.0 s). Specs `tools/reels/anime/e05.json` to `e09.json`; the
+  finals are on the review page (`v/e05.mp4` to `v/e09.mp4`).
+- Cost: 94 Higgsfield credits (ten Nano Banana 3 frames 5, ten Muse Video 2.0
+  clips 85, one re-shoot 4: in episode 6's first take Mia's face was hidden for
+  two seconds). THE DECEMBER CAP IS BROKEN: the balance reads 540.05 of the 1000
+  granted, so 459.95 spent against 400. 71.5 of it went out from another chat at
+  20:10 to 20:12Z (15 clips, 3 frames, a clay mascot) while these were being
+  made; neither chat could see the other. Told to the owner.
+- Facts, read 2026-12-22 through a search limited to each company's own help
+  pages, not opened in a browser: ChatGPT Plus $20 a month, cancel 24 hours
+  before; CapCut Pro 7 day trial, renews in Google Play (the web trial may ask
+  for no card); Adobe 50% of the rest of the year after 14 days on annual plans
+  billed monthly, nothing if cancelled in the trial; Canva cancel at least one
+  day before the trial ends; Chess.com 7 day trial that renews. Not on screen
+  because not confirmed: CapCut's and Chess.com's price, Adobe's and Canva's
+  trial length. Canva is tight: Trimio reminds the day before, so cancel then.
+- Checks: `safe_zone.py`, `has_audio.py`, `story_loop.py`, `caption.py`,
+  `check_copy.py` pass on all five; the speech recogniser heard the lines, except
+  "Trial's over." and "Deal." as sound alikes, so the owner's ear decides.
+- Tools: `make.py` takes "hits", sounds made in code on a step too quiet in the
+  clip. `safe_zone.py` read frames one at a time with four threads each, and five
+  side by side ran over five minutes without finishing; now one thread per frame,
+  frames in parallel, 9 s a video, and it still fails a copy with the text moved up.
+- Bar, per video at 14 days: 30 views from YouTube search. If Chess.com and
+  ChatGPT both read under 10, stop posting and rethink the format.

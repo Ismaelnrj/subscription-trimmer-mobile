@@ -1,0 +1,120 @@
+{
+ "_about": "Episode 5, 'Great question!' (ChatGPT). Clips: e05-a.mp4 is Muse job acf1a521, e05-b.mp4 is job 5645045b, drawn from the study frame (4df5f0bf) and the switches frame (b52187dc). Each step lands on a light switch. Steps and the $20 a month: OpenAI's help center, read through search 2026-12-22.",
+ "clips": [
+  [
+   "e05-a.mp4",
+   0.0,
+   6.97
+  ],
+  [
+   "e05-b.mp4",
+   0.0,
+   9.3
+  ]
+ ],
+ "top": [
+  [
+   "Still paying ChatGPT<br>$20 a month?",
+   0.0,
+   2.92,
+   48,
+   306
+  ],
+  [
+   "<span style='color:#1F7A62'>ChatGPT Plus</span><br>renews in 3 days",
+   7.32,
+   9.15,
+   54,
+   1010
+  ],
+  [
+   "<div style='width:600px'><span style='font-weight:600'>Cancel on chatgpt.com:</span><br><span style='color:#1F7A62'>1</span>&nbsp; Settings</div>",
+   9.65,
+   10.7,
+   44,
+   300
+  ],
+  [
+   "<div style='width:600px'><span style='font-weight:600'>Cancel on chatgpt.com:</span><br><span style='color:#1F7A62'>1</span>&nbsp; Settings<br><span style='color:#1F7A62'>2</span>&nbsp; Billing</div>",
+   10.7,
+   13.76,
+   44,
+   300
+  ],
+  [
+   "<div style='width:600px'><span style='font-weight:600'>Cancel on chatgpt.com:</span><br><span style='color:#1F7A62'>1</span>&nbsp; Settings<br><span style='color:#1F7A62'>2</span>&nbsp; Billing<br><span style='color:#1F7A62'>3</span>&nbsp; Cancel plan</div>",
+   13.76,
+   14.57,
+   44,
+   300
+  ],
+  [
+   "No $20 next month.",
+   14.67,
+   16.23,
+   56,
+   1090
+  ]
+ ],
+ "subs": [
+  [
+   "How do I cancel you?",
+   0.3,
+   1.6
+  ],
+  [
+   "Great question!",
+   1.75,
+   2.92
+  ],
+  [
+   "Would you like a list,",
+   4.2,
+   5.5
+  ],
+  [
+   "a poem, or a table?",
+   5.6,
+   6.93
+  ],
+  [
+   "Is there anything else",
+   11.77,
+   12.92
+  ],
+  [
+   "I can help you with…",
+   12.92,
+   13.76
+  ]
+ ],
+ "hits": [
+  [
+   9.65,
+   "clack",
+   0.5
+  ],
+  [
+   10.7,
+   "clack",
+   0.5
+  ],
+  [
+   13.76,
+   "clack",
+   0.75
+  ]
+ ],
+ "music_off": [
+  [
+   13.74,
+   15.57
+  ]
+ ],
+ "card_line": "Get reminded days before it renews.",
+ "bpm": 112,
+ "ask": "Free on Google Play.<br>Link on the channel.",
+ "card_shot": "app-dashboard-en.webp",
+ "card_len": 3.3,
+ "music_level": 0.12
+}

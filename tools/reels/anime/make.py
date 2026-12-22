@@ -8,7 +8,9 @@ the narrator's boxes at the top ("top": the hook, a counter) and Mia's
 subtitles at the bottom, drawn in Montserrat in the countdown's checked box
 style, the countdown's card with a real app screenshot, and music made here
 from sine waves (ours, no licence), ducked under every subtitled line and cut
-to nothing in each "music_off" range, so a beat can land in silence.
+to nothing in each "music_off" range, so a beat can land in silence. "hits"
+([[time, kind, level]], kind "clack", "thud", "snip" or "rip") lays a sound made
+in code on a step whose own sound in the clip is too quiet to carry it.
 Output: <workdir>/out.mp4, 1080x1920, 30 fps. --draft encodes fast to
 <workdir>/draft.mp4 for layout passes; only out.mp4 is checked and posted.
 """
@@ -29,8 +31,8 @@ BASE = f"<style>{FONTS}html,body{{margin:0;width:1080px;height:1920px;background
 # Text stays inside x 65 to 888, y 288 to 1248, where Reels and Shorts draw nothing.
 # A subtitle must fit one line (about 20 characters at 46px): two lines cross 1248.
 
-def top(text, px=64, y=300):
-    return BASE + f'<div class="box" style="left:72px;top:{y}px;max-width:780px;padding:26px 40px;' \
+def top(text, px=64, y=300, x=72):
+    return BASE + f'<div class="box" style="left:{x}px;top:{y}px;max-width:780px;padding:26px 40px;' \
                   f'color:{NAVY};font:800 {px}px/1.1 M">{text}</div>'
 
 def subtitle(text):
@@ -54,7 +56,7 @@ lens = [b - a for _, a, b in segs]
 card_at = sum(lens)
 end = card_at + spec["card_len"]
 pages = {"card": card(spec["card_line"], spec["ask"])}
-for i, (text, a, b, *px) in enumerate(spec["top"]):        # [text, from, to], then optionally font px and y
+for i, (text, a, b, *px) in enumerate(spec["top"]):        # [text, from, to], then optionally font px, y and x
     pages[f"top{i}"] = top(text, *px)
 for i, (text, a, b) in enumerate(spec["subs"]):
     pages[f"sub{i}"] = subtitle(text)
@@ -108,6 +110,17 @@ for a, b in spec.get("music_off", []):
 gain[t >= card_at] = spec["music_level"] * 2.2            # the card carries the music alone
 r = int(.15 * SR); cs = np.cumsum(np.pad(gain, (r // 2, r - r // 2), mode="edge")); gain = (cs[r:] - cs[:-r]) / r  # moving average
 mus *= gain * np.clip((end - t) / 1.2, 0, 1)
+def hit(kind, n=int(.45 * SR)):                           # noise and sines, so ours like the music
+    tt = np.arange(n) / SR; rng = np.random.default_rng(7); nz = rng.standard_normal(n)
+    hi = np.diff(nz, prepend=0)                           # bright noise; a running mean makes it dull
+    lo = np.convolve(nz, np.ones(60) / 60, "same") * 6
+    if kind == "clack": x = hi * np.exp(-tt * 260) + .7 * np.sin(2 * np.pi * 330 * tt) * np.exp(-tt * 45) + .5 * np.roll(hi * np.exp(-tt * 320), int(.028 * SR))
+    if kind == "thud": x = 1.6 * np.sin(2 * np.pi * (70 + 60 * np.exp(-tt * 40)) * tt) * np.exp(-tt * 11) + .35 * hi * np.exp(-tt * 200) + .4 * lo * np.exp(-tt * 40)
+    if kind == "snip": x = .8 * hi * np.exp(-tt * 60) * (tt < .09) + 1.2 * np.roll(hi * np.exp(-tt * 230), int(.09 * SR)) + .35 * np.sin(2 * np.pi * 3100 * tt) * np.exp(-np.abs(tt - .09) * 70)
+    if kind == "rip": x = (hi + .6 * lo) * np.exp(-((tt - .16) / .11) ** 2) * (.55 + .45 * np.sign(np.sin(2 * np.pi * 85 * tt)))
+    return x / np.abs(x).max()
+for at, kind, level in spec.get("hits", []):
+    x = hit(kind); i = int(at * SR); clip[i:i + len(x)] += level * x[:len(t) - i]
 clip[t >= card_at] *= 0
 mix = clip + mus
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", str(W / "sound.wav")],

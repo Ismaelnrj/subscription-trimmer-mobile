@@ -168,6 +168,13 @@ One task per chat.
    done: PUBLIC since 2026-12-22, https://www.youtube.com/watch?v=--jGZdv6z5w, bar over 50
    views by 2026-12-29), then episode 4. An order, not a yes: ask before posting it. It has
    no vidIQ draft yet and opens with the dragon's 21 seconds, so not before about 12-26.
+   EPISODES 5 TO 9 (ChatGPT, CapCut, Adobe, Canva, Chess.com), about 20 s each, are MADE,
+   94 credits (history: ANIME EPISODES 5 TO 9 ARE MADE), on the review page with title,
+   description and tags. Proposed order, not a schedule: Chess.com 12-24, episode 4 12-26,
+   ChatGPT 12-28, CapCut 12-30, Adobe 01-02, Canva 01-04. NEXT: the owner watches and says
+   yes to each; no vidIQ draft exists yet. The finals live only on the review page
+   (`v/e05.mp4` to `v/e09.mp4`), the specs in `tools/reels/anime/`. December's Higgsfield
+   spend 459.95 of 400, both chats: over the cap, ask before generating.
 4b. January: re-check the five web guides' steps against each service's help
    pages, then change "(2026)" and the checked date in `tools/build-guides.mjs`
    data. Blog articles (reader's problem, not Trimio) only after the Search

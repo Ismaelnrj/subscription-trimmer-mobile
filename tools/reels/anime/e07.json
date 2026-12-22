@@ -1,0 +1,130 @@
+{
+ "_about": "Episode 7, 'Billed monthly!' (Adobe). Clips: e07-a.mp4 is Muse job 4cb70a2d, e07-b.mp4 is job 726db0b8, drawn from the staircase frame (e4daa563) and the paper frame (c8821459). Each step lands on a rip. 50% of the remaining contract after 14 days on annual, billed monthly plans, and the steps: helpx.adobe.com, read through search 2026-12-22.",
+ "clips": [
+  [
+   "e07-a.mp4",
+   0.0,
+   6.9
+  ],
+  [
+   "e07-b.mp4",
+   0.0,
+   9.96
+  ]
+ ],
+ "top": [
+  [
+   "Forget an Adobe trial?<br>Exit fee: up to 50%.",
+   0.0,
+   3.35,
+   48,
+   306
+  ],
+  [
+   "<span style='color:#1F7A62'>Adobe trial</span><br>ends tomorrow",
+   7.2,
+   9.32,
+   54,
+   300
+  ],
+  [
+   "<div style='width:600px'><span style='font-weight:600'>On account.adobe.com:</span><br><span style='color:#1F7A62'>1</span>&nbsp; Manage plan</div>",
+   9.8,
+   10.8,
+   44,
+   300
+  ],
+  [
+   "<div style='width:600px'><span style='font-weight:600'>On account.adobe.com:</span><br><span style='color:#1F7A62'>1</span>&nbsp; Manage plan<br><span style='color:#1F7A62'>2</span>&nbsp; Cancel your plan</div>",
+   10.8,
+   12.1,
+   44,
+   300
+  ],
+  [
+   "<div style='width:600px'><span style='font-weight:600'>On account.adobe.com:</span><br><span style='color:#1F7A62'>1</span>&nbsp; Manage plan<br><span style='color:#1F7A62'>2</span>&nbsp; Cancel your plan<br><span style='color:#1F7A62'>3</span>&nbsp; Confirm cancellation</div>",
+   12.1,
+   13.3,
+   44,
+   300
+  ],
+  [
+   "Exit fee: $0.00",
+   15.65,
+   16.82,
+   56,
+   300
+  ]
+ ],
+ "subs": [
+  [
+   "Free to start!",
+   0.02,
+   0.8
+  ],
+  [
+   "Just sign here.",
+   0.86,
+   1.95
+  ],
+  [
+   "Free? Deal.",
+   2.45,
+   3.38
+  ],
+  [
+   "A whole year?",
+   3.95,
+   5.05
+  ],
+  [
+   "Billed monthly!",
+   5.2,
+   6.3
+  ],
+  [
+   "Not a year.",
+   7.7,
+   9.0
+  ],
+  [
+   "That was my only copy.",
+   13.4,
+   14.9
+  ],
+  [
+   "Good.",
+   15.62,
+   16.2
+  ]
+ ],
+ "hits": [
+  [
+   9.8,
+   "rip",
+   0.55
+  ],
+  [
+   10.8,
+   "rip",
+   0.55
+  ],
+  [
+   12.1,
+   "rip",
+   0.6
+  ]
+ ],
+ "music_off": [
+  [
+   13.3,
+   16.1
+  ]
+ ],
+ "card_line": "Get reminded the day before your trial ends.",
+ "bpm": 96,
+ "ask": "Free on Google Play.<br>Link on the channel.",
+ "card_shot": "app-dashboard-en.webp",
+ "card_len": 3.3,
+ "music_level": 0.12
+}
