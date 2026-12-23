@@ -10510,3 +10510,12 @@ covered by the standing rule above: ask first.
   be tappable either. Not read; the switch may be on the personal channel, or waiting.
 - Bar, by 2027-01-20: 3 Play Store visits or 1 install tagged `howto-free-trials`; under
   100 views and no visit, no second long one.
+
+## 2026-12-23: THE LONG MIA VIDEO HAS ITS THUMBNAIL
+
+- The owner's screenshot of Acceso a funciones on the Trimio channel showed the phone not
+  verified, Advanced features "Disponibles" (available, not on). They verified the phone;
+  the vidIQ thumbnail call still answered `youtube_custom_thumbnail_permission_denied`
+  (0 credits taken, balance 103), so they added it by hand. Read back: `TTWW1MIhsHQ` shows
+  "Cancel any free trial, $0.00". So custom thumbnails work on the channel from here on.
+- STILL NOT READ: whether Advanced features is on, which the tappable Play link needs.
