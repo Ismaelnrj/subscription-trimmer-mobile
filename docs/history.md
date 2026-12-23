@@ -10494,3 +10494,19 @@ covered by the standing rule above: ask first.
 - Text and thumbnail: `store-assets/social/2026-12-23-mia-long/`. A sandbox cannot PUT an
   image to `mcp.vidiq.com` (not on the network allowlist); a raw.githubusercontent.com link
   to the pushed file works.
+
+## 2026-12-23: THE LONG MIA VIDEO IS PUBLIC ON YOUTUBE, WITHOUT ITS THUMBNAIL
+
+- The owner, asked whether to post it on the Trimio YouTube channel, public, with the AI
+  label on, first asked where Feature eligibility is (youtube.com/features redirects to
+  that Studio page, and it opens for whichever channel is active), then: "thanks to the
+  link I could do it directly. So yes, post the long video." Post `6a35ba84`, rev
+  `54e1cd64`, published 12:50Z: `TTWW1MIhsHQ`. Title read off oEmbed; description with
+  chapters and the tagged Play link, and ten tags, read back (5 vidIQ credits). The AI
+  disclosure was true in the draft; YouTube's own label was not read.
+- THE THUMBNAIL WAS REFUSED: the video shows an automatic frame (the Amazon Prime steps).
+  A direct set answered `youtube_custom_thumbnail_permission_denied`. Custom thumbnails
+  need phone verification, which comes before Advanced features, so the Play link may not
+  be tappable either. Not read; the switch may be on the personal channel, or waiting.
+- Bar, by 2027-01-20: 3 Play Store visits or 1 install tagged `howto-free-trials`; under
+  100 views and no visit, no second long one.

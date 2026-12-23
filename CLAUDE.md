@@ -495,8 +495,8 @@ Keep this short and current. As of 2026-12-17.
   (Chess.com) PUBLIC 2026-12-23 with the AI disclosure, `wVUz-eqvAyc`, bar 30 search views by
   2027-01-06; 5 to 8 wait for a yes each. CHANNEL READ the same day: search carries it, the
   Play link is not reached [grep: THE CHANNEL CHECK, SEARCH WORKS AND THE LINK IS NOT REACHED]. THE LONG 16:9 MIA VIDEO
-  (six free trials, 0 credits) MADE the same day, a draft on the review page, not uploaded
-  [grep: THE LONG MIA VIDEO IS MADE, A DRAFT]. DECEMBER'S 400 HIGGSFIELD CREDITS ARE SPENT,
+  (six free trials, 0 credits) PUBLIC the same day with the AI disclosure, `TTWW1MIhsHQ`, its
+  thumbnail refused by YouTube; read 2027-01-20 [grep: THE LONG MIA VIDEO IS PUBLIC ON YOUTUBE, WITHOUT ITS THUMBNAIL]. DECEMBER'S 400 HIGGSFIELD CREDITS ARE SPENT,
   459.95 over all chats: nothing more is generated this month without the owner's yes.
 - THE FOUNDER VIDEO, planned 2026-12-17, not made: 3 minutes on YouTube for people
   with the problem, the owner's reason as text on screen, a vidIQ narrator for the
