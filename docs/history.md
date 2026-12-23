@@ -10460,3 +10460,25 @@ covered by the standing rule above: ask first.
   public and listed on the channel. Episodes 1 to 3 and the dragon: 3, 8, 10, 4 views.
 - vidIQ credits 128 to 93 (audit 10, five reads 25). Instagram's queue: five posts
   scheduled 23 to 26 December, nothing failed since the trial reel refusal.
+
+## 2026-12-23: THE LONG MIA VIDEO IS MADE, A DRAFT
+
+- The owner: "make the longer Mia video as a draft and can you insert the text that you
+  said before into my YouTube channel?!" Made, 1920x1080, 128 s, on the review page, not
+  uploaded, no vidIQ draft. 0 Higgsfield credits: every shot is from the clips of episodes
+  1 to 9 and the pilot. 5 vidIQ credits for one keyword read, 108 left.
+- `tools/reels/anime/make_long.py` with `long01.json`: a manga page, three vertical clips
+  in slanted panels fill a wide frame. Hook ($12.99), four rules, six services (YouTube
+  Premium, Amazon Prime, CapCut, Adobe, Canva, Chess.com), recap, the app last. No
+  narrator. `sound.py` holds the step sounds, moved out of `make.py`, same samples.
+- YOUTUBE PREMIUM WAS ADDED AFTER THE KEYWORD READ: "how to cancel free trial" is under
+  750 searches a month, "how to cancel youtube premium free trial" about 12,100 at
+  competition 59. So the title starts with the searched phrase, not with "any free trial".
+- THE CHANNEL DESCRIPTION WAS NOT INSERTED: vidIQ edits videos, not the channel page, and
+  no computer of the owner's is shared with a cloud session. The text has a copy button
+  on the review page; the owner pastes it in Studio, Customization, Profile.
+- Waiting for the owner: a yes to upload it, a narrator or not (14 vidIQ credits, their
+  choice of voice), and whether Advanced features is on. Without it the Play link in the
+  description cannot be tapped, which is the reason the video exists.
+- Bar once it is public: 3 link taps or 1 Play install tagged `howto-free-trials` in 28
+  days; under 100 views and no tap, no second long one.

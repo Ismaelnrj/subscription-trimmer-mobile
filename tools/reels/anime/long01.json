@@ -1,0 +1,1330 @@
+{
+ "_about": "The long video, 'How to cancel any free trial before it charges you' (1920x1080), cut from episodes 1 to 9's own clips: nothing new generated. Sources: uninstalling does not cancel (support.google.com/googleplay/answer/7018481); one day before (canva.com/help/skip-trial); 24 hours (capcut.com/help/cancel-subscription), read 2026-12-23. YouTube Premium: support.google.com/youtube/answer/6308278 and the price lib/service-templates.ts verified 2026-10-06; its scene is episode 5's. Other steps and prices as in e03 and e06 to e09.",
+ "bpm": 104,
+ "music_level": 0.12,
+ "scenes": [
+  {
+   "chapter": "The free trial that cost $12.99",
+   "len": 8.5,
+   "slide": false,
+   "dim": true,
+   "part": "a",
+   "panels": [
+    [
+     "pilot-muse.mp4",
+     1.2,
+     3.25,
+     0,
+     "t1",
+     0.3,
+     1
+    ],
+    [
+     "pilot-muse.mp4",
+     3.25,
+     6.42,
+     2.05,
+     "t2",
+     0.3,
+     1
+    ],
+    [
+     "pilot-muse.mp4",
+     6.42,
+     9.6,
+     5.22,
+     "t3",
+     0.3,
+     1
+    ]
+   ],
+   "subs": [
+    [
+     "I forgot to cancel it.",
+     5.55,
+     7.0,
+     "t3"
+    ],
+    [
+     "Again.",
+     7.5,
+     8.4,
+     "t3"
+    ]
+   ],
+   "texts": [
+    [
+     "<div class=\"h\" style=\"font-size:138px\">Her free trial just cost $12.99.</div>",
+     760,
+     280,
+     1100,
+     0,
+     2.2
+    ],
+    [
+     "<div class=\"h\" style=\"font-size:112px\">$12.99</div><div class=\"m\" style=\"font-size:50px;white-space:nowrap\">for a free trial.</div>",
+     1392,
+     400,
+     500,
+     2.2,
+     5.4
+    ]
+   ],
+   "hits": [
+    [
+     2.05,
+     "thud",
+     0.22
+    ],
+    [
+     5.22,
+     "thud",
+     0.22
+    ]
+   ]
+  },
+  {
+   "len": 7.2,
+   "part": "a",
+   "panels": [
+    [
+     "e05-a.mp4",
+     0,
+     6.97,
+     0,
+     "left",
+     0.35,
+     1
+    ]
+   ],
+   "subs": [
+    [
+     "How do I cancel you?",
+     0.3,
+     1.6,
+     "left"
+    ],
+    [
+     "Great question!",
+     1.75,
+     2.92,
+     "left"
+    ],
+    [
+     "Would you like a list,",
+     4.2,
+     5.5,
+     "left"
+    ],
+    [
+     "a poem, or a table?",
+     5.6,
+     6.93,
+     "left"
+    ]
+   ],
+   "texts": [
+    [
+     "<div class=\"h\" style=\"font-size:96px\">How do you cancel any free trial before it charges you?</div>",
+     890,
+     200,
+     960,
+     0.1,
+     7.2
+    ],
+    [
+     "<div class=\"m\">4 rules.</div>",
+     890,
+     740,
+     900,
+     3.3,
+     7.2
+    ],
+    [
+     "<div class=\"m\">Then 6 real trials.</div>",
+     890,
+     824,
+     900,
+     4.3,
+     7.2
+    ]
+   ]
+  },
+  {
+   "chapter": "4 rules for any free trial",
+   "len": 9.0,
+   "part": "b",
+   "panels": [
+    [
+     "e02-b.mp4",
+     4.3,
+     11.9,
+     0,
+     "left",
+     0.2,
+     1
+    ]
+   ],
+   "subs": [
+    [
+     "Last one.",
+     0.55,
+     1.7,
+     "left"
+    ],
+    [
+     "Welcome back!",
+     4.4,
+     5.6,
+     "left"
+    ],
+    [
+     "That's another $12.99.",
+     6.1,
+     7.6,
+     "left"
+    ]
+   ],
+   "texts": [
+    [
+     "<div class=\"h\" style=\"font-size:94px\">She deleted the app.</div>",
+     890,
+     250,
+     960,
+     0.1,
+     4.3
+    ],
+    [
+     "<div class=\"h\" style=\"font-size:94px\">So it's cancelled, right?</div>",
+     890,
+     500,
+     960,
+     1.5,
+     4.3
+    ],
+    [
+     "<div class=\"n\">1</div>",
+     890,
+     130,
+     300,
+     4.4,
+     9.0
+    ],
+    [
+     "<div class=\"h\" style=\"font-size:94px\">Deleting the app does not cancel the trial.</div>",
+     890,
+     370,
+     960,
+     4.5200000000000005,
+     9.0
+    ],
+    [
+     "<div class=\"p\">Google Play says it too: the subscription keeps running.</div>",
+     890,
+     800,
+     900,
+     6.1,
+     9.0
+    ]
+   ],
+   "quiet": [
+    [
+     3.1,
+     7.6
+    ]
+   ]
+  },
+  {
+   "len": 9.6,
+   "part": "b",
+   "dim": true,
+   "panels": [
+    [
+     "e03-a.mp4",
+     0.1,
+     3.45,
+     0,
+     "c1",
+     0.25,
+     1
+    ],
+    [
+     "e06-c.mp4",
+     1.9,
+     3.75,
+     3.4,
+     "c2",
+     0.3,
+     1
+    ],
+    [
+     "e07-a.mp4",
+     0.7,
+     3.38,
+     5.3,
+     "c3",
+     0.25,
+     1
+    ]
+   ],
+   "subs": [
+    [
+     "It's free for 30 days!",
+     0.12,
+     2.0,
+     "c1"
+    ],
+    [
+     "Free? Deal.",
+     2.1,
+     3.3,
+     "c1"
+    ],
+    [
+     "Free? Deal.",
+     3.65,
+     5.18,
+     "c2"
+    ],
+    [
+     "Just sign here.",
+     5.46,
+     6.55,
+     "c3"
+    ],
+    [
+     "Free? Deal.",
+     7.05,
+     7.98,
+     "c3"
+    ]
+   ],
+   "texts": [
+    [
+     "<div class=\"n\">2</div>",
+     80,
+     42,
+     200,
+     0,
+     9.6
+    ],
+    [
+     "<div class=\"h\" style=\"font-size:66px;white-space:nowrap\">Cancel in the place where you signed up.</div>",
+     300,
+     96,
+     1600,
+     0.12,
+     9.6
+    ],
+    [
+     "<div style=\"font:800 50px/1.1 M\">On a website?</div><div class=\"p\" style=\"font-size:42px;margin-top:8px\">Cancel on that website.</div>",
+     40,
+     880,
+     570,
+     0.5,
+     9.6
+    ],
+    [
+     "<div style=\"font:800 50px/1.1 M\">In an app?</div><div class=\"p\" style=\"font-size:42px;margin-top:8px\">Cancel in Google Play or the App Store.</div>",
+     660,
+     880,
+     570,
+     3.7,
+     9.6
+    ],
+    [
+     "<div style=\"font:800 50px/1.1 M\">Not sure?</div><div class=\"p\" style=\"font-size:42px;margin-top:8px\">See who sent the receipt.</div>",
+     1305,
+     880,
+     570,
+     6.0,
+     9.6
+    ]
+   ],
+   "hits": [
+    [
+     3.4,
+     "thud",
+     0.22
+    ],
+    [
+     5.3,
+     "thud",
+     0.22
+    ]
+   ]
+  },
+  {
+   "len": 6.6,
+   "part": "b",
+   "panels": [
+    [
+     "e03-a.mp4",
+     5.2,
+     7.45,
+     0,
+     "left",
+     0.3,
+     1
+    ],
+    [
+     "e03-a.mp4",
+     7.52,
+     11.0,
+     2.25,
+     "left",
+     0.35,
+     1
+    ]
+   ],
+   "subs": [
+    [
+     "Why is he still here?",
+     0.35,
+     1.75,
+     "left"
+    ],
+    [
+     "Oh, I can wait.",
+     2.93,
+     4.48,
+     "left"
+    ]
+   ],
+   "texts": [
+    [
+     "<div class=\"n\">3</div>",
+     890,
+     130,
+     300,
+     0.1,
+     6.6
+    ],
+    [
+     "<div class=\"h\" style=\"font-size:94px\">Cancel at least one day before it ends.</div>",
+     890,
+     370,
+     960,
+     0.22,
+     6.6
+    ],
+    [
+     "<div class=\"p\">Canva asks for one day.<br>CapCut asks for 24 hours.</div>",
+     890,
+     700,
+     900,
+     1.3,
+     6.6
+    ]
+   ]
+  },
+  {
+   "len": 9.2,
+   "part": "b",
+   "dim": true,
+   "panels": [
+    [
+     "e02-a.mp4",
+     4.4,
+     7.1,
+     0,
+     "b1",
+     0.12,
+     1
+    ],
+    [
+     "e02-a.mp4",
+     8.0,
+     11.45,
+     2.75,
+     "b2",
+     0.1,
+     1
+    ],
+    [
+     "e02-b.mp4",
+     1.2,
+     3.3,
+     6.25,
+     "b3",
+     0.3,
+     1
+    ]
+   ],
+   "subs": [
+    [
+     "Are you sure?",
+     0.15,
+     1.3,
+     "b1"
+    ],
+    [
+     "Yes.",
+     1.85,
+     2.7,
+     "b1"
+    ],
+    [
+     "But are you really,",
+     2.9,
+     4.35,
+     "b2"
+    ],
+    [
+     "really sure?",
+     4.6,
+     6.15,
+     "b2"
+    ],
+    [
+     "Just one more",
+     6.6,
+     7.45,
+     "b3"
+    ],
+    [
+     "question!",
+     7.45,
+     8.25,
+     "b3"
+    ]
+   ],
+   "texts": [
+    [
+     "<div class=\"n\">4</div>",
+     80,
+     42,
+     200,
+     0,
+     9.2
+    ],
+    [
+     "<div class=\"h\" style=\"font-size:66px;white-space:nowrap\">Keep clicking until it says cancelled.</div>",
+     300,
+     96,
+     1600,
+     0.12,
+     9.2
+    ]
+   ],
+   "hits": [
+    [
+     2.75,
+     "thud",
+     0.22
+    ],
+    [
+     6.25,
+     "thud",
+     0.22
+    ]
+   ]
+  },
+  {
+   "chapter": "How to cancel YouTube Premium free trial",
+   "len": 10.2,
+   "part": "c",
+   "panels": [
+    [
+     "e05-b.mp4",
+     0.6,
+     9.3,
+     0,
+     "right",
+     0.25,
+     1
+    ]
+   ],
+   "subs": [
+    [
+     "Is there anything else",
+     4.2,
+     5.35,
+     "right"
+    ],
+    [
+     "I can help you with…",
+     5.35,
+     6.19,
+     "right"
+    ]
+   ],
+   "texts": [
+    [
+     "<div class=\"h\" style=\"font-size:96px\">YouTube Premium</div>",
+     80,
+     84,
+     1040,
+     0,
+     10.2
+    ],
+    [
+     "<div class=\"p\">Free trial, then $15.99 a month.</div>",
+     80,
+     202,
+     1000,
+     0.1,
+     10.2
+    ],
+    [
+     "<div class=\"s\"><i>1</i><div><span style=\"font-weight:600\">On youtube.com:</span><br>Paid memberships</div></div>",
+     80,
+     330,
+     1010,
+     2.08,
+     10.2
+    ],
+    [
+     "<div class=\"s\"><i>2</i><div>Manage membership,<br>then Deactivate</div></div>",
+     80,
+     515,
+     1010,
+     3.13,
+     10.2
+    ],
+    [
+     "<div class=\"s\"><i>3</i><div>Continue to cancel</div></div>",
+     80,
+     700,
+     1010,
+     6.19,
+     10.2
+    ],
+    [
+     "<div class=\"k\">$0.00</div>",
+     640,
+     860,
+     420,
+     7.1,
+     10.2,
+     "stamp"
+    ]
+   ],
+   "hits": [
+    [
+     2.08,
+     "clack",
+     0.5
+    ],
+    [
+     3.13,
+     "clack",
+     0.5
+    ],
+    [
+     6.19,
+     "clack",
+     0.75
+    ]
+   ],
+   "quiet": [
+    [
+     6.17,
+     8.0
+    ]
+   ]
+  },
+  {
+   "chapter": "How to cancel Amazon Prime free trial",
+   "len": 10.8,
+   "part": "c",
+   "panels": [
+    [
+     "e03-b.mp4",
+     1.2,
+     6.4,
+     0,
+     "right",
+     0.3,
+     1
+    ],
+    [
+     "e03-b.mp4",
+     7.3,
+     11.95,
+     5.2,
+     "right",
+     0.3,
+     1
+    ]
+   ],
+   "subs": [
+    [
+     "Not this time.",
+     0.3,
+     1.4,
+     "right"
+    ],
+    [
+     "One last offer?",
+     5.72,
+     6.9,
+     "right"
+    ],
+    [
+     "Continue to cancel.",
+     7.28,
+     8.4,
+     "right"
+    ]
+   ],
+   "texts": [
+    [
+     "<div class=\"h\" style=\"font-size:96px\">Amazon Prime</div>",
+     80,
+     84,
+     1000,
+     0,
+     10.8
+    ],
+    [
+     "<div class=\"p\">30 days free, then $14.99 a month.</div>",
+     80,
+     202,
+     1000,
+     0.1,
+     10.8
+    ],
+    [
+     "<div class=\"s\"><i>1</i><div><span style=\"font-weight:600\">On amazon.com:</span><br>Account &amp; Lists</div></div>",
+     80,
+     310,
+     1010,
+     2.3,
+     10.8
+    ],
+    [
+     "<div class=\"s\"><i>2</i><div>Prime Membership</div></div>",
+     80,
+     492,
+     1010,
+     3.2,
+     10.8
+    ],
+    [
+     "<div class=\"s\"><i>3</i><div>Update, cancel and more, then End membership</div></div>",
+     80,
+     612,
+     1010,
+     4.7,
+     10.8
+    ],
+    [
+     "<div class=\"s\"><i>4</i><div>Continue to cancel</div></div>",
+     80,
+     794,
+     1010,
+     7.28,
+     10.8
+    ],
+    [
+     "<div class=\"k\">$0.00</div>",
+     660,
+     880,
+     420,
+     8.5,
+     10.8,
+     "stamp"
+    ]
+   ],
+   "quiet": [
+    [
+     5.2,
+     8.8
+    ]
+   ]
+  },
+  {
+   "chapter": "How to cancel CapCut free trial",
+   "len": 10.4,
+   "part": "c",
+   "panels": [
+    [
+     "e06-b.mp4",
+     1.0,
+     9.96,
+     0,
+     "right",
+     0.25,
+     1
+    ]
+   ],
+   "subs": [
+    [
+     "Last scene.",
+     0.25,
+     1.2,
+     "right"
+    ],
+    [
+     "One more take?",
+     5.65,
+     6.65,
+     "right"
+    ],
+    [
+     "Cut.",
+     7.5,
+     8.3,
+     "right"
+    ]
+   ],
+   "texts": [
+    [
+     "<div class=\"h\" style=\"font-size:96px\">CapCut Pro</div>",
+     80,
+     84,
+     1000,
+     0,
+     10.4
+    ],
+    [
+     "<div class=\"p\">7 days free, then it bills.</div>",
+     80,
+     202,
+     1000,
+     0.1,
+     10.4
+    ],
+    [
+     "<div class=\"s\"><i>1</i><div><span style=\"font-weight:600\">In Google Play:</span><br>Payments &amp; subscriptions</div></div>",
+     80,
+     330,
+     1010,
+     2.15,
+     10.4
+    ],
+    [
+     "<div class=\"s\"><i>2</i><div>Subscriptions, then CapCut</div></div>",
+     80,
+     515,
+     1010,
+     3.35,
+     10.4
+    ],
+    [
+     "<div class=\"s\"><i>3</i><div>Cancel subscription</div></div>",
+     80,
+     640,
+     1010,
+     4.55,
+     10.4
+    ],
+    [
+     "<div class=\"k\">$0.00</div>",
+     640,
+     860,
+     420,
+     7.9,
+     10.4,
+     "stamp"
+    ]
+   ],
+   "hits": [
+    [
+     2.15,
+     "snip",
+     0.55
+    ],
+    [
+     3.35,
+     "snip",
+     0.55
+    ],
+    [
+     4.55,
+     "snip",
+     0.6
+    ]
+   ],
+   "quiet": [
+    [
+     5.4,
+     8.3
+    ]
+   ]
+  },
+  {
+   "chapter": "How to cancel Adobe free trial",
+   "len": 10.6,
+   "part": "c",
+   "panels": [
+    [
+     "e07-b.mp4",
+     0.6,
+     9.96,
+     0,
+     "right",
+     0.25,
+     1
+    ]
+   ],
+   "subs": [
+    [
+     "Not a year.",
+     0.2,
+     1.5,
+     "right"
+    ],
+    [
+     "That was my only copy.",
+     5.9,
+     7.4,
+     "right"
+    ],
+    [
+     "Good.",
+     8.12,
+     8.8,
+     "right"
+    ]
+   ],
+   "texts": [
+    [
+     "<div class=\"h\" style=\"font-size:96px\">Adobe</div>",
+     80,
+     84,
+     1000,
+     0,
+     10.6
+    ],
+    [
+     "<div class=\"p\">Miss it and many plans run a whole year.</div>",
+     80,
+     202,
+     1080,
+     0.1,
+     10.6
+    ],
+    [
+     "<div class=\"s\"><i>1</i><div><span style=\"font-weight:600\">On account.adobe.com:</span><br>Manage plan</div></div>",
+     80,
+     330,
+     1010,
+     2.3,
+     10.6
+    ],
+    [
+     "<div class=\"s\"><i>2</i><div>Cancel your plan</div></div>",
+     80,
+     515,
+     1010,
+     3.3,
+     10.6
+    ],
+    [
+     "<div class=\"s\"><i>3</i><div>Confirm cancellation</div></div>",
+     80,
+     640,
+     1010,
+     4.6,
+     10.6
+    ],
+    [
+     "<div class=\"k\">$0.00</div>",
+     640,
+     860,
+     420,
+     8.2,
+     10.6,
+     "stamp"
+    ]
+   ],
+   "hits": [
+    [
+     2.3,
+     "rip",
+     0.55
+    ],
+    [
+     3.3,
+     "rip",
+     0.55
+    ],
+    [
+     4.6,
+     "rip",
+     0.6
+    ]
+   ],
+   "quiet": [
+    [
+     5.8,
+     8.6
+    ]
+   ]
+  },
+  {
+   "chapter": "How to cancel Canva free trial",
+   "len": 10.2,
+   "part": "c",
+   "panels": [
+    [
+     "e08-b.mp4",
+     1.0,
+     9.9,
+     0,
+     "right",
+     0.25,
+     1
+    ]
+   ],
+   "subs": [
+    [
+     "Trial's over.",
+     0.35,
+     1.4,
+     "right"
+    ],
+    [
+     "May I keep the frame?",
+     5.45,
+     6.85,
+     "right"
+    ],
+    [
+     "No.",
+     7.2,
+     7.8,
+     "right"
+    ]
+   ],
+   "texts": [
+    [
+     "<div class=\"h\" style=\"font-size:96px\">Canva Pro</div>",
+     80,
+     84,
+     1000,
+     0,
+     10.2
+    ],
+    [
+     "<div class=\"p\">Cancel at least one day before it ends.</div>",
+     80,
+     202,
+     1000,
+     0.1,
+     10.2
+    ],
+    [
+     "<div class=\"s\"><i>1</i><div><span style=\"font-weight:600\">On canva.com:</span><br>Settings</div></div>",
+     80,
+     330,
+     1010,
+     1.85,
+     10.2
+    ],
+    [
+     "<div class=\"s\"><i>2</i><div>Billing</div></div>",
+     80,
+     515,
+     1010,
+     2.75,
+     10.2
+    ],
+    [
+     "<div class=\"s\"><i>3</i><div>Cancel plan</div></div>",
+     80,
+     640,
+     1010,
+     4.05,
+     10.2
+    ],
+    [
+     "<div class=\"k\">$0.00</div>",
+     640,
+     860,
+     420,
+     7.8,
+     10.2,
+     "stamp"
+    ]
+   ],
+   "quiet": [
+    [
+     5.25,
+     8.2
+    ]
+   ]
+  },
+  {
+   "chapter": "How to cancel Chess.com free trial",
+   "len": 10.1,
+   "part": "c",
+   "panels": [
+    [
+     "e09-b.mp4",
+     1.2,
+     9.9,
+     0,
+     "right",
+     0.25,
+     1
+    ]
+   ],
+   "subs": [
+    [
+     "Day six.",
+     0.3,
+     1.2,
+     "right"
+    ],
+    [
+     "Oh.",
+     5.3,
+     5.8,
+     "right"
+    ],
+    [
+     "Checkmate.",
+     6.35,
+     7.35,
+     "right"
+    ]
+   ],
+   "texts": [
+    [
+     "<div class=\"h\" style=\"font-size:96px\">Chess.com</div>",
+     80,
+     84,
+     1000,
+     0,
+     10.1
+    ],
+    [
+     "<div class=\"p\">7 days free, then it renews.</div>",
+     80,
+     202,
+     1000,
+     0.1,
+     10.1
+    ],
+    [
+     "<div class=\"s\"><i>1</i><div><span style=\"font-weight:600\">On chess.com:</span><br>Settings, All Settings</div></div>",
+     80,
+     330,
+     1010,
+     2.0,
+     10.1
+    ],
+    [
+     "<div class=\"s\"><i>2</i><div>Membership</div></div>",
+     80,
+     515,
+     1010,
+     3.05,
+     10.1
+    ],
+    [
+     "<div class=\"s\"><i>3</i><div>Cancel Premium Membership</div></div>",
+     80,
+     640,
+     1010,
+     4.0,
+     10.1
+    ],
+    [
+     "<div class=\"k\">$0.00</div>",
+     640,
+     860,
+     420,
+     7.45,
+     10.1,
+     "stamp"
+    ]
+   ],
+   "hits": [
+    [
+     2.0,
+     "thud",
+     0.6
+    ],
+    [
+     3.05,
+     "thud",
+     0.6
+    ],
+    [
+     4.0,
+     "thud",
+     0.75
+    ]
+   ],
+   "quiet": [
+    [
+     5.15,
+     7.9
+    ]
+   ]
+  },
+  {
+   "chapter": "The trial you forget",
+   "len": 3.8,
+   "part": "c",
+   "panels": [
+    [
+     "e05-b.mp4",
+     7.6,
+     8.9,
+     0,
+     "f1",
+     0.3,
+     0
+    ],
+    [
+     "e03-b.mp4",
+     10.8,
+     11.95,
+     0.3,
+     "f2",
+     0.3,
+     0
+    ],
+    [
+     "e06-b.mp4",
+     5.6,
+     6.45,
+     0.6,
+     "f3",
+     0.3,
+     0
+    ],
+    [
+     "e07-b.mp4",
+     8.8,
+     9.9,
+     0.9,
+     "f4",
+     0.3,
+     0
+    ],
+    [
+     "e08-b.mp4",
+     5.0,
+     6.2,
+     1.2,
+     "f5",
+     0.3,
+     0
+    ],
+    [
+     "e09-b.mp4",
+     8.7,
+     9.9,
+     1.5,
+     "f6",
+     0.3,
+     0
+    ]
+   ],
+   "texts": [
+    [
+     "<div class=\"h\" style=\"font-size:104px;white-space:nowrap\">6 trials. <span class=\"g\">$0.00 charged.</span></div>",
+     80,
+     86,
+     1700,
+     0.1,
+     3.6
+    ]
+   ],
+   "hits": [
+    [
+     0.0,
+     "thud",
+     0.3
+    ],
+    [
+     0.3,
+     "thud",
+     0.3
+    ],
+    [
+     0.6,
+     "thud",
+     0.3
+    ],
+    [
+     0.9,
+     "thud",
+     0.3
+    ],
+    [
+     1.2,
+     "thud",
+     0.3
+    ],
+    [
+     1.5,
+     "thud",
+     0.3
+    ]
+   ]
+  },
+  {
+   "len": 4.6,
+   "part": "a",
+   "music": 0,
+   "panels": [
+    [
+     "e01-scene2.mp4",
+     7.6,
+     12.2,
+     0,
+     "left",
+     0.4,
+     1
+    ]
+   ],
+   "texts": [
+    [
+     "<div class=\"h\" style=\"font-size:104px\">But what about the trial you forget?</div>",
+     890,
+     330,
+     950,
+     0.4,
+     4.6
+    ]
+   ]
+  },
+  {
+   "len": 7.6,
+   "part": "a",
+   "music": 2.2,
+   "panels": [],
+   "texts": [
+    [
+     "<div class=\"h\" style=\"font-size:100px\">Get reminded the day before a trial ends.</div>",
+     120,
+     210,
+     1050,
+     0.05,
+     7.6
+    ],
+    [
+     "<div style=\"display:flex;gap:26px;align-items:center\"><div style=\"width:110px;height:110px\">MARK</div><b style=\"font:800 84px M\">Trimio</b></div>",
+     120,
+     610,
+     800,
+     0.6,
+     7.6
+    ],
+    [
+     "<div class=\"m g\" style=\"font-size:54px;line-height:1.25\">Free on Google Play.<br>The link is in the description.</div>",
+     120,
+     770,
+     1050,
+     1.1,
+     7.6
+    ],
+    [
+     "<img src=\"file://REPO/backend/site/app-dashboard-en.webp\" style=\"display:block;width:560px;border-radius:60px;box-shadow:0 14px 36px rgba(20,43,58,.24)\">",
+     1230,
+     80,
+     560,
+     0.2,
+     7.6
+    ]
+   ]
+  }
+ ]
+}

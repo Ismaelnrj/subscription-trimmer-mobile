@@ -42,7 +42,7 @@ a fresh `vidiq_keyword_research` call, never from a guess.
 | how to cancel amazon prime free trial membership | ~3,700 | 33 | a Prime free trial; the shorter `how to cancel amazon prime free trial` reads <750 (34) (read 2026-12-22) |
 | isekai anime | ~397,300 | 42 | an Isekai style Short only; people searching it want shows to watch, so expect feed views (read 2026-12-22) |
 | personal finance tips | ~85,000 | 46 | tags and hashtags, too broad for a title |
-| how to cancel youtube premium free trial | ~8,300 | 55 | Part 3 of the story reel (read 2026-11-17); just over the line, but the exact topic |
+| how to cancel youtube premium free trial | ~8,300 | 55 | Part 3 of the story reel (read 2026-11-17); just over the line, but the exact topic; ~12,100 / 59 on 2026-12-23, when `how to cancel free trial` read <750 |
 | how to cancel youtube premium subscription | ~4,300 | 51 | a YouTube Premium cancel guide post |
 | free trial | ~8,900 | 47 | the trial reminder; a word for the text, too broad for a title |
 | subscription trap | ~24,900 | 47 | a trial that turns into a charge; growing (+94% on vidIQ's reading, 2026-11-17) |
@@ -111,6 +111,7 @@ something the app does not do.
 | Anime episode 7, "Billed monthly!" | How to cancel Adobe subscription without fee: do it before the free trial ends. | how to cancel adobe subscription without fee, adobe free trial | YouTube only, proposed 2026-12-22, title "How to cancel Adobe subscription without fee: stop the trial in time" |
 | Anime episode 8, "I didn't paint him" | How to cancel Canva subscription before the free trial charges you. | how to cancel canva subscription, canva pro, free trial | YouTube only, proposed 2026-12-22, title "How to cancel Canva subscription before the free trial charges you" |
 | Anime episode 9, "Checkmate" | How to cancel Chess.com subscription before the free trial ends. | how to cancel chess.com subscription, chess.com free trial | YouTube only, public 2026-12-23 (`wVUz-eqvAyc`, read back off oEmbed), title "How to cancel Chess.com subscription before the free trial ends" |
+| The long Mia video, 16:9 | How to cancel YouTube Premium free trial, Amazon Prime and four more before they charge you. | how to cancel youtube premium free trial, how to cancel amazon prime free trial, free trial | YouTube only, a draft since 2026-12-23, title "How to cancel YouTube Premium free trial, Amazon Prime and 4 more before they charge you" |
 
 Change "proposed" to "live" only once the title is read back off
 `vidiq_get_videos_by_ids` or the caption off the post.

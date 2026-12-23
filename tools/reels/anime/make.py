@@ -16,6 +16,7 @@ Output: <workdir>/out.mp4, 1080x1920, 30 fps. --draft encodes fast to
 """
 import json, pathlib, subprocess, sys
 import numpy as np
+from sound import SR, hit
 
 REPO = pathlib.Path(__file__).resolve().parents[3]
 spec = json.loads(pathlib.Path(sys.argv[1]).read_text())
@@ -73,7 +74,6 @@ for(const i of document.images)if(!i.naturalWidth)throw new Error('image did not
 await p.screenshot({path:dir+'/'+k+'.png',omitBackground:k!=='card'});}await b.close();})();""", str(W)], check=True)
 
 # sound: the clips' own track (voice, rain, buzz), with 20 ms fades at each cut
-SR = 48000
 parts = []
 for f, a, b in segs:
     raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(a), "-t", str(b - a), "-i", str(W / f), "-vn", "-ac", "1", "-ar", str(SR),
@@ -110,15 +110,6 @@ for a, b in spec.get("music_off", []):
 gain[t >= card_at] = spec["music_level"] * 2.2            # the card carries the music alone
 r = int(.15 * SR); cs = np.cumsum(np.pad(gain, (r // 2, r - r // 2), mode="edge")); gain = (cs[r:] - cs[:-r]) / r  # moving average
 mus *= gain * np.clip((end - t) / 1.2, 0, 1)
-def hit(kind, n=int(.45 * SR)):                           # noise and sines, so ours like the music
-    tt = np.arange(n) / SR; rng = np.random.default_rng(7); nz = rng.standard_normal(n)
-    hi = np.diff(nz, prepend=0)                           # bright noise; a running mean makes it dull
-    lo = np.convolve(nz, np.ones(60) / 60, "same") * 6
-    if kind == "clack": x = hi * np.exp(-tt * 260) + .7 * np.sin(2 * np.pi * 330 * tt) * np.exp(-tt * 45) + .5 * np.roll(hi * np.exp(-tt * 320), int(.028 * SR))
-    if kind == "thud": x = 1.6 * np.sin(2 * np.pi * (70 + 60 * np.exp(-tt * 40)) * tt) * np.exp(-tt * 11) + .35 * hi * np.exp(-tt * 200) + .4 * lo * np.exp(-tt * 40)
-    if kind == "snip": x = .8 * hi * np.exp(-tt * 60) * (tt < .09) + 1.2 * np.roll(hi * np.exp(-tt * 230), int(.09 * SR)) + .35 * np.sin(2 * np.pi * 3100 * tt) * np.exp(-np.abs(tt - .09) * 70)
-    if kind == "rip": x = (hi + .6 * lo) * np.exp(-((tt - .16) / .11) ** 2) * (.55 + .45 * np.sign(np.sin(2 * np.pi * 85 * tt)))
-    return x / np.abs(x).max()
 for at, kind, level in spec.get("hits", []):
     x = hit(kind); i = int(at * SR); clip[i:i + len(x)] += level * x[:len(t) - i]
 clip[t >= card_at] *= 0
