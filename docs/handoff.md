@@ -188,8 +188,9 @@ One task per chat.
    video from the paid Mia footage, whose description link can be tapped, linked from the
    Shorts as the related video. MADE as a draft the same day (history: THE LONG MIA VIDEO IS
    MADE, A DRAFT; `tools/reels/anime/make_long.py`, `long01.json`), 0 credits, on the review
-   page (`v/long.mp4`), not uploaded: it waits for the owner's yes, their narrator choice and
-   the Advanced features answer. The channel description is on the page with a copy button. The finals live only on the review page
+   page (`v/long.mp4`), watched and liked. vidIQ draft `6a35ba84` rev `54e1cd64` is READY, NOT
+   PUBLISHED (history: THE LONG MIA VIDEO HAS A YOUTUBE DRAFT IN VIDIQ): it waits for the
+   owner's yes and the Advanced features answer. The channel description is on the page with a copy button. The finals live only on the review page
    (`v/e05.mp4` to `v/e09.mp4`), the specs in `tools/reels/anime/`. December's Higgsfield
    spend 459.95 of 400, both chats: over the cap, ask before generating.
 4b. January: re-check the five web guides' steps against each service's help

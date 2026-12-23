@@ -10482,3 +10482,15 @@ covered by the standing rule above: ask first.
   description cannot be tapped, which is the reason the video exists.
 - Bar once it is public: 3 link taps or 1 Play install tagged `howto-free-trials` in 28
   days; under 100 views and no tap, no second long one.
+
+## 2026-12-23: THE LONG MIA VIDEO HAS A YOUTUBE DRAFT IN VIDIQ
+
+- The owner, after watching: "Nice, I like it. The thumbnail as well. Can you upload the
+  long video as well or just shorts ?" A question, not a yes to post, so a draft was made
+  and shown. vidIQ upload `e25a716b-f27e-4303-847d-e6a1b046f56d` (sha256 04fa3fe6… read
+  back and matching), thumbnail `7cb63be5-7992-4194-ab42-e064ba269b41`, post
+  `6a35ba84-c1e1-4428-bfd8-0a14be74a92e`, rev `54e1cd64`: @gettrimio, public, AI
+  disclosure on, category 1, ten tags, `ready` true, 0 credits. NOT PUBLISHED.
+- Text and thumbnail: `store-assets/social/2026-12-23-mia-long/`. A sandbox cannot PUT an
+  image to `mcp.vidiq.com` (not on the network allowlist); a raw.githubusercontent.com link
+  to the pushed file works.
