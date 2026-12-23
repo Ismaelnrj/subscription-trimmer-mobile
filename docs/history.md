@@ -10429,3 +10429,34 @@ covered by the standing rule above: ask first.
 - After each goes out: read the link from `vidiq_social_post_status`, then at
   7 days: under 50% skipped, average watch over C01's 4.9 s, 3+ comments with
   its keyword (SAVE, TWICE, KEEP).
+
+## 2026-12-23: ANIME EPISODE 9 IS PUBLIC ON YOUTUBE
+
+- The owner, asked whether to post episode 9 (Chess.com) on the Trimio YouTube
+  channel, public, with the AI label on: "Yes please, do that!". vidIQ upload
+  `76483fad-7385-4a08-bdc2-7937027eeeb2`, sha256 e58e3438… read back and matching;
+  post `1416d957-9944-4e1e-b4e8-27b47c6ba78f`, rev `74985cbe`, category 1, nine tags,
+  `containsSyntheticMedia` true echoed. Completed 06:57Z: `wVUz-eqvAyc`, title read off
+  oEmbed, description and tags read back. 0 credits. vidIQ's third YouTube upload of
+  that Pacific day. Bar: 30 views from YouTube search by 2027-01-06.
+
+## 2026-12-23: THE CHANNEL CHECK, SEARCH WORKS AND THE LINK IS NOT REACHED
+
+- Asked for with episode 9. Channel since 14 November: 4 subscribers, 2,544 views, 26
+  Shorts with the new one, no long video. YouTube search gave 994 views and the Shorts
+  feed 1,452; in the 30 days to 20 December search was 223 of 327 engaged views, up from
+  77 in the 30 before, while the feed fell from 312 to 91.
+- THE HOLE: links in a Short's description and comments cannot be tapped (YouTube Help),
+  so every video says "the link is on the channel page", and only 4 views in all started
+  there. That counts views, not page visits or link taps: a proxy. The page itself has no
+  description and no banner. The three links are right, the Play one keeps its tag.
+- What can be tapped: a Short's "related video", and links in a long video's description.
+  Both need Advanced features (Studio, Settings, Channel, Feature eligibility), which
+  only the owner can read. Neither is set by vidIQ.
+- Proposed, waiting for the owner: paste a channel description; one 16:9 video from the
+  paid Mia footage with the tagged Play link; next Mia topic YouTube Premium (129 of the
+  194 search views seen); one post every second day, not four in one.
+- Open, unexplained: `P1wKTSMVVDc` (free trial checklist) has 0 views in nine days,
+  public and listed on the channel. Episodes 1 to 3 and the dragon: 3, 8, 10, 4 views.
+- vidIQ credits 128 to 93 (audit 10, five reads 25). Instagram's queue: five posts
+  scheduled 23 to 26 December, nothing failed since the trial reel refusal.

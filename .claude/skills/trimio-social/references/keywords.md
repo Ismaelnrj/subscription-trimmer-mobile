@@ -110,7 +110,7 @@ something the app does not do.
 | Anime episode 6, "Cut." | How to cancel CapCut subscription before the free trial turns into a bill. | how to cancel capcut subscription, how to cancel capcut pro, free trial | YouTube only, proposed 2026-12-22, title "How to cancel CapCut subscription before the free trial ends" |
 | Anime episode 7, "Billed monthly!" | How to cancel Adobe subscription without fee: do it before the free trial ends. | how to cancel adobe subscription without fee, adobe free trial | YouTube only, proposed 2026-12-22, title "How to cancel Adobe subscription without fee: stop the trial in time" |
 | Anime episode 8, "I didn't paint him" | How to cancel Canva subscription before the free trial charges you. | how to cancel canva subscription, canva pro, free trial | YouTube only, proposed 2026-12-22, title "How to cancel Canva subscription before the free trial charges you" |
-| Anime episode 9, "Checkmate" | How to cancel Chess.com subscription before the free trial ends. | how to cancel chess.com subscription, chess.com free trial | YouTube only, proposed 2026-12-22, title "How to cancel Chess.com subscription before the free trial ends" |
+| Anime episode 9, "Checkmate" | How to cancel Chess.com subscription before the free trial ends. | how to cancel chess.com subscription, chess.com free trial | YouTube only, public 2026-12-23 (`wVUz-eqvAyc`, read back off oEmbed), title "How to cancel Chess.com subscription before the free trial ends" |
 
 Change "proposed" to "live" only once the title is read back off
 `vidiq_get_videos_by_ids` or the caption off the post.
@@ -134,3 +134,10 @@ Premium free trial ends in 3 days?" and 83 of 112 to the English Amazon Prime
 Short; 11 of 754 to the gym. A title that names one service and answers "how to
 cancel" is found by search. A general phrase (`forgotten subscriptions`,
 `cancel subscriptions`) was not: those Shorts got 11 to 57 views in all.
+
+2026-12-23, the search terms themselves, 14 November to 23 December (top 25, 194
+views): YouTube Premium in any wording 129, Amazon Prime 58 with "amazon prime
+kündigen" alone first at 51, everything else 7. The four Shorts on those two
+services have 498, 263, 118 and 112 views; the median of the other 17 made
+before the anime is 32. So YouTube Premium and German "kündigen" titles are proven;
+ChatGPT, CapCut, Adobe, Canva and Chess.com are bets on vidIQ's volumes.

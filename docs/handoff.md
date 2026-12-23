@@ -181,8 +181,12 @@ One task per chat.
    EPISODES 5 TO 9 (ChatGPT, CapCut, Adobe, Canva, Chess.com), about 20 s each, are MADE,
    94 credits (history: ANIME EPISODES 5 TO 9 ARE MADE), on the review page with title,
    description and tags. Proposed order, not a schedule: Chess.com 12-24, episode 4 12-26,
-   ChatGPT 12-28, CapCut 12-30, Adobe 01-02, Canva 01-04. NEXT: the owner watches and says
-   yes to each; no vidIQ draft exists yet. The finals live only on the review page
+   ChatGPT 12-28, CapCut 12-30, Adobe 01-02, Canva 01-04. EPISODE 9 IS PUBLIC
+   since 2026-12-23, https://www.youtube.com/watch?v=wVUz-eqvAyc; the others wait for a yes
+   each, no vidIQ draft exists. NEXT, proposed 2026-12-23 (history: THE CHANNEL CHECK): the
+   owner reads Studio's "Advanced features" and pastes the channel description; then a 16:9
+   video from the paid Mia footage, whose description link can be tapped, linked from the
+   Shorts as the related video. Not made: it waits for the owner's yes. The finals live only on the review page
    (`v/e05.mp4` to `v/e09.mp4`), the specs in `tools/reels/anime/`. December's Higgsfield
    spend 459.95 of 400, both chats: over the cap, ask before generating.
 4b. January: re-check the five web guides' steps against each service's help
