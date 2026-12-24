@@ -10541,3 +10541,21 @@ covered by the standing rule above: ask first.
   for "kündigen" in DE). 35 vidIQ credits, 88 left.
 - Proposed: the owner sets the long video as "related video" on `7Z1BJQQsmno`; next a German
   one service Short from paid Mia clips, bar 50 search views in 14 days.
+
+## 2026-12-24: THE GERMAN YOUTUBE PREMIUM SHORT IS MADE, A DRAFT
+
+- The owner: "yes, make the German YouTube Premium Short with Mia". "Diesmal nicht",
+  20.9 s, on the review page (`v/de01.mp4`, sha256 ca933dd398ac), not uploaded. Spec
+  `tools/reels/anime/de01.json`; title "YouTube Premium kündigen in 4 Schritten, bevor die
+  Testphase endet".
+- 0 Higgsfield credits: every shot is episode 3's (Muse 2d2aa978 and 1513d5ec), so it is a
+  German remake of "Day 29", not new footage. `make.py` got "mute" and "voice" for a dub.
+- Voices: one vidIQ dialogue, 3 credits, Susi for Mia and Otto for the man, each line cut out
+  and laid where the English one was. vidIQ went from 88 to 80 with the keyword lookup.
+- Sources: 14,99 € from `lib/service-templates.ts` (verified 2026-10-06), the steps and the
+  pause offer from the German guide and YouTube's German help page, read through search.
+  The free month is offered to new members, not to everyone.
+- Checks: audio, safe zone, story loop and copy pass. NOT CHECKED: how the voices sound and
+  whether they fit the mouths; no German recogniser runs here, the owner's ear decides.
+- A TEST: vidIQ shows no volume for "youtube premium kündigen" in DE. Bar once public: 50
+  views from search in 14 days, or no more German ones.

@@ -112,6 +112,7 @@ something the app does not do.
 | Anime episode 8, "I didn't paint him" | How to cancel Canva subscription before the free trial charges you. | how to cancel canva subscription, canva pro, free trial | YouTube only, proposed 2026-12-22, title "How to cancel Canva subscription before the free trial charges you" |
 | Anime episode 9, "Checkmate" | How to cancel Chess.com subscription before the free trial ends. | how to cancel chess.com subscription, chess.com free trial | YouTube only, public 2026-12-23 (`wVUz-eqvAyc`, read back off oEmbed), title "How to cancel Chess.com subscription before the free trial ends" |
 | The long Mia video, 16:9 | How to cancel YouTube Premium free trial, Amazon Prime and four more before they charge you. | how to cancel youtube premium free trial, how to cancel amazon prime free trial, free trial | YouTube only, public 2026-12-23 (`TTWW1MIhsHQ`, read back off oEmbed), title "How to cancel YouTube Premium free trial, Amazon Prime and 4 more before they charge you" |
+| The German YouTube Premium Short (Mia) | YouTube Premium kündigen in 4 Schritten, bevor die Testphase endet | youtube premium kündigen, youtube premium testphase kündigen (no volume known in DE) | YouTube only, a draft since 2026-12-24 |
 
 Change "proposed" to "live" only once the title is read back off
 `vidiq_get_videos_by_ids` or the caption off the post.

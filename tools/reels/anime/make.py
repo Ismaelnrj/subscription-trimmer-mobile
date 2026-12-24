@@ -11,6 +11,8 @@ from sine waves (ours, no licence), ducked under every subtitled line and cut
 to nothing in each "music_off" range, so a beat can land in silence. "hits"
 ([[time, kind, level]], kind "clack", "thud", "snip" or "rip") lays a sound made
 in code on a step whose own sound in the clip is too quiet to carry it.
+A dub: "mute" ranges ([[from, to]]) silence the clip's own speech, and "voice"
+([[file, at]]) lays each recorded line, a mono file in <workdir>, in its place.
 Output: <workdir>/out.mp4, 1080x1920, 30 fps. --draft encodes fast to
 <workdir>/draft.mp4 for layout passes; only out.mp4 is checked and posted.
 """
@@ -84,6 +86,12 @@ for f, a, b in segs:
     parts.append(x)
 t = np.arange(int(end * SR)) / SR
 clip = np.zeros_like(t); c = np.concatenate(parts); clip[:len(c)] = c[:len(t)]
+for a, b in spec.get("mute", []):
+    clip[int(a * SR):int(b * SR)] = 0
+for f, at in spec.get("voice", []):
+    x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(W / f), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
+                                     capture_output=True, check=True).stdout, np.float32)
+    i = int(at * SR); clip[i:i + len(x)] += x[:len(t) - i]
 
 # music: a slow, soft plucked progression under the story, a chime on the card
 mus = np.zeros_like(t)

@@ -1,0 +1,211 @@
+{
+ "_about": "The German YouTube Premium Short, 'Diesmal nicht'. Episode 3's clips (e03-a.mp4 is Muse job 2d2aa978, e03-b.mp4 is job 1513d5ec), nothing new generated, dubbed in German: vidIQ dialogue job 81264b46 (3 credits), Mia is Susi v3V1d2rk6528UrLKRuy8, the man is Otto FTNCalFNG5bRnkkaP5Ug, cut into v1 to v8. The letterbox is YouTube's own pause offer. Steps: lib/cancellation-guides.ts (youtube, de) and support.google.com/youtube/answer/6308278?hl=de; 14,99 €: lib/service-templates.ts youtube-premium-de, verified 2026-10-06.",
+ "clips": [
+  [
+   "e03-a.mp4",
+   0.1,
+   3.45
+  ],
+  [
+   "e03-a.mp4",
+   5.25,
+   7.15
+  ],
+  [
+   "e03-a.mp4",
+   7.52,
+   10.1
+  ],
+  [
+   "e03-b.mp4",
+   1.2,
+   6.4
+  ],
+  [
+   "e03-b.mp4",
+   7.3,
+   11.95
+  ]
+ ],
+ "top": [
+  [
+   "YouTube Premium gratis?<br>Danach 14,99 € im Monat.",
+   0,
+   3.35,
+   46,
+   306
+  ],
+  [
+   "4 Wochen später",
+   3.4,
+   5.25,
+   56,
+   300
+  ],
+  [
+   "<span style='color:#1F7A62'>Morgen endet</span><br>die Testphase",
+   5.3,
+   7.83,
+   52,
+   830
+  ],
+  [
+   "<div style='width:690px'><span style='font-weight:600'>YouTube Premium kündigen:</span><br><span style='color:#1F7A62'>1</span>&nbsp; youtube.com/paid_memberships</div>",
+   10.13,
+   11.03,
+   36,
+   966
+  ],
+  [
+   "<div style='width:690px'><span style='font-weight:600'>YouTube Premium kündigen:</span><br><span style='color:#1F7A62'>1</span>&nbsp; youtube.com/paid_memberships<br><span style='color:#1F7A62'>2</span>&nbsp; Mitgliedschaft verwalten</div>",
+   11.03,
+   12.53,
+   36,
+   966
+  ],
+  [
+   "<div style='width:690px'><span style='font-weight:600'>YouTube Premium kündigen:</span><br><span style='color:#1F7A62'>1</span>&nbsp; youtube.com/paid_memberships<br><span style='color:#1F7A62'>2</span>&nbsp; Mitgliedschaft verwalten<br><span style='color:#1F7A62'>3</span>&nbsp; Deaktivieren</div>",
+   12.53,
+   13.03,
+   36,
+   966
+  ],
+  [
+   "<div style='width:690px'><span style='font-weight:600'>YouTube Premium kündigen:</span><br><span style='color:#1F7A62'>1</span>&nbsp; youtube.com/paid_memberships<br><span style='color:#1F7A62'>2</span>&nbsp; Mitgliedschaft verwalten<br><span style='color:#1F7A62'>3</span>&nbsp; Deaktivieren</div>",
+   13.03,
+   15.81,
+   36,
+   300
+  ],
+  [
+   "<div style='width:690px'><span style='font-weight:600'>YouTube Premium kündigen:</span><br><span style='color:#1F7A62'>1</span>&nbsp; youtube.com/paid_memberships<br><span style='color:#1F7A62'>2</span>&nbsp; Mitgliedschaft verwalten<br><span style='color:#1F7A62'>3</span>&nbsp; Deaktivieren<br><span style='color:#1F7A62'>4</span>&nbsp; Nicht pausieren, kündigen</div>",
+   15.81,
+   17.68,
+   36,
+   300
+  ],
+  [
+   "0,00 € abgebucht.",
+   16.55,
+   17.68,
+   58,
+   1090
+  ]
+ ],
+ "subs": [
+  [
+   "Ein ganzer Monat gratis!",
+   0.1,
+   1.93
+  ],
+  [
+   "Gratis? Gern!",
+   1.98,
+   3.3
+  ],
+  [
+   "Warum ist der noch da?",
+   3.65,
+   5.15
+  ],
+  [
+   "Oh, ich kann warten.",
+   5.8,
+   7.5
+  ],
+  [
+   "Diesmal nicht.",
+   8.1,
+   9.5
+  ],
+  [
+   "Vielleicht nur pausieren?",
+   13.15,
+   14.85
+  ],
+  [
+   "Nein. Kündigen.",
+   15.1,
+   16.45
+  ]
+ ],
+ "mute": [
+  [
+   0,
+   3.35
+  ],
+  [
+   3.5,
+   5.25
+  ],
+  [
+   5.6,
+   7.83
+  ],
+  [
+   8.0,
+   9.35
+  ],
+  [
+   13.03,
+   14.85
+  ],
+  [
+   14.9,
+   16.4
+  ]
+ ],
+ "voice": [
+  [
+   "v1.wav",
+   0.05
+  ],
+  [
+   "v2.wav",
+   1.97
+  ],
+  [
+   "v3.wav",
+   3.7
+  ],
+  [
+   "v4.wav",
+   5.84
+  ],
+  [
+   "v5.wav",
+   8.15
+  ],
+  [
+   "v6.wav",
+   13.2
+  ],
+  [
+   "v7.wav",
+   15.1
+  ],
+  [
+   "v8.wav",
+   15.78
+  ]
+ ],
+ "hits": [
+  [
+   15.81,
+   "clack",
+   0.5
+  ]
+ ],
+ "music_off": [
+  [
+   13.03,
+   16.5
+  ]
+ ],
+ "card_line": "Testphase endet morgen?<br>Trimio sagt Bescheid.",
+ "ask": "Kostenlos bei Google Play.<br>Link auf dem Kanal.",
+ "card_shot": "app-dashboard-de.webp",
+ "card_len": 3.2,
+ "bpm": 104,
+ "music_level": 0.12
+}
