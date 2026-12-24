@@ -192,7 +192,9 @@ One task per chat.
    with its thumbnail (history: THE LONG MIA VIDEO HAS ITS THUMBNAIL). The Play link opens (owner,
    2026-12-24). Read it 2027-01-20. VIEWS READ 2026-12-24 (history: WHY YOUTUBE GIVES SO FEW
    VIEWS): proposed a "related video" link on `7Z1BJQQsmno` and a German one service Short: MADE the same day
-   (history: THE GERMAN YOUTUBE PREMIUM SHORT IS MADE; `de01.json`, `v/de01.mp4`), waits for a yes. The channel description is on the page with a copy button. The finals live only on the review page
+   (history: THE GERMAN YOUTUBE PREMIUM SHORT IS MADE; `de01.json`, `v/de01.mp4`), "Not yet, maybe later"
+   (owner), do not ask. Mia is weaker than the older Shorts on the same service (history: MIA
+   AGAINST THE OLDER SHORTS); a Christmas trial Short with the couple is proposed, no yes yet. The channel description is on the page with a copy button. The finals live only on the review page
    (`v/e05.mp4` to `v/e09.mp4`), the specs in `tools/reels/anime/`. December's Higgsfield
    spend 459.95 of 400, both chats: over the cap, ask before generating.
 4b. January: re-check the five web guides' steps against each service's help

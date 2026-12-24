@@ -498,7 +498,9 @@ Keep this short and current. As of 2026-12-17.
   (six free trials, 0 credits) PUBLIC the same day with the AI disclosure, `TTWW1MIhsHQ`, its
   thumbnail added by the owner; read 2027-01-20 [grep: THE LONG MIA VIDEO HAS ITS THUMBNAIL]. THE GERMAN
   YOUTUBE PREMIUM SHORT "Diesmal nicht" MADE 2026-12-24 from episode 3's clips, 0 Higgsfield, a draft on
-  the review page, waits for its own yes [grep: THE GERMAN YOUTUBE PREMIUM SHORT IS MADE]. DECEMBER'S 400 HIGGSFIELD CREDITS ARE SPENT,
+  the review page; "Not yet, maybe later" (owner, the same day), so do not ask [grep: THE GERMAN YOUTUBE PREMIUM SHORT IS MADE].
+  At the same age Mia gets about a quarter of the older Shorts on the same service; a how-to
+  goes in Howto & Style, not Film & Animation [grep: MIA AGAINST THE OLDER SHORTS AT THE SAME AGE]. DECEMBER'S 400 HIGGSFIELD CREDITS ARE SPENT,
   459.95 over all chats: nothing more is generated this month without the owner's yes.
 - THE FOUNDER VIDEO, planned 2026-12-17, not made: 3 minutes on YouTube for people
   with the problem, the owner's reason as text on screen, a vidIQ narrator for the

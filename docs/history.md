@@ -10559,3 +10559,25 @@ covered by the standing rule above: ask first.
   whether they fit the mouths; no German recogniser runs here, the owner's ear decides.
 - A TEST: vidIQ shows no volume for "youtube premium kündigen" in DE. Bar once public: 50
   views from search in 14 days, or no more German ones.
+
+## 2026-12-24: MIA AGAINST THE OLDER SHORTS AT THE SAME AGE, THE FORMAT IS WEAKER TOO
+
+- The owner on posting the German Short: "Not yet, maybe later !" Do not ask again; it stays
+  a draft on the review page. They asked whether the anime does worse because of the theme.
+- READ 2026-12-24, about two days after each went public. Same service, Amazon Prime in
+  English: 66 views at 50 hours for the real looking Short (`wLj0djy-DME`), 15 at 47 hours
+  for Mia (`ybE7lAuKiq8`). First two calendar days of the others: YouTube Premium with the
+  couple 130, the code made trial Short 59, German Amazon Prime 32. Mia: Chess.com 14 at 31
+  hours, story titles 3, 8 and 4 at 47 to 56 hours.
+- SO BOTH: a searched title gives Mia 14 to 15 against 3 to 8, but on the same topic she
+  still gets about a quarter. This corrects the entry above, which blamed the titles alone.
+- NOT PROVEN: one pair per topic, four Mia Shorts went out on one day, it is Christmas week,
+  and Mia's retention and sources are not in the API yet. The bars stand (5 and 6 January).
+- FOUND: the searched Shorts were posted in Howto & Style; episode 9 and the long video, at
+  least, in category 1, Film & Animation, my choice. YouTube files Mia's Shorts under
+  Entertainment and Film, the older ones under Technology and Lifestyle. Whether that costs
+  search is unknown. From now on a how-to goes in Howto & Style (26); vidIQ cannot change a
+  live video's category, only the owner in Studio.
+- 15 vidIQ credits, 65 left.
+- Proposed, not a yes: a Christmas Short with the couple, not Mia, on the Amazon Prime trial
+  started for Christmas delivery, which charges in January.
