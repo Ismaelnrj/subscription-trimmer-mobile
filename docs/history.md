@@ -10519,3 +10519,25 @@ covered by the standing rule above: ask first.
   (0 credits taken, balance 103), so they added it by hand. Read back: `TTWW1MIhsHQ` shows
   "Cancel any free trial, $0.00". So custom thumbnails work on the channel from here on.
 - STILL NOT READ: whether Advanced features is on, which the tappable Play link needs.
+
+## 2026-12-24: WHY YOUTUBE GIVES SO FEW VIEWS, READ FROM THE DATA
+
+- The owner: the Play link opens from the long video (so Advanced features is on), "but why
+  so little views?!" 27 public videos, 2,584 views; the median Short has 28. Six videos hold
+  77%: the gym 754, YouTube Premium how-to 504, German Amazon Prime 274, Day Six 225,
+  YouTube Premium trial 118, English Amazon Prime 112.
+- THE FEED: 1,452 views 15 Nov to 21 Dec, 720 of them the gym and 219 Day Six (all on 17
+  Dec), nothing or nearly nothing most other days; 403 of the 1,452 were engaged views.
+  Day Six is a Committee episode, the format recorded as not working on YouTube; its
+  sibling `qp_v_CiL8hs` has 10, so one good day proves neither.
+- SEARCH: 1,005 views, 880 of them the four Shorts that name one service. By week 335, 147,
+  168, 223, 107: the old how-tos fade and nothing replaced them until 22 December.
+- THE LONG VIDEO: 2 views at 24 hours, 4th of 6 small channels at the same age (9, 4, 4, 2,
+  1, 0). In vidIQ's search sample for its main phrase it is 50th of 50, our own Short 26th;
+  the first result has 343,824 views and is from 2022. Mia so far: how-to titles 15 and 14,
+  story titles 3, 8 and 4, at one to two days old.
+- NOT READ: impressions and swiped away (Studio or the vidIQ browser extension only), the
+  sources of anything after 21 December (the API is late), German volumes (vidIQ has none
+  for "kündigen" in DE). About 40 vidIQ credits.
+- Proposed: the owner sets the long video as "related video" on `7Z1BJQQsmno`; next a German
+  one service Short from paid Mia clips, bar 50 search views in 14 days.

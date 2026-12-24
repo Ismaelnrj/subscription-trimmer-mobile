@@ -189,9 +189,9 @@ One task per chat.
    Shorts as the related video. MADE as a draft the same day (history: THE LONG MIA VIDEO IS
    MADE, A DRAFT; `tools/reels/anime/make_long.py`, `long01.json`), 0 credits, on the review
    page (`v/long.mp4`), PUBLIC since 2026-12-23, https://www.youtube.com/watch?v=TTWW1MIhsHQ
-   with its thumbnail (history: THE LONG MIA VIDEO HAS ITS THUMBNAIL). NEXT: the owner checks
-   that Advanced features says enabled and that the Play link in the description opens. Read it
-   2027-01-20. The channel description is on the page with a copy button. The finals live only on the review page
+   with its thumbnail (history: THE LONG MIA VIDEO HAS ITS THUMBNAIL). The Play link opens (owner,
+   2026-12-24). Read it 2027-01-20. VIEWS READ 2026-12-24 (history: WHY YOUTUBE GIVES SO FEW
+   VIEWS): proposed a "related video" link on `7Z1BJQQsmno` and a German one service Short. The channel description is on the page with a copy button. The finals live only on the review page
    (`v/e05.mp4` to `v/e09.mp4`), the specs in `tools/reels/anime/`. December's Higgsfield
    spend 459.95 of 400, both chats: over the cap, ask before generating.
 4b. January: re-check the five web guides' steps against each service's help
