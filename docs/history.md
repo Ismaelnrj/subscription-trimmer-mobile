@@ -10581,3 +10581,32 @@ covered by the standing rule above: ask first.
 - 15 vidIQ credits, 65 left.
 - Proposed, not a yes: a Christmas Short with the couple, not Mia, on the Amazon Prime trial
   started for Christmas delivery, which charges in January.
+
+## 2026-12-24: TWO CHRISTMAS SHORTS ARE MADE, DRAFTS
+
+- The owner, 2026-12-24: "make the Christmas Short with the couple, as a draft and also one
+  in anime". The offer they accepted: the couple, up to 20 Higgsfield credits over December's
+  cap; Mia for none. Both are drafts on the review page, not uploaded, one yes each to post.
+- THE COUPLE, "The shipping was", 22.7 s (`tools/reels/couple-xmas/`, `v/xc.mp4`): "Everything
+  came in one day!" / "How?" / "Free Prime trial." / "Free until when?" / "January." / "$14.99
+  a month.", then the real app (one day left, the four steps, each lit in turn), then "So
+  Christmas was free!" / "The shipping was." 15.5 credits, no retake: still `2da6d503` (0.5,
+  Nano Banana 3, from Part 6's start frame and a frame of Part 3), Muse `c4955d65` (10) and
+  `46fbba7f` (5), the second drawn from the first one's last frame. Muse held both faces and,
+  with one voice clip each (uploads `bf57db92` him, `8dda6ab6` her), gave each line to the
+  right mouth: 1 credit a second against 3 for the Seedance recipe.
+- MIA, "Return to sender", 21.5 s (`tools/reels/anime/x01.json`, `v/xm.mp4`): episode 3's
+  clips with new lines (vidIQ job `f9df5c0c`, 2 credits, 63 left). Her voice and the man's are
+  not the ones of the other episodes.
+- `make.py` gained "bells" (sleigh bells made in code) and takes a card shot from the workdir.
+- THE APP SHOTS are the SDK 58 app in Chromium on a local backend, the clock at 21 January
+  2027. A FROZEN clock (`setFixedTime`) stops the total's count up at $0.00; `clock.install`
+  lets it run. Caught before it was used.
+- Checked: Whisper base.en through sherpa-onnx heard all fifteen lines as written, the price
+  included; audio, story loop and copy pass. `safe_zone.py` passes Mia and flags one line in
+  the couple, "11144" at 7.5 s: it is the ribs of her sweater, no text is there. NOT CHECKED:
+  how either sounds to a person.
+- MY ADVICE: post the couple first, 26 or 27 December, category Howto & Style, bar 66 views in
+  two days (`wLj0djy-DME` on the same service). Hold Mia: episode 3, the couple and she would
+  answer one search, and about 15 views in two days is what to expect of her.
+- HIGGSFIELD, December: 459.95 + 15.5 = 475.45 of 400, the owner's yes for these 20 only.

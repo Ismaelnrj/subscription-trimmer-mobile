@@ -156,7 +156,7 @@ One task per chat.
    `scheduled` (history: C04, C05 AND C06 ARE SCHEDULED FOR INSTAGRAM). After
    each goes out: read its link, then at 7 days against C01.
    Keywords SAVE, TWICE, KEEP, replies in the countdown README. DECEMBER'S
-   HIGGSFIELD SPEND IS 459.95 OF 400, past the cap; no more this month without the
+   HIGGSFIELD SPEND IS 475.45 OF 400, past the cap; no more this month without the
    owner's word (history: DECEMBER'S HIGGSFIELD CAP WAS CROSSED).
 3c. THE ANIME PILOT (history: THE ANIME PILOT): one 10 s vertical scene on Anime
    Studio and on Muse, 22.25 credits, page https://claude.ai/artifact/C8ZhyYtLKk8idqNvFujAMt.
@@ -194,9 +194,12 @@ One task per chat.
    VIEWS): proposed a "related video" link on `7Z1BJQQsmno` and a German one service Short: MADE the same day
    (history: THE GERMAN YOUTUBE PREMIUM SHORT IS MADE; `de01.json`, `v/de01.mp4`), "Not yet, maybe later"
    (owner), do not ask. Mia is weaker than the older Shorts on the same service (history: MIA
-   AGAINST THE OLDER SHORTS); a Christmas trial Short with the couple is proposed, no yes yet. The channel description is on the page with a copy button. The finals live only on the review page
+   AGAINST THE OLDER SHORTS); the two CHRISTMAS SHORTS asked for on
+   2026-12-24 are MADE, drafts (history: TWO CHRISTMAS SHORTS ARE MADE; `v/xc.mp4` the couple,
+   `v/xm.mp4` Mia; titles, descriptions and tags on the page): a yes each, the couple first,
+   26 or 27 December, category 26, bar 66 views in two days. The channel description is on the page with a copy button. The finals live only on the review page
    (`v/e05.mp4` to `v/e09.mp4`), the specs in `tools/reels/anime/`. December's Higgsfield
-   spend 459.95 of 400, both chats: over the cap, ask before generating.
+   spend 475.45 of 400, both chats: over the cap, ask before generating.
 4b. January: re-check the five web guides' steps against each service's help
    pages, then change "(2026)" and the checked date in `tools/build-guides.mjs`
    data. Blog articles (reader's problem, not Trimio) only after the Search

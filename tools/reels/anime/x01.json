@@ -1,0 +1,35 @@
+{
+  "_about": "Mia's Christmas Short, 'Return to sender'. Episode 3's clips (e03-a.mp4 is Muse job 2d2aa978, e03-b.mp4 is job 1513d5ec), nothing new generated, with new lines: vidIQ dialogue job f9df5c0c (2 credits), Mia is Jessica cgSgspJ2msm6clMCkdW9, the man is George JBFqnCBsd6RMkjVDRZzb, cut into v1 to v7. 24 December plus a 30 day trial is 23 January. Steps: lib/cancellation-guides.ts, verified 2026-10-11; $14.99: lib/service-templates.ts amazon-prime, verified 2026-09-16.",
+  "clips": [["e03-a.mp4", 0.1, 3.45], ["e03-a.mp4", 5.25, 7.15], ["e03-a.mp4", 7.52, 10.1], ["e03-b.mp4", 0.4, 6.4], ["e03-b.mp4", 7.3, 11.95]],
+  "mute": [[0, 3.35], [3.6, 5.15], [5.6, 7.83], [8.8, 10.05], [13.9, 15.5], [15.9, 17.15]],
+  "voice": [["v1.wav", 0.2], ["v2.wav", 2.35], ["v3.wav", 3.72], ["v4.wav", 5.85], ["v5.wav", 8.95], ["v6.wav", 14.0], ["v7.wav", 15.95]],
+  "top": [
+    ["Dec 24: a free gift.<br>Jan 23: $14.99.", 0, 3.35, 50, 306],
+    ["New Year's Eve", 3.4, 5.25, 52, 300],
+    ["January 22", 5.3, 7.8, 52, 300],
+    ["Amazon Prime trial<br>ends tomorrow", 7.88, 10.25, 52, 830],
+    ["<div style='width:600px'><span style='font-weight:600'>Cancel on amazon.com:</span><br><span style='color:#1F7A62'>1</span>&nbsp; Account &amp; Lists</div>", 10.83, 11.73, 44, 976],
+    ["<div style='width:600px'><span style='font-weight:600'>Cancel on amazon.com:</span><br><span style='color:#1F7A62'>1</span>&nbsp; Account &amp; Lists<br><span style='color:#1F7A62'>2</span>&nbsp; Prime Membership</div>", 11.73, 13.23, 44, 976],
+    ["<div style='width:600px'><span style='font-weight:600'>Cancel on amazon.com:</span><br><span style='color:#1F7A62'>1</span>&nbsp; Account &amp; Lists<br><span style='color:#1F7A62'>2</span>&nbsp; Prime Membership<br><span style='color:#1F7A62'>3</span>&nbsp; End membership</div>", 13.23, 13.83, 44, 976],
+    ["<div style='width:600px'><span style='font-weight:600'>Cancel on amazon.com:</span><br><span style='color:#1F7A62'>1</span>&nbsp; Account &amp; Lists<br><span style='color:#1F7A62'>2</span>&nbsp; Prime Membership<br><span style='color:#1F7A62'>3</span>&nbsp; End membership</div>", 13.83, 15.9, 44, 300],
+    ["<div style='width:600px'><span style='font-weight:600'>Cancel on amazon.com:</span><br><span style='color:#1F7A62'>1</span>&nbsp; Account &amp; Lists<br><span style='color:#1F7A62'>2</span>&nbsp; Prime Membership<br><span style='color:#1F7A62'>3</span>&nbsp; End membership<br><span style='color:#1F7A62'>4</span>&nbsp; Continue to cancel</div>", 15.9, 17.05, 44, 300],
+    ["January 23: $0.00", 17.12, 18.48, 56, 1090]
+  ],
+  "subs": [
+    ["Merry Christmas! It's free!", 0.2, 2.2],
+    ["For me?", 2.3, 3.3],
+    ["He's still here?", 3.7, 4.8],
+    ["Tomorrow is payday!", 5.8, 7.4],
+    ["No, it isn't.", 8.92, 10.0],
+    ["One more gift?", 13.95, 15.0],
+    ["Return to sender.", 15.92, 17.05]
+  ],
+  "music_off": [[13.83, 17.1]],
+  "card_line": "Get reminded the day<br>before a trial ends.",
+  "ask": "Free on Google Play.<br>Link on the channel.",
+  "card_shot": "dash.png",
+  "card_len": 3.0,
+  "bells": 0.5,
+  "bpm": 112,
+  "music_level": 0.12
+}

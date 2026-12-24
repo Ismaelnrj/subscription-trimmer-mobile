@@ -11,6 +11,7 @@ from sine waves (ours, no licence), ducked under every subtitled line and cut
 to nothing in each "music_off" range, so a beat can land in silence. "hits"
 ([[time, kind, level]], kind "clack", "thud", "snip" or "rip") lays a sound made
 in code on a step whose own sound in the clip is too quiet to carry it.
+"bells" (a level) adds sleigh bells made in code to the music, for Christmas.
 A dub: "mute" ranges ([[from, to]]) silence the clip's own speech, and "voice"
 ([[file, at]]) lays each recorded line, a mono file in <workdir>, in its place.
 Output: <workdir>/out.mp4, 1080x1920, 30 fps. --draft encodes fast to
@@ -44,7 +45,8 @@ def subtitle(text):
 
 def card(line, ask):
     mark = (REPO / "backend/mark.svg").read_text()
-    shot = f"file://{REPO}/backend/site/{spec['card_shot']}"
+    own = W / spec["card_shot"]             # a shot made for this Short, else the site's
+    shot = f"file://{own.resolve() if own.exists() else REPO / 'backend/site' / spec['card_shot']}"
     return BASE.replace("background:transparent", f"background:{GROUND}") + \
         f'<div style="position:absolute;left:72px;width:808px;top:316px;text-align:center;text-wrap:balance;color:{NAVY};font:700 58px/1.15 M">{line}</div>' \
         f'<img src="{shot}" style="position:absolute;left:{476-116}px;top:470px;width:232px;border-radius:30px;' \
@@ -108,6 +110,11 @@ while k * beat / 2 < end - 1:
     pluck(k * beat / 2, ch[[0, 2, 1, 3, 2, 1, 3, 2][k % 8]], .2)
     if k % 8 == 0: pluck(k * beat / 2, ch[0] / 2, .3, .7)
     k += 1
+if spec.get("bells"):                                     # sleigh bells: five high partials on every half beat, the beat louder
+    tt = np.arange(int(.22 * SR)) / SR
+    ring = sum(np.sin(2 * np.pi * f * tt + i) for i, f in enumerate((4310, 5270, 6190, 7430, 8810))) / 5 * np.exp(-24 * tt)
+    for j in range(int(end * 2 / beat)):
+        i = int(j * beat / 2 * SR); x = ring * spec["bells"] * (1 if j % 2 == 0 else .45); mus[i:i + len(x)] += x[:len(t) - i]
 mus = mus / np.abs(mus).max()
 for d, f in ((0, 1046.5), (.09, 1318.5), (.18, 1568.0)): pluck(card_at + .15 + d, f, .5, 2.2)
 gain = np.full_like(t, spec["music_level"])

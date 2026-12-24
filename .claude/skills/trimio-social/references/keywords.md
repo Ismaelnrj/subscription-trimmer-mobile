@@ -113,6 +113,8 @@ something the app does not do.
 | Anime episode 9, "Checkmate" | How to cancel Chess.com subscription before the free trial ends. | how to cancel chess.com subscription, chess.com free trial | YouTube only, public 2026-12-23 (`wVUz-eqvAyc`, read back off oEmbed), title "How to cancel Chess.com subscription before the free trial ends" |
 | The long Mia video, 16:9 | How to cancel YouTube Premium free trial, Amazon Prime and four more before they charge you. | how to cancel youtube premium free trial, how to cancel amazon prime free trial, free trial | YouTube only, public 2026-12-23 (`TTWW1MIhsHQ`, read back off oEmbed), title "How to cancel YouTube Premium free trial, Amazon Prime and 4 more before they charge you" |
 | The German YouTube Premium Short (Mia) | YouTube Premium kündigen in 4 Schritten, bevor die Testphase endet | youtube premium kündigen, youtube premium testphase kündigen (no volume known in DE) | YouTube only, a draft since 2026-12-24 |
+| The couple's Christmas Short, "The shipping was" | How to cancel an Amazon Prime free trial membership after Christmas, in 4 steps | how to cancel amazon prime free trial membership (~3,700, 33) | YouTube only, a draft since 2026-12-24 |
+| Mia's Christmas Short, "Return to sender" | Amazon Prime free trial from Christmas? How to cancel it in 4 steps | amazon prime free trial, how to cancel amazon prime | YouTube only, a draft since 2026-12-24 |
 
 Change "proposed" to "live" only once the title is read back off
 `vidiq_get_videos_by_ids` or the caption off the post.

@@ -1,0 +1,27 @@
+{
+  "_about": "The couple's Christmas Short, 'The shipping was'. a.mp4 is Muse job c4955d65 (10 s), b.mp4 is job 46fbba7f (5 s), from the still 2da6d503 (Nano Banana 3, from Part 6's start frame 268123d1 and a frame of Part 3); 15.5 credits. app1.mp4 and app2.mp4 are the real app, app-shots.py. Steps: lib/cancellation-guides.ts, verified 2026-10-11; $14.99: lib/service-templates.ts amazon-prime, verified 2026-09-16.",
+  "clips": [["a.mp4", 0.15, 9.5], ["app1.mp4", 0, 2.5], ["app2.mp4", 0, 3.8667], ["b.mp4", 0.6, 4.75]],
+  "top": [
+    ["This gift can cost<br>$14.99 a month.", 0, 2.65, 54, 306],
+    ["The day before,<br>Trimio reminds you.", 9.35, 11.82, 50, 300, 86],
+    ["Cancel Prime in 4 steps", 11.85, 15.72, 52, 300, 86]
+  ],
+  "subs": [
+    ["Everything came in one day!", 0.15, 1.7],
+    ["How?", 1.9, 2.6],
+    ["Free Prime trial.", 2.75, 3.9],
+    ["Free until when?", 4.15, 5.4],
+    ["January.", 6.4, 7.35],
+    ["$14.99 a month.", 7.8, 9.33],
+    ["So Christmas was free!", 15.85, 17.3],
+    ["The shipping was.", 17.5, 18.7]
+  ],
+  "hits": [[10.25, "clack", 0.2], [11.87, "clack", 0.2], [12.83, "clack", 0.2], [13.8, "clack", 0.2], [14.77, "clack", 0.2]],
+  "card_line": "Add your trial. Get told<br>the day before it ends.",
+  "ask": "Free on Google Play.<br>Link on the channel.",
+  "card_shot": "dash.png",
+  "card_len": 2.8,
+  "bells": 0.5,
+  "bpm": 100,
+  "music_level": 0.11
+}
