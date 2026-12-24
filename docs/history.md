@@ -10628,3 +10628,16 @@ covered by the standing rule above: ask first.
   it runs, `scheduledFor` reads null although the time is kept.
 - BAR: 66 views by 2026-12-28 15:00 UTC. Mia's Christmas Short stays a draft with its own yes.
 - 5 vidIQ credits for the read back, 58 left.
+
+## 2026-12-24: MIA'S CHRISTMAS SHORT IS PUBLIC ON YOUTUBE
+
+- The owner, with the draft on the review page (YouTube only, public, AI disclosure) and my
+  advice to hold it: "Post the Mia's Christmas one !" Posted at once, on the day the video
+  itself names, 24 December.
+- `aFu6R84aVO8`, @gettrimio, vidIQ post `a1eeddc0-b44b-4ce8-ae6d-d0862e6f4b4d`, public about
+  15:38 UTC, category 26, containsSyntheticMedia true, no custom thumbnail. The stored copy
+  matched the file by sha256; the title was read back off oEmbed. 0 credits, 58 vidIQ left.
+- WHAT IT COSTS: "Day 29", this one and the couple (public 2026-12-26) answer one search, so
+  they may split its views. The gain is a fair test: Mia and the couple, one service, one
+  idea, one week. Read both 2026-12-28 after 15:00 UTC with `vidiq_video_performance` at
+  `ageHours` 48: about 15 is expected of her, 66 is the couple's bar.
