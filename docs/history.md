@@ -10538,6 +10538,6 @@ covered by the standing rule above: ask first.
   story titles 3, 8 and 4, at one to two days old.
 - NOT READ: impressions and swiped away (Studio or the vidIQ browser extension only), the
   sources of anything after 21 December (the API is late), German volumes (vidIQ has none
-  for "kündigen" in DE). About 40 vidIQ credits.
+  for "kündigen" in DE). 35 vidIQ credits, 88 left.
 - Proposed: the owner sets the long video as "related video" on `7Z1BJQQsmno`; next a German
   one service Short from paid Mia clips, bar 50 search views in 14 days.
