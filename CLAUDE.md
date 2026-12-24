@@ -499,8 +499,9 @@ Keep this short and current. As of 2026-12-17.
   thumbnail added by the owner; read 2027-01-20 [grep: THE LONG MIA VIDEO HAS ITS THUMBNAIL]. THE GERMAN
   YOUTUBE PREMIUM SHORT "Diesmal nicht" MADE 2026-12-24 from episode 3's clips, 0 Higgsfield, a draft on
   the review page; "Not yet, maybe later" (owner, the same day), so do not ask [grep: THE GERMAN YOUTUBE PREMIUM SHORT IS MADE].
-  TWO CHRISTMAS SHORTS on the Amazon Prime trial MADE 2026-12-24, drafts on the review page: the couple, the
-  owner's one exception to Mia only (15.5 credits), and Mia (0); a yes each [grep: TWO CHRISTMAS SHORTS ARE MADE].
+  TWO CHRISTMAS SHORTS on the Amazon Prime trial MADE 2026-12-24 [grep: TWO CHRISTMAS SHORTS ARE MADE]: the couple,
+  the owner's one exception to Mia only (15.5 credits), SCHEDULED on YouTube for 2026-12-26 15:00 UTC with the AI
+  disclosure, `vFw4WrX3MjE`, bar 66 views by 2026-12-28 15:00 UTC [grep: THE COUPLE IS SCHEDULED ON YOUTUBE]; Mia (0) is a draft, its own yes.
   At the same age Mia gets about a quarter of the older Shorts on the same service; a how-to
   goes in Howto & Style, not Film & Animation [grep: MIA AGAINST THE OLDER SHORTS AT THE SAME AGE]. DECEMBER'S 400 HIGGSFIELD CREDITS ARE SPENT,
   475.45 over all chats: nothing more is generated this month without the owner's yes.

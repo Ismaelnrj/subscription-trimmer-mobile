@@ -10610,3 +10610,21 @@ covered by the standing rule above: ask first.
   two days (`wLj0djy-DME` on the same service). Hold Mia: episode 3, the couple and she would
   answer one search, and about 15 views in two days is what to expect of her.
 - HIGGSFIELD, December: 459.95 + 15.5 = 475.45 of 400, the owner's yes for these 20 only.
+
+## 2026-12-24: THE COUPLE IS SCHEDULED ON YOUTUBE FOR 26 DECEMBER
+
+- Asked whether to post the couple's Christmas Short on the Trimio YouTube channel on 26
+  December, public, with the AI label on, the owner answered "Yes please!" The hour is mine:
+  15:00 UTC, 10:00 in New York, because the price and the trial are the US ones.
+- `vFw4WrX3MjE`, @gettrimio, vidIQ post `0e0913f4-3858-4c8c-98da-d27c4ca509b9`, category 26
+  (Howto & Style), containsSyntheticMedia true, no custom thumbnail (no Short here has one, and
+  YouTube refused the last one sent through vidIQ). The stored copy matched the file by sha256.
+- READ BACK from `vidiq_user_videos`: private, `scheduledPublishAt` 2026-12-26T15:00:00Z,
+  processed, a Short. oEmbed answers 403, as a private video should. YouTube itself opens it
+  at that hour; nothing here wakes. To move or stop it: `vidiq_social_post_draft_update` with
+  `replaceScheduled`, or Studio.
+- The first try said "YouTube limit reached (rateLimitExceeded)"; vidIQ tried again by itself
+  within three minutes and it went up once. Never send it again on that message: wait. While
+  it runs, `scheduledFor` reads null although the time is kept.
+- BAR: 66 views by 2026-12-28 15:00 UTC. Mia's Christmas Short stays a draft with its own yes.
+- 5 vidIQ credits for the read back, 58 left.

@@ -195,9 +195,10 @@ One task per chat.
    (history: THE GERMAN YOUTUBE PREMIUM SHORT IS MADE; `de01.json`, `v/de01.mp4`), "Not yet, maybe later"
    (owner), do not ask. Mia is weaker than the older Shorts on the same service (history: MIA
    AGAINST THE OLDER SHORTS); the two CHRISTMAS SHORTS asked for on
-   2026-12-24 are MADE, drafts (history: TWO CHRISTMAS SHORTS ARE MADE; `v/xc.mp4` the couple,
-   `v/xm.mp4` Mia; titles, descriptions and tags on the page): a yes each, the couple first,
-   26 or 27 December, category 26, bar 66 views in two days. The channel description is on the page with a copy button. The finals live only on the review page
+   2026-12-24 are MADE (history: TWO CHRISTMAS SHORTS ARE MADE; `v/xc.mp4` the couple,
+   `v/xm.mp4` Mia; texts on the page). THE COUPLE is SCHEDULED, `vFw4WrX3MjE`, private until
+   2026-12-26 15:00 UTC, then public by itself (history: THE COUPLE IS SCHEDULED ON YOUTUBE):
+   read it 2026-12-28 after 15:00 UTC, bar 66 views. Mia is a draft, held back. The channel description is on the page with a copy button. The finals live only on the review page
    (`v/e05.mp4` to `v/e09.mp4`), the specs in `tools/reels/anime/`. December's Higgsfield
    spend 475.45 of 400, both chats: over the cap, ask before generating.
 4b. January: re-check the five web guides' steps against each service's help
