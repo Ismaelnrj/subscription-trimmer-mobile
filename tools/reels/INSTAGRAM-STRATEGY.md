@@ -76,7 +76,7 @@ description; the batch size is not published]
    - Pin three: episode 3 ("One Show", the lowest skip), episode 4, and the
      newest episode each week.
 6. **Stop for January**: reels made in code from text, still posts, Journal
-   posts and keyword comment asks. THE CLAY COUNTDOWNS STAY (owner, 2026-12-25:
+   posts and keyword comment asks. C07 IS MADE 2026-12-25 (in December, at the owner's "make episode 5 and C07 now"), so only C08 draws on January's credits. THE CLAY COUNTDOWNS STAY (owner, 2026-12-25:
    "stay with the clay one as well, is cute and informative as we need"): one
    every other Tuesday, 12 and 26 January at 17:15 UTC, about 23 Higgsfield
    credits each, so about 46 of January's 120, which the anime chat shares.

@@ -39,7 +39,13 @@ at 1.10x. Episode 4, "Resolution": one dialogue (Lily, Brian, Daniel, George; jo
 `job_fb1382fc-2593-41b8-8ceb-6d73b0313248`, voiceover `cea1ffb0-3b39-4217-80ef-de88df3b6889`, 3
 credits), cut the same way into `e4-*.wav` and `n10-resolution-call.wav`; it reuses `n8-reminds.wav`
 and `n7-know-before.wav`. The Wallet's opening line at 1.08x. The narrator's take has a 0.26 s gap
-after its first word, read as "Then", by the waveform and not by ear. Total: 52 vidIQ credits.
+after its first word, read as "Then", by the waveform and not by ear. Episode 5, "The Annual": one
+dialogue (Lily, Bill as the Annual, Brian, George; job `job_31aeb5b2-7dc8-47e7-8be1-e4c5b0eba4c3`,
+voiceover `66462bd3-ee55-47ce-9e22-5b3d3776ce6a`, 4 credits), cut the same way into `e5-*.wav`,
+`n11-yearly-charge.wav` and `n12-someone-remembers.wav`; it reuses `n7-know-before.wav`. The Wallet's
+opening line with its pauses held to 0.18 s, then 1.15x. THE ANNUAL IS BILL, `pqHfZKP75CvOlQylNhV4`,
+"wise, mature", American like the Gym: the list's British men are George (the narrator) and Daniel
+(the Streamer), so a third British man would repeat one of them. Total: 56 vidIQ credits.
 
 | File | Words | Stretch |
 |---|---|---|
@@ -70,6 +76,13 @@ after its first word, read as "Then", by the waveform and not by ear. Total: 52 
 | e4-wallet-january.wav | [deadpan] It's the second of January. | none |
 | e4-streamer-december.wav | [smugly] And the contract runs to December. | none |
 | n10-resolution-call.wav | Then the resolution is your call. | none |
+| e5-wallet-stakes.wav | [deadpan] Eighty-nine euros ninety-nine, at once. From someone nobody remembers. | 1.15x |
+| e5-wallet-who.wav | [politely] Sorry, who are you? | none |
+| e5-annual-january.wav | [warmly] You signed up last January. | none |
+| e5-gym-same-week.wav | [sheepishly] Same week as me. | none |
+| e5-annual-tomorrow.wav | [cheerfully] I renew tomorrow. All of it. | none |
+| n11-yearly-charge.wav | Trimio reminds you before the yearly charge. | none |
+| n12-someone-remembers.wav | So someone remembers. The rest is your call. | none |
 | b1-only-seven.wav | [whispers] It was only seven days. | none |
 | b2-where-start.wav | [whispers] So where did it start? | none |
 | b3-just-free.wav | [softly] Just a free trial. | none |

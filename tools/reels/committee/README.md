@@ -32,7 +32,8 @@ What changed from it, and why, is at the bottom.
 | The Gym | Charcoal membership card, yellow stripe, stooped, eye bags, "LAST VISIT: MARCH" | tuba, low, sagging; voiced by Brian (American) | Has not seen the owner in months |
 | The Wallet | Cognac leather coin purse, brass kiss lock (its knobs part on each syllable), stitched seam | bassoon, tired; voiced by Lily (British) | Chairs the meeting, knows what left the account. "Of course you did." |
 | The Reminder | Brass desk bell on walnut, teal light ring, dusty, a cobweb | its own ring | The room freezes when it rings |
-| The Cloud, The Annual | Not built yet. The Annual is minuted "Absent: see you next year" in episode 1 | | Episode 3 went to the Streamer instead (2026-12-18); still unbuilt |
+| The Annual | A gilt edged ivory card, "ANNUAL MEMBERSHIP", €89.99, "ONCE A YEAR · RENEWS 9 JAN" (`makeAnnual` in `cast.js`, built 2026-12-25 for episode 5) | Bill, `pqHfZKP75CvOlQylNhV4` | Minuted "Absent: see you next year" since episode 1; in episode 5 it walks in and nobody remembers it |
+| The Cloud | Not built yet | | Episode 3 went to the Streamer instead (2026-12-18); still unbuilt |
 
 Eyes are cut paper whites with ink pupils; the upper lid is the character's own
 material, so a lid level and tilt make every expression. A speaker bobs on each

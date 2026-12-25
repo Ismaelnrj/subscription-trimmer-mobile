@@ -434,7 +434,9 @@ Keep this short and current. As of 2026-12-17.
   days): the Committee on Fridays 17:15 UTC, episode 4 Saturday 2 January, 5 to 7
   on 8, 15 and 22 January, ending on a follow card; EPISODE 4 "Resolution" MADE and
   SCHEDULED in vidIQ for Instagram 2027-01-02 17:15 UTC, post `300c9bd1`
-  [grep: COMMITTEE EPISODE 4 IS SCHEDULED]; the clay countdowns stay, every other
+  [grep: COMMITTEE EPISODE 4 IS SCHEDULED]; EPISODE 5 "The Annual" and COUNTDOWN C07
+  MADE 2026-12-25, vidIQ drafts for 8 and 12 January 17:15 UTC, NOT scheduled until
+  the owner's yes [grep: COMMITTEE EPISODE 5 AND C07 ARE MADE]; the clay countdowns stay, every other
   Tuesday, about 46 Higgsfield credits in January [grep: THE CLAY COUNTDOWNS STAY]; bars read 2027-01-30, in
   `tools/reels/INSTAGRAM-STRATEGY.md` [grep: THE INSTAGRAM STRATEGY FOR FOLLOWERS].
 - THE RENEWAL COMMITTEE and EXPERIMENT E01 (`tools/reels/committee/`, the plan
@@ -479,8 +481,8 @@ Keep this short and current. As of 2026-12-17.
   C04, C05 and C06 MADE the same day, 71.5 Higgsfield [grep: COUNTDOWNS C04, C05 AND C06 ARE MADE],
   SCHEDULED in vidIQ for Instagram on 24, 25 and 26 December 07:15 UTC at the
   owner's yes [grep: C04, C05 AND C06 ARE SCHEDULED FOR INSTAGRAM]. DECEMBER'S HIGGSFIELD SPEND IS
-  475.45 OF 400 (both chats); none more this month without the owner's word
-  [grep: DECEMBER'S HIGGSFIELD CAP WAS CROSSED].
+  512.95 OF 400 (both chats, after C07); none more this month without the owner's word
+  [grep: DECEMBER'S HIGGSFIELD CAP WAS CROSSED] [grep: COMMITTEE EPISODE 5 AND C07 ARE MADE].
 - THE ANIME SERIES (Mia, YouTube only): pilot 2026-12-21, Muse won; EPISODE 1
   "Just two" MADE the same day [grep: ANIME EPISODE 1 IS MADE], PUBLIC on
   @gettrimio with the AI disclosure at the owner's word, 2026-12-22, `jsuWmnUPEig`; read at
@@ -513,7 +515,7 @@ Keep this short and current. As of 2026-12-17.
   Mia (0) PUBLIC with the AI disclosure since 2026-12-24, `aFu6R84aVO8`, both read 2026-12-28 at 48 hours of age [grep: MIA'S CHRISTMAS SHORT IS PUBLIC].
   At the same age Mia gets about a quarter of the older Shorts on the same service; a how-to
   goes in Howto & Style, not Film & Animation [grep: MIA AGAINST THE OLDER SHORTS AT THE SAME AGE]. DECEMBER'S 400 HIGGSFIELD CREDITS ARE SPENT,
-  475.45 over all chats: nothing more is generated this month without the owner's yes.
+  512.95 over all chats: nothing more is generated this month without the owner's yes.
 - THE FOUNDER VIDEO, planned 2026-12-17, not made: 3 minutes on YouTube for people
   with the problem, the owner's reason as text on screen, a vidIQ narrator for the
   tips, the first minute tested on Instagram first; plan in `tools/reels/README.md`

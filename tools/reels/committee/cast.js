@@ -77,5 +77,18 @@ export function gymFace(ctx, w, h, last = 'LAST VISIT: MARCH') { // episode 4 pa
   inkText(ctx, 'No. 0007', w - 40, h * 0.9, { size: 34, color: '#C9CCCF', spacing: 4, align: 'right', alpha: 0.75 });
   inkText(ctx, last, 40, h * 0.9, { size: 22, color: '#C9CCCF', spacing: 2, align: 'left', alpha: 0.6, weight: 400 });
 }
+// THE ANNUAL: a gilt edged ivory card, formal and a little faded. Minuted "Absent: see you next year"
+// since episode 1; in episode 5 it walks in and nobody remembers it. Its price is printed once a year.
+const GILT = '#A9833A';
+export function annualFace(ctx, w, h) {
+  ground(ctx, images.paper, w, h, 'rgba(120,90,40,.07)');
+  ctx.strokeStyle = GILT; ctx.lineWidth = 10; ctx.strokeRect(12, 12, w - 24, h - 24); ctx.lineWidth = 2.5; ctx.strokeRect(32, 32, w - 64, h - 64);
+  inkText(ctx, 'ANNUAL', w / 2, 96, { size: 66, color: GILT, spacing: 12, alpha: 0.95 });
+  inkText(ctx, 'MEMBERSHIP', w / 2, 144, { size: 26, color: GILT, spacing: 8, alpha: 0.85, weight: 400 });
+  inkText(ctx, '€89.99', w / 2, h * 0.8, { size: 72 });
+  inkText(ctx, 'ONCE A YEAR · RENEWS 9 JAN', w / 2, h * 0.875, { size: 21, spacing: 3, alpha: 0.75, weight: 400 });
+}
+export const makeAnnual = () => makeCard({ name: 'annual', w: 2.6, h: 3.6, face: annualFace, back: cardTex('paper'), edge: '#C9A45A',
+  eyes: { y: 0.6, lid: '#E6D7B8', spacing: 0.25, browColor: '#8A6A2E' } });
 export const makeGym = (last) => makeCard({ name: 'gym', w: 3.0, h: 3.4, face: (ctx, w, h) => gymFace(ctx, w, h, last), back: cardTex('charcoal'), edge: '#2B2E31',
   eyes: { y: 0.6, lid: '#3B3F43', spacing: 0.25, bags: true, browColor: '#C9CCCF' } });

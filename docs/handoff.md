@@ -156,7 +156,7 @@ One task per chat.
    `scheduled` (history: C04, C05 AND C06 ARE SCHEDULED FOR INSTAGRAM). After
    each goes out: read its link, then at 7 days against C01.
    Keywords SAVE, TWICE, KEEP, replies in the countdown README. DECEMBER'S
-   HIGGSFIELD SPEND IS 475.45 OF 400, past the cap; no more this month without the
+   HIGGSFIELD SPEND IS 512.95 OF 400 (after C07), past the cap; no more this month without the
    owner's word (history: DECEMBER'S HIGGSFIELD CAP WAS CROSSED).
 3f. INSTAGRAM FOR FOLLOWERS (history: THE INSTAGRAM STRATEGY FOR FOLLOWERS),
    the plan in `tools/reels/INSTAGRAM-STRATEGY.md`: the Committee weekly, Fridays
@@ -164,9 +164,12 @@ One task per chat.
    ending on the follow card. EPISODE 4 "Resolution" is MADE (history: COMMITTEE
    EPISODE 4 IS MADE), `tools/reels/committee/e004-resolution.*`, 3 vidIQ credits,
    on the review page, SCHEDULED in vidIQ for Instagram 2027-01-02 17:15 UTC at the
-   owner's yes (post `300c9bd1`). NEXT: make episode 5 the same way for Friday 8
-   January, and the clay countdowns C07 and C08 for Tuesdays 12 and 26 January
-   (history: THE CLAY COUNTDOWNS STAY), each quoted before Higgsfield is spent. The owner changes the profile
+   owner's yes (post `300c9bd1`). EPISODE 5 "The Annual" and COUNTDOWN C07 are MADE
+   (history: COMMITTEE EPISODE 5 AND C07 ARE MADE), on the review page, saved as vidIQ
+   drafts `5687df4d` (Fri 8 January 17:15 UTC) and `61660452` (Tue 12 January 17:15
+   UTC), NOT scheduled. NEXT: the owner's yes to schedule each; then episode 6 for
+   Friday 15 January (the Gym's LAST VISIT answers) and C08 for Tuesday 26 January
+   from January's Higgsfield credits, quoted first. The owner changes the profile
    name and bio (`tools/reels/bio.txt`). Claude keeps running Instagram through the
    series and the 2027-01-30 read (owner, 2026-12-25).
 3c. THE ANIME PILOT (history: THE ANIME PILOT): one 10 s vertical scene on Anime
@@ -212,7 +215,7 @@ One task per chat.
    read it 2026-12-28 after 15:00 UTC, bar 66 views. MIA is PUBLIC since 2026-12-24, `aFu6R84aVO8`
    (history: MIA'S CHRISTMAS SHORT IS PUBLIC): read both that day at `ageHours` 48. The channel description is on the page with a copy button. The finals live only on the review page
    (`v/e05.mp4` to `v/e09.mp4`), the specs in `tools/reels/anime/`. December's Higgsfield
-   spend 475.45 of 400, both chats: over the cap, ask before generating.
+   spend 512.95 of 400, both chats: over the cap, ask before generating.
 4b. January: re-check the five web guides' steps against each service's help
    pages, then change "(2026)" and the checked date in `tools/build-guides.mjs`
    data. Blog articles (reader's problem, not Trimio) only after the Search

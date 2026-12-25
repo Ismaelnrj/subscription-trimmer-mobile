@@ -1,0 +1,174 @@
+{
+ "id": "E005",
+ "series": "The Renewal Committee",
+ "title": "The Annual",
+ "duration": 22.0,
+ "fps": 12,
+ "note": "Episode 5 of the January series (tools/reels/INSTAGRAM-STRATEGY.md): the Annual, minuted absent since episode 1, walks in and nobody remembers it. Fictional example: illustrative €89.99 a year, charged at once, no service named. Script: tools/reels/scripts/2026-12-25-committee-e005.txt (story_loop READY). The bell warns, the ledger is stamped REMINDED, nothing is cancelled. Ends on the follow card.",
+ "caption_file": "e005-caption.txt",
+ "score": "committee",
+ "score_thin": [
+  0.0,
+  12.7
+ ],
+ "score_hold": [
+  0,
+  0
+ ],
+ "score_hits": [
+  16.35
+ ],
+ "score_resolve": 13.3,
+ "shots": [
+  {
+   "id": "W1",
+   "start": 0.0,
+   "end": 4.6
+  },
+  {
+   "id": "Q",
+   "start": 4.6,
+   "end": 6.4
+  },
+  {
+   "id": "A1",
+   "start": 6.4,
+   "end": 8.4
+  },
+  {
+   "id": "Gy",
+   "start": 8.4,
+   "end": 10.1
+  },
+  {
+   "id": "A2",
+   "start": 10.1,
+   "end": 12.7
+  },
+  {
+   "id": "R",
+   "start": 12.7,
+   "end": 13.2
+  },
+  {
+   "id": "F1",
+   "start": 13.2,
+   "end": 16.0
+  },
+  {
+   "id": "F2",
+   "start": 16.0,
+   "end": 19.6
+  },
+  {
+   "id": "S9",
+   "start": 19.6,
+   "end": 22.0
+  }
+ ],
+ "lines": [
+  {
+   "who": "wallet",
+   "start": 0.0,
+   "end": 4.5,
+   "syllables": 19,
+   "text": "€89.99 at once.\nFrom someone\nnobody remembers.",
+   "voice": "e5-wallet-stakes.wav",
+   "voice_len": 4.4,
+   "hi": "€89.99"
+  },
+  {
+   "who": "wallet",
+   "start": 4.65,
+   "end": 6.3,
+   "syllables": 5,
+   "text": "Sorry, who are you?",
+   "voice": "e5-wallet-who.wav",
+   "voice_len": 1.6,
+   "hi": "who are you"
+  },
+  {
+   "who": "annual",
+   "start": 6.5,
+   "end": 8.35,
+   "syllables": 8,
+   "text": "You signed up\nlast January.",
+   "voice": "e5-annual-january.wav",
+   "voice_len": 1.79,
+   "hi": "last January"
+  },
+  {
+   "who": "gym",
+   "start": 8.5,
+   "end": 10.0,
+   "syllables": 4,
+   "text": "Same week as me.",
+   "voice": "e5-gym-same-week.wav",
+   "voice_len": 1.49,
+   "hi": "Same week"
+  },
+  {
+   "who": "annual",
+   "start": 10.2,
+   "end": 12.6,
+   "syllables": 8,
+   "text": "I renew tomorrow.\nAll of it.",
+   "voice": "e5-annual-tomorrow.wav",
+   "voice_len": 2.35,
+   "hi": "All of it"
+  }
+ ],
+ "murmurs": [],
+ "labels": [
+  {
+   "start": 0.0,
+   "end": 4.6,
+   "text": "€89.99 a year",
+   "small": "FICTIONAL EXAMPLE"
+  }
+ ],
+ "events": [
+  {
+   "t": 4.62,
+   "kind": "flip"
+  },
+  {
+   "t": 12.75,
+   "kind": "bell",
+   "gain": 0.3
+  },
+  {
+   "t": 16.05,
+   "kind": "rustle"
+  },
+  {
+   "t": 16.35,
+   "kind": "stamp"
+  },
+  {
+   "t": 19.6,
+   "kind": "end"
+  }
+ ],
+ "voiceovers": [
+  {
+   "t": 13.3,
+   "voice": "n11-yearly-charge.wav",
+   "text": "Trimio reminds you before the yearly charge.",
+   "hi": "before the yearly charge",
+   "sub": 2.7
+  },
+  {
+   "t": 16.1,
+   "voice": "n12-someone-remembers.wav",
+   "text": "So someone remembers.\nThe rest is your call.",
+   "hi": "your call",
+   "sub": 3.5
+  },
+  {
+   "t": 19.85,
+   "voice": "n7-know-before.wav",
+   "text": "Know before you pay."
+  }
+ ]
+}

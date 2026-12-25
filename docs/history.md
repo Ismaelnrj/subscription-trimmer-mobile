@@ -10732,3 +10732,38 @@ covered by the standing rule above: ask first.
   generated in December (that cap is crossed); each one is quoted first. They keep
   their own end card, so the follow card stays a test of the Committee alone.
 
+
+
+## 2026-12-25: COMMITTEE EPISODE 5 AND C07 ARE MADE
+
+- The owner: "make episode 5 and C07 now". Read as the word to spend Higgsfield in
+  December for C07, past the cap (said to the owner while working).
+- COMMITTEE EPISODE 5, "The Annual" (`tools/reels/committee/e005-the-annual.*`,
+  22.0 s): the Annual, minuted absent since episode 1, is at the meeting and nobody
+  remembers it; €89.99 at once, renews tomorrow, stamped REMINDED. THE ANNUAL IS BUILT:
+  `makeAnnual` in `cast.js`, a gilt edged ivory card ("ANNUAL MEMBERSHIP", "ONCE A
+  YEAR · RENEWS 9 JAN"), standing where the Trial stood in episode 2. Its voice is
+  Bill (American): the list's British men are already George and Daniel. One vidIQ
+  dialogue, 4 credits; no Higgsfield. Director's pass: the first close shots were too
+  tight, the stamp covered "1 year" (the entry is now "Annual"), and the cover's
+  headline hid the card's title (the cover has its own camera now). has_audio PASS;
+  safe_zone flags only prop prints (the card's small print, LAST VISIT, ADMIT,
+  SEASON, a ledger name 2 px over) and the card's €89.99 about 20 to 95 px under the
+  strict line in one shot, above where Instagram's own caption starts; accepted.
+  Caption READY (follow ask), check_copy clean.
+- COUNTDOWN C07, "4 January subscriptions still charging you in December"
+  (`tools/reels/countdown/c07*`, 25.6 s): gym contract, fitness app trial, language
+  app, and the yearly plan as number 1. A new still in a party hat and five Muse
+  Video 2.0 clips, 23.5 Higgsfield credits (balance 510.55 before, 487.05 after),
+  one George and Lily dialogue, 4 vidIQ credits. The whole voice track at 1.04x
+  so no beat passes 4 s; the card headline on three lines and the dashboard crop
+  cut to 395 px so it clears the safe edge and the wordmark. has_audio and
+  safe_zone PASS, caption READY (link in bio), check_copy clean.
+- DRAFTS, NOT SCHEDULED: episode 5, vidIQ post `5687df4d-a615-4d3b-8f62-a73b76ff2f91`,
+  revision `208b7a5e`, publication `a1b6b3a3-f356-4a43-ba1c-9b72a32f49c3`, planned
+  2027-01-08 17:15 UTC; C07, post `61660452-3ed2-4161-9b3b-6f11f81b8be0`, revision
+  `c46aa80b`, publication `81d74b66-b5d3-411c-ad14-2138466f2808`, planned 2027-01-12
+  17:15 UTC. Instagram only, AI label on (echoed), each upload read back by sha256.
+  Both on the review page, waiting for the owner's yes.
+- DECEMBER'S HIGGSFIELD SPEND IS NOW 512.95 OF 400, both chats, by the balance read
+  2026-12-25 about 20:16Z. C08 (26 January) comes from January's 120.

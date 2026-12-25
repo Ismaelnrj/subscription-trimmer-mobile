@@ -111,6 +111,27 @@ instead). `make.py` puts the card screenshot in a column under the headline,
 so a three line headline (C05's first render hid its last word "out." behind
 the screenshot) pushes it down, and balances the headline's lines.
 
+## C07 (2026-12-25)
+
+C07 "4 January subscriptions still charging you in December" (`c07-*`, no
+keyword: the January strategy asks for the link in the bio), for Tuesday 12
+January. The gym contract, the fitness app trial, the language app, and the
+yearly plan as number 1, which charges all at once. Made at the owner's "make
+episode 5 and C07 now": a new still in a party hat (C06's still as the
+reference, nano_banana_3, job `871b25e7`), five Muse Video 2.0 clips (23
+seconds), one George and Lily dialogue (4 vidIQ credits, job
+`job_11f87fb5-a78c-4d6d-b2b0-b5c2ae16fb18`). 23.5 Higgsfield credits, the
+balance 510.55 before and 487.05 after.
+
+The narrators ran long (24.8 s once tightened), so the whole tight track is
+sped up 1.04x on top of the opening's 1.11x, which brings every beat under 4 s
+and the reel to 25.6 s. The card headline "Trimio reminds you before your
+subscriptions renew." crossed the safe area's left edge by 2 px on two lines,
+so it is set on three with `<br>` (the card line is not a subtitle, so only the
+card changes), and the dashboard crop is cut to 395 px so the screenshot
+clears the Trimio wordmark under it: the notification "Netflix Standard renews
+in 3 days" and the month's total.
+
 READ THE BALANCE BEFORE THE CLIP BATCH, not the figure from the last entry.
 The anime chat spends from the same account in parallel: between C03 and this
 pass it spent 121.5, and this batch took December from 386 to 456, past the
