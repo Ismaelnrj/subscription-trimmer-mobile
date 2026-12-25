@@ -1,0 +1,12 @@
+# The Renewal Committee, episode 5, "The Annual" (planned 2026-12-25, for Friday 9 January 2027).
+# The callback followers are rewarded for: episode 1's minutes say "The Annual. Absent: see you next
+# year." Now it walks in, and nobody remembers it. A new cast member, built in code like the rest
+# (a gilt edged card from the existing ivory plate, no new Higgsfield image). Sendable to anyone
+# who got one charge in January for something they forgot. Fictional example, illustrative €89.99.
+STAKES: €89.99 at once. From someone nobody remembers.
+QUESTION: The Wallet: Sorry, who are you?
+FAKE: The Annual: You signed up last January.
+FAKE: The Gym: Same week as me.
+REHOOK: The Annual: I renew tomorrow. All of it.
+PAYOFF: Trimio reminds you before the yearly charge.
+PAYOFF: So someone remembers. The rest is your call.

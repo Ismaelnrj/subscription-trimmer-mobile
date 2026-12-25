@@ -168,3 +168,12 @@ condition across the comparison.
   next episode reuses the whole cast at no cost.
 - **Folder: here, beside the other reel tools,** rather than a new
   `marketing/instagram/`, so one skill and one README cover every reel.
+
+## The January series, episodes 4 to 7 (planned 2026-12-25)
+
+Scripts in `tools/reels/scripts/2026-12-25-committee-e00{4,5,6,7}.txt`; why and
+when in `tools/reels/INSTAGRAM-STRATEGY.md`. Each ends on the follow card:
+`mountSignature({ ask: ['Episode N next Friday.', 'Follow so you see it.'] })`,
+in place of the Play line, for these four only. Episode 5 builds the Annual
+(the gilt edged card, from the ivory plate); 6 needs a second profile on the
+Streamer's screen; 7 a second Streamer. No new Higgsfield plate.

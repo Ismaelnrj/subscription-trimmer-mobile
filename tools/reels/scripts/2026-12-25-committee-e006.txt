@@ -1,0 +1,12 @@
+# The Renewal Committee, episode 6, "Profile Two" (planned 2026-12-25, for Friday 16 January 2027).
+# The best performing story on the account was a relationship one (Part 7, 235 views; Part 8, the
+# ex's Netflix). The Streamer has a second profile that watches every night; the Gym, whose card
+# says LAST VISIT: MARCH, knows the month. Nobody is shamed: the joke is the ex. Sendable to a
+# friend. Fictional example, illustrative €12.99 a month.
+STAKES: €155.88 a year. For your ex.
+QUESTION: The Wallet: Who's watching on profile two?
+FAKE: The Streamer: A very loyal viewer. Every night.
+FAKE: The Gym: They moved out in March.
+REHOOK: The Streamer: They just started season three.
+PAYOFF: Trimio reminds you before it renews.
+PAYOFF: Then the ex is your call.

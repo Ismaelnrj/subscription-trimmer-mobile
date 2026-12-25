@@ -429,6 +429,10 @@ Keep this short and current. As of 2026-12-17.
   WEEK 1: the free trial checklist reel, YouTube `P1wKTSMVVDc` PUBLIC (read
   2026-12-14 about 17:35Z, oEmbed 200), Instagram LIVE since 2026-12-15 17:04Z
   (`Dg-haYryp9i`, read from vidIQ) [grep: WEEK 1 IS ON INSTAGRAM].
+  THE STRATEGY FOR FOLLOWERS (2026-12-25, 9 followers, 13 profile visits in 30
+  days): the Committee every Friday 17:15 UTC, episodes 4 to 7 from 2 January,
+  ending on a follow card, scripted and not made; bars read 2027-01-30, in
+  `tools/reels/INSTAGRAM-STRATEGY.md` [grep: THE INSTAGRAM STRATEGY FOR FOLLOWERS].
 - THE RENEWAL COMMITTEE and EXPERIMENT E01 (`tools/reels/committee/`, the plan
   in `tools/reels/experiments/E01-free-trial/`): one free trial three ways, A
   (episode 1, re-rendered with brows and the new sound), B and C, made

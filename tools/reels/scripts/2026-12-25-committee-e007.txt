@@ -1,0 +1,12 @@
+# The Renewal Committee, episode 7, "One Sofa" (planned 2026-12-25, for Friday 23 January 2027).
+# The double: a second, identical Streamer slides into the meeting. One is yours, one is your
+# partner's, both watched from the same sofa. C05, the countdown about paying twice, was the
+# best countdown (47% skip on its first day). Sendable to a partner. Fictional example, two plans
+# at an illustrative €12.99 a month.
+STAKES: €311.76 a year. For one sofa.
+QUESTION: The Wallet: Why are there two of you?
+FAKE: The Streamer: I'm the Streamer.
+FAKE: The other Streamer: So am I.
+REHOOK: The Wallet: Yours and your partner's. Same sofa.
+PAYOFF: Trimio reminds you before each one renews.
+PAYOFF: Then one plan per sofa is your call.

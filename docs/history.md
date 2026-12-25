@@ -10641,3 +10641,40 @@ covered by the standing rule above: ask first.
   they may split its views. The gain is a fair test: Mia and the couple, one service, one
   idea, one week. Read both 2026-12-28 after 15:00 UTC with `vidiq_video_performance` at
   `ageHours` 48: about 15 is expected of her, 66 is the couple's bar.
+
+## 2026-12-25: THE INSTAGRAM STRATEGY FOR FOLLOWERS
+
+- The owner: "what do you think is the best content for trimio? Unfortunately,
+  I still no receiving any new follow on Instagram". Read from vidIQ the same
+  day, last 30 days: 9 followers in every daily snapshot since 2026-12-12;
+  2,498 views, 1,784 accounts reached, 13 profile visits (`profile_views`), 0
+  comments, 1 share (the cancel checklist carousel of 2026-12-05, which also
+  holds the only 2 profile visits credited to a post), 53 saves. By kind:
+  characters 178 to 235 views and 30% to 51% skip; countdowns C01 to C05 74 to
+  188 and 47% to 71%; text and motion made in code 10 to 81 and 64% to 79%;
+  stills and carousels 8 to 68 views. Every reel stops near 200 views.
+- TWO THINGS THE FIRST ANSWER GOT WRONG, corrected on the second look: the saves
+  are mostly the 9 followers (an image seen by 6 accounts got 3, reels reaching
+  138 to 210 got 1 to 5), not strangers finding the reels useful; and the
+  Committee needs no Higgsfield credits (the cast is code, the plates are
+  reused; about 3 vidIQ credits an episode for voices), where the first answer
+  said it would spend January's.
+- Asked whether to plan four numbered Committee episodes as a weekly series
+  ending on a follow ask, the owner: "Yes and also, improve the Instagram
+  strategy in order to improve the followers, content type, what to do, etc."
+  So the follow card replaces "Free on Google Play. Link in bio." on episodes
+  4 to 7 only, as a test; `mountSignature({ ask })` already takes the line.
+- WRITTEN: `tools/reels/INSTAGRAM-STRATEGY.md` (the numbers, the diagnosis, the
+  plan, the bars), `tools/reels/bio.txt` (124 characters, check_copy clean), and
+  scripts `tools/reels/scripts/2026-12-25-committee-e004.txt` to `e007.txt`,
+  each story_loop READY, hook OK, a hook word repeated at the end: 4
+  "Resolution" (2 Jan), 5 "The Annual" (9 Jan), 6 "Profile Two" (16 Jan), 7
+  "One Sofa" (23 Jan), Fridays 17:15 UTC. Episode 5's first hook, "Absent all
+  year. Back for €89.99.", scored WEAK and was replaced. Nothing made, nothing
+  scheduled, no credits spent beyond 20 vidIQ for the reads.
+- OPEN: the owner's yes to each script before it is made; Claude runs
+  Instagram only until 2026-12-31 and the series runs to 23 January; the
+  profile name and bio are changed by the owner in the app. Read 2027-01-30:
+  40+ profile visits in 30 days, 10+ new followers, 10+ shares continue;
+  visits up and follows flat means the profile; visits near 13 moves the effort
+  to search and Play.

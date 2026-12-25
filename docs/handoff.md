@@ -158,6 +158,13 @@ One task per chat.
    Keywords SAVE, TWICE, KEEP, replies in the countdown README. DECEMBER'S
    HIGGSFIELD SPEND IS 475.45 OF 400, past the cap; no more this month without the
    owner's word (history: DECEMBER'S HIGGSFIELD CAP WAS CROSSED).
+3f. INSTAGRAM FOR FOLLOWERS (history: THE INSTAGRAM STRATEGY FOR FOLLOWERS),
+   the plan in `tools/reels/INSTAGRAM-STRATEGY.md`: the Committee weekly, Fridays
+   17:15 UTC, episodes 4 to 7 scripted in `tools/reels/scripts/2026-12-25-committee-e00*.txt`,
+   ending on the follow card. NEXT: the owner's yes to episode 4's script, then
+   make it from `e003-one-show` (no Higgsfield, about 3 vidIQ credits) for 2
+   January. The owner changes the profile name and bio (`tools/reels/bio.txt`).
+   Claude runs Instagram until 2026-12-31 only: ask before January posts.
 3c. THE ANIME PILOT (history: THE ANIME PILOT): one 10 s vertical scene on Anime
    Studio and on Muse, 22.25 credits, page https://claude.ai/artifact/C8ZhyYtLKk8idqNvFujAMt.
    Muse won on frames. YOUTUBE ONLY (owner, 2026-12-21). EPISODE 1 "Just two" is

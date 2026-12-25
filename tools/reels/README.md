@@ -996,3 +996,11 @@ PUBLISHING: YouTube upload private through vidIQ; the owner makes it public
 when happy and ticks "altered or synthetic content" (Uso de IA), since the
 voice and any Higgsfield shots are generated. Instagram portions carry the AI
 label through the draft.
+
+## January: the strategy for followers (2026-12-25)
+
+Nine followers and 13 profile visits in 30 days, whatever the format. The plan,
+the numbers behind it and the bars for 2027-01-30 are in
+`INSTAGRAM-STRATEGY.md`: one series (the Committee, Fridays), a follow card at
+the end, episodes built to be sent to someone, the profile rewritten, the
+weaker formats paused.
