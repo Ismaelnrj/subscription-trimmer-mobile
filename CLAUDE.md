@@ -421,7 +421,8 @@ Keep this short and current. As of 2026-12-17.
   CANCEL comment with the Play link by DM. THE SECOND, "Found all your
   subscriptions? Check these 6 places", since 2026-12-06 (`DgnniGSFOEW`, ask
   Comment LIST), files in `store-assets/social/2026-12-06-find-subscriptions/`.
-- INSTAGRAM IS RUN BY CLAUDE UNTIL 2026-12-31 (owner, 2026-12-12): a weekly
+- INSTAGRAM IS RUN BY CLAUDE (owner, 2026-12-12; extended 2026-12-25 through the
+  January series and its 2027-01-30 read [grep: CLAUDE KEEPS RUNNING INSTAGRAM IN JANUARY]): a weekly
   batch on the review page, the owner's "yes, schedule week N" is the consent
   for exactly those posts, scheduled in vidIQ on Instagram (YouTube is the anime chat's since 2026-12-21);
   Higgsfield up to 120 credits a month, 400 for December (owner, 2026-12-21); comments and DMs stay the owner's.
@@ -431,7 +432,8 @@ Keep this short and current. As of 2026-12-17.
   (`Dg-haYryp9i`, read from vidIQ) [grep: WEEK 1 IS ON INSTAGRAM].
   THE STRATEGY FOR FOLLOWERS (2026-12-25, 9 followers, 13 profile visits in 30
   days): the Committee every Friday 17:15 UTC, episodes 4 to 7 from 2 January,
-  ending on a follow card, scripted and not made; bars read 2027-01-30, in
+  ending on a follow card; EPISODE 4 "Resolution" MADE 2026-12-25, a vidIQ draft for
+  2 January 17:15 UTC waiting for the owner's yes [grep: COMMITTEE EPISODE 4 IS MADE]; bars read 2027-01-30, in
   `tools/reels/INSTAGRAM-STRATEGY.md` [grep: THE INSTAGRAM STRATEGY FOR FOLLOWERS].
 - THE RENEWAL COMMITTEE and EXPERIMENT E01 (`tools/reels/committee/`, the plan
   in `tools/reels/experiments/E01-free-trial/`): one free trial three ways, A

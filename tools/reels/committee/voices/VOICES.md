@@ -35,7 +35,11 @@ first line at 1.05x. Episode 3, "One Show": one dialogue (Lily, Daniel, Brian, G
 credits), cut into `e3-*.wav`, `n8-reminds.wav` and `n9-your-call.wav`. vidIQ's reported turn
 times clipped the first 70 ms of the Gym's and the narrator's first word, so each turn was cut at
 the quietest 10 ms frame within 0.35 s before its reported start instead. The Wallet's opening line
-at 1.10x. Total: 49 vidIQ credits.
+at 1.10x. Episode 4, "Resolution": one dialogue (Lily, Brian, Daniel, George; job
+`job_fb1382fc-2593-41b8-8ceb-6d73b0313248`, voiceover `cea1ffb0-3b39-4217-80ef-de88df3b6889`, 3
+credits), cut the same way into `e4-*.wav` and `n10-resolution-call.wav`; it reuses `n8-reminds.wav`
+and `n7-know-before.wav`. The Wallet's opening line at 1.08x. The narrator's take has a 0.26 s gap
+after its first word, read as "Then", by the waveform and not by ear. Total: 52 vidIQ credits.
 
 | File | Words | Stretch |
 |---|---|---|
@@ -60,6 +64,12 @@ at 1.10x. Total: 49 vidIQ credits.
 | e3-wallet-friday.wav | [sighs] And it renews on Friday. | none |
 | n8-reminds.wav | Trimio reminds you before it renews. | none |
 | n9-your-call.wav | Then one show is your call. | none |
+| e4-wallet-stakes.wav | [deadpan] Three hundred and fifty-nine euros eighty-eight a year. For a resolution. | 1.08x |
+| e4-wallet-come.wav | [dryly] Will they come this year? | none |
+| e4-gym-twice.wav | [excited] Twice this week already! | none |
+| e4-wallet-january.wav | [deadpan] It's the second of January. | none |
+| e4-streamer-december.wav | [smugly] And the contract runs to December. | none |
+| n10-resolution-call.wav | Then the resolution is your call. | none |
 | b1-only-seven.wav | [whispers] It was only seven days. | none |
 | b2-where-start.wav | [whispers] So where did it start? | none |
 | b3-just-free.wav | [softly] Just a free trial. | none |

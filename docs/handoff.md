@@ -161,10 +161,13 @@ One task per chat.
 3f. INSTAGRAM FOR FOLLOWERS (history: THE INSTAGRAM STRATEGY FOR FOLLOWERS),
    the plan in `tools/reels/INSTAGRAM-STRATEGY.md`: the Committee weekly, Fridays
    17:15 UTC, episodes 4 to 7 scripted in `tools/reels/scripts/2026-12-25-committee-e00*.txt`,
-   ending on the follow card. NEXT: the owner's yes to episode 4's script, then
-   make it from `e003-one-show` (no Higgsfield, about 3 vidIQ credits) for 2
-   January. The owner changes the profile name and bio (`tools/reels/bio.txt`).
-   Claude runs Instagram until 2026-12-31 only: ask before January posts.
+   ending on the follow card. EPISODE 4 "Resolution" is MADE (history: COMMITTEE
+   EPISODE 4 IS MADE), `tools/reels/committee/e004-resolution.*`, 3 vidIQ credits,
+   on the review page, vidIQ draft `300c9bd1` planned for 2027-01-02 17:15 UTC and
+   NOT scheduled. NEXT: the owner's yes naming Instagram, then publish that draft;
+   then make episode 5 the same way for 9 January. The owner changes the profile
+   name and bio (`tools/reels/bio.txt`). Claude keeps running Instagram through the
+   series and the 2027-01-30 read (owner, 2026-12-25).
 3c. THE ANIME PILOT (history: THE ANIME PILOT): one 10 s vertical scene on Anime
    Studio and on Muse, 22.25 credits, page https://claude.ai/artifact/C8ZhyYtLKk8idqNvFujAMt.
    Muse won on frames. YOUTUBE ONLY (owner, 2026-12-21). EPISODE 1 "Just two" is

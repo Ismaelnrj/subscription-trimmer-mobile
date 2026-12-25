@@ -39,8 +39,8 @@ apply to posts exactly as they apply to the app.
    the label, then `vidiq_social_post_publish` and `vidiq_social_post_status`.
 5. **Never publish vidIQ draft `c06ef544-6043-4487-b7dd-84941ebe7eae` whole**:
    it posts a reel that is already live a second time.
-6. **Nothing scheduled without asking first**, per CLAUDE.md. Until
-   2026-12-31 the owner's weekly "yes, schedule week N" on the review page is
+6. **Nothing scheduled without asking first**, per CLAUDE.md. While Claude
+   runs Instagram (to the 2027-01-30 read, owner 2026-12-25) the owner's weekly "yes, schedule week N" on the review page is
    that ask, for exactly the posts listed there with their platform and time.
 7. **After posting, write the link, the ids and the flags at the end of
    `docs/history.md`, and update "Current state" in CLAUDE.md.**

@@ -1,0 +1,174 @@
+{
+ "id": "E004",
+ "series": "The Renewal Committee",
+ "title": "Resolution",
+ "duration": 20.6,
+ "fps": 12,
+ "note": "Episode 4, the January series' first (tools/reels/INSTAGRAM-STRATEGY.md): the Gym's resolution week. One Show's hook pattern. Fictional example: illustrative €29.99 a month, the Gym's price in the minutes since episode 1, €359.88 a year (arithmetic only), no gym named. Script: tools/reels/scripts/2026-12-25-committee-e004.txt (story_loop READY). The bell warns, the ledger is stamped REMINDED, nothing is cancelled for them. Ends on the follow card.",
+ "caption_file": "e004-caption.txt",
+ "score": "committee",
+ "score_thin": [
+  0.0,
+  12.6
+ ],
+ "score_hold": [
+  0,
+  0
+ ],
+ "score_hits": [
+  15.95
+ ],
+ "score_resolve": 13.2,
+ "shots": [
+  {
+   "id": "W1",
+   "start": 0.0,
+   "end": 4.4
+  },
+  {
+   "id": "Q",
+   "start": 4.4,
+   "end": 5.9
+  },
+  {
+   "id": "Gy",
+   "start": 5.9,
+   "end": 7.9
+  },
+  {
+   "id": "Wf",
+   "start": 7.9,
+   "end": 10.0
+  },
+  {
+   "id": "St",
+   "start": 10.0,
+   "end": 12.6
+  },
+  {
+   "id": "R",
+   "start": 12.6,
+   "end": 13.1
+  },
+  {
+   "id": "F1",
+   "start": 13.1,
+   "end": 15.6
+  },
+  {
+   "id": "F2",
+   "start": 15.6,
+   "end": 18.3
+  },
+  {
+   "id": "S9",
+   "start": 18.3,
+   "end": 20.6
+  }
+ ],
+ "lines": [
+  {
+   "who": "wallet",
+   "start": 0.0,
+   "end": 4.3,
+   "syllables": 20,
+   "text": "€359.88 a year.\nFor a resolution.",
+   "voice": "e4-wallet-stakes.wav",
+   "voice_len": 4.17,
+   "hi": "€359.88"
+  },
+  {
+   "who": "wallet",
+   "start": 4.45,
+   "end": 5.75,
+   "syllables": 6,
+   "text": "Will they come this year?",
+   "voice": "e4-wallet-come.wav",
+   "voice_len": 1.19,
+   "hi": "this year"
+  },
+  {
+   "who": "gym",
+   "start": 6.0,
+   "end": 7.85,
+   "syllables": 7,
+   "text": "Twice this week already!",
+   "voice": "e4-gym-twice.wav",
+   "voice_len": 1.57,
+   "hi": "Twice"
+  },
+  {
+   "who": "wallet",
+   "start": 8.0,
+   "end": 9.95,
+   "syllables": 8,
+   "text": "It's the second\nof January.",
+   "voice": "e4-wallet-january.wav",
+   "voice_len": 1.75,
+   "hi": "second\nof January"
+  },
+  {
+   "who": "streamer",
+   "start": 10.1,
+   "end": 12.55,
+   "syllables": 9,
+   "text": "And the contract\nruns to December.",
+   "voice": "e4-streamer-december.wav",
+   "voice_len": 2.29,
+   "hi": "December"
+  }
+ ],
+ "murmurs": [],
+ "labels": [
+  {
+   "start": 0.0,
+   "end": 4.4,
+   "text": "€29.99 a month",
+   "small": "FICTIONAL EXAMPLE"
+  }
+ ],
+ "events": [
+  {
+   "t": 4.42,
+   "kind": "flip"
+  },
+  {
+   "t": 12.65,
+   "kind": "bell",
+   "gain": 0.3
+  },
+  {
+   "t": 15.65,
+   "kind": "rustle"
+  },
+  {
+   "t": 15.95,
+   "kind": "stamp"
+  },
+  {
+   "t": 18.3,
+   "kind": "end"
+  }
+ ],
+ "voiceovers": [
+  {
+   "t": 13.2,
+   "voice": "n8-reminds.wav",
+   "text": "Trimio reminds you before it renews.",
+   "hi": "before it renews",
+   "sub": 2.4
+  },
+  {
+   "t": 15.7,
+   "voice": "n10-resolution-call.wav",
+   "text": "Then the resolution is your call.",
+   "hi": "your call",
+   "sub": 2.5
+  },
+  {
+   "t": 18.55,
+   "voice": "n7-know-before.wav",
+   "text": "Know before you pay."
+  }
+ ]
+}

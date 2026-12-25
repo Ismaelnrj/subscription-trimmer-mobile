@@ -70,12 +70,12 @@ export const makeStreamer = () => makeCard({ name: 'streamer', w: 1.9, h: 4.6, f
   eyes: { y: 0.64, lid: '#6A2430', spacing: 0.26, browColor: '#E3CC98' } });
 
 // THE GYM: unused charcoal membership card, yellow stripe, stooped and weary. Has not seen the owner in months.
-export function gymFace(ctx, w, h) {
+export function gymFace(ctx, w, h, last = 'LAST VISIT: MARCH') { // episode 4 passes January: the resolution got it visited
   ground(ctx, images.charcoal, w, h, 'rgba(0,0,0,.08)');
   ctx.fillStyle = '#E2B53A'; ctx.fillRect(0, h * 0.66, w, h * 0.12);
   inkText(ctx, 'MEMBER', 40, 70, { size: 40, color: '#C9CCCF', spacing: 9, align: 'left', alpha: 0.85 });
   inkText(ctx, 'No. 0007', w - 40, h * 0.9, { size: 34, color: '#C9CCCF', spacing: 4, align: 'right', alpha: 0.75 });
-  inkText(ctx, 'LAST VISIT: MARCH', 40, h * 0.9, { size: 22, color: '#C9CCCF', spacing: 2, align: 'left', alpha: 0.6, weight: 400 });
+  inkText(ctx, last, 40, h * 0.9, { size: 22, color: '#C9CCCF', spacing: 2, align: 'left', alpha: 0.6, weight: 400 });
 }
-export const makeGym = () => makeCard({ name: 'gym', w: 3.0, h: 3.4, face: gymFace, back: cardTex('charcoal'), edge: '#2B2E31',
+export const makeGym = (last) => makeCard({ name: 'gym', w: 3.0, h: 3.4, face: (ctx, w, h) => gymFace(ctx, w, h, last), back: cardTex('charcoal'), edge: '#2B2E31',
   eyes: { y: 0.6, lid: '#3B3F43', spacing: 0.25, bags: true, browColor: '#C9CCCF' } });

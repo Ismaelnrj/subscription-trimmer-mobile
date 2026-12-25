@@ -10678,3 +10678,38 @@ covered by the standing rule above: ask first.
   40+ profile visits in 30 days, 10+ new followers, 10+ shares continue;
   visits up and follows flat means the profile; visits near 13 moves the effort
   to search and Play.
+
+## 2026-12-25: COMMITTEE EPISODE 4 IS MADE, AND CLAUDE KEEPS RUNNING INSTAGRAM IN JANUARY
+
+- The owner, answering whether to make episode 4 and keep running Instagram past
+  31 December: "Yes to both, make episode 4 and keep running Instagram".
+- CLAUDE KEEPS RUNNING INSTAGRAM IN JANUARY: through the January series (episodes
+  4 to 7, 2 to 23 January) and the 2027-01-30 read in
+  `tools/reels/INSTAGRAM-STRATEGY.md`. Nothing else changes: each post still
+  needs the owner's yes naming Instagram, each schedule its own yes, comments and
+  DMs stay the owner's, Higgsfield stays at 120 credits a month shared with the
+  anime chat (the Committee needs none).
+- COMMITTEE EPISODE 4 IS MADE, "Resolution", `tools/reels/committee/e004-resolution.html`
+  and `.json`, built from episode 3's files: the Gym wide awake for once ("Twice this
+  week already!"), the Wallet ("It's the second of January."), the Streamer ("And the
+  contract runs to December."), the minutes stamped REMINDED. 20.6 s, 12 fps. The card
+  asks for the follow, "Episode 5 next Friday. Follow so you see it.", the first
+  episode to test it. Voices one vidIQ dialogue, 3 credits (`voices/VOICES.md`); no
+  Higgsfield. `cast.js`'s Gym card takes its LAST VISIT line, March by default, so
+  episodes 1 to 3 render unchanged and episode 4 reads JAN 2.
+- THE PRICE CHANGED before it was made: €39.99 a month (€479.88) in the 2026-12-25
+  script became €29.99 (€359.88), the Gym's price in the ledger since episode 1, so
+  the series does not contradict itself.
+- Checks: story_loop READY, has_audio PASS, caption.py READY with "subscription
+  tracker", check_copy clean. safe_zone lists nine prop prints outside the clear
+  area (the cards' ADMIT, SEASON, No. 0007, LAST VISIT, NEXT EPISODE, a ledger row),
+  props as in episode 3; every subtitle, label and card line is inside. Director's
+  pass on six frames: three subtitles broke a word group across lines ("For a /
+  resolution", "second of / January", "runs to / December"), fixed with line
+  breaks chosen in the JSON; the REMINDED stamp covered "months" in the entry,
+  fixed by writing "Gym, 1 year".
+- On the review page with Download. vidIQ upload `4a8ca2d0-123d-48ba-8f66-6a200417a20a`,
+  sha256 `a17deb60…9c3c` read back identical; draft `300c9bd1-459a-4ddd-b48d-3fb1e8e0e483`,
+  revision `d3432d51`, publication `3457967a-93bd-41f6-b955-c7a00cf24965`, Instagram
+  only, AI label on (echoed by the draft), planned 2027-01-02 17:15 UTC, NOT scheduled.
+

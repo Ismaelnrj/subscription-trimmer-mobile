@@ -94,7 +94,7 @@ so the loop replays.
 
 | Friday | Episode | Hook, on frame 0 | Sent to | New build |
 |---|---|---|---|---|
-| 2 Jan | 4, "Resolution" | €479.88 a year. For a resolution. | the friend who joined a gym in January | none: the Gym leads |
+| 2 Jan | 4, "Resolution" | €359.88 a year. For a resolution. | the friend who joined a gym in January | none: the Gym leads |
 | 9 Jan | 5, "The Annual" | €89.99 at once. From someone nobody remembers. | anyone with a forgotten yearly charge | the Annual, a gilt edged card from the ivory plate |
 | 16 Jan | 6, "Profile Two" | €155.88 a year. For your ex. | a friend | a second profile on the Streamer's screen |
 | 23 Jan | 7, "One Sofa" | €311.76 a year. For one sofa. | a partner | a second Streamer (the same model, a cushion between) |
@@ -120,5 +120,5 @@ Bars on 2027-01-30, a week after episode 7:
 
 ## Open for the owner
 
-- Claude runs Instagram until 2026-12-31; this plan runs to 23 January.
-- Episode 4 has to be made before 2 January, after the owner's yes to its script.
+- Claude keeps running Instagram through this series and its 30 January read (owner, 2026-12-25: "keep running Instagram"); each post still needs the owner's yes naming Instagram.
+- Episode 4 is MADE (2026-12-25), a vidIQ draft for 2 January 17:15 UTC, waiting for that yes. Its price is €29.99 a month (€359.88 a year), the Gym's price in the minutes since episode 1.

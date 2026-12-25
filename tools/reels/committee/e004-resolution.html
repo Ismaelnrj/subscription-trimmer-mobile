@@ -1,0 +1,220 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- THE RENEWAL COMMITTEE, episode 4, "Resolution", built from episode 3's file (the room, the cast, the
+     subtitles and the card are unchanged; the shots are its own). January: the Gym, for once wide awake,
+     swears it has been visited twice this week. €359.88 a year for a resolution. Ends on the follow card
+     (tools/reels/INSTAGRAM-STRATEGY.md). Rendered by tools/reels/motion/render.js at FPS=12. Timing lives
+     in e004-resolution.json, shared with sound.py. ?cover renders the cover. -->
+<style>
+@font-face { font-family: "EB Garamond"; src: url(type/EBGaramond-400.woff2); font-weight: 400; }
+@font-face { font-family: "EB Garamond"; src: url(type/EBGaramond-700.woff2); font-weight: 700; }
+@font-face { font-family: M; src: url(/fonts/Montserrat-SemiBold.ttf); font-weight: 600; }
+@font-face { font-family: M; src: url(/fonts/Montserrat-Bold.ttf); font-weight: 700; }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #171D1B; }
+#stage { position: absolute; inset: 0; }
+/* Text sits inside 288 to 1248 down and 65 to 888 across (safe_zone.py), so the centre line is x 500. */
+.slip { position: absolute; left: 500px; top: 300px; transform: translateX(-50%) rotate(-2deg); padding: 16px 42px 10px;
+  background: url(assets/paper.jpg) center / 600px; font: 700 84px "EB Garamond"; color: #171D1B; letter-spacing: 5px; white-space: nowrap;
+  box-shadow: 0 12px 34px rgba(0,0,0,.5); opacity: 0; }
+.slip small { display: block; font: 700 22px M; letter-spacing: 6px; color: #7A3A33; text-align: center; margin: 2px 0 6px; }
+/* Subtitles, larger since the Codex pass of 2026-12-14 (speaker label, key words lit), the box still ending
+   above y 1248 and inside x 65 to 888, where the feed draws nothing over it (safe_zone.py). */
+#sub { position: absolute; left: 476px; top: 1225px; transform: translate(-50%, -100%); width: max-content; max-width: 780px; padding: 18px 34px 22px;
+  background: rgba(23,29,27,.88); border-radius: 18px; text-align: center; opacity: 0; }
+#sub .who { font: 700 26px M; letter-spacing: 6px; margin-bottom: 8px; }
+#sub .say { font: 700 60px M; color: #F7F1E3; line-height: 1.15; }
+#sub .say .hi { color: #7FD6BC; }
+#sub.murmur .say { font-style: italic; font-size: 52px; }
+#cover { position: absolute; left: 500px; top: 330px; transform: translateX(-50%); width: 780px; text-align: center; display: none; }
+#cover div { display: inline-block; padding: 22px 36px 16px; background: rgba(23,29,27,.88); font: 700 92px/1.04 "EB Garamond"; color: #F4EBD8; }
+#cover div em { font-style: normal; color: #E9A39C; }
+#sig .ask span { display: block; } /* the follow ask on its own line under the episode line */
+</style></head><body>
+<div id="stage"></div>
+<div class="slip" id="slip"></div>
+<div id="sub"><div class="who"></div><div class="say"></div></div>
+<div id="cover"><div>€359.88 a year.<br>For a <em>resolution</em>.</div></div>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { createWorld, loadAssets, makeWallet, makeBell, makeLedger, makeCalendar, makeChair, makeCup, makeSuitcase, makeSlippers, makeToothbrush,
+  makePortrait, makeCoins, makeParticles, clamp, lerp, seg, ease, easeOut, easeIn, arc, keys, boil, blink, STEP } from './world.js';
+import { makeTrial, makeStreamer, makeGym, trialMini } from './cast.js';
+import { mountSignature } from './signature.js';
+
+const EP = await (await fetch('e004-resolution.json')).json();
+window.DURATION = EP.duration;
+await loadAssets(['backdrop', 'walnut', 'paper', 'burgundy', 'charcoal', 'leather', 'ledger']);
+await document.fonts.load('700 80px "EB Garamond"'); await document.fonts.load('400 40px "EB Garamond"');
+await document.fonts.load('600 40px M'); await document.fonts.load('700 40px M');
+const sig = mountSignature({ ask: ['Episode 5 next Friday.', 'Follow so you see it.'] }); await sig.ready; // the January series ends on the follow ask
+
+const world = createWorld(document.getElementById('stage'));
+const { scene } = world;
+const trial = makeTrial(), streamer = makeStreamer(), gym = makeGym('LAST VISIT: JAN 2'), wallet = makeWallet(), bell = makeBell();
+const ledger = makeLedger(), calendar = makeCalendar(), suitcase = makeSuitcase(), cup = makeCup();
+const chairGym = makeChair(), chairStreamer = makeChair(), chairTrial = makeChair(), chairGone = makeChair('CANCELLED');
+const slippers = makeSlippers(), brush = makeToothbrush(), portrait = makePortrait(trialMini), coins = makeCoins(4, 3), flecks = makeParticles(24, '#EFE3C9');
+for (const o of [trial, streamer, gym, wallet, bell, ledger, calendar, suitcase, cup, chairGym, chairStreamer, chairTrial, chairGone]) scene.add(o.group);
+scene.add(slippers, brush, portrait, coins, trial.label.loose, flecks.points);
+ledger.group.position.set(1.9, 0, 6.9); ledger.group.scale.setScalar(0.8); calendar.group.scale.setScalar(0.6);
+coins.position.set(-5.2, 0, 10.0);
+
+// The committee's minutes, already full when the episode starts (pause and read them).
+const L = ledger.st;
+L.lines = [
+  { side: -1, row: 1, text: 'Meeting no. 413' },
+  { side: -1, row: 2, text: 'Present: Gym, Streamer,' },
+  { side: -1, row: 3, text: '   Cloud, Wallet (chair)' },
+  { side: -1, row: 4, text: 'Absent: Annual' },
+  { side: -1, row: 5, text: '   ("see you next year")' },
+  { side: -1, row: 7, text: 'Any objections: none' },
+  { side: 1, row: 1, text: 'Gym', amount: '€29.99' },
+  { side: 1, row: 2, text: 'Streamer', amount: '€12.99' },
+  { side: 1, row: 3, text: 'Cloud', amount: '€2.99' },
+  { side: 1, row: 4, text: 'Gym', amount: '€29.99' },
+];
+L.stamps = [
+  { side: 1, x: 470, y: 205, text: 'RENEWED', size: 30, rot: -0.06 }, { side: 1, x: 500, y: 283, text: 'RENEWED', size: 30, rot: 0.05 },
+  { side: 1, x: 440, y: 361, text: 'RENEWED', size: 30, rot: -0.09 }, { side: 1, x: 485, y: 439, text: 'RENEWED', size: 30, rot: 0.03 },
+];
+// episode 4: the Gym's year goes in the minutes, and is stamped REMINDED, never CANCELLED: the call is the owner's
+const entry = { side: 1, row: 6, text: 'Gym, 1 year', amount: '€359.88', p: 0 }; // row 6, above the subtitles
+const reminded = { side: 1, x: 490, y: 600, text: 'REMINDED', size: 46, rot: -0.12, p: 0 }; // between the name and the amount, both still legible
+// where the stamp sits on the table, found from the page, so the paper flecks burst from under it
+const STAMP_AT = (() => { let b = { x: 4.0, z: 8.6, d: 1e9 };
+  for (let x = 2.0; x < 6.0; x += 0.05) for (let z = 4.0; z < 10.0; z += 0.05) { const q = ledger.pageAt(x, z);
+    const d = (q.side === 1 ? 0 : 1e6) + (q.x - 490) ** 2 + (q.y - 600) ** 2; if (d < b.d) b = { x, z, d }; }
+  return b; })();
+L.stamps.push(reminded); L.lines.push(entry);
+
+// Where everyone sits.
+const SEAT = 1.7;
+const P = {
+  gym: { x: -2.35, z: -3.6, rotY: 0.55 }, streamer: { x: 2.35, z: -3.6, rotY: -0.55 },
+  gone: { x: 3.4, z: -10.6, rotY: -0.7 }, wallet: { x: 0, z: -11.6 }, bell: { x: 1.15, z: -9.0 },
+};
+chairGym.pose({ ...P.gym, z: P.gym.z - 0.35 }); chairStreamer.pose({ ...P.streamer, z: P.streamer.z - 0.35 }); chairGone.pose(P.gone);
+
+// The speaker moves on each syllable: in stop motion that is how you know who is talking.
+// With a recorded voice the beats are its syllables, read from the recording; where the recording is
+// too smooth to show them, the syllables are spread evenly over the time it actually speaks.
+function talk(who, t) {
+  const l = EP.lines.find((l) => l.who === who && t >= l.start - 0.05 && t < Math.max(l.end, l.start + (l.voice_len || 0)) + 0.05); if (!l) return 0;
+  const span = l.voice_len || l.end - l.start;
+  const beats = l.beats && l.beats.length >= l.syllables - 1 ? l.beats
+    : Array.from({ length: l.syllables }, (_, i) => l.start + (i + 0.5) * span / l.syllables);
+  let b = 0; for (const ts of beats) b = Math.max(b, Math.exp(-(((t - ts) / 0.07) ** 2)));
+  return b;
+}
+const seated = (c, p, t, extra = {}) => c.pose({ x: p.x, y: SEAT, z: p.z, rotY: p.rotY, ...extra });
+function committeeIdle(t, f, opts = {}) {
+  const gb = talk('gym', t), sb = talk('streamer', t);
+  seated(gym, P.gym, t, { bend: 0.42 + boil(11, f, 0.015) + gb * 0.06 + (opts.gymBend || 0), y: SEAT + gb * 0.05, lean: boil(12, f, 0.01) });
+  gym.eyes.set({ open: 0.55 * blink(t, [3.1, 8.4, 12.1, 15.2]), tilt: -0.22, lookX: opts.gymLook ?? 0.2, lookY: 0.1, brow: -0.15 + gb * 0.4, browTilt: -0.32 });
+  seated(streamer, P.streamer, t, { bend: -0.05 + boil(13, f, 0.012) + sb * 0.05, y: SEAT + sb * 0.05, lean: boil(14, f, 0.01) + (opts.streamerLean || 0) });
+  streamer.eyes.set({ open: 0.62 * blink(t, [4.4, 11.2, 16.4]), tilt: 0.05, lookX: opts.streamerLook ?? -0.3, lookY: 0, brow: 0, browR: 0.55 + sb * 0.3, browTilt: 0.05 });
+  const wb = talk('wallet', t); // the Wallet talks through its kiss lock: the knobs part on each syllable
+  wallet.pose({ ...P.wallet, squash: 1 + boil(15, f, 0.006) + (opts.walletSquash || 0) + wb * 0.025, knob: boil(16, f, 0.02) + (opts.knob || 0) + wb * 0.35 });
+  wallet.eyes.set({ open: opts.walletOpen ?? 1, tilt: opts.walletTilt ?? 0, lookX: opts.walletLook ?? 0, lookY: opts.walletLookY ?? 0,
+    brow: opts.walletBrow ?? 0, browTilt: opts.walletBrowTilt ?? 0.08 });
+  bell.pose({ ...P.bell, dusty: opts.dusty ?? 1, ring: opts.ring || 0, press: opts.press || 0, burst: opts.burst ?? -1 });
+}
+const show = (objs, on) => objs.forEach((o) => { (o.group || o).visible = on; });
+
+// ---------------- episode 4's shots ----------------
+const RT = EP.events.find((e) => e.kind === 'bell').t; // the bell rings after "December"
+const after = (t) => ({ dusty: t < RT ? 1 : 0, ring: t >= RT ? Math.max(0, 1 - (t - RT) / 1.6) : 0 });
+const awake = (t, f) => { // the Gym, for once: sat up, eyes wide, bouncing on its seat. It is January
+  const gb = talk('gym', t), hop = Math.abs(Math.sin(t * 9)) * 0.06 * (t >= 6.0 && t < 7.85 ? 1 : 0.3);
+  seated(gym, P.gym, t, { bend: 0.08 + boil(11, f, 0.015) + gb * 0.05, y: SEAT + gb * 0.06 + hop, lean: boil(12, f, 0.01) });
+  gym.eyes.set({ open: 1, tilt: 0.05, lookX: 0.35, lookY: 0.05, brow: 0.75 + gb * 0.2, browTilt: 0.1 });
+};
+function W1(t, f) { // the Wallet, to camera, sets out the year: a slow push so the hook never sits still
+  const k = ease(seg(t, 0, 4.4));
+  world.shoot({ pos: [1.3 - k * 0.25, 3.6 - k * 0.15, 1.2 - k * 1.6], look: [0.3, 1.55, -11.6], fov: 30, aperture: 0.0018 });
+  committeeIdle(t, f, { walletLook: 0, walletLookY: 0.05, walletOpen: 0.85, walletBrow: -0.3, walletBrowTilt: 0.3 });
+  awake(t, f);
+}
+function Q(t, f) { // the room: everyone turns to the Gym, which is already sitting up
+  const k = ease(seg(t, 4.4, 5.9)), turn = ease(seg(t, 4.5, 4.9));
+  world.shoot({ pos: [-0.5, 7.6, 16.2 - k * 0.8], look: [-0.35, 2.3, -4.2], fov: 43, aperture: 0.001 });
+  committeeIdle(t, f, { walletLook: -0.55 * turn, walletOpen: 0.8, walletTilt: -0.12, streamerLook: lerp(-0.3, -0.7, turn) });
+  awake(t, f);
+}
+function Gy(t, f) { // the Gym, wide awake, proud: twice this week
+  world.shoot({ pos: [-1.0, 4.3, 6.4 - (t - 5.9) * 0.15], look: [-2.35, 3.3, -3.6], fov: 31, aperture: 0.0018 });
+  committeeIdle(t, f, { walletLook: -0.6, walletOpen: 0.7, streamerLook: -0.7 });
+  awake(t, f);
+}
+function Wf(t, f) { // the Wallet, closer, deadpan: it is the second of January
+  world.shoot({ pos: [1.05, 3.35, -0.4 - (t - 7.9) * 0.2], look: [0.3, 1.55, -11.6], fov: 30, aperture: 0.0018 });
+  committeeIdle(t, f, { walletLook: -0.15, walletOpen: 0.55, walletBrow: -0.45, walletBrowTilt: -0.3,
+    walletSquash: -0.05 * arc(seg(t, 8.0, 8.55)) });
+  awake(t, f);
+}
+function St(t, f) { // the Streamer, smug: sits back, brow up, and names the month the contract ends
+  world.shoot({ pos: [1.0, 4.7, 6.4 - (t - 10.0) * 0.18], look: [2.35, 3.9, -3.6], fov: 31, aperture: 0.0018 });
+  committeeIdle(t, f, { streamerLook: -0.15, streamerLean: -0.05 * ease(seg(t, 10.05, 10.4)), walletLook: 0.55, walletOpen: 0.8 });
+  awake(t, f);
+  streamer.eyes.set({ open: 0.5 * blink(t, [11.6]), browR: 0.85, browTilt: 0.1 });
+}
+function R(t, f) { // the Reminder rings
+  world.shoot({ pos: [-0.7, 2.3, -3.6], look: [1.05, 0.85, -9.0], fov: 32, aperture: 0.0024 });
+  committeeIdle(t, f, { walletOpen: 1, walletLook: 0.5, press: arc(seg(t, RT - 0.03, RT + 0.15)), burst: t >= RT ? seg(t, RT, RT + 0.4) : -1, ...after(t) });
+  awake(t, f);
+}
+function F1(t, f) { // everyone freezes and turns to it
+  const k = ease(seg(t, 13.1, 15.6));
+  world.shoot({ pos: [-0.5, 7.6 - k * 0.6, 15.65 - k * 2.2], look: [-0.35, 2.3, -4.2], fov: 43, aperture: 0.001 });
+  committeeIdle(t, f, { walletOpen: 1, walletLook: 0.4, walletLookY: 0.5, gymLook: 0.7, streamerLook: -0.8, walletBrow: 0.9, walletBrowTilt: 0, ...after(t) });
+  gym.eyes.set({ open: 1, tilt: 0, lookX: 0.7, lookY: -0.3, brow: 0.9, browTilt: 0 }); streamer.eyes.set({ open: 1, lookX: -0.8, lookY: -0.3, brow: 0.9, browR: 0, browTilt: 0 });
+}
+function F2(t, f) { // the minutes: the Gym's year written in, then REMINDED
+  world.shoot({ pos: [4.35, 9.4, 13.7 - (t - 15.6) * 0.25], look: [4.55, 0.25, 8.0], fov: 46, aperture: 0.0011 }); // One Show's wide ledger shot, so the amounts clear Instagram's buttons
+  entry.p = seg(t, 15.6, 15.9); reminded.p = seg(t, 15.95, 16.07);
+  if (t >= 15.98 && t < 16.35) flecks.set(seg(t, 15.98, 16.35)), flecks.points.position.set(STAMP_AT.x, 0.3, STAMP_AT.z); else flecks.set(-1);
+  committeeIdle(t, f, after(t));
+}
+function S9(t, f) { // the opening frame, held under the end card, so the loop restarts the cycle
+  W1(0, 0); entry.p = 0; reminded.p = 0;
+}
+const SHOTS = { W1, Q, St, Gy, Wf, R, F1, F2, S9 };
+function reset(t) { // every frame starts from the state at time t, so any frame renders on its own
+  flecks.set(-1);
+  // episode 4: no trial, no luggage, no calendar; the trial's chair is pushed in, empty
+  show([slippers, brush, portrait, suitcase, calendar, chairTrial, trial.label.loose], false);
+  cup.pose({ x: 1.25, z: -2.6 });
+  trial.pose({ x: 9, y: -30, z: 0 });
+}
+const sub = document.getElementById('sub'), slip = document.getElementById('slip');
+const WHO = { trial: ['THE TRIAL', '#EDA9A0'], gym: ['THE GYM', '#E8C55A'], streamer: ['THE STREAMER', '#E3CC98'], wallet: ['THE WALLET', '#E8B07C'], narrator: ['', '#7FD6BC'] };
+// the narrator's payoff lines are voiceovers (outside the room) that still need subtitles for the sound off feed
+const NARR = (EP.voiceovers || []).filter((v) => v.sub).map((v) => ({ who: 'narrator', start: v.t, end: v.t + v.sub, text: v.text, hi: v.hi }));
+const lineAt = (t) => EP.lines.concat(NARR).find((l) => t >= l.start && t < l.end);
+const COVER = location.search.includes('cover');
+window.render = (time) => {
+  const f = Math.round(time / STEP), t = f * STEP; // stop motion: one pose per 12th of a second
+  const shot = EP.shots.find((s) => t >= s.start && t < s.end) || EP.shots[EP.shots.length - 1];
+  reset(t);
+  entry.p = t >= 15.9 && shot.id !== 'S9' ? 1 : 0; reminded.p = t >= 16.07 && shot.id !== 'S9' ? 1 : 0;
+  if (COVER) Gy(6.8, 82); else SHOTS[shot.id](t, f);
+  ledger.update();
+  const endAt = EP.events.find((e) => e.kind === 'end').t;
+  const endP = COVER ? 0 : sig.set(shot.id === 'S9' ? t - endAt : -1);
+  world.render(f, { dim: endP * 0.3 });
+  const line = COVER ? null : lineAt(t);
+  sub.style.opacity = line && shot.id !== 'S9' ? 1 : 0;
+  if (line) {
+    sub.classList.remove('murmur');
+    const who = sub.querySelector('.who'); who.textContent = WHO[line.who][0]; who.style.color = WHO[line.who][1]; who.style.display = WHO[line.who][0] ? '' : 'none';
+    const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+    sub.querySelector('.say').innerHTML = (line.hi ? esc(line.text).replace(esc(line.hi), `<span class="hi">${esc(line.hi)}</span>`) : esc(line.text)).replace(/\n/g, '<br>'); // a line break chosen in the JSON
+  }
+  const lab = COVER ? null : EP.labels.find((l) => t >= l.start && t < l.end);
+  slip.style.opacity = lab ? 1 : 0;
+  if (lab) { slip.textContent = lab.text; if (lab.small) { const s = document.createElement('small'); s.textContent = lab.small; slip.appendChild(s); } slip.style.left = (lab.x || 500) + 'px'; }
+  document.getElementById('cover').style.display = COVER ? 'block' : 'none';
+};
+window.render(0);
+window.ready = true;
+</script></body></html>
