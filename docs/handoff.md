@@ -160,12 +160,13 @@ One task per chat.
    owner's word (history: DECEMBER'S HIGGSFIELD CAP WAS CROSSED).
 3f. INSTAGRAM FOR FOLLOWERS (history: THE INSTAGRAM STRATEGY FOR FOLLOWERS),
    the plan in `tools/reels/INSTAGRAM-STRATEGY.md`: the Committee weekly, Fridays
-   17:15 UTC, episodes 4 to 7 scripted in `tools/reels/scripts/2026-12-25-committee-e00*.txt`,
+   17:15 UTC (episode 4 Saturday 2 January), episodes 4 to 7 scripted in `tools/reels/scripts/2026-12-25-committee-e00*.txt`,
    ending on the follow card. EPISODE 4 "Resolution" is MADE (history: COMMITTEE
    EPISODE 4 IS MADE), `tools/reels/committee/e004-resolution.*`, 3 vidIQ credits,
-   on the review page, vidIQ draft `300c9bd1` planned for 2027-01-02 17:15 UTC and
-   NOT scheduled. NEXT: the owner's yes naming Instagram, then publish that draft;
-   then make episode 5 the same way for 9 January. The owner changes the profile
+   on the review page, SCHEDULED in vidIQ for Instagram 2027-01-02 17:15 UTC at the
+   owner's yes (post `300c9bd1`). NEXT: make episode 5 the same way for Friday 8
+   January, and the clay countdowns C07 and C08 for Tuesdays 12 and 26 January
+   (history: THE CLAY COUNTDOWNS STAY), each quoted before Higgsfield is spent. The owner changes the profile
    name and bio (`tools/reels/bio.txt`). Claude keeps running Instagram through the
    series and the 2027-01-30 read (owner, 2026-12-25).
 3c. THE ANIME PILOT (history: THE ANIME PILOT): one 10 s vertical scene on Anime

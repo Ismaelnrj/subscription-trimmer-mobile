@@ -10713,3 +10713,22 @@ covered by the standing rule above: ask first.
   revision `d3432d51`, publication `3457967a-93bd-41f6-b955-c7a00cf24965`, Instagram
   only, AI label on (echoed by the draft), planned 2027-01-02 17:15 UTC, NOT scheduled.
 
+## 2026-12-25: COMMITTEE EPISODE 4 IS SCHEDULED, AND THE CLAY COUNTDOWNS STAY
+
+- The owner: "Yes, schedule episode 4 on Instagram so, stay with the clay one as
+  well, is cute and informative as we need !"
+- COMMITTEE EPISODE 4 IS SCHEDULED: vidIQ post `300c9bd1-459a-4ddd-b48d-3fb1e8e0e483`,
+  revision `d3432d51`, publication `3457967a-93bd-41f6-b955-c7a00cf24965`, Instagram
+  only, AI label on, `scheduled` for 2027-01-02T17:15:00Z, read back with
+  `vidiq_social_post_status`. Not yet on Instagram; read it about 2027-01-09.
+- A DATE MISTAKE IN THE STRATEGY, mine, corrected: it called 2, 9, 16 and 23
+  January Fridays; they are Saturdays. Episode 4 stays on Saturday 2 January,
+  because its line is "It's the second of January", and its card and caption
+  ("Episode 5 next Friday") then point at Friday 8 January, which is right.
+  Episodes 5 to 7 move to Fridays 8, 15 and 22 January.
+- THE CLAY COUNTDOWNS STAY, at the owner's word: one every other Tuesday, 12 and 26
+  January at 17:15 UTC, about 23 Higgsfield credits each (C01 to C06 cost 22.5 to
+  26.75), so about 46 of January's 120 shared with the anime chat. Nothing is
+  generated in December (that cap is crossed); each one is quoted first. They keep
+  their own end card, so the follow card stays a test of the Committee alone.
+

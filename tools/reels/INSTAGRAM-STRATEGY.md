@@ -42,8 +42,10 @@ description; the batch size is not published]
 
 ## The strategy
 
-1. **One flagship: The Renewal Committee, every Friday at 17:15 UTC**, episodes
-   4 to 7 from 2 to 23 January. It is the kind that holds attention best and
+1. **One flagship: The Renewal Committee, every Friday at 17:15 UTC**: episode
+   4 on Saturday 2 January (its line is "It's the second of January"), then
+   episodes 5 to 7 on Fridays 8, 15 and 22 January. (Corrected 2026-12-25: the
+   first plan called 2, 9, 16 and 23 January Fridays; they are Saturdays.) It is the kind that holds attention best and
    costs least (no Higgsfield). Weekly, not daily: daily countdowns from 22 to
    25 December added no follower, and each episode is a session of work from
    the owner's weekly Claude Code budget. Two a week (Tuesday and Friday) is the
@@ -74,9 +76,12 @@ description; the batch size is not published]
    - Pin three: episode 3 ("One Show", the lowest skip), episode 4, and the
      newest episode each week.
 6. **Stop for January**: reels made in code from text, still posts, Journal
-   posts, keyword comment asks, and countdowns, unless the owner gives
-   Instagram part of January's 120 Higgsfield credits, which the anime chat
-   shares. One countdown every other Tuesday is the most that budget carries.
+   posts and keyword comment asks. THE CLAY COUNTDOWNS STAY (owner, 2026-12-25:
+   "stay with the clay one as well, is cute and informative as we need"): one
+   every other Tuesday, 12 and 26 January at 17:15 UTC, about 23 Higgsfield
+   credits each, so about 46 of January's 120, which the anime chat shares.
+   They keep their own end card ("Free on Google Play. Link in bio."), so the
+   follow card stays a test of the Committee alone.
 7. **Optional, the owner, 10 minutes a day**: real comments on three posts
    from small money saving or personal finance accounts, in the owner's own
    words. Comments are the owner's, never automated, never follow and unfollow.
@@ -92,12 +97,12 @@ Scripts in `tools/reels/scripts/2026-12-25-committee-e00{4,5,6,7}.txt`, each
 `story_loop.py` READY, the hook scored OK, the last line repeating a hook word
 so the loop replays.
 
-| Friday | Episode | Hook, on frame 0 | Sent to | New build |
+| Date | Episode | Hook, on frame 0 | Sent to | New build |
 |---|---|---|---|---|
-| 2 Jan | 4, "Resolution" | €359.88 a year. For a resolution. | the friend who joined a gym in January | none: the Gym leads |
-| 9 Jan | 5, "The Annual" | €89.99 at once. From someone nobody remembers. | anyone with a forgotten yearly charge | the Annual, a gilt edged card from the ivory plate |
-| 16 Jan | 6, "Profile Two" | €155.88 a year. For your ex. | a friend | a second profile on the Streamer's screen |
-| 23 Jan | 7, "One Sofa" | €311.76 a year. For one sofa. | a partner | a second Streamer (the same model, a cushion between) |
+| Sat 2 Jan | 4, "Resolution" | €359.88 a year. For a resolution. | the friend who joined a gym in January | none: the Gym leads |
+| Fri 8 Jan | 5, "The Annual" | €89.99 at once. From someone nobody remembers. | anyone with a forgotten yearly charge | the Annual, a gilt edged card from the ivory plate |
+| Fri 15 Jan | 6, "Profile Two" | €155.88 a year. For your ex. | a friend | a second profile on the Streamer's screen |
+| Fri 22 Jan | 7, "One Sofa" | €311.76 a year. For one sofa. | a partner | a second Streamer (the same model, a cushion between) |
 
 Every price is fictional and says so on the slip; no real brand; the payoff is
 always a reminder, never a cancellation: the call stays the viewer's.
@@ -121,4 +126,4 @@ Bars on 2027-01-30, a week after episode 7:
 ## Open for the owner
 
 - Claude keeps running Instagram through this series and its 30 January read (owner, 2026-12-25: "keep running Instagram"); each post still needs the owner's yes naming Instagram.
-- Episode 4 is MADE (2026-12-25), a vidIQ draft for 2 January 17:15 UTC, waiting for that yes. Its price is €29.99 a month (€359.88 a year), the Gym's price in the minutes since episode 1.
+- Episode 4 is MADE (2026-12-25) and SCHEDULED in vidIQ for Instagram, Saturday 2 January 17:15 UTC, at the owner's yes. Its price is €29.99 a month (€359.88 a year), the Gym's price in the minutes since episode 1.
