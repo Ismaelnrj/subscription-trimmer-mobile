@@ -10780,3 +10780,16 @@ covered by the standing rule above: ask first.
   2027-01-12T17:15:00Z. Both read back with `vidiq_social_post_status`, Instagram
   only, AI label on, 0 credits. Neither is on Instagram yet; read episode 5 about
   2027-01-15 and C07 about 2027-01-19.
+
+## 2026-12-26: STILL POSTS AND CAROUSELS ARE BACK IN
+
+- The owner: "We should do static posts and static carousels too." The 2026-12-25
+  strategy had stopped still posts for January on reach (8 to 68 accounts each);
+  this reverses it (`tools/reels/INSTAGRAM-STRATEGY.md` item 6).
+- Their job is the save and the share, not reach: the cancel checklist carousel
+  (2026-12-05) holds the month's one share and the only 2 profile visits credited
+  to a post. Proposed to the owner: one carousel every Wednesday 17:15 UTC, made in
+  code, on that week's reel topic; a single image only where the point fits one
+  card; the Journal's S01 (made 2026-12-14) as the first single. Cadence and the
+  first one wait for the owner's answer. Bar for the 2027-01-30 read: carousels
+  reach 50+ accounts on average and bring 3+ shares together, or stop in February.

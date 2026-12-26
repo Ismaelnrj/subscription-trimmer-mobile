@@ -75,8 +75,15 @@ description; the batch size is not published]
      ```
    - Pin three: episode 3 ("One Show", the lowest skip), episode 4, and the
      newest episode each week.
-6. **Stop for January**: reels made in code from text, still posts, Journal
-   posts and keyword comment asks. C07 IS MADE 2026-12-25 (in December, at the owner's "make episode 5 and C07 now"), so only C08 draws on January's credits. THE CLAY COUNTDOWNS STAY (owner, 2026-12-25:
+6. **Stop for January**: reels made in code from text and keyword comment asks.
+   STILL POSTS AND CAROUSELS ARE BACK IN (owner, 2026-12-26: "We should do static
+   posts and static carousels too"), reversing this line's first version. Their job is
+   not reach (8 to 68 accounts each, table above) but the share and the save: the
+   month's one share and its only credited profile visits came from the cancel
+   checklist carousel. Proposed: one carousel every Wednesday 17:15 UTC, made in
+   code in Trimio's palette, on the week's reel topic, ending on a real app screen;
+   a single image only where the point fits one card. Each needs the owner's yes
+   naming Instagram. C07 IS MADE 2026-12-25 (in December, at the owner's "make episode 5 and C07 now"), so only C08 draws on January's credits. THE CLAY COUNTDOWNS STAY (owner, 2026-12-25:
    "stay with the clay one as well, is cute and informative as we need"): one
    every other Tuesday, 12 and 26 January at 17:15 UTC, about 23 Higgsfield
    credits each, so about 46 of January's 120, which the anime chat shares.
