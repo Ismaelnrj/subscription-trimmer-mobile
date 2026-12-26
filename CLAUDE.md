@@ -435,8 +435,9 @@ Keep this short and current. As of 2026-12-17.
   on 8, 15 and 22 January, ending on a follow card; EPISODE 4 "Resolution" MADE and
   SCHEDULED in vidIQ for Instagram 2027-01-02 17:15 UTC, post `300c9bd1`
   [grep: COMMITTEE EPISODE 4 IS SCHEDULED]; EPISODE 5 "The Annual" and COUNTDOWN C07
-  MADE 2026-12-25, vidIQ drafts for 8 and 12 January 17:15 UTC, NOT scheduled until
-  the owner's yes [grep: COMMITTEE EPISODE 5 AND C07 ARE MADE]; the clay countdowns stay, every other
+  MADE 2026-12-25 [grep: COMMITTEE EPISODE 5 AND C07 ARE MADE], SCHEDULED in vidIQ for
+  Instagram 8 and 12 January 17:15 UTC, posts `5687df4d` and `61660452`
+  [grep: COMMITTEE EPISODE 5 AND C07 ARE SCHEDULED]; the clay countdowns stay, every other
   Tuesday, about 46 Higgsfield credits in January [grep: THE CLAY COUNTDOWNS STAY]; bars read 2027-01-30, in
   `tools/reels/INSTAGRAM-STRATEGY.md` [grep: THE INSTAGRAM STRATEGY FOR FOLLOWERS].
 - THE RENEWAL COMMITTEE and EXPERIMENT E01 (`tools/reels/committee/`, the plan

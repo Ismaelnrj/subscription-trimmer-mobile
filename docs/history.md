@@ -10767,3 +10767,16 @@ covered by the standing rule above: ask first.
   Both on the review page, waiting for the owner's yes.
 - DECEMBER'S HIGGSFIELD SPEND IS NOW 512.95 OF 400, both chats, by the balance read
   2026-12-25 about 20:16Z. C08 (26 January) comes from January's 120.
+
+## 2026-12-26: COMMITTEE EPISODE 5 AND C07 ARE SCHEDULED
+
+- The owner: "Yes please ,do the schedule.!", to the question naming episode 5 on
+  Instagram for Friday 8 January 17:15 UTC and C07 on Instagram for Tuesday 12
+  January 17:15 UTC.
+- Episode 5: vidIQ post `5687df4d-a615-4d3b-8f62-a73b76ff2f91`, revision `208b7a5e`,
+  publication `a1b6b3a3-f356-4a43-ba1c-9b72a32f49c3`, `scheduled` for
+  2027-01-08T17:15:00Z. C07: post `61660452-3ed2-4161-9b3b-6f11f81b8be0`, revision
+  `c46aa80b`, publication `81d74b66-b5d3-411c-ad14-2138466f2808`, `scheduled` for
+  2027-01-12T17:15:00Z. Both read back with `vidiq_social_post_status`, Instagram
+  only, AI label on, 0 credits. Neither is on Instagram yet; read episode 5 about
+  2027-01-15 and C07 about 2027-01-19.

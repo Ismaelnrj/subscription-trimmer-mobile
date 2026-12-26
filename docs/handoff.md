@@ -166,8 +166,9 @@ One task per chat.
    on the review page, SCHEDULED in vidIQ for Instagram 2027-01-02 17:15 UTC at the
    owner's yes (post `300c9bd1`). EPISODE 5 "The Annual" and COUNTDOWN C07 are MADE
    (history: COMMITTEE EPISODE 5 AND C07 ARE MADE), on the review page, saved as vidIQ
-   drafts `5687df4d` (Fri 8 January 17:15 UTC) and `61660452` (Tue 12 January 17:15
-   UTC), NOT scheduled. NEXT: the owner's yes to schedule each; then episode 6 for
+   posts `5687df4d` (Fri 8 January 17:15 UTC) and `61660452` (Tue 12 January 17:15
+   UTC), SCHEDULED at the owner's yes 2026-12-26 (history: COMMITTEE EPISODE 5 AND C07
+   ARE SCHEDULED). NEXT: episode 6 for
    Friday 15 January (the Gym's LAST VISIT answers) and C08 for Tuesday 26 January
    from January's Higgsfield credits, quoted first. The owner changes the profile
    name and bio (`tools/reels/bio.txt`). Claude keeps running Instagram through the
