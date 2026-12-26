@@ -28,3 +28,11 @@ these 6 places", nine slides, the same look. Google Play, PayPal and Amazon
 paths from each service's help page; the proof on slide 8 is the real dashboard
 total (`dashboard-total.png`, cropped below the greeting so the demo name never
 shows). Render with `tools/reels/carousel` as the image dir. Ask: Comment LIST.
+
+`january-check.html` (2026-12-26): "The 10 minute subscription check", eight
+slides, the first of the Wednesday slot. Today's rules over the December look:
+mint only as rules and number circles (no mint type), no arrow on the swipe cue,
+no keyword comment ask, the handle @trimio.subscriptiontracker. The proof is the
+real dashboard total in euros, `dashboard-total-card.png` (cut from
+`dashboard-total.png` above its rounded foot, outlined on the navy slide). Render
+with `tools/reels/carousel` as the image dir.

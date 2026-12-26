@@ -437,7 +437,9 @@ Keep this short and current. As of 2026-12-17.
   [grep: COMMITTEE EPISODE 4 IS SCHEDULED]; EPISODE 5 "The Annual" and COUNTDOWN C07
   MADE 2026-12-25 [grep: COMMITTEE EPISODE 5 AND C07 ARE MADE], SCHEDULED in vidIQ for
   Instagram 8 and 12 January 17:15 UTC, posts `5687df4d` and `61660452`
-  [grep: COMMITTEE EPISODE 5 AND C07 ARE SCHEDULED]; the clay countdowns stay, every other
+  [grep: COMMITTEE EPISODE 5 AND C07 ARE SCHEDULED]; still posts and carousels are back, a
+  carousel each Wednesday: the January check and Journal S01 are vidIQ drafts for 6 and 4
+  January [grep: THE JANUARY CHECK CAROUSEL AND S01 ARE DRAFTS]; the clay countdowns stay, every other
   Tuesday, about 46 Higgsfield credits in January [grep: THE CLAY COUNTDOWNS STAY]; bars read 2027-01-30, in
   `tools/reels/INSTAGRAM-STRATEGY.md` [grep: THE INSTAGRAM STRATEGY FOR FOLLOWERS].
 - THE RENEWAL COMMITTEE and EXPERIMENT E01 (`tools/reels/committee/`, the plan

@@ -168,7 +168,10 @@ One task per chat.
    (history: COMMITTEE EPISODE 5 AND C07 ARE MADE), on the review page, saved as vidIQ
    posts `5687df4d` (Fri 8 January 17:15 UTC) and `61660452` (Tue 12 January 17:15
    UTC), SCHEDULED at the owner's yes 2026-12-26 (history: COMMITTEE EPISODE 5 AND C07
-   ARE SCHEDULED). NEXT: episode 6 for
+   ARE SCHEDULED). STILL POSTS AND CAROUSELS ARE BACK (owner 2026-12-26): the January
+   check carousel (draft `2f0ab5ea`, Wed 6 January 17:15 UTC) and Journal S01 (draft
+   `877c3d8f`, Mon 4 January 17:15 UTC) wait for the owner's yes (history: THE JANUARY
+   CHECK CAROUSEL AND S01 ARE DRAFTS). NEXT: episode 6 for
    Friday 15 January (the Gym's LAST VISIT answers) and C08 for Tuesday 26 January
    from January's Higgsfield credits, quoted first. The owner changes the profile
    name and bio (`tools/reels/bio.txt`). Claude keeps running Instagram through the

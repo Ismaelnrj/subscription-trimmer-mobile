@@ -10806,3 +10806,28 @@ covered by the standing rule above: ask first.
   does. Studio's traffic sources lag two to three days, so nothing was spent on them.
 - 10 vidIQ credits, 37 left (the reels chat uses the same balance). NEXT: the couple with
   `vidiq_video_performance`, `ageHours` 48, 2026-12-28 after 15:00 UTC.
+## 2026-12-26: THE JANUARY CHECK CAROUSEL AND S01 ARE DRAFTS
+
+- The owner's "Ok got, yes, do it" to making the first Wednesday carousel and putting
+  the Journal's S01 forward as the first single post; then "You can use €".
+- THE CAROUSEL, "The 10 minute subscription check": `tools/reels/carousel/january-check.html`,
+  eight slides in `store-assets/social/2027-01-06-january-check/` (caption.py READY with
+  "cancel subscriptions", check_copy clean, the renderer's overflow check clean). Mint only
+  as rules and number circles; the swipe cue has no arrow; no keyword comment ask (the ask
+  is save). The proof on slide 8 is the real dashboard total in euros
+  (`dashboard-total-card.png`, cut from `dashboard-total.png` above its rounded foot). The
+  first render used the store screenshot's notification and total in dollars; the
+  notification exists only in dollars (English) or German, so it was dropped rather than
+  mix currencies. vidIQ images `c7f6e1e5`, `ae63dbe0`, `c3f268d3`, `10d3d2c1`, `e174f5b3`,
+  `377c320a`, `86e57964`, `ae14c763` (byte sizes match), from commit `b2fd62cd`. Draft post
+  `2f0ab5ea-a5c7-4eea-b417-5f402519ea9a`, revision `58c58bb3`, publication
+  `a713a35c-b108-4613-9c78-fa92400a9d80`, planned 2027-01-06T17:15:00Z, no AI label (made
+  in code, no generated art). NOT scheduled.
+- S01: `exports/jpg/S01.jpg` (from S01.png, quality 95), vidIQ image `69dfe28a`, draft post
+  `877c3d8f-a48a-4208-a104-7186c6be5b98`, revision `4485fdd1`, publication
+  `8d973fc6-b1c2-4f51-9359-55a542addfae`, planned 2027-01-04T17:15:00Z, `isAiGenerated`
+  echoed true on an image post (whether Instagram shows the label on an image is not
+  confirmed: C01 went out without one). NOT scheduled. Two facts told to the owner: it
+  reuses C01's cover art (on the grid since 2026-12-15), and the image reads "@gettrimio"
+  (the YouTube handle) while the Instagram account is @trimio.subscriptiontracker
+  (vidiq_social_account_list, 2026-12-26).
