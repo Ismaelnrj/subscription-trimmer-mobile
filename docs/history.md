@@ -10793,3 +10793,16 @@ covered by the standing rule above: ask first.
   card; the Journal's S01 (made 2026-12-14) as the first single. Cadence and the
   first one wait for the owner's answer. Bar for the 2027-01-30 read: carousels
   reach 50+ accounts on average and bring 3+ shares together, or stop in February.
+
+## 2026-12-26: MIA'S CHRISTMAS SHORT AT 48 HOURS, AND THE COUPLE'S FIRST HOURS
+
+- The couple (`vFw4WrX3MjE`) went public by itself at 15:00:08 UTC, as scheduled.
+- MIA at 48 hours: 11 views (`aFu6R84aVO8`), against 15 for "Day 29" and 63 for the woman with
+  the real app (`wLj0djy-DME`), all on Amazon Prime; the couple's YouTube Premium Short had 161,
+  Chess.com 17. Nothing shows that the season or the new voices helped her.
+- THE COUPLE at 6.6 hours: 7 by vidIQ's estimate, 10 on the watch page. At that age "Day 29" had 8
+  and the couple's YouTube Premium Short 25. Behind the pace for 66, but too early to judge.
+- NOT KNOWN: whether four Prime Shorts on one channel split one search, and what Christmas week
+  does. Studio's traffic sources lag two to three days, so nothing was spent on them.
+- 10 vidIQ credits, 37 left (the reels chat uses the same balance). NEXT: the couple with
+  `vidiq_video_performance`, `ageHours` 48, 2026-12-28 after 15:00 UTC.

@@ -214,7 +214,7 @@ One task per chat.
    `v/xm.mp4` Mia; texts on the page). THE COUPLE is SCHEDULED, `vFw4WrX3MjE`, private until
    2026-12-26 15:00 UTC, then public by itself (history: THE COUPLE IS SCHEDULED ON YOUTUBE):
    read it 2026-12-28 after 15:00 UTC, bar 66 views. MIA is PUBLIC since 2026-12-24, `aFu6R84aVO8`
-   (history: MIA'S CHRISTMAS SHORT IS PUBLIC): read both that day at `ageHours` 48. The channel description is on the page with a copy button. The finals live only on the review page
+   (history: MIA'S CHRISTMAS SHORT IS PUBLIC): 11 views at 48 hours, read 2026-12-26 (history: MIA'S CHRISTMAS SHORT AT 48 HOURS). The channel description is on the page with a copy button. The finals live only on the review page
    (`v/e05.mp4` to `v/e09.mp4`), the specs in `tools/reels/anime/`. December's Higgsfield
    spend 512.95 of 400, both chats: over the cap, ask before generating.
 4b. January: re-check the five web guides' steps against each service's help
