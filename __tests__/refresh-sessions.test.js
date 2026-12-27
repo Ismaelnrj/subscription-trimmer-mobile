@@ -39,8 +39,14 @@ function build() {
     async query(sql, p = []) {
       const s = sql.replace(/\s+/g, " ").trim();
       if (/^(BEGIN|COMMIT|ROLLBACK)/.test(s)) return { rows: [] };
-      if (s.startsWith("INSERT INTO spent_refresh_tokens")) { if (!spent.has(p[0])) spent.set(p[0], { user_id: p[1], spent_at: p[2] }); return { rows: [] }; }
-      if (s.startsWith("SELECT user_id, spent_at FROM spent_refresh_tokens")) { const r = spent.get(p[0]); return { rows: r ? [r] : [] }; }
+      if (s.startsWith("INSERT INTO spent_refresh_tokens")) { if (!spent.has(p[0])) spent.set(p[0], { user_id: p[1], spent_at: p[2], successor_hash: p[3] ?? null }); return { rows: [] }; }
+      if (s.startsWith("SELECT user_id, spent_at, successor_hash FROM spent_refresh_tokens")) { const r = spent.get(p[0]); return { rows: r ? [r] : [] }; }
+      if (s.startsWith("UPDATE spent_refresh_tokens SET successor_hash = $1")) { spent.get(p[1]).successor_hash = p[0]; return { rows: [] }; }
+      if (s.startsWith("DELETE FROM refresh_tokens WHERE token_hash = $1 AND user_id = $2 RETURNING")) {
+        const row = sessions.get(p[0]);
+        if (!row || row.user_id !== p[1]) return { rows: [] };
+        sessions.delete(p[0]); return { rows: [row] };
+      }
       if (s.startsWith("UPDATE users SET sessions_revoked_at = $1")) { revoked.push(p[1]); return { rows: [] }; }
       if (s.startsWith("SELECT is_verified")) return { rows: [{ is_verified: true, has_password: true }] };
       if (s.startsWith("INSERT INTO refresh_tokens")) { sessions.set(p[1], { id: nextId++, user_id: p[0], expires_at: p[2] }); return { rows: [] }; }
@@ -105,38 +111,70 @@ describe("refresh tokens are per session", () => {
     const web = await t.login(7);
     const next = await t.refresh(phone.refreshToken);
     expect(next.status).toBe(200);
+    const later = await t.refresh(next.body.refreshToken);
+    expect(later.status).toBe(200);
+    // Inside the grace window it is refused and nothing else happens.
     expect((await t.refresh(phone.refreshToken)).status).toBe(401);
-    expect((await t.refresh(next.body.refreshToken)).status).toBe(200);
+    expect(t.revoked).toEqual([]);
+    expect((await t.refresh(later.body.refreshToken)).status).toBe(200);
     expect((await t.refresh(web.refreshToken)).status).toBe(200);
   });
 
-  /* REUSE DETECTION (audit 2026-12-15). Two copies of one refresh token exist
-     only if it was copied, so a rotated token presented again ends every session
-     of the account, the thief's included. Not inside the grace window, which is
-     the honest case of a refresh that reached the server but whose answer the
-     phone never got. */
-  it("a rotated token presented again after the grace window ends every session", async () => {
+  /* THE LOST ANSWER (2026-12-27). The refresh reached the server, the reply never
+     reached the phone, so the phone still holds the old token. Minutes or days
+     later it presents it again. That was a 401 (signed out, additions waiting
+     offline dropped) and, past 60 seconds, the end of every session on every
+     device. */
+  it("a refresh whose answer was lost works again later, and ends nothing", async () => {
+    const t = build();
+    const phone = await t.login(7);
+    const web = await t.login(7);
+    await t.refresh(phone.refreshToken); // the answer never arrives
+    t.spent.get(t.hashToken(phone.refreshToken)).spent_at = new Date(Date.now() - 3 * 86400000);
+    const again = await t.refresh(phone.refreshToken);
+    expect(again.status).toBe(200);
+    expect(t.revoked).toEqual([]);
+    expect((await t.refresh(again.body.refreshToken)).status).toBe(200);
+    expect((await t.refresh(web.refreshToken)).status).toBe(200);
+  });
+
+  it("and so does one whose answer was lost twice", async () => {
+    const t = build();
+    const phone = await t.login(7);
+    await t.refresh(phone.refreshToken);
+    await t.refresh(phone.refreshToken);
+    const third = await t.refresh(phone.refreshToken);
+    expect(third.status).toBe(200);
+    expect(t.sessions.size).toBe(1); // withdrawn replacements do not pile up
+    expect((await t.refresh(third.body.refreshToken)).status).toBe(200);
+  });
+
+  /* REUSE DETECTION (audit 2026-12-15). A replacement that has been USED means
+     two holders of one token, so the old one presented again ends every session
+     of the account, the thief's included. */
+  it("a rotated token presented after its replacement was used ends every session", async () => {
     const t = build();
     const phone = await t.login(7);
     const web = await t.login(7);
     const next = await t.refresh(phone.refreshToken);
-    expect(next.status).toBe(200);
+    const later = await t.refresh(next.body.refreshToken);
     t.spent.get(t.hashToken(phone.refreshToken)).spent_at = new Date(Date.now() - 120 * 1000);
     expect((await t.refresh(phone.refreshToken)).status).toBe(401);
     expect(t.revoked).toEqual([7]);
-    expect((await t.refresh(next.body.refreshToken)).status).toBe(401);
+    expect((await t.refresh(later.body.refreshToken)).status).toBe(401);
     expect((await t.refresh(web.refreshToken)).status).toBe(401);
   });
 
-  it("inside the grace window a reused token is only refused, and the other sessions live", async () => {
+  it("a thief who gets in on the unused replacement is ended by the owner's next refresh", async () => {
     const t = build();
     const phone = await t.login(7);
-    const web = await t.login(7);
-    const next = await t.refresh(phone.refreshToken);
-    expect((await t.refresh(phone.refreshToken)).status).toBe(401);
-    expect(t.revoked).toEqual([]);
-    expect((await t.refresh(next.body.refreshToken)).status).toBe(200);
-    expect((await t.refresh(web.refreshToken)).status).toBe(200);
+    const owner = await t.refresh(phone.refreshToken); // the phone holds this one
+    const thief = await t.refresh(phone.refreshToken); // the copied old token
+    expect(thief.status).toBe(200);
+    t.spent.get(t.hashToken(owner.body.refreshToken)).spent_at = new Date(Date.now() - 120 * 1000);
+    expect((await t.refresh(owner.body.refreshToken)).status).toBe(401);
+    expect(t.revoked).toEqual([7]);
+    expect((await t.refresh(thief.body.refreshToken)).status).toBe(401);
   });
 
   it("a token never issued ends nothing", async () => {
@@ -172,8 +210,8 @@ describe("refresh tokens are per session", () => {
     t.legacy.set(t.hashToken("old-token"), { id: 7, expires: new Date(Date.now() + 86400000) });
     const first = await t.refresh("old-token");
     expect(first.status).toBe(200);
-    expect((await t.refresh("old-token")).status).toBe(401);
     expect((await t.refresh(first.body.refreshToken)).status).toBe(200);
+    expect((await t.refresh("old-token")).status).toBe(401);
   });
 
   it("an expired legacy token is refused", async () => {

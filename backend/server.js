@@ -1711,6 +1711,8 @@ async function initDB() {
     )
   `);
   await pool.query(`CREATE INDEX IF NOT EXISTS spent_refresh_tokens_user_idx ON spent_refresh_tokens (user_id, spent_at)`);
+  // Which token replaced it, so a lost answer can be told from a copied token.
+  await pool.query(`ALTER TABLE spent_refresh_tokens ADD COLUMN IF NOT EXISTS successor_hash TEXT`);
   await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS google_id TEXT UNIQUE`);
   // Google sign-in accounts have no password, so password_hash can no longer be NOT NULL.
   await pool.query(`ALTER TABLE users ALTER COLUMN password_hash DROP NOT NULL`);
@@ -2915,6 +2917,7 @@ app.post('/api/auth/refresh', async (req, res) => {
        by a token the server already threw away. */
     const client = await pool.connect();
     let issued = null;
+    let broken;
     try {
       await client.query('BEGIN');
       const used = await client.query(
@@ -2938,26 +2941,46 @@ app.post('/api/auth/refresh', async (req, res) => {
         /* Remembered once rotated, so the same token presented again is
            recognised. Written from this process's clock, like the comparison. */
         await client.query(
-          'INSERT INTO spent_refresh_tokens (token_hash, user_id, spent_at) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING',
-          [hash, row.user_id, new Date()]
+          'INSERT INTO spent_refresh_tokens (token_hash, user_id, spent_at, successor_hash) VALUES ($1, $2, $3, $4) ON CONFLICT DO NOTHING',
+          [hash, row.user_id, new Date(), hashToken(issued.refreshToken)]
         );
         await client.query(
           "DELETE FROM spent_refresh_tokens WHERE user_id = $1 AND spent_at < NOW() - INTERVAL '90 days'",
           [row.user_id]
         );
       } else if (!row) {
-        /* A TOKEN ALREADY ROTATED, PRESENTED AGAIN (audit 2026-12-15). Two
-           copies of one refresh token exist only if it was copied, so after the
-           grace window this ends every session of the account: whichever copy
-           is the thief's dies with the owner's, and the owner signs in again.
-           The grace window is for the honest case, a phone whose refresh
-           reached us but whose answer was lost: inside it the request is only
-           refused, as it always was. The app already merges simultaneous
-           refreshes into one call, so a double send is not that case. */
+        /* A TOKEN ALREADY ROTATED, PRESENTED AGAIN. Two honest or hostile
+           stories fit, and the replacement tells them apart (2026-12-27).
+           THE ANSWER WAS LOST: the phone's request got through and the reply
+           did not (a tunnel, a deploy, the app killed), so it still holds the
+           old token and nobody has ever used the new one. That used to be a
+           401, which signs the person out and drops additions waiting offline,
+           and after 60 seconds it ended every session of the account. Now the
+           unused replacement is withdrawn and a fresh one issued in its place.
+           THE TOKEN WAS COPIED: the replacement has been used, so two holders
+           exist, and every session ends (audit 2026-12-15). A thief who presents
+           the copy while the replacement is still unused gets a session until
+           the owner's phone presents that withdrawn replacement, which names no
+           successor and so lands here and ends them all.
+           FOR UPDATE, so two retries of one token queue up instead of the
+           second reading the first as a theft. */
         const REUSE_GRACE_MS = 60 * 1000;
-        const spent = await client.query('SELECT user_id, spent_at FROM spent_refresh_tokens WHERE token_hash = $1', [hash]);
+        const spent = await client.query('SELECT user_id, spent_at, successor_hash FROM spent_refresh_tokens WHERE token_hash = $1 FOR UPDATE', [hash]);
         const was = spent.rows[0];
-        if (was && Date.now() - new Date(was.spent_at).getTime() > REUSE_GRACE_MS) {
+        const unused = was && was.successor_hash
+          ? await client.query('DELETE FROM refresh_tokens WHERE token_hash = $1 AND user_id = $2 RETURNING expires_at', [was.successor_hash, was.user_id])
+          : { rows: [] };
+        if (unused.rows[0] && new Date(unused.rows[0].expires_at) >= new Date()) {
+          issued = await issueTokens(was.user_id, client);
+          await client.query(
+            'INSERT INTO spent_refresh_tokens (token_hash, user_id, spent_at) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING',
+            [was.successor_hash, was.user_id, new Date()]
+          );
+          await client.query(
+            'UPDATE spent_refresh_tokens SET successor_hash = $1 WHERE token_hash = $2',
+            [hashToken(issued.refreshToken), hash]
+          );
+        } else if (was && Date.now() - new Date(was.spent_at).getTime() > REUSE_GRACE_MS) {
           await client.query('DELETE FROM refresh_tokens WHERE user_id = $1', [was.user_id]);
           await client.query(
             'UPDATE users SET sessions_revoked_at = $1, refresh_token_hash = NULL, refresh_token_expires = NULL WHERE id = $2',
@@ -2967,10 +2990,11 @@ app.post('/api/auth/refresh', async (req, res) => {
       }
       await client.query('COMMIT');
     } catch (e) {
-      await client.query('ROLLBACK').catch(() => {});
+      // A connection that cannot even roll back is thrown away, not reused.
+      await client.query('ROLLBACK').catch((err) => { broken = err; });
       throw e;
     } finally {
-      client.release();
+      client.release(broken);
     }
     if (!issued) return res.status(401).json({ error: 'Invalid or expired refresh token' });
     res.json({ token: issued.accessToken, refreshToken: issued.refreshToken });
