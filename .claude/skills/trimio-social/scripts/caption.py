@@ -47,6 +47,8 @@ ASKS = [
     (re.compile(r"(?i)\b(?:dm|message) me\b"), "DM me"),
     (re.compile(r"(?i)\bsave (?:this|it)\b"), "save this"),
     (re.compile(r"(?i)\bshare (?:this|it)\b"), "share this"),
+    # "Send this to someone who..." is the share ask Instagram counts as a send, the signal it widens a reel on.
+    (re.compile(r"(?i)\bsend (?:this|it) to\b"), "share this"),
     (re.compile(r"(?i)\bfollow (?:me|for)\b"), "follow"),
     (re.compile(r"(?i)\blink in (?:my )?bio\b"), "link in bio"),
     # YouTube: a Short's description links cannot be tapped, so the ask points at the channel page.
@@ -57,6 +59,7 @@ ASKS = [
     (re.compile(r"(?i)\bkommentier\w* (?:das wort |\")?[A-Z0-9]{2,}\b"), "comment a keyword"),
     (re.compile(r"(?i)\bspeicher\w* (?:dir )?(?:das|es|den beitrag)\b"), "save this"),
     (re.compile(r"(?i)\bteil\w* (?:das|es|den beitrag)\b"), "share this"),
+    (re.compile(r"(?i)\bschick\w* (?:das|es|den beitrag) an\b"), "share this"),
     (re.compile(r"(?i)\bfolg\w* (?:mir|uns|für)\b"), "follow"),
     (re.compile(r"(?i)\bwas würdest du\b|\bwelche[nrs]? (?:davon|zuerst)\b|\bschreib (?:mir|uns)\b"), "answer a question"),
     (re.compile(r"(?i)\btell (?:me|us)\b|\bwhat would you\b|\bwhich one\b"), "answer a question"),
