@@ -14,8 +14,9 @@ import { parseApiDate } from "../lib/utils";
 import { track } from "../lib/analytics";
 import { useTheme, AppColors, space, radius, type as typeScale, tabular } from "../lib/theme";
 
-/* "Netflix costs more now": one card on the dashboard when a tracked row is
-   priced below its service's checked public price. The logic and what it may
+/* "Check your Netflix price": one card on the dashboard when a tracked row is
+   priced below its service's checked public price. A list price is a reference,
+   not this person's bill, so the card asks and shows both figures. The logic and what it may
    honestly claim are in lib/price-watch.ts; this is the screen half.
 
    ONE AT A TIME. A second rise shows once the first is answered, so the
@@ -122,32 +123,37 @@ export function PriceRiseCard({ subscriptions }: { subscriptions: Row[] }) {
   return (
     <View style={styles.card} accessibilityRole="summary">
       <View style={styles.head}>
-        <MaterialCommunityIcons name="trending-up" size={22} color={c.warning} />
+        <MaterialCommunityIcons name="tag-outline" size={20} color={c.textSecondary} />
         <Text style={styles.title}>{t("priceRise.title", { name: rise.name })}</Text>
       </View>
-      <Text style={styles.body}>
-        {t("priceRise.body", {
-          to,
-          cycle: cycleLabel(rise.billingCycle),
-          date: checked ? fmtD(checked, "PP") : rise.verified,
-          from,
-        })}
-      </Text>
+      {[
+        [t("priceRise.inTrimio"), from],
+        [t("priceRise.listed"), to],
+      ].map(([label, amount]) => (
+        <View key={label} style={styles.line} accessible>
+          <Text style={styles.lineLabel}>{label}</Text>
+          <Text style={styles.lineAmount}>{t("dashboard.amountPerCycle", { amount, cycle: cycleLabel(rise.billingCycle) })}</Text>
+        </View>
+      ))}
+      <Text style={styles.checked}>{t("priceRise.checked", { date: checked ? fmtD(checked, "PP") : rise.verified })}</Text>
       {failed && <Text style={styles.error}>{t("priceRise.failed")}</Text>}
-      <TouchableOpacity
-        style={styles.primary}
-        onPress={updatePrice}
-        disabled={saving}
-        accessibilityRole="button"
-        accessibilityState={{ busy: saving }}
-      >
-        {saving
-          ? <ActivityIndicator color={c.onAction} />
-          : <Text style={[styles.primaryText, tabular]}>{t("priceRise.update", { to })}</Text>}
-      </TouchableOpacity>
-      <TouchableOpacity style={styles.secondary} onPress={keepPrice} disabled={saving} accessibilityRole="button">
-        <Text style={styles.secondaryText}>{t("priceRise.keep")}</Text>
-      </TouchableOpacity>
+      <View style={styles.actions}>
+        <TouchableOpacity
+          style={styles.primary}
+          onPress={updatePrice}
+          disabled={saving}
+          accessibilityRole="button"
+          accessibilityLabel={t("priceRise.updateLabel", { to })}
+          accessibilityState={{ busy: saving }}
+        >
+          {saving
+            ? <ActivityIndicator color={c.onAction} />
+            : <Text style={styles.primaryText}>{t("priceRise.update")}</Text>}
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.secondary} onPress={keepPrice} disabled={saving} accessibilityRole="button">
+          <Text style={styles.secondaryText}>{t("priceRise.keep")}</Text>
+        </TouchableOpacity>
+      </View>
     </View>
   );
 }
@@ -156,18 +162,24 @@ function makeStyles(c: AppColors) {
   return StyleSheet.create({
     card: {
       backgroundColor: c.card, borderRadius: radius.l, borderWidth: 1, borderColor: c.cardBorder,
-      padding: space.l, marginTop: space.l,
+      padding: space.l, marginBottom: space.l,
     },
     head: { flexDirection: "row", alignItems: "center", gap: space.s, marginBottom: space.s },
     title: { ...typeScale.heading, color: c.text, flex: 1 },
-    body: { ...typeScale.body, color: c.textSecondary, marginBottom: space.l },
-    error: { ...typeScale.caption, color: c.danger, marginBottom: space.s },
+    // Both figures side by side with their names; at a large font the amount
+    // drops under its name instead of being cut.
+    line: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", columnGap: space.m, marginBottom: space.xxs },
+    lineLabel: { ...typeScale.body, color: c.textSecondary },
+    lineAmount: { ...typeScale.bodyStrong, ...tabular, color: c.text },
+    checked: { ...typeScale.caption, color: c.textSecondary },
+    error: { ...typeScale.caption, color: c.danger, marginTop: space.s },
+    actions: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: space.s, marginTop: space.m },
     primary: {
       minHeight: 48, borderRadius: radius.m, backgroundColor: c.action,
       justifyContent: "center", alignItems: "center", paddingHorizontal: space.l,
     },
     primaryText: { ...typeScale.bodyStrong, color: c.onAction },
-    secondary: { minHeight: 48, justifyContent: "center", alignItems: "center", marginTop: space.xs },
+    secondary: { minHeight: 48, justifyContent: "center", alignItems: "center", paddingHorizontal: space.s },
     secondaryText: { ...typeScale.bodyStrong, color: c.textSecondary },
   });
 }

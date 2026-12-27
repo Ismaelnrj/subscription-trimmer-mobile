@@ -3,14 +3,9 @@ import { View, Text, Image, StyleSheet, TouchableOpacity, useWindowDimensions } 
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
 import { space, radius, STAGE, type as typeScale, tabular } from "../lib/theme";
-import { MARK_ON_DARK, STAGE_ART, STAGE_ASPECT, STAGE_LENS } from "./AuthHeader";
+import { MARK_ON_DARK, STAGE_ART, STAGE_ASPECT } from "./AuthHeader";
 import { CountUpText } from "./Motion";
 import { StageGlow } from "./StageGlow";
-
-// The lens beside the figure on the dashboard: its share of the screen width,
-// and how much of it hangs off the right edge.
-const LENS_SHARE = 0.3;
-const LENS_OFF = 0.38;
 
 const hidden = { accessibilityElementsHidden: true, importantForAccessibility: "no-hide-descendants" } as const;
 
@@ -29,7 +24,8 @@ type Props = {
   countUp?: boolean;
   /** The line under the figure. */
   meta?: string;
-  lens?: boolean;
+  /** Opposite the name or the lockup: the dashboard's add button. */
+  action?: ReactNode;
   /** Beside the figure, inside the stage: the details screen's logo. */
   aside?: ReactNode;
   /** A back arrow before the title, as on the inner screens. */
@@ -51,13 +47,9 @@ type Props = {
    8.7:1 and 6.3:1 at the foot, 6.4:1 and 4.6:1 in the brightest of the glow). Anything coloured, a budget over its limit, a
    warning, stays below it on the ground, where the theme's own colours were
    measured. */
-export function ScreenStage({ title, lead, label, figure, countUp = true, meta, lens = false, aside, onBack, children }: Props) {
+export function ScreenStage({ title, lead, label, figure, countUp = true, meta, action, aside, onBack, children }: Props) {
   const { width } = useWindowDimensions();
   const { t } = useTranslation();
-  const lensSize = Math.round(width * LENS_SHARE);
-  // The rows beside the lens stop short of it, so a long figure shrinks to
-  // fit instead of running under it. The line below the figure is clear of it.
-  const besideLens = lens ? { paddingRight: Math.round(lensSize * (1 - LENS_OFF)) + space.s } : null;
   return (
     <View style={styles.stage}>
       <Image
@@ -81,19 +73,10 @@ export function ScreenStage({ title, lead, label, figure, countUp = true, meta, 
             <Text style={styles.title}>Trimio</Text>
           </View>
         )}
+        {action ? <View style={styles.action}>{action}</View> : null}
       </View>
       {lead || label || figure ? (
-        <View style={[styles.block, besideLens, aside ? styles.blockRow : null]}>
-          {lens ? (
-            <Image
-              source={STAGE_LENS}
-              style={{
-                position: "absolute", width: lensSize, height: lensSize, top: "50%", marginTop: -lensSize / 2,
-                right: -(space.xl + Math.round(lensSize * LENS_OFF)),
-              }}
-              {...hidden}
-            />
-          ) : null}
+        <View style={[styles.block, aside ? styles.blockRow : null]}>
           <View style={aside ? styles.blockText : null}>
             {lead ? <Text style={styles.lead}>{lead}</Text> : null}
             {label ? <Text style={[styles.label, lead ? styles.afterLead : null]}>{label}</Text> : null}
@@ -127,6 +110,7 @@ const styles = StyleSheet.create({
     backgroundColor: STAGE.glass, borderWidth: StyleSheet.hairlineWidth, borderColor: STAGE.glassEdge,
   },
   titleText: { flex: 1 },
+  action: { flex: 1, alignItems: "flex-end" },
   lockup: { flexDirection: "row", alignItems: "center", gap: space.s, minHeight: 32 },
   // 143 x 152 px at 3x, so 26 x 28 dp keeps its shape.
   mark: { width: 26, height: 28 },

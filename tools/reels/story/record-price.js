@@ -1,6 +1,6 @@
 // Records the real app for Part 5 of the story reel: the dashboard's price card for a
 // tracked Netflix Standard (13.99) priced below its checked price (15.99, DACH, verified
-// 2026-09-05), a 3x still of the card, then the tap on "Update to €15.99".
+// 2026-09-05), a 3x still of the card, then the tap on "Update price".
 //   node tools/reels/story/record-price.js <outdir> <tokens file>
 // Same setup as record-paste.js: the web preview on :8091 and the real backend on :3000.
 // The tap DOES change the demo row (that is the feature), so make a fresh demo account
@@ -46,12 +46,12 @@ async function context(b) {
   const p = await ctx.newPage();
   const errs = []; p.on('pageerror', (e) => errs.push(e.message.slice(0, 160)));
   await p.goto('http://localhost:8091/', { waitUntil: 'load' });
-  const card = p.getByText('Netflix Standard costs more now', { exact: true }).first();
+  const card = p.getByText('Check your Netflix Standard price', { exact: true }).first();
   await card.waitFor({ timeout: 20000 });
   await p.waitForTimeout(2500);
   // 1. The still: the card as a 3x screenshot, for the held shot.
   await p.screenshot({ path: `${outdir}/card.png` });
-  // 2. The recording: the card, then the tap on "Update to €15.99".
+  // 2. The recording: the card, then the tap on "Update price".
   const fdir = `${outdir}/price-${Date.now()}`;
   fs.mkdirSync(fdir, { recursive: true });
   const cdp = await ctx.newCDPSession(p);
@@ -66,7 +66,7 @@ async function context(b) {
   const t0 = Date.now() / 1000; const marks = {};
   const mark = (k) => { marks[k] = +(Date.now() / 1000 - t0).toFixed(3); };
   await p.waitForTimeout(1200); mark('tap');
-  await p.getByText('Update to €15.99', { exact: true }).first().click();
+  await p.getByText('Update price', { exact: true }).first().click();
   await card.waitFor({ state: 'detached', timeout: 10000 }).catch(() => {});
   mark('gone');
   await p.waitForTimeout(1500); mark('end');

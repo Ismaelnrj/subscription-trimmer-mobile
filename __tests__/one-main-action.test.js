@@ -7,9 +7,17 @@ const fs = require("fs");
 const path = require("path");
 const read = (p) => fs.readFileSync(path.join(__dirname, "..", p), "utf8").replace(/\{?\/\*[\s\S]*?\*\/\}?/g, "");
 
-it("the floating add button is only where adding is the point", () => {
-  expect(read("components/GlobalFab.tsx")).toMatch(/if \(pathname !== "\/" && pathname !== "\/calendar"\) return null;/);
-  for (const f of ["index", "calendar"]) expect(read(`app/(tabs)/${f}.tsx`)).toMatch(/paddingBottom: FAB_SCROLL_CLEARANCE/);
+it("adding floats on the calendar only; the dashboard has it in the header, in every state", () => {
+  const fab = read("components/GlobalFab.tsx");
+  expect(fab).toMatch(/if \(pathname !== "\/calendar"\) return null;/);
+  expect(read("app/(tabs)/calendar.tsx")).toMatch(/paddingBottom: FAB_SCROLL_CLEARANCE/);
+  const dash = read("app/(tabs)/index.tsx");
+  expect(dash.match(/<ScreenStage/g)).toHaveLength(3); // loading, failed, loaded
+  expect(dash.match(/action=\{<HeaderAdd \/>\}/g)).toHaveLength(3);
+  // The same flow and name as the floating one, and 48dp to press.
+  expect(fab.match(/router\.push\("\/\(tabs\)\/subscriptions\?from=fab"\)/g)).toHaveLength(2);
+  expect(fab.match(/accessibilityLabel=\{t\("fab\.addSubscription"\)\}/g)).toHaveLength(2);
+  expect(fab).toMatch(/header: \{ width: 48, height: 48/);
 });
 
 it("a second Premium card on a screen is outlined", () => {

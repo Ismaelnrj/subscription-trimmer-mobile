@@ -28,12 +28,13 @@ export type Announcement = { id: string; date: string; items: { icon: string; ke
 
 export const ANNOUNCEMENTS: Announcement[] = [
   {
-    // The design pass and the audit's app fixes, 2026-12-27. Dated just AFTER
+    // The design pass, trials first and the audit's app fixes, 2026-12-27. Dated just AFTER
     // the expected publish; re-date it first if the publish happens later.
     id: "2026-12-28-calmer",
     date: "2026-12-28T23:00:00Z",
     items: [
       { icon: "palette-outline", key: "whatsNew.calmer" },
+      { icon: "clock-alert-outline", key: "whatsNew.trialsFirst" },
       { icon: "speedometer", key: "whatsNew.slowLink" },
       { icon: "account-voice", key: "whatsNew.screenReader" },
     ],

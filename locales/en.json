@@ -68,7 +68,8 @@
     "today": "Today",
     "daysLeft_one": "{{count}}d left",
     "daysLeft_other": "{{count}}d left",
-    "chargedOnExpiry": "{{amount}}/{{cycle}} charged on expiry",
+    "amountPerCycle": "{{amount}}/{{cycle}}",
+    "chargedOnExpiry": "charged on expiry",
     "couldntLoad": "Couldn't load your dashboard.",
     "tryAgain": "Try Again",
     "emptyExpenses": "Your subscriptions cost you more than you think.",
@@ -678,6 +679,7 @@
   "whatsNew": {
     "title": "What's new in Trimio",
     "calmer": "Clearer screens: one number leads, and the button to press is bright mint",
+    "trialsFirst": "Trials that are about to charge you now come first on the dashboard",
     "slowLink": "Trimio now opens quickly on a slow connection too",
     "screenReader": "Trimio is now easier to use with a screen reader",
     "ageCheck": "Where the law requires it, Trimio now asks Google Play for your age range. It stays on your phone.",
@@ -856,9 +858,12 @@
     "decline": "Not now"
   },
   "priceRise": {
-    "title": "{{name}} costs more now",
-    "body": "The price is now {{to}} per {{cycle}} (checked {{date}}). Trimio still has {{from}}.",
-    "update": "Update the price to {{to}}",
+    "title": "Check your {{name}} price",
+    "inTrimio": "In Trimio",
+    "listed": "Listed price",
+    "checked": "Checked {{date}}",
+    "update": "Update price",
+    "updateLabel": "Update price to {{to}}",
     "keep": "My price is right",
     "failed": "The price could not be updated. Check your connection and try again."
   },

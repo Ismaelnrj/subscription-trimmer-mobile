@@ -15,7 +15,7 @@ import { freePremiumUntil } from "../../lib/premium-status";
 import { FirstRunCard } from "../../components/FirstRunCard";
 import { scheduleRenewalReminders } from "../../lib/notification-scheduler";
 import { useTheme, AppColors, space, radius, type as typeScale, tabular } from "../../lib/theme";
-import { FAB_SCROLL_CLEARANCE } from "../../components/GlobalFab";
+import { HeaderAdd } from "../../components/GlobalFab";
 import { DashboardSkeleton } from "../../components/DashboardSkeleton";
 import { ScreenStage } from "../../components/ScreenStage";
 import { FillBar, Rise } from "../../components/Motion";
@@ -362,7 +362,7 @@ export default function DashboardScreen() {
   if (isLoading) {
     return (
       <View style={styles.container}>
-        <ScreenStage lead={greetingLine} />
+        <ScreenStage lead={greetingLine} action={<HeaderAdd />} />
         <DashboardSkeleton />
       </View>
     );
@@ -381,7 +381,7 @@ export default function DashboardScreen() {
   if (isError) {
     return (
       <View style={styles.container}>
-        <ScreenStage lead={greetingLine} />
+        <ScreenStage lead={greetingLine} action={<HeaderAdd />} />
         <View style={styles.loadingContainer}>
           <MaterialCommunityIcons name="alert-circle-outline" size={48} color={c.border} style={{ marginBottom: space.m }} />
           <Text style={styles.emptyStateText}>{t("dashboard.couldntLoad")}</Text>
@@ -410,7 +410,7 @@ export default function DashboardScreen() {
         label={isFirstRun ? undefined : t("dashboard.thisMonth")}
         figure={isFirstRun ? undefined : fmtTotal(monthlyTotal)}
         meta={isFirstRun ? undefined : t("dashboard.yearAndActive", { amount: fmtTotal(displayYearly), count: summary?.activeSubscriptions ?? 0 })}
-        lens={!isFirstRun}
+        action={<HeaderAdd />}
       />
       {/* Under the stage, once: rises into place while the figure counts
           (components/Motion.tsx). */}
@@ -434,6 +434,39 @@ export default function DashboardScreen() {
         )}
 
         {!isFirstRun && (<>
+        {/* Trials first, right under the summary: a charge that is coming beats
+            a price that might need correcting. The amount and the deadline carry
+            the weight, side by side. */}
+        {trialsSoon.length > 0 && (
+          <View style={styles.trials}>
+            <Text style={[styles.sectionTitle, styles.sectionFirst]} accessibilityRole="header">{t("dashboard.trialsEndingSoon")}</Text>
+            <View style={styles.card}>
+              {trialsSoon.map((sub: any, i: number) => {
+                // trialsSoon already filtered these to a readable date in range.
+                const days = daysUntil(sub.trialEndDate) ?? 0;
+                const urgency = days <= 3 ? c.danger : c.warning;
+                return (
+                  <TouchableOpacity key={sub.id} style={[styles.row, i > 0 && styles.rowDivider]} onPress={() => router.push(`/subscription-details?id=${sub.id}`)} accessibilityRole="button">
+                    <LogoImage name={sub.name} category={sub.category} size={36} />
+                    <View style={styles.rowText}>
+                      <Text style={styles.rowTitle} numberOfLines={1}>{sub.name}</Text>
+                      <View style={styles.trialFacts}>
+                        <Text style={styles.trialAmount}>
+                          {t("dashboard.amountPerCycle", { amount: fmtC(sub.price, sub.currency), cycle: cycleLabel(sub.billingCycle) })}
+                        </Text>
+                        <Text style={[styles.trialDeadline, { color: urgency }]}>
+                          {days === 0 ? t("dashboard.today") : t("dashboard.daysLeft", { count: days })}
+                        </Text>
+                      </View>
+                      <Text style={styles.rowMeta}>{t("dashboard.chargedOnExpiry")}</Text>
+                    </View>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
+          </View>
+        )}
+
         {/* The budget sits under the stage, on the ground: its colours (on
             track, close, over) were measured against the theme, not the navy. */}
         {isPremium && budgetGoal != null && (
@@ -452,10 +485,9 @@ export default function DashboardScreen() {
           </View>
         )}
 
-        {/* A tracked price below the service's checked public price: the one
-            warning allowed above everything else, since it is about money that
-            is about to be taken. components/PriceRiseCard.tsx and
-            lib/price-watch.ts. */}
+        {/* A tracked price that differs from the service's checked public price:
+            a suggestion, so it stays under the trials.
+            components/PriceRiseCard.tsx and lib/price-watch.ts. */}
         <PriceRiseCard subscriptions={subscriptions as any} />
 
         {showGoal && (
@@ -464,7 +496,7 @@ export default function DashboardScreen() {
               <Text style={styles.goalTitle}>
                 {t("dashboard.goalProgress", { count: subscriptions.length, total: FIRST_GOAL })}
               </Text>
-              <TouchableOpacity accessibilityRole="button" accessibilityLabel={t("common.a11yDismiss")} onPress={dismissGoal} hitSlop={12}>
+              <TouchableOpacity accessibilityRole="button" accessibilityLabel={t("common.a11yDismiss")} onPress={dismissGoal} style={styles.dismiss}>
                 <MaterialCommunityIcons name="close" size={18} color={c.textMuted} />
               </TouchableOpacity>
             </View>
@@ -496,37 +528,10 @@ export default function DashboardScreen() {
             <Text style={styles.noteText}>
               {t("dashboard.youGuessed", { guess: guessLabel, actual: estimateBanner.actual, count: estimateBanner.actual })}
             </Text>
-            <TouchableOpacity accessibilityRole="button" accessibilityLabel={t("common.a11yDismiss")} onPress={() => setEstimateBanner(null)} hitSlop={12}>
+            <TouchableOpacity accessibilityRole="button" accessibilityLabel={t("common.a11yDismiss")} onPress={() => setEstimateBanner(null)} style={styles.dismiss}>
               <MaterialCommunityIcons name="close" size={18} color={c.textMuted} />
             </TouchableOpacity>
           </View>
-        )}
-
-        {trialsSoon.length > 0 && (
-          <>
-            <Text style={styles.sectionTitle} accessibilityRole="header">{t("dashboard.trialsEndingSoon")}</Text>
-            <View style={styles.card}>
-              {trialsSoon.map((sub: any, i: number) => {
-                // trialsSoon already filtered these to a readable date in range.
-                const days = daysUntil(sub.trialEndDate) ?? 0;
-                const urgency = days <= 3 ? c.danger : c.warning;
-                return (
-                  <TouchableOpacity key={sub.id} style={[styles.row, i > 0 && styles.rowDivider]} onPress={() => router.push(`/subscription-details?id=${sub.id}`)} accessibilityRole="button">
-                    <LogoImage name={sub.name} category={sub.category} size={36} />
-                    <View style={styles.rowText}>
-                      <Text style={styles.rowTitle} numberOfLines={1}>{sub.name}</Text>
-                      <Text style={styles.rowMeta}>
-                        {t("dashboard.chargedOnExpiry", { amount: fmtC(sub.price, sub.currency), cycle: cycleLabel(sub.billingCycle) })}
-                      </Text>
-                    </View>
-                    <Text style={[styles.rowAside, { color: urgency }]}>
-                      {days === 0 ? t("dashboard.today") : t("dashboard.daysLeft", { count: days })}
-                    </Text>
-                  </TouchableOpacity>
-                );
-              })}
-            </View>
-          </>
         )}
 
         {/* The next charges in date order, in the calendar timeline's row: logo,
@@ -604,7 +609,7 @@ function QuietRow({ r, divider, styles, c, dismissLabel }: {
           accessibilityRole="button"
           accessibilityLabel={dismissLabel}
           onPress={(e) => { e.stopPropagation(); r.onDismiss?.(); }}
-          hitSlop={12}
+          style={styles.dismiss}
         >
           <MaterialCommunityIcons name="close" size={18} color={c.textMuted} />
         </TouchableOpacity>
@@ -619,7 +624,7 @@ function QuietRow({ r, divider, styles, c, dismissLabel }: {
 function makeStyles(c: AppColors) {
   return StyleSheet.create({
     container: { flex: 1, backgroundColor: c.bg },
-    scrollContent: { paddingHorizontal: space.l, paddingTop: space.xl, paddingBottom: FAB_SCROLL_CLEARANCE },
+    scrollContent: { paddingHorizontal: space.l, paddingTop: space.xl, paddingBottom: space.xxl },
     loadingContainer: { flex: 1, justifyContent: "center", alignItems: "center", paddingTop: space.xxxl },
 
     budget: { paddingVertical: space.l, marginBottom: space.l },
@@ -630,6 +635,7 @@ function makeStyles(c: AppColors) {
     budgetRemaining: { ...typeScale.caption, ...tabular, color: c.textSecondary },
 
     sectionTitle: { ...typeScale.heading, color: c.text, marginTop: space.xl, marginBottom: space.s },
+    sectionFirst: { marginTop: 0 },
     card: {
       backgroundColor: c.card, borderRadius: radius.m, borderWidth: StyleSheet.hairlineWidth,
       borderColor: c.cardBorder, paddingHorizontal: space.l,
@@ -641,8 +647,13 @@ function makeStyles(c: AppColors) {
     rowTitle: { ...typeScale.bodyStrong, color: c.text },
     rowMeta: { ...typeScale.caption, color: c.textSecondary, marginTop: space.xxs },
     rowAmount: { ...typeScale.bodyStrong, ...tabular, color: c.text },
-    rowAside: { ...typeScale.label },
+    trials: { marginBottom: space.l },
+    trialFacts: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", columnGap: space.m, marginTop: space.xxs },
+    trialAmount: { ...typeScale.heading, ...tabular, color: c.text },
+    trialDeadline: { ...typeScale.heading },
     rowLink: { ...typeScale.bodyStrong, color: c.text, flex: 1 },
+    // 48 to press; the negative margin keeps the row the height it was.
+    dismiss: { width: 48, height: 48, alignItems: "center", justifyContent: "center", marginVertical: -space.m, marginRight: -space.m },
     tag: { backgroundColor: c.primaryLight, borderRadius: radius.pill, paddingHorizontal: space.s, paddingVertical: space.xxs },
     // c.text, not c.primary: dark primary on primaryLight is 3.35:1, under 4.5.
     tagText: { ...typeScale.small, color: c.text },

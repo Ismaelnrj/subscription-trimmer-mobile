@@ -41,10 +41,10 @@ export function GlobalFab() {
     router.push("/(tabs)/subscriptions?from=fab");
   };
 
-  // One main action per screen (2026-12-27). Adding is it on the dashboard and
-  // the calendar. Subscriptions has its own add button; on Stats this one sat on
-  // the chart, and in Settings on the last row's chevron.
-  if (pathname !== "/" && pathname !== "/calendar") return null;
+  // Only the calendar. The dashboard has HeaderAdd, Subscriptions its own add
+  // button; on Stats this one sat on the chart, and in Settings on the last
+  // row's chevron.
+  if (pathname !== "/calendar") return null;
 
   const bottomOffset = TAB_BAR_CONTENT_HEIGHT + Math.max(insets.bottom, 8) + FAB_GAP_ABOVE_BAR;
 
@@ -64,7 +64,28 @@ export function GlobalFab() {
   );
 }
 
+/* The dashboard's add button, in its header opposite the logo. Floating, it
+   covered the price of whichever Upcoming row was under it. In the header it
+   covers nothing, and adding from further down means scrolling back up. */
+export function HeaderAdd() {
+  const router = useRouter();
+  const c = useTheme();
+  const { t } = useTranslation();
+  return (
+    <Pressable
+      onPress={() => router.push("/(tabs)/subscriptions?from=fab")}
+      accessibilityRole="button"
+      accessibilityLabel={t("fab.addSubscription")}
+      style={({ pressed }) => [styles.header, { backgroundColor: c.action }, pressed && styles.pressed]}
+    >
+      <MaterialCommunityIcons name="plus" size={26} color={c.onAction} />
+    </Pressable>
+  );
+}
+
 const styles = StyleSheet.create({
+  header: { width: 48, height: 48, borderRadius: radius.m, alignItems: "center", justifyContent: "center" },
+  pressed: { opacity: 0.85 },
   wrap: { position: "absolute", right: space.l },
   button: {
     width: FAB_SIZE, height: FAB_SIZE, borderRadius: radius.l, alignItems: "center", justifyContent: "center",
