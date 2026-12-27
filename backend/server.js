@@ -904,6 +904,8 @@ if (process.env.DATABASE_URL) {
    answers 500 and writes nothing, the PostHog erasure is swallowed. */
 const OUTBOUND_TIMEOUT_MS = 10000;
 
+const DB_QUERY_TIMEOUT_MS = 15000;
+
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
   ssl: process.env.DATABASE_URL
@@ -916,6 +918,15 @@ const pool = new Pool({
   // (e.g. the first request after overnight low traffic).
   idleTimeoutMillis: 30000,
   connectionTimeoutMillis: 10000,
+  /* A QUERY THAT GETS NO ANSWER GIVES ITS CONNECTION BACK (2026-12-27). A
+     network that drops silently leaves the socket open with nobody on the
+     other end, and pg waits on it for as long as the kernel does, many
+     minutes. Ten of those is the whole pool: measured with a 5 second silent
+     drop, every request still failed 90 seconds after the link was back. The
+     app gives up at 20 seconds, so nothing useful runs longer than this. A
+     timed out connection is thrown away, never reused. */
+  query_timeout: DB_QUERY_TIMEOUT_MS,
+  keepAlive: true,
 });
 
 // Without this, an error on a client sitting idle in the pool (as opposed
@@ -5052,8 +5063,11 @@ app.get('/health', async (_, res) => {
 // the first lookup of postgres.railway.internal answers ENOTFOUND and a single
 // attempt took the whole service down (2026-10-24). Only errors that mean "the
 // database is not reachable YET" are retried; anything else, a failing
-// migration included, still exits at once.
-const DB_BOOT_RETRYABLE = new Set(['ENOTFOUND', 'EAI_AGAIN', 'ECONNREFUSED', 'ETIMEDOUT', 'ECONNRESET']);
+// migration included, still exits at once. 57P03 is PostgreSQL saying it is still
+// starting up, and a connect timeout carries no code at all (2026-12-27).
+const DB_BOOT_RETRYABLE = new Set(['ENOTFOUND', 'EAI_AGAIN', 'ECONNREFUSED', 'ETIMEDOUT', 'ECONNRESET', '57P03']);
+const isDbNotReachableYet = (err) => !!err
+  && (DB_BOOT_RETRYABLE.has(err.code) || (!err.code && /connect/i.test(err.message) && /timeout/i.test(err.message)));
 const DB_BOOT_ATTEMPTS = 10;
 
 async function initDBWithRetry() {
@@ -5061,9 +5075,9 @@ async function initDBWithRetry() {
     try {
       return await initDB();
     } catch (err) {
-      if (!DB_BOOT_RETRYABLE.has(err && err.code) || attempt >= DB_BOOT_ATTEMPTS) throw err;
+      if (!isDbNotReachableYet(err) || attempt >= DB_BOOT_ATTEMPTS) throw err;
       const waitMs = Math.min(attempt * 1000, 5000);
-      console.warn(`DB not reachable yet (${err.code}), attempt ${attempt}/${DB_BOOT_ATTEMPTS}, retrying in ${waitMs} ms`);
+      console.warn(`DB not reachable yet (${err.code || err.message}), attempt ${attempt}/${DB_BOOT_ATTEMPTS}, retrying in ${waitMs} ms`);
       await new Promise(resolve => setTimeout(resolve, waitMs));
     }
   }

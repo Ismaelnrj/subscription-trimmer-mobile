@@ -67,10 +67,53 @@ describe('database startup retry', () => {
     expect(waits).toEqual([]);
   });
 
+  it('waits for a database that is still starting up', async () => {
+    const f = failing(2, '57P03');
+    const { run } = load(f.initDB);
+    expect(await run()).toBe('ready');
+  });
+
+  it('waits after a connect timeout, which carries no code', async () => {
+    for (const message of ['timeout exceeded when trying to connect', 'Connection terminated due to connection timeout']) {
+      let calls = 0;
+      const { run } = load(async () => { calls++; if (calls < 3) throw new Error(message); return 'ready'; });
+      expect(await run()).toBe('ready');
+    }
+  });
+
+  it('does not wait on an error that only happens to have no code', async () => {
+    let calls = 0;
+    const { run } = load(async () => { calls++; throw new Error('column "x" does not exist'); });
+    await caught(run);
+    expect(calls).toBe(1);
+  });
+
   it('caps each wait at five seconds', async () => {
     const f = failing(9, 'ECONNREFUSED');
     const { run, waits } = load(f.initDB);
     await run();
     expect(Math.max(...waits)).toBe(5000);
+  });
+});
+
+/* A database link that goes silent (2026-12-27). Without a client side query
+   timeout a query on a dead socket waits for the kernel, ten of them hold the
+   whole pool, and the service stays down long after the link is back. Measured
+   on the real server behind a proxy that stops passing bytes for 5 seconds:
+   still down 90 seconds later without this line, serving at 15 seconds with it. */
+describe('a query that never gets an answer', () => {
+  const pool = src.slice(src.indexOf('const pool = new Pool({'), src.indexOf("pool.on('error'"));
+  const ms = Number(/const DB_QUERY_TIMEOUT_MS = (\d+);/.exec(src)?.[1]);
+
+  it('gives its connection back before the app itself gives up at 20 seconds', () => {
+    expect(pool).toMatch(/query_timeout: DB_QUERY_TIMEOUT_MS,/);
+    expect(ms).toBeGreaterThanOrEqual(5000);
+    expect(ms).toBeLessThan(20000);
+  });
+
+  it('never puts a connection that failed to roll back into the pool again', () => {
+    const releases = src.match(/client\.release\([^)]*\)/g) || [];
+    expect(releases.length).toBeGreaterThan(2);
+    expect(releases.filter((r) => r !== 'client.release(broken)')).toEqual([]);
   });
 });
