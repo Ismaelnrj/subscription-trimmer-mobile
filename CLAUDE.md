@@ -338,6 +338,9 @@ Keep this short and current. As of 2026-12-27.
 
 - WAITING FOR ONE SMALL `eas update` by the owner: the four save buttons in Account
   settings are bright too [grep: THE SAVE BUTTONS ARE BRIGHT TOO].
+- THE WEBSITE AUDIT is applied (2026-12-27); prices, testimonials, user count and founder
+  photo are null in `tools/site-content.json` until the owner gives them, never invented
+  [grep: THE WEBSITE AUDIT IS APPLIED].
 - PHONES run the update published `2026-12-27T22:44:13.356Z`, `Update ID:
   01a2b9ad-03ac-7bee-ac28-61036764a50e`, read off the owner's build 44 screenshot
   2026-12-27 (1.0.7, runtime 1.0.6, not embedded, Play updates up to date), from
@@ -570,7 +573,7 @@ Keep this short and current. As of 2026-12-27.
 - DATES THAT TURN THINGS RED: from 2027-03-05 the checked catalogue prices
   start going quiet; on 2027-04-12 the five published guides fail
   `cancel-guide-pages.test.js` ON PURPOSE (re-check or unpublish, never freeze
-  the clock).
+  the clock); from 2027-06-28 `site-articles.test.js` does the same for the comparison pages.
 
 ## Do not undo
 

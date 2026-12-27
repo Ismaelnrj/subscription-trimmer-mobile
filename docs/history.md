@@ -11009,3 +11009,29 @@ the bright fill. Commit `0e7d193a`, always filled now, the test turned round and
 on the old screen. Still white on purpose: a button that cannot be pressed yet (the
 paywall without a price, the code screen while it waits) and a second choice beside a
 bright one (redeeming a code under sharing yours, a screen's second Premium card).
+
+## 2026-12-27: THE WEBSITE AUDIT IS APPLIED, AND THE PRICE WAITS FOR THE OWNER
+
+The owner sent a HeyCatch audit of the site and six rules for applying it. Commit
+`cb26bf11`. The install is the first and bright button; the headline names the product;
+new on both pages: what is stored and how, dated updates, six questions (the FAQ schema
+prints from the same list), offline and tax time cards, a contact line. New pages in both
+languages: Trimio vs Trimsub and "which tracker on Android without my bank"
+(`tools/site-articles.mjs`, `backend/articles/`), plus `/llms.txt`.
+`tools/site-content.json` holds every fact that can change; a null there shows nothing.
+Rival claims are quotes from their own Play listings, each checked against the saved page.
+- NOT FROM THE AUDIT AS WRITTEN: the button is mint, not dark (the owner's 60-30-10); its
+  29 word subhead was split over the lead and the ticks (the 20 word rule); the savings tip
+  is worded as an estimate, because the app assumes 17% and does not know a yearly price.
+- EMPTY ON PURPOSE: prices, testimonials (from three on), early adopter count, founder
+  photo and link. The pricing section was rendered once with 24.99 and 3.99, both
+  languages, 320 to 1280 wide, then switched off again.
+- Checked: 1,899 tests, the page checker on all pages, no element wider than the screen on
+  the six pages from 320 to 1280, the demo pressed in both languages.
+- THE LIVE PRICES, read on Google Play the same day, each app's own range for Austria:
+  Trimio 0.99 to 30.99 (the top is lifetime); SubFind 9.99 to 49.99; Dueloop 3.29 to
+  32.99; SubFox 1.59 to 13.99; Mori 14.99; Subtrack 7.99; SubTracker 4.09; Finanzguru 0.99
+  to 47.99; Rocket Money $0.99 to $59.99 (US). No purchases at all: Trimsub, Tilla, Subtl,
+  DueDay, SubTrackr. The page never says which product a range belongs to. ADVISED: keep
+  3.99 and 24.99, since no funnel number argues against them; lifetime is only 6 above one
+  year, so raise it to about 49.99 for new buyers. The owner's call, not taken yet.
