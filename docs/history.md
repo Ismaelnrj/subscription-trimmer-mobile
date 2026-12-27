@@ -10831,3 +10831,34 @@ covered by the standing rule above: ask first.
   reuses C01's cover art (on the grid since 2026-12-15), and the image reads "@gettrimio"
   (the YouTube handle) while the Instagram account is @trimio.subscriptiontracker
   (vidiq_social_account_list, 2026-12-26).
+
+## 2026-12-27: THE JANUARY CHECK AND S01 ARE SCHEDULED, THREE YEAR-END POSTS ARE DRAFTS
+
+- The owner: "Yes, do all three, but do some, also for 29.12, 30.12 and so on", to
+  scheduling the January check carousel (Wed 6 January 17:15 UTC), fixing S01's handle
+  and scheduling it (Mon 4 January 17:15 UTC), and force pushing the rebased commits.
+- FORCE PUSH: `claude/tender-johnson-o9n236` moved from `908b5bd0` (the three commits
+  before the rebase onto `725d2a5e`) to their rebased copies plus the S01 fix, with
+  `--force-with-lease` on `908b5bd0`. No content was dropped.
+- S01's HANDLE: `templates/build.py` drew "@gettrimio" (the YouTube handle) on every
+  Journal masthead; it now draws "@trimio.subscriptiontracker", the Instagram account.
+  The longer handle wrapped "Financial reality 01" into it, so the masthead gets a 24px
+  gap, 30px type and a label that stays on one line. qa.js: all 8 layers pass, S01 lowest
+  9.07:1. S02 is live, so its re-rendered export was restored as posted. New vidIQ image
+  `ca4edc32` (child of `69dfe28a`), draft `877c3d8f` updated to revision `38cec2a2`.
+- SCHEDULED, read back `scheduled` with vidiq_social_post_status: S01 post `877c3d8f`,
+  publication `8d973fc6`, 2027-01-04T17:15:00Z, AI label requested; the January check
+  post `2f0ab5ea`, publication `a713a35c`, 2027-01-06T17:15:00Z, no AI label.
+- THREE YEAR-END POSTS, made in code, arithmetic only, no generated art, captions READY,
+  copy clean, vidIQ DRAFTS waiting for the owner's yes (NOT scheduled):
+  29 December single "Free trial started on Christmas Day?" (`trial-dates.html`), post
+  `675ad873-660d-4300-a646-8b60970a4ece`, revision `9dee53e4`, publication `48540f0c`,
+  2026-12-29T17:15:00Z; 30 December carousel "What did your subscriptions cost you in
+  2026?" (`year-cost.html`, 6 slides, the euro dashboard card last), post
+  `eb459eae-dbc3-4398-b34b-2a2129825754`, revision `1d93a0bf`, publication `7f33e436`,
+  2026-12-30T17:15:00Z; 31 December single "One resolution that pays you back"
+  (`one-resolution.html`), post `756cb188-bb63-40e1-b9d8-579cfe907bd7`, revision
+  `26c3d977`, publication `4f52f778`, 2026-12-31T11:15:00Z (midday, not the evening of
+  New Year's Eve). Images from commit `b46705c4`, byte sizes matching.
+- caption.py warned "no call to action" on "Send this to someone who...", the share ask;
+  it now counts "send this to" (and German "schick das an") as "share this".
