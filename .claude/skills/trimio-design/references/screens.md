@@ -117,9 +117,9 @@ yet in the theme, and `check_screens.py` for what the gate cannot see.
 THE OLD GAP IS CLOSED: dark `primary` was the mint #2F8E71 (4.02:1 under
 white, 3.94:1 as text on the dark card). Since 2026-11-08 no screen puts text
 on it or sets text in it, and since 2026-11-12 it is the light ink #F2F1EC,
-the same as `text`, which the theme test asserts. A button, a chosen state,
-the add button or a status toast fills with `text` (or the status colour) and
-labels with `bg`. `__tests__/dark-mode-fills.test.js` scans for a primary
+the same as `text`, which the theme test asserts. A chosen state or a
+status toast fills with `text` (or the status colour) and labels with `bg`; since
+2026-12-27 a button fills with `action` and labels with `onAction`. `__tests__/dark-mode-fills.test.js` scans for a primary
 fill, a literal white label and primary as a text colour, and for a pull to
 refresh that sets its arrow colour without its circle (Android draws the
 circle white, so a light arrow on it vanished in dark mode).

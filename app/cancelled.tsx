@@ -219,9 +219,9 @@ function makeStyles(c: AppColors) {
     errorText: { ...typeScale.body, marginTop: space.m, color: c.textSecondary, textAlign: "center" },
     retryButton: {
       marginTop: space.l, paddingHorizontal: space.xl, borderRadius: radius.m,
-      backgroundColor: c.text, minHeight: 48, justifyContent: "center",
+      backgroundColor: c.action, minHeight: 48, justifyContent: "center",
     },
-    retryText: { ...typeScale.bodyStrong, color: c.bg },
+    retryText: { ...typeScale.bodyStrong, color: c.onAction },
     empty: { alignItems: "center", paddingTop: space.xxxl, paddingHorizontal: space.xl },
     emptyTitle: { ...typeScale.heading, marginTop: space.l, color: c.text, textAlign: "center" },
     emptyBody: { ...typeScale.body, marginTop: space.s, color: c.textSecondary, textAlign: "center" },

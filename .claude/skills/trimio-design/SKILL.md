@@ -88,7 +88,7 @@ tell: `references/screens.md`.
 | Card | `#FFFFFF` | No outline in light (`cardBorder`); dark keeps its outline |
 | Rule | `#E2E6E9` | Hairlines, dividers, control borders |
 | Slate | `#52616B` | Secondary text |
-| Soft Mint | `#55C6A3` | **Marks things. Never carries them** |
+| Soft Mint | `#55C6A3` | The button to press (navy label), and marks. Never type |
 | Deepened Mint | `#1F7A62` | When type must read as mint. 4.78:1 on the ground, 5.23:1 on a card |
 | Warm Amber | `#E6A34A` | Text version `#96631B` |
 | Muted Coral | `#D96B62` | Text version `#B8473D`, **not `#C4544A`** (4.12:1, 3.93:1 on `dangerLight`) |
@@ -102,7 +102,13 @@ Every measured pairing: `references/palette.md`. Why each colour rule exists:
 
 ## Mint
 
-- **Mint means good news and nothing else**: money a person keeps, or
+- **The bright 10 is the button to press** (the owner, 2026-12-27, 60-30-10):
+  ground and cards are the 60, Ink Navy the 30 (the stage, chosen states, text),
+  and `c.action` fills a screen's main button under a `c.onAction` navy label,
+  7.0:1, the same in both themes. Everything beside it is outlined or plain
+  text; a button that cannot be pressed yet is outlined too. Never for a chosen
+  state. `__tests__/one-main-action.test.js` holds it.
+- **Any other mint means good news and nothing else**: money a person keeps, or
   something done and fine. Emphasis (a switch that is on, a tick, a selected
   item, an icon) takes ink. `__tests__/mint-only-for-good-news.test.js` lists
   every allowed place with its reason. A flat design needs hierarchy and
@@ -121,9 +127,9 @@ Every measured pairing: `references/palette.md`. Why each colour rule exists:
 - `primary` colours spinners, the refresh tint, the limit meter, one border and
   the top weekly bar (floor 3:1). Light: Ink Navy. Dark: `#F2F1EC`, the same
   as `text`. Bright mint is `accent`.
-- **No text on a primary fill, no text set in primary.** A button, a chosen
-  state, the add button or a toast fills with `text` and labels with `bg`; a
-  status fill (success, danger) keeps its colour and labels with `bg`.
+- **No text on a primary fill, no text set in primary.** A chosen state
+  or a toast fills with `text` and labels with `bg`; a button fills with `action`
+  and labels with `onAction`; a status fill (success, danger) keeps its colour and labels with `bg`.
   `__tests__/dark-mode-fills.test.js` scans for all three.
 
 ## Two Android controls the web preview draws wrong

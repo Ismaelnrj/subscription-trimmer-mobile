@@ -121,7 +121,7 @@ export default function RegisterScreen() {
               textStyle={styles.googleButtonText}
             />
             <TouchableOpacity style={styles.button} onPress={() => setMode("email")} disabled={loading} accessibilityRole="button">
-              <MaterialCommunityIcons name="email-outline" size={20} color={c.bg} />
+              <MaterialCommunityIcons name="email-outline" size={20} color={c.onAction} />
               <Text style={styles.buttonText}>{t("auth.continueEmail")}</Text>
             </TouchableOpacity>
           </>
@@ -197,7 +197,7 @@ export default function RegisterScreen() {
             </View>
 
             <TouchableOpacity style={styles.button} onPress={handleRegister} disabled={loading} accessibilityRole="button">
-              {loading ? <ActivityIndicator color={c.bg} /> : <Text style={styles.buttonText}>{t("register.createAccount")}</Text>}
+              {loading ? <ActivityIndicator color={c.onAction} /> : <Text style={styles.buttonText}>{t("register.createAccount")}</Text>}
             </TouchableOpacity>
           </>
         )}
@@ -230,10 +230,10 @@ function makeStyles(c: AppColors) {
     fieldInput: { ...typeScale.body, flex: 1, minWidth: 0, minHeight: 56, paddingHorizontal: space.m, color: c.text },
     eyeButton: { minWidth: 48, minHeight: 48, alignItems: "center", justifyContent: "center" },
     button: {
-      backgroundColor: c.text, borderRadius: radius.l, minHeight: 56,
+      backgroundColor: c.action, borderRadius: radius.l, minHeight: 56,
       flexDirection: "row", alignItems: "center", justifyContent: "center", gap: space.m,
     },
-    buttonText: { ...typeScale.heading, color: c.bg },
+    buttonText: { ...typeScale.heading, color: c.onAction },
     googleButton: {
       flexDirection: "row", alignItems: "center", justifyContent: "center", gap: space.m,
       minHeight: 56, backgroundColor: c.card, borderWidth: 1, borderColor: c.border, borderRadius: radius.l,

@@ -99,7 +99,7 @@ export default function LoginScreen() {
               textStyle={styles.googleButtonText}
             />
             <TouchableOpacity style={styles.button} onPress={() => setMode("email")} disabled={loading} accessibilityRole="button">
-              <MaterialCommunityIcons name="email-outline" size={20} color={c.bg} />
+              <MaterialCommunityIcons name="email-outline" size={20} color={c.onAction} />
               <Text style={styles.buttonText}>{t("auth.continueEmail")}</Text>
             </TouchableOpacity>
           </>
@@ -154,7 +154,7 @@ export default function LoginScreen() {
             </View>
 
             <TouchableOpacity style={styles.button} onPress={handleLogin} disabled={loading} accessibilityRole="button">
-              {loading ? <ActivityIndicator color={c.bg} /> : <Text style={styles.buttonText}>{t("login.signIn")}</Text>}
+              {loading ? <ActivityIndicator color={c.onAction} /> : <Text style={styles.buttonText}>{t("login.signIn")}</Text>}
             </TouchableOpacity>
           </>
         )}
@@ -190,10 +190,10 @@ function makeStyles(c: AppColors) {
     forgotLink: { alignSelf: "flex-end", minHeight: 32, justifyContent: "center", marginTop: space.xs },
     forgotText: { ...typeScale.label, color: c.text },
     button: {
-      backgroundColor: c.text, borderRadius: radius.l, minHeight: 56,
+      backgroundColor: c.action, borderRadius: radius.l, minHeight: 56,
       flexDirection: "row", alignItems: "center", justifyContent: "center", gap: space.m,
     },
-    buttonText: { ...typeScale.heading, color: c.bg },
+    buttonText: { ...typeScale.heading, color: c.onAction },
     // A plain card with an edge: the two choices sit side by side in weight,
     // Google on the card, email in ink.
     googleButton: {

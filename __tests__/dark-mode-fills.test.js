@@ -65,7 +65,7 @@ describe("no text on a primary fill, and no text set in primary", () => {
     const WHITE = /(?<![A-Za-z])color(?::\s*|=\{?\s*)["'](?:#fff|#ffffff|white)["']/gi;
     expect(findAll(WHITE)).toEqual([]);
     const layout = code(read("app/_layout.tsx"));
-    expect(layout).toMatch(/errStyles = StyleSheet\.create\([\s\S]*?button: \{ backgroundColor: LIGHT\.text[\s\S]*?buttonText: \{ [^}]*color: LIGHT\.bg/);
+    expect(layout).toMatch(/errStyles = StyleSheet\.create\([\s\S]*?button: \{ backgroundColor: LIGHT\.action[\s\S]*?buttonText: \{ [^}]*color: LIGHT\.onAction/);
   });
 
   it("the cancel moment sets its mint figure on the card, and swipe delete labels its fill with c.bg", () => {

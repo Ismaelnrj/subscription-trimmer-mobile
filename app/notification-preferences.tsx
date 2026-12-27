@@ -285,10 +285,10 @@ function makeStyles(c: AppColors) {
     centre: { justifyContent: "center", alignItems: "center", padding: space.xxl },
     centreText: { ...typeScale.body, color: c.textSecondary, textAlign: "center" },
     retryButton: {
-      backgroundColor: c.text, borderRadius: radius.m, minHeight: 48,
+      backgroundColor: c.action, borderRadius: radius.m, minHeight: 48,
       paddingHorizontal: space.xl, marginTop: space.l, justifyContent: "center",
     },
-    retryButtonText: { ...typeScale.bodyStrong, color: c.bg },
+    retryButtonText: { ...typeScale.bodyStrong, color: c.onAction },
     scrollContent: { paddingHorizontal: space.l, paddingTop: space.s, paddingBottom: space.xxl },
 
     sectionTitle: { ...typeScale.heading, color: c.text, marginTop: space.xl, marginBottom: space.s },
@@ -302,10 +302,10 @@ function makeStyles(c: AppColors) {
     blockedTitle: { ...typeScale.bodyStrong, color: c.text, flex: 1 },
     blockedBody: { ...typeScale.body, color: c.text },
     blockedButton: {
-      backgroundColor: c.text, borderRadius: radius.m, minHeight: 48,
+      backgroundColor: c.action, borderRadius: radius.m, minHeight: 48,
       paddingHorizontal: space.l, justifyContent: "center", alignItems: "center", marginTop: space.xs,
     },
-    blockedButtonText: { ...typeScale.bodyStrong, color: c.bg },
+    blockedButtonText: { ...typeScale.bodyStrong, color: c.onAction },
     card: {
       backgroundColor: c.card, borderRadius: radius.m, borderWidth: StyleSheet.hairlineWidth,
       borderColor: c.cardBorder, paddingHorizontal: space.l,

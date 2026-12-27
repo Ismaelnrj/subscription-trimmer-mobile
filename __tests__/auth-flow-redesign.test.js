@@ -22,8 +22,8 @@ describe.each(FILES)("%s", (file) => {
     expect(styles).toContain("typeScale.");
   });
 
-  it("draws its primary button in ink with no white literal", () => {
-    expect(styles).toMatch(/button: \{\s*backgroundColor: c\.text/);
+  it("draws its primary button in the action colour with no white literal", () => {
+    expect(styles).toMatch(/button: \{\s*backgroundColor: c\.action/);
     expect(src).not.toMatch(/color="#fff"|color="#FFFFFF"|"#fff"/);
     expect(src).not.toMatch(/c\.primary/);
   });

@@ -56,9 +56,9 @@ export function GlobalFab() {
         onPress={handlePress}
         accessibilityRole="button"
         accessibilityLabel={t("fab.addSubscription")}
-        style={[styles.button, { backgroundColor: c.text }]}
+        style={[styles.button, { backgroundColor: c.action }]}
       >
-        <MaterialCommunityIcons name="plus" size={26} color={c.bg} />
+        <MaterialCommunityIcons name="plus" size={26} color={c.onAction} />
       </Pressable>
     </Animated.View>
   );

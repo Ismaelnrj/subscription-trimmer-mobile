@@ -524,10 +524,10 @@ function makeStyles(c: AppColors) {
     emptyTitle: { ...typeScale.heading, color: c.text, marginTop: space.l, marginBottom: space.s, textAlign: "center" },
     emptyText: { ...typeScale.body, color: c.textSecondary, textAlign: "center" },
     addButton: {
-      marginTop: space.xl, backgroundColor: c.text, borderRadius: radius.m,
+      marginTop: space.xl, backgroundColor: c.action, borderRadius: radius.m,
       minHeight: 48, paddingHorizontal: space.xxl, justifyContent: "center",
     },
-    addButtonText: { ...typeScale.bodyStrong, color: c.bg },
+    addButtonText: { ...typeScale.bodyStrong, color: c.onAction },
 
     sectionHeader: {
       flexDirection: "row", alignItems: "baseline", justifyContent: "space-between",
@@ -560,9 +560,9 @@ function makeStyles(c: AppColors) {
     modalDetail: { ...typeScale.body, color: c.textSecondary },
     modalSavings: { marginTop: space.l },
     modalClose: {
-      backgroundColor: c.text, borderRadius: radius.m, minHeight: 48,
+      backgroundColor: c.action, borderRadius: radius.m, minHeight: 48,
       alignItems: "center", justifyContent: "center", marginTop: space.xl,
     },
-    modalCloseText: { ...typeScale.bodyStrong, color: c.bg },
+    modalCloseText: { ...typeScale.bodyStrong, color: c.onAction },
   });
 }

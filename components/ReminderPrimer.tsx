@@ -62,10 +62,10 @@ function makeStyles(c: AppColors) {
     title: { ...typeScale.title, color: c.text, textAlign: "center", marginBottom: space.s },
     body: { ...typeScale.body, color: c.textSecondary, textAlign: "center", marginBottom: space.xl },
     primary: {
-      alignSelf: "stretch", minHeight: 52, borderRadius: radius.m, backgroundColor: c.text,
+      alignSelf: "stretch", minHeight: 52, borderRadius: radius.m, backgroundColor: c.action,
       justifyContent: "center", alignItems: "center", paddingHorizontal: space.l,
     },
-    primaryText: { ...typeScale.bodyStrong, color: c.bg },
+    primaryText: { ...typeScale.bodyStrong, color: c.onAction },
     secondary: { alignSelf: "stretch", minHeight: 48, justifyContent: "center", alignItems: "center", marginTop: space.xs },
     secondaryText: { ...typeScale.bodyStrong, color: c.textSecondary },
   });

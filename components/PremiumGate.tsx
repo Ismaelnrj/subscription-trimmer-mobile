@@ -32,7 +32,7 @@ export function PremiumGate({ title, description, quiet = false }: Props) {
       <Text style={styles.title}>{title}</Text>
       <Text style={styles.desc}>{description}</Text>
       <View style={[styles.button, quiet && styles.buttonQuiet]}>
-        <MaterialCommunityIcons name="lock-open-outline" size={16} color={quiet ? c.text : c.bg} />
+        <MaterialCommunityIcons name="lock-open-outline" size={16} color={quiet ? c.text : c.onAction} />
         {/* NO PRICE ON THIS BANNER, deliberately. It used to read
             "Unlock Premium, from $2.99/mo" with the figure coming from
             PREMIUM_PRICES, which is hardcoded USD. Google Play charges each
@@ -68,10 +68,10 @@ function makeStyles(c: AppColors) {
     title: { ...typeScale.heading, color: c.text, marginBottom: space.xs },
     desc: { ...typeScale.caption, color: c.textSecondary, marginBottom: space.l },
     button: {
-      backgroundColor: c.text, borderRadius: radius.m, minHeight: 48, paddingHorizontal: space.l,
+      backgroundColor: c.action, borderRadius: radius.m, minHeight: 48, paddingHorizontal: space.l,
       flexDirection: "row", alignItems: "center", justifyContent: "center", gap: space.s,
     },
-    buttonText: { ...typeScale.bodyStrong, color: c.bg },
+    buttonText: { ...typeScale.bodyStrong, color: c.onAction },
     buttonQuiet: { backgroundColor: c.card, borderWidth: 1, borderColor: c.border },
     buttonTextQuiet: { color: c.text },
   });

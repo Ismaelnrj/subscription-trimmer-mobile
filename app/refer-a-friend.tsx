@@ -131,7 +131,7 @@ export default function ReferAFriendScreen() {
                   {referralCode || "…"}
                 </Text>
                 <TouchableOpacity style={styles.shareButton} onPress={handleShare} disabled={!referralCode} accessibilityRole="button">
-                  <MaterialCommunityIcons name="share-variant" size={18} color={c.bg} />
+                  <MaterialCommunityIcons name="share-variant" size={18} color={c.onAction} />
                   <Text style={styles.shareButtonText}>{t("referFriend.share")}</Text>
                 </TouchableOpacity>
               </View>
@@ -190,10 +190,10 @@ function makeStyles(c: AppColors) {
     },
     codeText: { ...typeScale.code, color: c.text, textAlign: "center" },
     shareButton: {
-      backgroundColor: c.text, borderRadius: radius.m, minHeight: 48,
+      backgroundColor: c.action, borderRadius: radius.m, minHeight: 48,
       flexDirection: "row", alignItems: "center", justifyContent: "center", gap: space.s,
     },
-    shareButtonText: { ...typeScale.bodyStrong, color: c.bg },
+    shareButtonText: { ...typeScale.bodyStrong, color: c.onAction },
     redeemRow: { flexDirection: "row", gap: space.s },
     redeemInput: {
       /* minWidth 0, or the field refuses to shrink and pushes Apply off the
@@ -212,10 +212,10 @@ function makeStyles(c: AppColors) {
     errorState: { alignItems: "center", marginTop: space.xxl, gap: space.m, paddingHorizontal: space.xl },
     errorText: { ...typeScale.body, color: c.textSecondary, textAlign: "center" },
     retryButton: {
-      backgroundColor: c.text, borderRadius: radius.m, minHeight: 48,
+      backgroundColor: c.action, borderRadius: radius.m, minHeight: 48,
       paddingHorizontal: space.xl, justifyContent: "center",
     },
-    retryButtonText: { ...typeScale.bodyStrong, color: c.bg },
+    retryButtonText: { ...typeScale.bodyStrong, color: c.onAction },
     note: { ...typeScale.caption, color: c.textSecondary, marginTop: space.s },
   });
 }

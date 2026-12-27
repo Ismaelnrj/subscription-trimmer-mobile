@@ -182,7 +182,7 @@ export default function SubscriptionDetailsScreen() {
               onPress={() => router.push(`/(tabs)/subscriptions?editId=${sub.id}`)}
               accessibilityRole="button"
             >
-              <MaterialCommunityIcons name="pencil-outline" size={20} color={c.bg} />
+              <MaterialCommunityIcons name="pencil-outline" size={20} color={c.onAction} />
               <Text style={styles.editButtonText}>{t("subscriptionDetails.edit")}</Text>
             </TouchableOpacity>
           )}
@@ -267,16 +267,16 @@ function makeStyles(c: AppColors) {
     pendingCard: { marginTop: space.m, paddingHorizontal: space.l },
     editButton: {
       flexDirection: "row", alignItems: "center", justifyContent: "center", gap: space.s,
-      minHeight: 48, borderRadius: radius.m, backgroundColor: c.text, marginTop: space.m,
+      minHeight: 48, borderRadius: radius.m, backgroundColor: c.action, marginTop: space.m,
     },
-    editButtonText: { ...typeScale.bodyStrong, color: c.bg },
+    editButtonText: { ...typeScale.bodyStrong, color: c.onAction },
 
     emptyState: { paddingVertical: space.l },
     emptyStateText: { ...typeScale.body, color: c.textSecondary, textAlign: "center", paddingHorizontal: space.xxl },
     retryButton: {
-      backgroundColor: c.text, borderRadius: radius.m, minHeight: 48,
+      backgroundColor: c.action, borderRadius: radius.m, minHeight: 48,
       paddingHorizontal: space.xl, marginTop: space.l, justifyContent: "center",
     },
-    retryButtonText: { ...typeScale.bodyStrong, color: c.bg },
+    retryButtonText: { ...typeScale.bodyStrong, color: c.onAction },
   });
 }

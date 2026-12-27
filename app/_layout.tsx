@@ -107,8 +107,8 @@ const errStyles = StyleSheet.create({
   container: { flex: 1, justifyContent: "center", alignItems: "center", padding: space.xl, backgroundColor: LIGHT.bg },
   title: { ...typeScale.title, color: LIGHT.text, marginBottom: space.m },
   message: { ...typeScale.caption, color: LIGHT.textSecondary, textAlign: "center", marginBottom: space.xl },
-  button: { backgroundColor: LIGHT.text, minHeight: 48, justifyContent: "center", paddingHorizontal: space.xxl, borderRadius: radius.m },
-  buttonText: { ...typeScale.bodyStrong, color: LIGHT.bg },
+  button: { backgroundColor: LIGHT.action, minHeight: 48, justifyContent: "center", paddingHorizontal: space.xxl, borderRadius: radius.m },
+  buttonText: { ...typeScale.bodyStrong, color: LIGHT.onAction },
 });
 
 SplashScreen.preventAutoHideAsync();

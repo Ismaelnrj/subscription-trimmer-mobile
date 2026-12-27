@@ -950,7 +950,7 @@ export default function SubscriptionsScreen() {
               style={[styles.addButton, atLimit && styles.addButtonLocked]}
               onPress={openAdd}
             >
-              <MaterialCommunityIcons name={atLimit ? "lock" : "plus"} size={20} color={atLimit ? c.text : c.bg} />
+              <MaterialCommunityIcons name={atLimit ? "lock" : "plus"} size={20} color={atLimit ? c.text : c.onAction} />
               <Text style={[styles.addButtonText, atLimit && styles.addButtonTextLocked]}>{atLimit ? t("subscriptions.limitReached") : t("subscriptions.add")}</Text>
             </TouchableOpacity>
             <TouchableOpacity style={styles.pasteButton} onPress={openPaste} accessibilityRole="button">
@@ -1610,7 +1610,7 @@ export default function SubscriptionsScreen() {
 
               <TouchableOpacity style={styles.submitButton} onPress={handleSubmit} disabled={isPending} accessibilityRole="button">
                 {isPending
-                  ? <ActivityIndicator color={c.bg} />
+                  ? <ActivityIndicator color={c.onAction} />
                   : <Text style={styles.submitButtonText}>
                       {editingId ? t("subscriptions.saveChanges") : t("subscriptions.addExpense")}
                     </Text>
@@ -1739,14 +1739,14 @@ function makeStyles(c: AppColors) {
     switchLabel: { flex: 1, ...typeScale.body, color: c.text },
     topRow: { flexDirection: "row", gap: space.s, marginBottom: space.m },
     addButton: {
-      flex: 1, backgroundColor: c.text, borderRadius: radius.m, minHeight: 48,
+      flex: 1, backgroundColor: c.action, borderRadius: radius.m, minHeight: 48,
       flexDirection: "row", alignItems: "center", justifyContent: "center", gap: space.s,
     },
     /* OUTLINED WHEN LOCKED, never white on grey: white on dark textMuted
        measured 3.08:1, under the 4.5:1 floor. Ink on the card is 12:1 or more. */
     addButtonLocked: { backgroundColor: c.card, borderWidth: 1, borderColor: c.border },
     addButtonTextLocked: { color: c.text },
-    addButtonText: { ...typeScale.bodyStrong, color: c.bg },
+    addButtonText: { ...typeScale.bodyStrong, color: c.onAction },
     limitBar: {
       backgroundColor: c.card, borderRadius: radius.m, padding: space.m, marginBottom: space.m,
       borderWidth: StyleSheet.hairlineWidth, borderColor: c.cardBorder,
@@ -1762,10 +1762,10 @@ function makeStyles(c: AppColors) {
     emptyStateTitle: { ...typeScale.title, color: c.text, marginBottom: space.s, textAlign: "center" },
     emptyStateSubtext: { ...typeScale.body, color: c.textSecondary, textAlign: "center", paddingHorizontal: space.xl, marginBottom: space.l },
     emptyStateButton: {
-      backgroundColor: c.text, borderRadius: radius.m, minHeight: 48,
+      backgroundColor: c.action, borderRadius: radius.m, minHeight: 48,
       justifyContent: "center", paddingHorizontal: space.xl, marginBottom: space.m,
     },
-    emptyStateButtonText: { ...typeScale.bodyStrong, color: c.bg },
+    emptyStateButtonText: { ...typeScale.bodyStrong, color: c.onAction },
     emptyStateHint: { ...typeScale.caption, color: c.textMuted, textAlign: "center", paddingHorizontal: space.xxl },
     countText: { ...typeScale.caption, color: c.textSecondary, marginBottom: space.m },
     modalOverlay: { flex: 1, backgroundColor: c.overlay, justifyContent: "flex-end" },
@@ -1800,10 +1800,10 @@ function makeStyles(c: AppColors) {
     },
     customCatConfirmText: { ...typeScale.bodyStrong, color: c.text },
     submitButton: {
-      backgroundColor: c.text, borderRadius: radius.m, minHeight: 52, marginTop: space.xl,
+      backgroundColor: c.action, borderRadius: radius.m, minHeight: 52, marginTop: space.xl,
       alignItems: "center", justifyContent: "center",
     },
-    submitButtonText: { ...typeScale.bodyStrong, color: c.bg },
+    submitButtonText: { ...typeScale.bodyStrong, color: c.onAction },
     cancelButton: { minHeight: 48, alignItems: "center", justifyContent: "center", marginTop: space.s },
     cancelButtonText: { ...typeScale.bodyStrong, color: c.textSecondary },
     emailPasteLabel: { ...typeScale.caption, color: c.textSecondary, marginBottom: space.s },

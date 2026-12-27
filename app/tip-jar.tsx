@@ -105,7 +105,7 @@ export default function TipJarScreen() {
                     accessibilityLabel={price.kind === "real" ? `${tip.label}, ${price.text}` : tip.label}
                   >
                     {loadingId === tip.id ? (
-                      <ActivityIndicator color={c.bg} size="small" />
+                      <ActivityIndicator color={c.onAction} size="small" />
                     ) : (
                       <Text style={[styles.tipButtonText, price.kind !== "real" && styles.tipButtonTextOff]}>
                         {price.kind === "real" ? price.text : price.kind === "loading" ? t("upgrade.priceLoading") : t("upgrade.priceUnavailable")}
@@ -143,11 +143,11 @@ function makeStyles(c: AppColors) {
     tipLabel: { ...typeScale.bodyStrong, color: c.text },
     tipDesc: { ...typeScale.caption, color: c.textSecondary, marginTop: space.xxs },
     tipButton: {
-      backgroundColor: c.text, borderRadius: radius.pill, minHeight: 40, minWidth: 80,
+      backgroundColor: c.action, borderRadius: radius.pill, minHeight: 40, minWidth: 80,
       paddingHorizontal: space.l, alignItems: "center", justifyContent: "center",
     },
     tipButtonOff: { backgroundColor: c.bg, borderWidth: StyleSheet.hairlineWidth, borderColor: c.border },
-    tipButtonText: { ...typeScale.label, color: c.bg },
+    tipButtonText: { ...typeScale.label, color: c.onAction },
     tipButtonTextOff: { color: c.textSecondary },
     note: { ...typeScale.caption, color: c.textSecondary, textAlign: "center", marginTop: space.l },
   });

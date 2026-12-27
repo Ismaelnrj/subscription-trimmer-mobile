@@ -180,9 +180,9 @@ function makeStyles(c: AppColors) {
     dot: { width: 6, height: 6, borderRadius: radius.pill, backgroundColor: c.border },
     dotActive: { width: 20, backgroundColor: c.text },
     button: {
-      backgroundColor: c.text, borderRadius: radius.m, minHeight: 52,
+      backgroundColor: c.action, borderRadius: radius.m, minHeight: 52,
       width: "100%", alignItems: "center", justifyContent: "center",
     },
-    buttonText: { ...typeScale.bodyStrong, color: c.bg },
+    buttonText: { ...typeScale.bodyStrong, color: c.onAction },
   });
 }

@@ -25,9 +25,9 @@ describe("the first-run card", () => {
 
 describe.each(["components/ReminderPrimer.tsx", "components/UpdateAvailableModal.tsx"])("%s", (f) => {
   const src = code(f);
-  it("uses an ink button, never white on primary", () => {
+  it("uses an action button, never white on primary", () => {
     expect(src).not.toMatch(/c\.primary|"#fff"|"#FFFFFF"/);
-    expect(stylesOf(src)).toMatch(/backgroundColor: c\.text/);
+    expect(stylesOf(src)).toMatch(/backgroundColor: c\.action/);
   });
   it("sets text on the type scale", () => {
     expect(stylesOf(src)).not.toMatch(/fontSize|fontWeight/);

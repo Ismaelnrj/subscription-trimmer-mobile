@@ -86,10 +86,16 @@ export default function VerifyEmailScreen() {
           textAlign="center"
         />
 
-        <TouchableOpacity style={styles.button} onPress={handleVerify} disabled={loading || code.length !== 6} accessibilityRole="button">
+        <TouchableOpacity
+          style={[styles.button, code.length !== 6 && styles.buttonWaiting]}
+          onPress={handleVerify}
+          disabled={loading || code.length !== 6}
+          accessibilityRole="button"
+          accessibilityState={{ disabled: loading || code.length !== 6 }}
+        >
           {loading
-            ? <ActivityIndicator color={c.bg} />
-            : <Text style={styles.buttonText}>{t("verifyEmail.verifyBtn")}</Text>
+            ? <ActivityIndicator color={c.onAction} />
+            : <Text style={[styles.buttonText, code.length !== 6 && styles.buttonTextWaiting]}>{t("verifyEmail.verifyBtn")}</Text>
           }
         </TouchableOpacity>
 
@@ -121,10 +127,13 @@ function makeStyles(c: AppColors) {
       color: c.text, textAlign: "center", width: 220, marginBottom: space.xl,
     },
     button: {
-      backgroundColor: c.text, borderRadius: radius.m, minHeight: 52,
+      backgroundColor: c.action, borderRadius: radius.m, minHeight: 52,
       alignItems: "center", justifyContent: "center", width: "100%", marginBottom: space.m,
     },
-    buttonText: { ...typeScale.bodyStrong, color: c.bg },
+    // Bright means it can be pressed, so it stays outlined until the code is complete.
+    buttonWaiting: { backgroundColor: c.card, borderWidth: 1, borderColor: c.border },
+    buttonTextWaiting: { color: c.textSecondary },
+    buttonText: { ...typeScale.bodyStrong, color: c.onAction },
     resendButton: { alignItems: "center", justifyContent: "center", minHeight: 48, marginBottom: space.s },
     resendText: { ...typeScale.label, color: c.text },
     skipButton: { alignItems: "center", justifyContent: "center", minHeight: 48 },

@@ -172,10 +172,10 @@ function makeStyles(c: AppColors) {
     title: { ...typeScale.title, color: c.text, marginTop: space.m, marginBottom: space.s, textAlign: "center" },
     message: { ...typeScale.body, color: c.textSecondary, textAlign: "center", marginBottom: space.xl },
     updateButton: {
-      backgroundColor: c.text, borderRadius: radius.m, minHeight: 52, width: "100%",
+      backgroundColor: c.action, borderRadius: radius.m, minHeight: 52, width: "100%",
       alignItems: "center", justifyContent: "center",
     },
-    updateButtonText: { ...typeScale.bodyStrong, color: c.bg },
+    updateButtonText: { ...typeScale.bodyStrong, color: c.onAction },
     laterButton: { marginTop: space.s, minHeight: 48, justifyContent: "center", paddingHorizontal: space.l },
     laterButtonText: { ...typeScale.bodyStrong, color: c.textSecondary },
     newsCard: { alignItems: "stretch" },

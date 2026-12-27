@@ -107,10 +107,10 @@ describe("the weekly chart", () => {
 });
 
 describe("the Premium card", () => {
-  it("is a quiet card with an ink button, not amber with white on primary", () => {
+  it("is a quiet card with an action button, not amber with white on primary", () => {
     expect(styleBody(GATE, "container")).toContain("c.card");
-    expect(styleBody(GATE, "button")).toContain("c.text");
-    expect(styleBody(GATE, "buttonText")).toContain("c.bg");
+    expect(styleBody(GATE, "button")).toContain("c.action");
+    expect(styleBody(GATE, "buttonText")).toContain("c.onAction");
     expect(GATE).not.toMatch(/textTransform: "uppercase"/);
     expect(styleBody(GATE, "button")).toMatch(/minHeight: 48/);
   });

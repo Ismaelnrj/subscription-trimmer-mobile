@@ -1,4 +1,10 @@
-/* MINT MEANS GOOD NEWS, AND NOTHING ELSE. Added 2026-11-12 with the move off
+/* MINT TYPE, TICKS AND TINTS MEAN GOOD NEWS, AND NOTHING ELSE. One exception,
+   the owner's, 2026-12-27: the button a screen wants pressed is filled with
+   the brand's mint (`action`) under a navy label, the 10 of 60-30-10. That is
+   a token of its own, kept to buttons by one-main-action.test.js, so what
+   follows still holds for `success`, `accent` and `accentLight`.
+
+   Added 2026-11-12 with the move off
    the cream ground. The owner asked whether mint, too, is a colour AI design
    reaches for, and the honest answer was: as decoration, yes. Bright mint and
    emerald are the default "success" greens of the kits generated apps are

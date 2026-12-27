@@ -86,11 +86,18 @@ import { useThemeStore } from "./theme-store";
  *   White on DARK `primary` #2F8E71 is 4.02:1, under the 4.5:1 text floor, and
  *   as text on the dark card it is 3.94:1. Neither reaches anybody any more:
  *   since 2026-11-08 NO screen puts text on a primary fill or sets text in
- *   primary. Buttons, chosen states and the add button fill with `text` and
- *   label with `bg`, which in light is the same Ink Navy and in dark is light
- *   ink on near black. What still uses primary is non-text (spinners, refresh
+ *   primary. Chosen states fill with `text` and label with `bg`, which in light
+ *   is the same Ink Navy and in dark is light ink on near black. What still uses primary is non-text (spinners, refresh
  *   tint, the limit meter, a border, the top weekly bar), where 3:1 is the
- *   floor and 3.94:1 clears it. __tests__/dark-mode-fills.test.js keeps it so. */
+ *   floor and 3.94:1 clears it. __tests__/dark-mode-fills.test.js keeps it so.
+ *
+ * ACTION, the 10 of 60-30-10 (the owner, 2026-12-27: "the call to action
+ *   should be more clear", "a brighter colour", "keeping the branding intact").
+ *   The ground and cards are the 60, Ink Navy the 30, and Soft Mint fills the
+ *   button a screen wants pressed, the same in both themes. Its label, icon
+ *   and spinner are `onAction`: navy on mint is 7.0:1, white on mint is 2.1:1.
+ *   Never for a chosen state, a tick or type.
+ *   __tests__/one-main-action.test.js keeps it to buttons. */
 export const LIGHT = {
   bg: "#F3F5F6",
   card: "#FFFFFF",
@@ -103,6 +110,8 @@ export const LIGHT = {
   primaryLight: "#E7EBEE",
   accent: "#55C6A3",
   accentLight: "#DDF4EC",
+  action: "#55C6A3",
+  onAction: "#142B3A",
   danger: "#B8473D",
   dangerLight: "#FBEEEC",
   dangerBorder: "#F0CFCA",
@@ -136,6 +145,8 @@ export const DARK = {
   primaryLight: "#22323C",
   accent: "#55C6A3",
   accentLight: "#16342C",
+  action: "#55C6A3",
+  onAction: "#142B3A",
   danger: "#F0857A",
   dangerLight: "#3A201D",
   dangerBorder: "#5C302B",

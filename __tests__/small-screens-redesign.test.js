@@ -19,8 +19,8 @@ const HELP = code("app/help-support.tsx");
 const stylesOf = (src) => src.slice(src.indexOf("function makeStyles"));
 
 describe("the cancel guide", () => {
-  it("opens the page with an ink button, never white on danger", () => {
-    expect(stylesOf(GUIDE)).toMatch(/linkButton: \{[^}]*backgroundColor: c\.text/);
+  it("opens the page with an action button, never white on danger", () => {
+    expect(stylesOf(GUIDE)).toMatch(/linkButton: \{[^}]*backgroundColor: c\.action/);
     expect(GUIDE).not.toMatch(/backgroundColor: c\.danger/);
     expect(GUIDE).not.toContain('color="#FFFFFF"');
   });
@@ -43,7 +43,7 @@ describe("the referral screen", () => {
     expect(stylesOf(REFER)).toMatch(/redeemInput: \{[^}]*minWidth: 0/);
   });
 
-  it("has no emoji header and ink buttons", () => {
+  it("has no emoji header and no white literal", () => {
     expect(REFER).not.toMatch(/[\u{1F300}-\u{1FAFF}]/u);
     expect(REFER).not.toContain('color="#FFFFFF"');
   });

@@ -11,8 +11,8 @@ const styles = SRC.slice(SRC.indexOf("function makeStyles"));
 const loc = (l) => JSON.parse(fs.readFileSync(path.join(ROOT, "locales", `${l}.json`), "utf8")).accountSettings;
 
 describe("the Account settings screen", () => {
-  it("uses ink buttons and spinners, never white on primary", () => {
-    expect(styles).toMatch(/saveButton: \{\s*backgroundColor: c\.text/);
+  it("uses action buttons and spinners, never white on primary", () => {
+    expect(styles).toMatch(/saveButton: \{\s*backgroundColor: c\.action/);
     expect(SRC).not.toContain('color="#FFFFFF"');
     expect(styles).not.toContain("c.primary");
   });

@@ -72,7 +72,7 @@ export default function CancelGuideScreen() {
             )
           }
         >
-          <MaterialCommunityIcons name="open-in-new" size={18} color={c.bg} />
+          <MaterialCommunityIcons name="open-in-new" size={18} color={c.onAction} />
           <Text style={styles.linkButtonText}>{t("cancelGuide.openPage")}</Text>
         </TouchableOpacity>
       )}
@@ -107,9 +107,9 @@ function makeStyles(c: AppColors) {
     stepText: { ...typeScale.body, flex: 1, color: c.text, paddingTop: space.xs },
     linkButton: {
       flexDirection: "row", alignItems: "center", justifyContent: "center",
-      gap: space.s, backgroundColor: c.text, borderRadius: radius.m, minHeight: 52, marginBottom: space.xl,
+      gap: space.s, backgroundColor: c.action, borderRadius: radius.m, minHeight: 52, marginBottom: space.xl,
     },
-    linkButtonText: { ...typeScale.bodyStrong, color: c.bg },
+    linkButtonText: { ...typeScale.bodyStrong, color: c.onAction },
     footerNote: { flexDirection: "row", gap: space.s, alignItems: "flex-start" },
     footerNoteText: { ...typeScale.caption, flex: 1, color: c.textSecondary },
   });

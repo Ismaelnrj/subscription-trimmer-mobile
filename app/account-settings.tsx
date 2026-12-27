@@ -247,7 +247,7 @@ export default function AccountSettingsScreen() {
               <View style={{ flexDirection: "row", gap: space.s, marginTop: space.m }}>
                 <TouchableOpacity style={[styles.saveButton, !budgetDirty && styles.saveButtonIdle, { flex: 1 }]} onPress={handleSaveBudget} disabled={settingsMutation.isLoading} accessibilityRole="button">
                   {settingsMutation.isLoading
-                    ? <ActivityIndicator color={budgetDirty ? c.bg : c.text} />
+                    ? <ActivityIndicator color={budgetDirty ? c.onAction : c.text} />
                     : <Text style={[styles.saveButtonText, !budgetDirty && styles.saveButtonTextIdle]}>{t("accountSettings.saveGoal")}</Text>
                   }
                 </TouchableOpacity>
@@ -285,7 +285,7 @@ export default function AccountSettingsScreen() {
               <Text style={styles.infoText}>{t("accountSettings.thresholdHint", { amount: fmtC(50, currency.code) })}</Text>
               <TouchableOpacity style={[styles.saveButton, !thresholdDirty && styles.saveButtonIdle, { marginTop: space.m }]} onPress={handleSaveAlertThreshold} disabled={settingsMutation.isLoading} accessibilityRole="button">
                 {settingsMutation.isLoading
-                  ? <ActivityIndicator color={thresholdDirty ? c.bg : c.text} />
+                  ? <ActivityIndicator color={thresholdDirty ? c.onAction : c.text} />
                   : <Text style={[styles.saveButtonText, !thresholdDirty && styles.saveButtonTextIdle]}>{t("accountSettings.saveThreshold")}</Text>
                 }
               </TouchableOpacity>
@@ -313,7 +313,7 @@ export default function AccountSettingsScreen() {
             <Text style={styles.infoText}>{t("accountSettings.emailCannotChange")}</Text>
             <TouchableOpacity style={[styles.saveButton, !nameDirty && styles.saveButtonIdle, { marginTop: space.m }]} onPress={handleSaveName} disabled={profileMutation.isLoading} accessibilityRole="button">
               {profileMutation.isLoading
-                ? <ActivityIndicator color={nameDirty ? c.bg : c.text} />
+                ? <ActivityIndicator color={nameDirty ? c.onAction : c.text} />
                 : <Text style={[styles.saveButtonText, !nameDirty && styles.saveButtonTextIdle]}>{t("accountSettings.saveName")}</Text>
               }
             </TouchableOpacity>
@@ -339,7 +339,7 @@ export default function AccountSettingsScreen() {
               placeholder={t("accountSettings.confirmPasswordPlaceholder")} placeholderTextColor={c.placeholder} secureTextEntry autoComplete="new-password" accessibilityLabel={t("accountSettings.confirmPassword")} />
             <TouchableOpacity style={[styles.saveButton, !passwordDirty && styles.saveButtonIdle]} onPress={handleChangePassword} disabled={passwordMutation.isLoading} accessibilityRole="button">
               {passwordMutation.isLoading
-                ? <ActivityIndicator color={passwordDirty ? c.bg : c.text} />
+                ? <ActivityIndicator color={passwordDirty ? c.onAction : c.text} />
                 : <Text style={[styles.saveButtonText, !passwordDirty && styles.saveButtonTextIdle]}>{t("accountSettings.changePasswordBtn")}</Text>
               }
             </TouchableOpacity>
@@ -477,10 +477,10 @@ function makeStyles(c: AppColors) {
     },
     inputReadOnly: { color: c.textSecondary },
     saveButton: {
-      backgroundColor: c.text, borderRadius: radius.m, minHeight: 48,
+      backgroundColor: c.action, borderRadius: radius.m, minHeight: 48,
       alignItems: "center", justifyContent: "center", marginTop: space.xs,
     },
-    saveButtonText: { ...typeScale.bodyStrong, color: c.bg },
+    saveButtonText: { ...typeScale.bodyStrong, color: c.onAction },
     saveButtonIdle: { backgroundColor: c.card, borderWidth: 1, borderColor: c.border },
     saveButtonTextIdle: { color: c.text },
     infoText: { ...typeScale.caption, color: c.textSecondary, marginTop: space.xs },

@@ -428,16 +428,16 @@ export default function UpgradeScreen() {
               accessibilityRole="button"
               accessibilityState={{ disabled: loading || !selectedPlanInfo.price.real }}
             >
-              {loading ? <ActivityIndicator color={c.bg} /> : (
+              {loading ? <ActivityIndicator color={c.onAction} /> : (
                 <View style={{ alignItems: "center" }}>
-                  <Text style={styles.buyButtonText}>
+                  <Text style={[styles.buyButtonText, !selectedPlanInfo.price.real && styles.buyButtonTextDisabled]}>
                     {!selectedPlanInfo.price.real
                       ? selectedPlanInfo.price.text
                       : selectedTerms?.kind === "trial"
                         ? t("upgrade.startTrialButton", { period: spanText(selectedTerms.free) })
                         : t("upgrade.unlockButton", { price: selectedPlanInfo.price.text })}
                   </Text>
-                  <Text style={styles.buyButtonSub}>{selectedPlanInfo.sub}</Text>
+                  <Text style={[styles.buyButtonSub, !selectedPlanInfo.price.real && styles.buyButtonTextDisabled]}>{selectedPlanInfo.sub}</Text>
                 </View>
               )}
             </TouchableOpacity>
@@ -531,12 +531,15 @@ function makeStyles(c: AppColors) {
        price and must not read as one. */
     planPriceUnset: { ...typeScale.caption, color: c.textSecondary, maxWidth: 110, textAlign: "right" },
     buyButton: {
-      backgroundColor: c.text, borderRadius: radius.m, minHeight: 60, marginTop: space.l,
+      backgroundColor: c.action, borderRadius: radius.m, minHeight: 60, marginTop: space.l,
       alignItems: "center", justifyContent: "center", paddingVertical: space.s,
     },
-    buyButtonDisabled: { opacity: 0.5 },
-    buyButtonText: { ...typeScale.bodyStrong, fontFamily: font.semibold, color: c.bg },
-    buyButtonSub: { ...typeScale.caption, color: c.bg, marginTop: space.xxs },
+    // Outlined, not faded: at half strength "Price unavailable" was hard to
+    // read in the dark, and it is the reason nothing happens.
+    buyButtonDisabled: { backgroundColor: c.card, borderWidth: 1, borderColor: c.border },
+    buyButtonTextDisabled: { color: c.textSecondary },
+    buyButtonText: { ...typeScale.bodyStrong, fontFamily: font.semibold, color: c.onAction },
+    buyButtonSub: { ...typeScale.caption, color: c.onAction, marginTop: space.xxs },
     /* The amount and when it is charged, in ink: the brief and Play's policy
        both ask for the real charge to be the most prominent figure. */
     termsLine: { ...typeScale.caption, color: c.text, textAlign: "center", marginTop: space.m },

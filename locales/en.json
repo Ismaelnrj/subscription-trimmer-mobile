@@ -677,7 +677,7 @@
   },
   "whatsNew": {
     "title": "What's new in Trimio",
-    "calmer": "Calmer screens: one number and one main button now take the lead",
+    "calmer": "Clearer screens: one number leads, and the button to press is bright mint",
     "slowLink": "Trimio now opens quickly on a slow connection too",
     "screenReader": "Trimio is now easier to use with a screen reader",
     "ageCheck": "Where the law requires it, Trimio now asks Google Play for your age range. It stays on your phone.",
@@ -858,7 +858,7 @@
   "priceRise": {
     "title": "{{name}} costs more now",
     "body": "The price is now {{to}} per {{cycle}} (checked {{date}}). Trimio still has {{from}}.",
-    "update": "Update to {{to}}",
+    "update": "Update the price to {{to}}",
     "keep": "My price is right",
     "failed": "The price could not be updated. Check your connection and try again."
   },

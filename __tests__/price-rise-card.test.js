@@ -48,9 +48,13 @@ describe("the price rise card", () => {
     expect(card).toMatch(/unanswered\(findPriceRises\(/);
   });
 
-  it("follows the design rules: outlined button (the add button is the filled one), no mint, theme tokens", () => {
-    expect(card).toMatch(/primary: \{[^}]*borderWidth: 1, borderColor: c\.border/);
-    expect(card).not.toMatch(/backgroundColor: c\.text,/);
+  // Outlined for a day, and the owner could not tell what to do with it
+  // (2026-12-27). It is the bright button now, and it names the price.
+  it("follows the design rules: the update is the bright button, no green type, theme tokens", () => {
+    expect(card).toMatch(/primary: \{[^}]*backgroundColor: c\.action/);
+    expect(card).toMatch(/primaryText: \{[^}]*color: c\.onAction \}/);
+    expect(en.update).toBe("Update the price to {{to}}");
+    expect(de.update).toBe("Preis auf {{to}} ändern");
     expect(card).not.toMatch(/c\.(success|accent)\b/);
     expect(card).not.toMatch(/#[0-9A-Fa-f]{6}/);
   });

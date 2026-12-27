@@ -86,7 +86,7 @@ export default function ForgotPasswordScreen() {
               />
             </View>
             <TouchableOpacity style={styles.button} onPress={handleSendCode} disabled={loading} accessibilityRole="button">
-              {loading ? <ActivityIndicator color={c.bg} /> : <Text style={styles.buttonText}>{t("forgotPassword.sendCode")}</Text>}
+              {loading ? <ActivityIndicator color={c.onAction} /> : <Text style={styles.buttonText}>{t("forgotPassword.sendCode")}</Text>}
             </TouchableOpacity>
           </View>
         </>
@@ -136,7 +136,7 @@ export default function ForgotPasswordScreen() {
             </View>
 
             <TouchableOpacity style={styles.button} onPress={handleReset} disabled={loading} accessibilityRole="button">
-              {loading ? <ActivityIndicator color={c.bg} /> : <Text style={styles.buttonText}>{t("forgotPassword.resetPassword")}</Text>}
+              {loading ? <ActivityIndicator color={c.onAction} /> : <Text style={styles.buttonText}>{t("forgotPassword.resetPassword")}</Text>}
             </TouchableOpacity>
 
             <TouchableOpacity style={styles.resend} hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }} onPress={handleSendCode} disabled={loading} accessibilityRole="button">
@@ -181,10 +181,10 @@ function makeStyles(c: AppColors) {
     passwordInput: { ...typeScale.body, flex: 1, minHeight: 56, paddingHorizontal: space.l, color: c.text },
     eyeButton: { minWidth: 48, minHeight: 48, alignItems: "center", justifyContent: "center" },
     button: {
-      backgroundColor: c.text, borderRadius: radius.l, minHeight: 56,
+      backgroundColor: c.action, borderRadius: radius.l, minHeight: 56,
       alignItems: "center", justifyContent: "center",
     },
-    buttonText: { ...typeScale.bodyStrong, color: c.bg },
+    buttonText: { ...typeScale.bodyStrong, color: c.onAction },
     resend: { alignItems: "center", justifyContent: "center", minHeight: 48 },
     resendText: { ...typeScale.label, color: c.text },
     backToLogin: { alignItems: "center", justifyContent: "center", minHeight: 48 },

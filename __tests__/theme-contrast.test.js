@@ -64,6 +64,8 @@ const PAIRS = [
   ["placeholder", "inputBg"],
   ["tabBarInactive", "tabBar"], ["tabBarActive", "tabBar"],
   ["success", "bg"], ["success", "card"],
+  // The label on the button a screen wants pressed: navy on mint, 7.0:1.
+  ["onAction", "action"],
   ["warning", "bg"], ["warning", "card"], ["warning", "warningLight"],
   ["danger", "bg"], ["danger", "card"], ["danger", "dangerLight"],
 ];

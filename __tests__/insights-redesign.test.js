@@ -33,9 +33,9 @@ describe("the Recommendations screen", () => {
     expect(styles).not.toMatch(/fontWeight/);
   });
 
-  it("closes the sheet with an ink button", () => {
-    expect(render).toMatch(/modalClose: \{\s*backgroundColor: c\.text/);
-    expect(render).toMatch(/modalCloseText: \{ \.\.\.typeScale\.bodyStrong, color: c\.bg \}/);
+  it("closes the sheet with an action button", () => {
+    expect(render).toMatch(/modalClose: \{\s*backgroundColor: c\.action/);
+    expect(render).toMatch(/modalCloseText: \{ \.\.\.typeScale\.bodyStrong, color: c\.onAction \}/);
   });
 
   it("calls the low priority by a plain phrase, not an abbreviation", () => {
