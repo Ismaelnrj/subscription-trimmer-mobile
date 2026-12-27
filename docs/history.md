@@ -10872,3 +10872,76 @@ covered by the standing rule above: ask first.
   `eb459eae`, publication `7f33e436`, 2026-12-30T17:15:00Z; "One resolution that pays
   you back" post `756cb188`, publication `4f52f778`, 2026-12-31T11:15:00Z.
 - Instagram now has something every day from 29 December to 2 January except 1 January.
+
+## 2026-12-27: THE 28 DECEMBER POST IS A DRAFT, EPISODE 4 STAYS ON 2 JANUARY
+
+- The owner: "Yes, keep it on 2 January and make tomorrow's post." Committee episode 4
+  (`300c9bd1`) is unchanged.
+- "Every subscription you pay through Google Play is on one screen", one still image made
+  in code (`tools/reels/carousel/play-screen.html`, files in
+  `store-assets/social/2026-12-28-play-screen/`), no generated art, no AI label, caption
+  READY. vidIQ DRAFT `bc646fdf-276c-4696-9007-4e00db891d54`, revision `16200cbf`,
+  publication `c6c47b7a`, planned 2026-12-28T17:15:00Z on Instagram. NOT scheduled: it
+  waits for the owner's yes.
+
+## 2026-12-27: THE DEEP AUDIT, MONEY, DATA, CRASHES AND DOWNTIME FIRST
+
+- The owner asked for a deep audit in that order, then accessibility, then speed. Every
+  fix its own commit, all on master at `133511c6`, Checks green on that SHA. The backend
+  ones were deployed by that push (not read from here: the sandbox cannot reach Railway);
+  the app ones reach phones only with the next `eas update`.
+- BACKEND, live with the push. `9577e32a` A REFRESH WHOSE ANSWER WAS LOST SIGNED PEOPLE
+  OUT: a phone that never got the reply holds the old token, and presenting it answered
+  401, dropped additions waiting offline and a minute later ended every session. The
+  spent token now remembers its successor: never used, it is withdrawn and a new one
+  issued; used, two holders exist and every session ends as before. Real server, retry two
+  hours later: 401 on both devices before, 200 on both after. `460f5b5c` a withdrawn token
+  that turns up in use ends every session at once. `095736d3` A SILENT DATABASE LINK KEPT
+  THE SERVICE DOWN: no query timeout, so ten dead sockets were the whole pool. Behind a
+  proxy silent for 5 seconds, still failing 90 seconds later before, serving at 15 after
+  (`DB_QUERY_TIMEOUT_MS`, under the app's own 20). Startup also waits for a database that
+  says it is starting. `203eeef6` semver 7.8.6. `133511c6` answers are compressed: the
+  landing page 60.8 KB to 15.5, a list of 40 subscriptions 12.9 KB to 0.64.
+- APP, waiting for the `eas update`. `97c0b0e2` A PURCHASE THE APP NEVER HEARD ABOUT:
+  paying can leave for a bank app and Android may end Trimio meanwhile; Google refunds a
+  purchase nobody acknowledges in three days. The start is written down before Play is
+  asked, and the next launches look for the answer for a week. A pending payment says so
+  instead of "Purchase failed". `aaf9fba4` a server that only hangs held the launch for up
+  to a minute: after 2.5 seconds the app opens with the cached account. `b251c302` 53
+  roles, 14 field labels and 23 headings for screen readers, pinned by
+  `accessible-names.test.js`. `e4366a84` (app and backend) three gaps the code review found.
+- NOT FIXED, on purpose: axios 1.20.0 (the fix is 1.22, nothing reachable here) and
+  decode-uri-component under the navigator; "today" in Stats and the calendar goes stale
+  if the app stays open over midnight.
+- Reviews run on the owner's standing go-ahead: security-review (sessions and payments
+  changed: nothing exploitable, one hardening, `460f5b5c`) and code-review (three findings,
+  `e4366a84`).
+
+## 2026-12-27: THE DESIGN PASS WAITS FOR THE OWNER'S YES
+
+- The owner's four points, one version, a preview page before merging:
+  https://claude.ai/artifact/4adNKKsXxBGWkAqScxcYyt (private). On the working branch only,
+  NOT on master: `e8eb4fe5`, `70d5c093`, `c9b9e1d1` and the commit with this entry. Checks
+  green on `c9b9e1d1`.
+- EVERY VALUE COMES FROM THE SCALE: about 260 hand typed spacing, radius, type and colour
+  values in 37 files moved onto `lib/theme.ts`, which gained `font`, `radius.xs` and five
+  type styles that were already in use without a name. `on-the-scale.test.js` fails on a
+  new one, with four exceptions listed there. `tools/test-scale.js` lets the older tests
+  keep checking real numbers.
+- ONE FIGURE, ONE ACTION: the floating add button only on the dashboard and the calendar;
+  a second Premium card is outlined; a save button fills once there is something to save;
+  a subscription's page leads with Edit; recommendations lead with what they could save;
+  the empty list has one Add. Pinned by `one-main-action.test.js`.
+- THE GLOW AND THE GLASS (`StageGlow.tsx`, `STAGE.glow`, `STAGE.glass`): light from the
+  stage's lower right corner, clear along the top so the status bar shows no seam. At the
+  worst point lead reads 4.58:1 on the glow and ink 4.98:1 on glass over it, so neither may
+  get lighter and glass takes ink only. GLASS ONLY ON THE STAGE: without a blur, what
+  scrolls behind a tab bar or a sheet decides the contrast, so those stay solid.
+- Found on the way and fixed: saving the currency marked a typed budget goal as saved and
+  the refetch wrote the old goal over it; the German countdown said "Noch 1 Tage"; the
+  recommendations led with a zero while loading (new, caught by the code review).
+- `needs_native_build.py bda1d003`: OTA IS ENOUGH. The What's new entry
+  `2026-12-28-calmer` is dated 2026-12-28T23:00Z: re-date it if the publish is later.
+- WEB PREVIEW TRAP: behind the header's rounded corners the web navigator paints its own
+  light grey in dark mode; on Android `contentStyle` paints the ground there. And the
+  preview's own traffic meets the 60 requests a minute limit: pace the screenshots.

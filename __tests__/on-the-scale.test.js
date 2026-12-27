@@ -1,5 +1,5 @@
-/* NOTHING IS TYPED BY HAND (the owner's design pass, 2026-12-27). 265 spacing,
-   radius, type and colour values in 38 files went around lib/theme.ts, which is
+/* NOTHING IS TYPED BY HAND (the owner's design pass, 2026-12-27). Some 260 spacing,
+   radius, type and colour values in 37 files went around lib/theme.ts, which is
    how one screen's gap is 10 and its neighbour's 12. A value belongs to the
    scale or it is a decision with a line below. */
 const fs = require("fs");
