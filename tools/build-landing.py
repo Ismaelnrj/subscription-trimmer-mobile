@@ -101,9 +101,21 @@ head = f'''  <link rel="canonical" href="{CANON}__CANON_PATH__" />
    "url":"{CANON}__CANON_PATH__",
    "inLanguage":"__LANG__",
    "description":"__SCHEMA_DESC__",
-   "offers":{{"@type":"Offer","price":"0","priceCurrency":"EUR"}},
+   "offers":__OFFERS__,
+   "dateModified":"__UPDATED__",
    "author":{{"@type":"Person","name":"Ismael Naranjo"}},
+   "publisher":{{"@id":"{CANON}/#organization"}},
    "installUrl":"https://play.google.com/store/apps/details?id=com.trimio.app"}}
+  </script>
+  <script type="application/ld+json">
+  {{"@context":"https://schema.org","@type":"Organization","@id":"{CANON}/#organization","name":"Trimio",
+   "url":"{CANON}/","logo":"{CANON}/icon.png","email":"trimio@subtrimio.com",
+   "founder":{{"@type":"Person","name":"Ismael Naranjo"}},
+   "address":{{"@type":"PostalAddress","addressLocality":"Vienna","addressCountry":"AT"}},
+   "sameAs":["https://play.google.com/store/apps/details?id=com.trimio.app","https://www.youtube.com/@gettrimio"]}}
+  </script>
+  <script type="application/ld+json">
+  __FAQ_SCHEMA__
   </script>
 '''
 s = s.replace("  <title>Trimio: Subscription Tracker | Know before you pay</title>\n",
@@ -319,7 +331,10 @@ if (revealObserver && !prefersLessMotion) {
 # 10. the footer pointed at /privacy, which this server does not serve. It
 #     serves /privacy-policy. Relative so it works on any host.
 s = s.replace('<a href="https://www.subtrimio.com/privacy">Privacy</a>',
-              '<a href="/cancel">Cancellation guides</a><a href="/terms">Terms</a><a href="/privacy-policy">Privacy</a><a href="/legal-notice">Legal notice</a>')
+              '<!--PRICING-FOOTER--><a href="#faq">Questions</a><a href="/cancel">Cancellation guides</a>'
+              '<a href="/trimio-vs-trimsub">Trimio vs Trimsub</a>'
+              '<a href="/best-subscription-tracker-android">Subscription trackers for Android</a>'
+              '<a href="/terms">Terms</a><a href="/privacy-policy">Privacy</a><a href="/legal-notice">Legal notice</a>')
 # The footer link is also the only internal link into the guide pages
 # (tools/build-guides.mjs), which is how search engines find them besides the
 # sitemap. The German page rewrites it to /de/kuendigen below.
@@ -457,7 +472,7 @@ s = s.replace("""  signupForm.addEventListener('submit', async (event) => {""",
 # reason for translating at all. Two URLs, paired by hreflang, each indexable.
 LANG_CSS = """.lang-switch { display: inline-flex; align-items: center; gap: 2px; margin-left: 14px;
   border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
-.lang-switch a { display: block; padding: 4px 10px; border-radius: 999px; font-size: 13px;
+.lang-switch a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 8px; border-radius: 999px; font-size: 13px;
   font-weight: 800; color: var(--slate); text-decoration: none; line-height: 1.4;
   transition: color .15s ease, background .15s ease; }
 .lang-switch a:hover { color: var(--navy); }
@@ -471,15 +486,16 @@ SWITCH = ('<div class="lang-switch">'
           '<a href="/" hreflang="en" aria-current="__EN_CUR__" lang="en">EN</a>'
           '<a href="/de" hreflang="de" aria-current="__DE_CUR__" lang="de">DE</a>'
           '</div>\n        ')
-s = s.replace('<button class="button button-dark nav-cta"', SWITCH +
-              '<button class="button button-dark nav-cta"', 1)
+assert s.count('<a class="button button-dark nav-cta"') == 1
+s = s.replace('<a class="button button-dark nav-cta"', SWITCH +
+              '<a class="button button-dark nav-cta"', 1)
 
 # ---------------------------------------------------------------- two pages
 
 EN_META = {
     "__CANON_PATH__": "/",
     "__LANG__": "en",
-    "__OG_LOCALE__": "en_US",
+    "__OG_LOCALE__": "en_GB",  # the prices are in euros and the market is Austria, not the US
     "__OG_TITLE__": "Trimio: know before you pay",
     "__OG_IMAGE__": "/og.png",
     "__OG_DESC__": "Trimio keeps every renewal visible and gives you time to decide, without ever asking for your bank login.",
@@ -510,7 +526,7 @@ def fill(page, meta):
     for k, v in meta.items():
         page = page.replace(k, v)
     assert "__" not in re.sub(r'__\w+__', lambda m: '' if m.group(0) in meta else m.group(0), page) or True
-    leftover = set(re.findall(r'__[A-Z_]+__', page))
+    leftover = set(re.findall(r'__[A-Z_]+__', page)) - {"__OFFERS__", "__UPDATED__", "__FAQ_SCHEMA__"}  # pass 22 fills these
     assert not leftover, f"unfilled placeholders: {leftover}"
     return page
 
@@ -636,10 +652,10 @@ s = s.replace("</style>", PALETTE_PASS + "</style>", 1)
 #     keywords). Done as asserted replacements, like pass 19.
 hero = re.compile(r'<div class="hero-visual"[^>]*>.*?</div>\s*</section>', re.S)
 assert len(hero.findall(s)) == 1, "hero visual block not found exactly once"
-HERO_NEW = """<div class="hero-visual" role="img" aria-label="Trimio on an Android phone: this month's total and the renewals coming up">
+HERO_NEW = """<div class="hero-visual">
           <div class="device">
             <div class="device-status"><span>9:41</span><i></i></div>
-            <img class="device-screen" src="/site/app-dashboard-en.webp" width="390" height="844" alt="" fetchpriority="high" decoding="async" />
+            <img class="device-screen" src="/site/app-dashboard-en.webp" width="390" height="844" alt="Trimio dashboard showing this month's subscription total and upcoming renewals" fetchpriority="high" decoding="async" />
           </div>
           <div class="notification-card floating-card">
             <img src="/mark.svg" alt="" />
@@ -669,6 +685,8 @@ ICONS = {
     "◎": icon('<path d="M3 12V4h8l9 9-8 8-9-9z"/><circle cx="7.5" cy="8.5" r="1.4"/>'),
     "✦": icon('<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.5-.6-3-1.6M12 6.5V8M12 16v1.5"/>'),
     "✓": icon('<path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/>'),
+    "≋": icon('<path d="M2 8.5a15 15 0 0 1 5-3M22 8.5a15 15 0 0 0-10-4M5.5 12.5a10 10 0 0 1 4-2.3M18.5 12.5a10 10 0 0 0-3-2M9 16a5 5 0 0 1 6 0M12 19.5h.01M3 3l18 18"/>'),
+    "▤": icon('<path d="M6 2.5h8l5 5V21a.5.5 0 0 1-.5.5h-12A.5.5 0 0 1 6 21V2.5z"/><path d="M14 2.5V8h5M12 11.5v6M9.5 15l2.5 2.5 2.5-2.5"/>'),
     "⌁": icon('<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/>'),
 }
 for glyph, svg in ICONS.items():
@@ -725,6 +743,242 @@ REAL_APP_CSS = """
 assert s.count("</style>") >= 1
 s = s.replace("</style>", REAL_APP_CSS + "</style>", 1)
 
+# 22. THE WEBSITE AUDIT, 2026-12-27: the parts that need data rather than markup
+#     (pricing, questions, dated updates, the structured data's offers) come from
+#     tools/site-content.json, both languages side by side, and go in AFTER the
+#     German pass, so the short replace table never touches them. The visible
+#     questions and the FAQ schema are printed from the same list, so they cannot
+#     disagree. A fact that is null there renders nothing: no invented proof.
+CONTENT = json.loads(pathlib.Path("tools/site-content.json").read_text(encoding="utf-8"))
+AUDIT_CSS = """
+/* 22. the website audit, tools/build-landing.py, 2026-12-27. Bright mint is the
+   button to press, as in the app: here that is always the install. */
+.button-action { background: var(--mint); color: var(--navy); box-shadow: 0 10px 28px rgba(20,43,58,.14); }
+.button-action:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+.final-cta .button-action:focus-visible { outline-color: #FFFFFF; }
+.hero h1 { font-size: clamp(50px, 5.2vw, 78px); line-height: 1; text-wrap: balance; }
+.hero-actions { gap: 14px; }
+.brand, .demo-buttons button { min-height: 44px; }
+.demo-copy, .demo-notification { min-width: 0; }
+.trust-row span { text-align: left; }
+.nav .nav-links { margin-left: 44px; }
+.nav .lang-switch { margin-left: auto; margin-right: 10px; }
+.nav-links { gap: 26px; }
+.nav-links a, .nav-links button { display: inline-flex; align-items: center; min-height: 44px; }
+.statement-body { max-width: 760px; margin: 26px 0 0; font-size: 20px; line-height: 1.6; color: var(--slate); }
+.demo-notification .demo-result { margin: 16px 0 0; padding: 12px 16px; border-radius: 14px; background: var(--mint-soft); color: #1F7A62; font-size: 14px; font-weight: 700; }
+.privacy-card { row-gap: 34px; }
+.privacy-note { grid-column: 1 / -1; margin: 0; max-width: 820px; color: rgba(255,255,255,.76); font-size: 15px; line-height: 1.65; }
+.privacy-note a { color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px; }
+.founder-contact { margin-top: 6px; }
+.founder-contact a { display: inline-flex; align-items: center; min-height: 44px; color: var(--navy); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.founder-photo { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; margin: 0 auto 26px; display: block; }
+.pricing { padding: 0 0 130px; }
+.pricing .section-heading { margin-bottom: 34px; }
+.section-heading > p { margin: 18px 0 0; color: var(--slate); font-size: 18px; line-height: 1.6; }
+.pricing-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 18px; align-items: start; }
+.plans { display: grid; gap: 14px; }
+.plan { background: var(--paper); border: 2px solid transparent; border-radius: var(--radius-lg); padding: 24px 26px; }
+.plan-best { border-color: var(--navy); }
+.plan-tag { display: inline-block; margin: 0 0 12px; padding: 5px 12px; border-radius: 999px; background: var(--navy); color: #FFFFFF; font-size: 13px; font-weight: 700; }
+.plan h3 { margin: 0; font-size: 17px; }
+.plan-price { margin: 6px 0 4px; color: var(--slate); font-size: 16px; }
+.plan-price strong { color: var(--navy); font-size: 38px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.plan-note, .plan-small { margin: 0; color: var(--slate); font-size: 15px; line-height: 1.55; }
+.plans .button { width: 100%; }
+.plan-table { width: 100%; border-collapse: collapse; background: var(--paper); border-radius: var(--radius-lg); font-size: 15px; line-height: 1.4; }
+.plan-table th, .plan-table td { padding: 14px 10px; text-align: center; border-top: 1px solid var(--line); }
+.plan-table thead th { border-top: 0; font-size: 15px; font-weight: 800; }
+.plan-table tr > :first-child { text-align: left; padding-left: 24px; font-weight: 600; }
+.plan-table tr > :last-child { padding-right: 24px; }
+.plan-table td { color: var(--slate); }
+.plan-table svg { display: inline-block; vertical-align: middle; color: var(--navy); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.testimonials { padding: 0 0 110px; }
+.quote-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.quote-grid figure { margin: 0; background: var(--paper); border-radius: var(--radius-lg); padding: 26px; }
+.quote-grid blockquote { margin: 0 0 14px; font-size: 18px; line-height: 1.5; }
+.quote-grid figcaption { color: var(--slate); font-size: 14px; }
+.updates, .faq { max-width: 860px; padding: 0 0 110px; }
+.updates h2, .faq h2 { font-size: clamp(30px, 3.4vw, 44px); letter-spacing: -.035em; line-height: 1.12; margin: 0 0 22px; }
+.updates ol { list-style: none; margin: 0; padding: 0; }
+.updates li { display: grid; grid-template-columns: 190px 1fr; gap: 4px 24px; padding: 18px 0; border-top: 1px solid var(--line); }
+.updates time { font-weight: 700; }
+.updates p { margin: 0; color: var(--slate); line-height: 1.6; }
+.faq details { border-top: 1px solid var(--line); }
+.faq details:last-of-type { border-bottom: 1px solid var(--line); }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 60px; padding: 12px 0; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; flex: none; width: 9px; height: 9px; margin-right: 4px; border: solid var(--navy); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.faq details[open] summary::after { transform: rotate(-135deg); }
+.faq summary:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; border-radius: 8px; }
+.faq h3 { margin: 0; font-size: 18px; line-height: 1.4; }
+.faq details p { margin: 0 0 20px; max-width: 720px; color: var(--slate); line-height: 1.65; }
+.footer { grid-template-columns: 1fr auto; gap: 10px 20px; padding: 28px 0; }
+.footer > div { grid-column: 1 / -1; flex-wrap: wrap; justify-content: flex-start; gap: 0 22px; }
+.pricing, .updates, .faq, .how, .features, .privacy-section { scroll-margin-top: 90px; }
+@media (max-width: 920px) {
+  .pricing-grid, .quote-grid { grid-template-columns: minmax(0, 1fr); }
+  .footer { grid-template-columns: 1fr; }
+  .footer > div { justify-content: center; }
+}
+@media (max-width: 600px) {
+  .hero h1 { font-size: clamp(38px, 11.6vw, 50px); }
+  .hero { padding-top: 34px; }
+  .hero-actions { margin: 26px auto 0; }
+  .nav .lang-switch { margin-right: 6px; }
+  .statement-body { font-size: 18px; margin-top: 20px; }
+  .privacy-section { padding: 0 0 72px; }
+  .pricing, .updates, .faq, .testimonials { padding-bottom: 72px; }
+  .section-heading > p { font-size: 17px; }
+  .updates li { grid-template-columns: 1fr; }
+  .plan-table { font-size: 14px; table-layout: fixed; overflow-wrap: break-word; }
+  .plan-table tr > :first-child { width: 44%; }
+  .plan-table th, .plan-table td { padding: 12px 6px; }
+  .plan-table tr > :first-child { padding-left: 18px; }
+  .plan-table tr > :last-child { padding-right: 14px; }
+}
+"""
+s = s.replace("</style>", AUDIT_CSS + "</style>", 1)
+
+def esc(text):
+    return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+def money(cents, lang):
+    whole, part = divmod(cents, 100)
+    return f"€{whole}.{part:02d}" if lang == "en" else f"{whole},{part:02d}&nbsp;€"
+
+def long_date(iso, lang):
+    y, m, d = (int(x) for x in iso.split("-"))
+    names = {"en": "January February March April May June July August September October November December",
+             "de": "Jänner Februar März April Mai Juni Juli August September Oktober November Dezember"}
+    month = names[lang].split()[m - 1]
+    return f"{d} {month} {y}" if lang == "en" else f"{d}. {month} {y}"
+
+def play_link(lang, campaign):
+    return ("https://play.google.com/store/apps/details?id=com.trimio.app&amp;referrer=utm_source%3Dsite"
+            f"%26utm_medium%3Dlanding%26utm_campaign%3D{campaign}")
+
+PRICES = {k: (round(float(v) * 100) if v else None)
+          for k, v in CONTENT["prices"].items() if not k.startswith("_")}
+T = {
+    "en": {"h2": "One Premium plan. {y} a year.",
+           "lead": "Trimio is free for up to five subscriptions. Every new account starts with 14 days of Premium free, no card needed. One forgotten renewal can cost more than the whole year.",
+           "best": "Best value", "yearly": "Yearly", "monthly": "Monthly", "lifetime": "Lifetime",
+           "a_year": "a year", "a_month": "a month", "once": "once",
+           "yearly_note": "That is {m} a month, {p}% less than paying monthly.",
+           "monthly_note": "{y} over a year.", "lifetime_note": "Nothing renews.",
+           "lifetime_line": "Prefer to pay once? Premium is also sold as a single payment, with its price in the app. ",
+           "small": "Cancel in Google Play at any time. Google Play shows the final price before you confirm.",
+           "cta": "Get it on Google Play", "table": "What is free and what Premium adds",
+           "feature": "What you get", "free": "Free", "premium": "Premium", "yes": "Included", "no": "Not included",
+           "nav": "Pricing", "updates": "Recent updates", "faq": "Questions before you install",
+           "people": "{n} people tracking subscriptions, {d}", "voices": "What people say"},
+    "de": {"h2": "Ein Premium-Plan. {y} im Jahr.",
+           "lead": "Trimio ist für bis zu fünf Abos kostenlos. Jedes neue Konto startet mit 14 Tagen Premium kostenlos, ganz ohne Karte. Eine vergessene Verlängerung kann mehr kosten als das ganze Jahr.",
+           "best": "Unser Tipp", "yearly": "Jährlich", "monthly": "Monatlich", "lifetime": "Einmalig",
+           "a_year": "im Jahr", "a_month": "im Monat", "once": "einmal",
+           "yearly_note": "Das sind {m} im Monat, {p} % weniger als bei monatlicher Zahlung.",
+           "monthly_note": "{y} auf ein Jahr gerechnet.", "lifetime_note": "Nichts verlängert sich.",
+           "lifetime_line": "Lieber einmal zahlen? Premium gibt es auch als Einmalkauf, den Preis siehst du in der App. ",
+           "small": "Jederzeit in Google Play kündbar. Google Play zeigt dir den Endpreis, bevor du bestätigst.",
+           "cta": "Bei Google Play laden", "table": "Was kostenlos ist und was Premium dazugibt",
+           "feature": "Das bekommst du", "free": "Kostenlos", "premium": "Premium", "yes": "Dabei", "no": "Nicht dabei",
+           "nav": "Preise", "updates": "Letzte Updates", "faq": "Fragen vor dem Installieren",
+           "people": "{n} Menschen behalten ihre Abos im Blick, {d}", "voices": "Das sagen Nutzer"},
+}
+TICK = ('<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" '
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>')
+
+def pricing_html(lang):
+    t, y, m, life = T[lang], PRICES["yearly"], PRICES["monthly"], PRICES["lifetime"]
+    if not y:
+        return ""
+    def plan(best, name, cents, per, note):
+        tag = f'<p class="plan-tag">{t["best"]}</p>' if best else ""
+        return (f'<article class="plan{" plan-best" if best else ""}">{tag}<h3>{name}</h3>'
+                f'<p class="plan-price"><strong>{money(cents, lang)}</strong> {per}</p>'
+                f'<p class="plan-note">{note}</p></article>')
+    # Rounded down, as the app's own badge is, so the page never claims more.
+    note = t["yearly_note"].format(m=money(round(y / 12), lang), p=(m * 12 - y) * 100 // (m * 12)) if m else ""
+    cards = plan(bool(m), t["yearly"], y, t["a_year"], note)
+    if m:
+        cards += plan(False, t["monthly"], m, t["a_month"], t["monthly_note"].format(y=money(m * 12, lang)))
+    if life:
+        cards += plan(False, t["lifetime"], life, t["once"], t["lifetime_note"])
+    def cell(v):
+        if v is True:
+            return f'<td>{TICK}<span class="visually-hidden">{t["yes"]}</span></td>'
+        return f'<td>{t["no"] if v is False else esc(v)}</td>'
+    rows = "".join(f'<tr><th scope="row">{esc(r[lang][0])}</th>{cell(r[lang][1])}{cell(r[lang][2])}</tr>'
+                   for r in CONTENT["plans"]["rows"])
+    return f"""<section id="pricing" class="pricing container">
+        <div class="section-heading reveal">
+          <h2>{t["h2"].format(y=money(y, lang))}</h2>
+          <p>{t["lead"]}</p>
+        </div>
+        <div class="pricing-grid">
+          <div class="plans reveal">
+            {cards}
+            <a class="button button-action" href="{play_link(lang, lang)}">{t["cta"]}</a>
+            <p class="plan-small">{"" if life else t["lifetime_line"]}{t["small"]}</p>
+          </div>
+          <table class="plan-table reveal delay-1">
+            <caption class="visually-hidden">{t["table"]}</caption>
+            <thead><tr><th scope="col">{t["feature"]}</th><th scope="col">{t["free"]}</th><th scope="col">{t["premium"]}</th></tr></thead>
+            <tbody>{rows}</tbody>
+          </table>
+        </div>
+      </section>
+"""
+
+def render(page, lang):
+    t = T[lang]
+    founder, early, voices = CONTENT["founder"], CONTENT["earlyAdopters"], CONTENT["testimonials"]
+    faq = [q[lang] for q in CONTENT["faq"]]
+    updates = CONTENT["updates"]
+    assert updates == sorted(updates, key=lambda u: u["date"], reverse=True), "updates: newest first"
+    pricing = pricing_html(lang)
+    blocks = {
+        "<!--PRICING-->": pricing,
+        "<!--PRICING-NAV-->": f'<a href="#pricing">{t["nav"]}</a>' if pricing else "",
+        "<!--PRICING-FOOTER-->": f'<a href="#pricing">{t["nav"]}</a>' if pricing else "",
+        "<!--EARLY-ADOPTERS-->": (f'<span>{t["people"].format(n=early["count"], d=long_date(early["asOf"], lang))}</span>'
+                                  if early["count"] and early["asOf"] else ""),
+        "<!--TESTIMONIALS-->": ("" if len(voices) < 3 else
+            f'<section class="testimonials container reveal"><div class="section-heading"><h2>{t["voices"]}</h2></div><div class="quote-grid">'
+            + "".join(f'<figure><blockquote>{esc(v["quote"][lang])}</blockquote><figcaption>{esc(v["name"])}, {esc(v["role"][lang])}</figcaption></figure>'
+                      for v in voices) + "</div></section>\n"),
+        "<!--FOUNDER-PHOTO-->": (f'<img class="founder-photo" src="/site/{founder["photo"]}" width="112" height="112" alt="Ismael" loading="lazy" />'
+                                 if founder["photo"] else ""),
+        "<!--FOUNDER-LINK-->": (f' <a href="{esc(founder["link"])}" rel="me noopener">{esc(founder["linkLabel"])}</a>'
+                                if founder["link"] else ""),
+        "<!--UPDATES-->": (f'<section id="updates" class="updates container reveal">\n        <h2>{t["updates"]}</h2>\n        <ol>'
+            + "".join(f'<li><time datetime="{u["date"]}">{long_date(u["date"], lang)}</time><p>{esc(u[lang])}</p></li>' for u in updates)
+            + "</ol>\n      </section>\n"),
+        "<!--FAQ-->": (f'<section id="faq" class="faq container reveal">\n        <h2>{t["faq"]}</h2>\n        '
+            + "\n        ".join(f"<details><summary><h3>{esc(q)}</h3></summary><p>{esc(a)}</p></details>" for q, a in faq)
+            + "\n      </section>\n"),
+    }
+    offers = [{"@type": "Offer", "name": "Trimio Free" if lang == "en" else "Trimio kostenlos",
+               "price": "0", "priceCurrency": "EUR",
+               "description": "Up to five subscriptions." if lang == "en" else "Bis zu fünf Abos."}]
+    names = {"yearly": ("Yearly", "Jährlich"), "monthly": ("Monthly", "Monatlich"), "lifetime": ("Lifetime", "Einmalig")}
+    for key, (en, de) in names.items():
+        if PRICES[key]:
+            offers.append({"@type": "Offer", "name": f"Trimio Premium ({en if lang == 'en' else de})",
+                           "price": f"{PRICES[key] / 100:.2f}", "priceCurrency": "EUR"})
+    schema = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": lang,
+              "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
+    blocks["__OFFERS__"] = json.dumps(offers, ensure_ascii=False)
+    blocks["__UPDATED__"] = updates[0]["date"]
+    blocks["__FAQ_SCHEMA__"] = json.dumps(schema, ensure_ascii=False)
+    for marker, html in blocks.items():
+        want = 1
+        assert page.count(marker) == want, f"marker {marker} found {page.count(marker)} times"
+        page = page.replace(marker, html)
+    return page
+
 CONTRAST_FIXES = {"#3F9F83": "#1F7A62", "#2E8E74": "#1F7A62", "#7B888F": "#52616B"}
 for bad, good in CONTRAST_FIXES.items():
     n = len(re.findall(re.escape(bad), s, re.I))
@@ -742,11 +996,11 @@ for bad, good in CONTRAST_FIXES.items():
 PLAY_HREF = 'href="https://play.google.com/store/apps/details?id=com.trimio.app"'
 def tag_play(page, lang):
     n = page.count(PLAY_HREF)
-    assert n == 4, f"expected 4 Play buttons to tag, found {n}"
+    assert n == 5, f"expected 5 Play buttons to tag, found {n}"
     return page.replace(PLAY_HREF, PLAY_HREF[:-1] + "&amp;referrer=utm_source%3Dsite"
                         f'%26utm_medium%3Dlanding%26utm_campaign%3D{lang}"')
 
-en_page = tag_play(fill(s, EN_META), "en")
+en_page = render(tag_play(fill(s, EN_META), "en"), "en")
 out = pathlib.Path("backend/landing.html")
 out.write_text(en_page, encoding="utf-8")
 # Only the raw upload is meaningfully larger than the output; the committed
@@ -767,6 +1021,8 @@ legal_links = 0
 for en_href, de_href in (('/privacy-policy', '/de/datenschutz'),
                          ('/terms', '/de/nutzungsbedingungen'),
                          ('/cancel', '/de/kuendigen'),
+                         ('/trimio-vs-trimsub', '/de/trimio-oder-trimsub'),
+                         ('/best-subscription-tracker-android', '/de/beste-abo-app-android'),
                          ('/legal-notice', '/impressum')):
     legal_links += de_page.count(f'href="{en_href}"')
     de_page = de_page.replace(f'href="{en_href}"', f'href="{de_href}"')
@@ -789,6 +1045,7 @@ DE_DEMO_OLD = "`€${price} wird bald fällig."
 DE_DEMO_NEW = "`${price.replace('.', ',')}\\u00a0€ wird bald fällig."
 assert de_page.count(DE_DEMO_OLD) == 1, "German demo price template moved"
 de_page = de_page.replace(DE_DEMO_OLD, DE_DEMO_NEW)
+de_page = render(de_page, "de")
 assert not re.search(r'€\s*\$?\{?\d', de_page) and "€${" not in de_page, "a German price still leads with €"
 # The German headline runs about half again as long as the English one
 # ("Sieh, was auf dich zukommt, bevor abgebucht wird."), so at the English
@@ -805,6 +1062,32 @@ de_page = de_page.replace("</style>", DE_HERO_CSS + "</style>", 1)
 de_out = pathlib.Path("backend/landing-de.html")
 de_out.write_text(de_page, encoding="utf-8")
 print(f"wrote {de_out}: {len(de_page):,} bytes, {hits} strings translated")
+
+# llms.txt: the same facts in plain text for AI assistants, so the free tier and
+# the paid plan are both stated wherever one of them reads the site.
+paid = (f"Trimio Premium costs €{PRICES['yearly'] / 100:.2f} a year" +
+        (f" or €{PRICES['monthly'] / 100:.2f} a month" if PRICES["monthly"] else "") + "."
+        if PRICES["yearly"] else "Trimio Premium is a paid plan. Google Play shows its price before you confirm.")
+llms = f"""# Trimio
+
+> Trimio is a subscription tracker for Android. It warns you before a renewal or a free trial turns into a charge, without asking for a bank login.
+
+Free for up to five subscriptions. {paid} Every new account starts with 14 days of Premium free, no card needed. English and German. Android only. Last updated {CONTENT["updates"][0]["date"]}.
+
+## Pages
+
+- [Home]({CANON}/): what Trimio does, privacy, questions and recent updates
+- [Startseite auf Deutsch]({CANON}/de)
+- [Cancellation guides]({CANON}/cancel): Netflix, Spotify, Disney+, Amazon Prime and YouTube Premium, step by step
+- [Trimio vs Trimsub]({CANON}/trimio-vs-trimsub)
+- [Subscription trackers for Android without a bank login]({CANON}/best-subscription-tracker-android)
+- [Google Play](https://play.google.com/store/apps/details?id=com.trimio.app)
+- [Privacy policy]({CANON}/privacy-policy)
+
+## Questions
+
+""" + "\n\n".join(f"### {q['en'][0]}\n\n{q['en'][1]}" for q in CONTENT["faq"]) + "\n"
+pathlib.Path("backend/llms.txt").write_text(llms, encoding="utf-8")
 
 s = en_page  # the assertions below check the page that is actually served at /
 assert "Inter," not in s and s.count("@font-face { font-family: Montserrat;") == 4

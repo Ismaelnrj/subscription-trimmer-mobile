@@ -1,0 +1,41 @@
+# Trimio
+
+> Trimio is a subscription tracker for Android. It warns you before a renewal or a free trial turns into a charge, without asking for a bank login.
+
+Free for up to five subscriptions. Trimio Premium is a paid plan. Google Play shows its price before you confirm. Every new account starts with 14 days of Premium free, no card needed. English and German. Android only. Last updated 2026-12-27.
+
+## Pages
+
+- [Home](https://www.subtrimio.com/): what Trimio does, privacy, questions and recent updates
+- [Startseite auf Deutsch](https://www.subtrimio.com/de)
+- [Cancellation guides](https://www.subtrimio.com/cancel): Netflix, Spotify, Disney+, Amazon Prime and YouTube Premium, step by step
+- [Trimio vs Trimsub](https://www.subtrimio.com/trimio-vs-trimsub)
+- [Subscription trackers for Android without a bank login](https://www.subtrimio.com/best-subscription-tracker-android)
+- [Google Play](https://play.google.com/store/apps/details?id=com.trimio.app)
+- [Privacy policy](https://www.subtrimio.com/privacy-policy)
+
+## Questions
+
+### Is Trimio free?
+
+Yes, for up to five subscriptions, with reminders on your phone and every cancellation guide. Every new account also starts with 14 days of Premium free, and no card is needed.
+
+### Will Trimio charge me when the 14 free days end?
+
+No. Nothing is charged when they end: choose a plan, or carry on with the free version. A yearly or monthly plan can be cancelled in Google Play at any time, and you keep Premium until the end of the period you paid for. Refunds are handled by Google.
+
+### Does Trimio need my bank login?
+
+No. You add your subscriptions yourself: pick a ready made template, type it in, or paste a confirmation email and Trimio fills in the details. It also means that Trimio only knows about the subscriptions you add.
+
+### How is my data protected?
+
+Trimio stores your account and the names, prices and dates you enter, so your list is there when you sign in on a new phone. Everything travels encrypted over HTTPS, your password is never stored in plain text, and your data is never sold. You can delete your account and everything in it from inside the app.
+
+### Does it work without internet?
+
+Yes. Trimio opens without a connection and shows your last saved list. A subscription you add offline is kept on your phone and saved to your account when you are back online.
+
+### Who is Trimio not for?
+
+It is not for you if you want an app that reads your bank account and finds your subscriptions by itself, or if you use an iPhone: Trimio is on Android only. It also cannot cancel for you. It shows you the steps, and you press the button.

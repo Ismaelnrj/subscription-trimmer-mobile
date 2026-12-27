@@ -25,7 +25,7 @@ describe("the site shows the real app", () => {
       expect(page).not.toMatch(/class="mini-visual/);
       expect(page).not.toMatch(/<div class="chart">/);
       expect(page).not.toMatch(/<span class="feature-icon">[^<]/);
-      expect((page.match(/<span class="feature-icon"><svg /g) || []).length).toBe(5);
+      expect((page.match(/<span class="feature-icon"><svg /g) || []).length).toBe(7);
     }
   });
 

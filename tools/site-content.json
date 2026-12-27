@@ -1,0 +1,72 @@
+{
+  "_note": "Copy and facts for the parts of the landing page that tools/build-landing.py renders itself (pass 22, the website audit of 2026-12-27). Both languages sit side by side. A null or an empty list here means the page shows nothing for it: never fill one with an invented value.",
+  "prices": {
+    "_note": "EUR as Google Play charges them, for example \"24.99\". ALL NULL ON PURPOSE: on 2026-12-27 the owner said to wait on the price while they decide it. The numbers to fill in once they say yes: yearly 24.99 (the owner, read on Google Play that day) and monthly 3.99 (their record of 2026-11-08). Lifetime reads as 30.99 from the top of Google Play's public range for Austria. A price changed in Play Console changes here the same day. yearly null removes the pricing section, its links and the paid offers in the structured data.",
+    "yearly": null,
+    "monthly": null,
+    "lifetime": null
+  },
+  "founder": {
+    "_note": "photo: a square image, 320px or more, added to backend/site/ and to the /site/:file allowlist in backend/server.js. link: a public LinkedIn or X profile, https.",
+    "photo": null,
+    "link": null,
+    "linkLabel": "LinkedIn"
+  },
+  "earlyAdopters": {
+    "_note": "People with at least one subscription this month, from /api/admin/funnel, never installs. asOf is the day it was read, YYYY-MM-DD.",
+    "count": null,
+    "asOf": null
+  },
+  "testimonials": [],
+  "_testimonials_note": "Real users only, with their written yes: {\"name\": \"First name\", \"role\": {\"en\": \"\", \"de\": \"\"}, \"quote\": {\"en\": \"\", \"de\": \"\"}}. Shown from three on.",
+  "updates": [
+    { "date": "2026-12-27",
+      "en": "Trials that are about to charge you now come first on the dashboard, and the button to press is easier to spot.",
+      "de": "Testphasen, die bald etwas kosten, stehen jetzt ganz oben in der Übersicht, und der wichtigste Button ist leichter zu erkennen." },
+    { "date": "2026-12-16",
+      "en": "Version 1.0.7 on Google Play. New versions now download while you use the app.",
+      "de": "Version 1.0.7 bei Google Play. Neue Versionen werden jetzt geladen, während du die App benutzt." },
+    { "date": "2026-11-28",
+      "en": "Your list opens without a connection, and marking a subscription as cancelled shows what you keep each year.",
+      "de": "Deine Liste öffnet sich auch ohne Verbindung, und wenn du ein Abo als gekündigt markierst, siehst du, was du jedes Jahr behältst." }
+  ],
+  "plans": {
+    "rows": [
+      { "en": ["Subscriptions", "Up to five", "Unlimited"], "de": ["Abos", "Bis zu fünf", "Ohne Limit"] },
+      { "en": ["Reminders on your phone", true, true], "de": ["Erinnerungen auf dem Handy", true, true] },
+      { "en": ["All cancellation guides", true, true], "de": ["Alle Anleitungen zum Kündigen", true, true] },
+      { "en": ["Spending by category", "Top 1 only", "All"], "de": ["Ausgaben nach Kategorie", "Nur Top 1", "Alle"] },
+      { "en": ["Savings recommendations", "Top 2 only", "All"], "de": ["Tipps zum Sparen", "Nur Top 2", "Alle"] },
+      { "en": ["Reminders by email", false, true], "de": ["E‑Mail-Erinnerungen", false, true] },
+      { "en": ["Monthly budget goal", false, true], "de": ["Monatliches Budgetziel", false, true] },
+      { "en": ["Custom categories", false, true], "de": ["Eigene Kategorien", false, true] },
+      { "en": ["CSV export", false, true], "de": ["CSV-Export", false, true] }
+    ]
+  },
+  "faq": [
+    { "en": ["Is Trimio free?",
+             "Yes, for up to five subscriptions, with reminders on your phone and every cancellation guide. Every new account also starts with 14 days of Premium free, and no card is needed."],
+      "de": ["Ist Trimio kostenlos?",
+             "Ja, für bis zu fünf Abos, mit Erinnerungen auf dem Handy und allen Kündigungsanleitungen. Jedes neue Konto startet außerdem mit 14 Tagen Premium kostenlos, ganz ohne Karte."] },
+    { "en": ["Will Trimio charge me when the 14 free days end?",
+             "No. Nothing is charged when they end: choose a plan, or carry on with the free version. A yearly or monthly plan can be cancelled in Google Play at any time, and you keep Premium until the end of the period you paid for. Refunds are handled by Google."],
+      "de": ["Bucht Trimio etwas ab, wenn die 14 Tage vorbei sind?",
+             "Nein. Danach wird nichts abgebucht: Wähle einen Plan oder nutze die kostenlose Version weiter. Einen Jahres- oder Monatsplan kannst du jederzeit in Google Play kündigen und behältst Premium bis zum Ende des bezahlten Zeitraums. Erstattungen regelt Google."] },
+    { "en": ["Does Trimio need my bank login?",
+             "No. You add your subscriptions yourself: pick a ready made template, type it in, or paste a confirmation email and Trimio fills in the details. It also means that Trimio only knows about the subscriptions you add."],
+      "de": ["Braucht Trimio meinen Bankzugang?",
+             "Nein. Du fügst deine Abos selbst hinzu: über eine fertige Vorlage, von Hand oder indem du eine Bestätigungsmail einfügst, aus der Trimio die Details übernimmt. Das heißt auch: Trimio kennt nur die Abos, die du hinzufügst."] },
+    { "en": ["How is my data protected?",
+             "Trimio stores your account and the names, prices and dates you enter, so your list is there when you sign in on a new phone. Everything travels encrypted over HTTPS, your password is never stored in plain text, and your data is never sold. You can delete your account and everything in it from inside the app."],
+      "de": ["Wie werden meine Daten geschützt?",
+             "Trimio speichert dein Konto und die Namen, Preise und Termine, die du einträgst, damit deine Liste auch auf einem neuen Handy da ist. Alles wird verschlüsselt über HTTPS übertragen, dein Passwort wird nie im Klartext gespeichert, und deine Daten werden nie verkauft. Dein Konto und alles darin kannst du direkt in der App löschen."] },
+    { "en": ["Does it work without internet?",
+             "Yes. Trimio opens without a connection and shows your last saved list. A subscription you add offline is kept on your phone and saved to your account when you are back online."],
+      "de": ["Funktioniert Trimio ohne Internet?",
+             "Ja. Trimio öffnet sich auch ohne Verbindung und zeigt deine zuletzt gespeicherte Liste. Ein Abo, das du offline hinzufügst, bleibt auf deinem Handy und wird in deinem Konto gespeichert, sobald du wieder online bist."] },
+    { "en": ["Who is Trimio not for?",
+             "It is not for you if you want an app that reads your bank account and finds your subscriptions by itself, or if you use an iPhone: Trimio is on Android only. It also cannot cancel for you. It shows you the steps, and you press the button."],
+      "de": ["Für wen ist Trimio nicht gedacht?",
+             "Trimio passt nicht zu dir, wenn du eine App suchst, die dein Bankkonto ausliest und deine Abos von selbst findet, oder wenn du ein iPhone hast: Trimio gibt es nur für Android. Trimio kann auch nicht für dich kündigen. Es zeigt dir die Schritte, den Knopf drückst du."] }
+  ]
+}

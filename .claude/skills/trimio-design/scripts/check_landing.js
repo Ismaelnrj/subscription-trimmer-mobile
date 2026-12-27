@@ -477,10 +477,10 @@ async function checkFile(browser, file) {
 
 function defaultFiles() {
   const files = ["backend/landing.html", "backend/landing-de.html"];
-  for (const lang of ["en", "de"]) {
-    const dir = path.join(BACKEND, "guides", lang);
+  for (const kind of ["guides", "articles"]) for (const lang of ["en", "de"]) {
+    const dir = path.join(BACKEND, kind, lang);
     if (!fs.existsSync(dir)) continue;
-    for (const f of fs.readdirSync(dir).filter((n) => n.endsWith(".html")).sort()) files.push(`backend/guides/${lang}/${f}`);
+    for (const f of fs.readdirSync(dir).filter((n) => n.endsWith(".html")).sort()) files.push(`backend/${kind}/${lang}/${f}`);
   }
   return files;
 }
@@ -488,7 +488,7 @@ function defaultFiles() {
 // The German twin of an English page, by the naming both generators use.
 function germanTwin(file) {
   if (path.basename(file) === "landing.html") return path.join(path.dirname(file), "landing-de.html");
-  const m = file.match(/^(.*[\\/]guides[\\/])en([\\/][^\\/]+\.html)$/);
+  const m = file.match(/^(.*[\\/](?:guides|articles)[\\/])en([\\/][^\\/]+\.html)$/);
   return m ? m[1] + "de" + m[2] : null;
 }
 

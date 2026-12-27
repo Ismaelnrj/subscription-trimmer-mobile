@@ -30,9 +30,21 @@
    "url":"https://www.subtrimio.com/de",
    "inLanguage":"de",
    "description":"Trimio sagt dir, was ein Abo gleich abbuchen wird, bevor es passiert, ohne je nach deinem Bankzugang zu fragen.",
-   "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},
+   "offers":[{"@type": "Offer", "name": "Trimio kostenlos", "price": "0", "priceCurrency": "EUR", "description": "Bis zu fünf Abos."}],
+   "dateModified":"2026-12-27",
    "author":{"@type":"Person","name":"Ismael Naranjo"},
+   "publisher":{"@id":"https://www.subtrimio.com/#organization"},
    "installUrl":"https://play.google.com/store/apps/details?id=com.trimio.app"}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Organization","@id":"https://www.subtrimio.com/#organization","name":"Trimio",
+   "url":"https://www.subtrimio.com/","logo":"https://www.subtrimio.com/icon.png","email":"trimio@subtrimio.com",
+   "founder":{"@type":"Person","name":"Ismael Naranjo"},
+   "address":{"@type":"PostalAddress","addressLocality":"Vienna","addressCountry":"AT"},
+   "sameAs":["https://play.google.com/store/apps/details?id=com.trimio.app","https://www.youtube.com/@gettrimio"]}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "de", "mainEntity": [{"@type": "Question", "name": "Ist Trimio kostenlos?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, für bis zu fünf Abos, mit Erinnerungen auf dem Handy und allen Kündigungsanleitungen. Jedes neue Konto startet außerdem mit 14 Tagen Premium kostenlos, ganz ohne Karte."}}, {"@type": "Question", "name": "Bucht Trimio etwas ab, wenn die 14 Tage vorbei sind?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Danach wird nichts abgebucht: Wähle einen Plan oder nutze die kostenlose Version weiter. Einen Jahres- oder Monatsplan kannst du jederzeit in Google Play kündigen und behältst Premium bis zum Ende des bezahlten Zeitraums. Erstattungen regelt Google."}}, {"@type": "Question", "name": "Braucht Trimio meinen Bankzugang?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Du fügst deine Abos selbst hinzu: über eine fertige Vorlage, von Hand oder indem du eine Bestätigungsmail einfügst, aus der Trimio die Details übernimmt. Das heißt auch: Trimio kennt nur die Abos, die du hinzufügst."}}, {"@type": "Question", "name": "Wie werden meine Daten geschützt?", "acceptedAnswer": {"@type": "Answer", "text": "Trimio speichert dein Konto und die Namen, Preise und Termine, die du einträgst, damit deine Liste auch auf einem neuen Handy da ist. Alles wird verschlüsselt über HTTPS übertragen, dein Passwort wird nie im Klartext gespeichert, und deine Daten werden nie verkauft. Dein Konto und alles darin kannst du direkt in der App löschen."}}, {"@type": "Question", "name": "Funktioniert Trimio ohne Internet?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Trimio öffnet sich auch ohne Verbindung und zeigt deine zuletzt gespeicherte Liste. Ein Abo, das du offline hinzufügst, bleibt auf deinem Handy und wird in deinem Konto gespeichert, sobald du wieder online bist."}}, {"@type": "Question", "name": "Für wen ist Trimio nicht gedacht?", "acceptedAnswer": {"@type": "Answer", "text": "Trimio passt nicht zu dir, wenn du eine App suchst, die dein Bankkonto ausliest und deine Abos von selbst findet, oder wenn du ein iPhone hast: Trimio gibt es nur für Android. Trimio kann auch nicht für dich kündigen. Es zeigt dir die Schritte, den Knopf drückst du."}}]}
   </script>
   <style>
 @font-face { font-family: Montserrat; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/Montserrat-Regular.woff2') format('woff2'); }
@@ -95,7 +107,7 @@ img { display: block; max-width: 100%; }
 .button-mint { background: var(--mint); color: var(--navy-deep); }
 .lang-switch { display: inline-flex; align-items: center; gap: 2px; margin-left: 14px;
   border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
-.lang-switch a { display: block; padding: 4px 10px; border-radius: 999px; font-size: 13px;
+.lang-switch a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 8px; border-radius: 999px; font-size: 13px;
   font-weight: 800; color: var(--slate); text-decoration: none; line-height: 1.4;
   transition: color .15s ease, background .15s ease; }
 .lang-switch a:hover { color: var(--navy); }
@@ -510,6 +522,94 @@ img { display: block; max-width: 100%; }
   .feature-card:not(.feature-large) h3 { margin: 2px 0 6px; font-size: 19px; }
   .step-card h3 { margin-top: 10px; font-size: 20px; }
 }
+
+/* 22. the website audit, tools/build-landing.py, 2026-12-27. Bright mint is the
+   button to press, as in the app: here that is always the install. */
+.button-action { background: var(--mint); color: var(--navy); box-shadow: 0 10px 28px rgba(20,43,58,.14); }
+.button-action:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+.final-cta .button-action:focus-visible { outline-color: #FFFFFF; }
+.hero h1 { font-size: clamp(50px, 5.2vw, 78px); line-height: 1; text-wrap: balance; }
+.hero-actions { gap: 14px; }
+.brand, .demo-buttons button { min-height: 44px; }
+.demo-copy, .demo-notification { min-width: 0; }
+.trust-row span { text-align: left; }
+.nav .nav-links { margin-left: 44px; }
+.nav .lang-switch { margin-left: auto; margin-right: 10px; }
+.nav-links { gap: 26px; }
+.nav-links a, .nav-links button { display: inline-flex; align-items: center; min-height: 44px; }
+.statement-body { max-width: 760px; margin: 26px 0 0; font-size: 20px; line-height: 1.6; color: var(--slate); }
+.demo-notification .demo-result { margin: 16px 0 0; padding: 12px 16px; border-radius: 14px; background: var(--mint-soft); color: #1F7A62; font-size: 14px; font-weight: 700; }
+.privacy-card { row-gap: 34px; }
+.privacy-note { grid-column: 1 / -1; margin: 0; max-width: 820px; color: rgba(255,255,255,.76); font-size: 15px; line-height: 1.65; }
+.privacy-note a { color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px; }
+.founder-contact { margin-top: 6px; }
+.founder-contact a { display: inline-flex; align-items: center; min-height: 44px; color: var(--navy); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.founder-photo { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; margin: 0 auto 26px; display: block; }
+.pricing { padding: 0 0 130px; }
+.pricing .section-heading { margin-bottom: 34px; }
+.section-heading > p { margin: 18px 0 0; color: var(--slate); font-size: 18px; line-height: 1.6; }
+.pricing-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 18px; align-items: start; }
+.plans { display: grid; gap: 14px; }
+.plan { background: var(--paper); border: 2px solid transparent; border-radius: var(--radius-lg); padding: 24px 26px; }
+.plan-best { border-color: var(--navy); }
+.plan-tag { display: inline-block; margin: 0 0 12px; padding: 5px 12px; border-radius: 999px; background: var(--navy); color: #FFFFFF; font-size: 13px; font-weight: 700; }
+.plan h3 { margin: 0; font-size: 17px; }
+.plan-price { margin: 6px 0 4px; color: var(--slate); font-size: 16px; }
+.plan-price strong { color: var(--navy); font-size: 38px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.plan-note, .plan-small { margin: 0; color: var(--slate); font-size: 15px; line-height: 1.55; }
+.plans .button { width: 100%; }
+.plan-table { width: 100%; border-collapse: collapse; background: var(--paper); border-radius: var(--radius-lg); font-size: 15px; line-height: 1.4; }
+.plan-table th, .plan-table td { padding: 14px 10px; text-align: center; border-top: 1px solid var(--line); }
+.plan-table thead th { border-top: 0; font-size: 15px; font-weight: 800; }
+.plan-table tr > :first-child { text-align: left; padding-left: 24px; font-weight: 600; }
+.plan-table tr > :last-child { padding-right: 24px; }
+.plan-table td { color: var(--slate); }
+.plan-table svg { display: inline-block; vertical-align: middle; color: var(--navy); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.testimonials { padding: 0 0 110px; }
+.quote-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.quote-grid figure { margin: 0; background: var(--paper); border-radius: var(--radius-lg); padding: 26px; }
+.quote-grid blockquote { margin: 0 0 14px; font-size: 18px; line-height: 1.5; }
+.quote-grid figcaption { color: var(--slate); font-size: 14px; }
+.updates, .faq { max-width: 860px; padding: 0 0 110px; }
+.updates h2, .faq h2 { font-size: clamp(30px, 3.4vw, 44px); letter-spacing: -.035em; line-height: 1.12; margin: 0 0 22px; }
+.updates ol { list-style: none; margin: 0; padding: 0; }
+.updates li { display: grid; grid-template-columns: 190px 1fr; gap: 4px 24px; padding: 18px 0; border-top: 1px solid var(--line); }
+.updates time { font-weight: 700; }
+.updates p { margin: 0; color: var(--slate); line-height: 1.6; }
+.faq details { border-top: 1px solid var(--line); }
+.faq details:last-of-type { border-bottom: 1px solid var(--line); }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 60px; padding: 12px 0; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; flex: none; width: 9px; height: 9px; margin-right: 4px; border: solid var(--navy); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.faq details[open] summary::after { transform: rotate(-135deg); }
+.faq summary:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; border-radius: 8px; }
+.faq h3 { margin: 0; font-size: 18px; line-height: 1.4; }
+.faq details p { margin: 0 0 20px; max-width: 720px; color: var(--slate); line-height: 1.65; }
+.footer { grid-template-columns: 1fr auto; gap: 10px 20px; padding: 28px 0; }
+.footer > div { grid-column: 1 / -1; flex-wrap: wrap; justify-content: flex-start; gap: 0 22px; }
+.pricing, .updates, .faq, .how, .features, .privacy-section { scroll-margin-top: 90px; }
+@media (max-width: 920px) {
+  .pricing-grid, .quote-grid { grid-template-columns: minmax(0, 1fr); }
+  .footer { grid-template-columns: 1fr; }
+  .footer > div { justify-content: center; }
+}
+@media (max-width: 600px) {
+  .hero h1 { font-size: clamp(38px, 11.6vw, 50px); }
+  .hero { padding-top: 34px; }
+  .hero-actions { margin: 26px auto 0; }
+  .nav .lang-switch { margin-right: 6px; }
+  .statement-body { font-size: 18px; margin-top: 20px; }
+  .privacy-section { padding: 0 0 72px; }
+  .pricing, .updates, .faq, .testimonials { padding-bottom: 72px; }
+  .section-heading > p { font-size: 17px; }
+  .updates li { grid-template-columns: 1fr; }
+  .plan-table { font-size: 14px; table-layout: fixed; overflow-wrap: break-word; }
+  .plan-table tr > :first-child { width: 44%; }
+  .plan-table th, .plan-table td { padding: 12px 6px; }
+  .plan-table tr > :first-child { padding-left: 18px; }
+  .plan-table tr > :last-child { padding-right: 14px; }
+}
 .hero h1 { font-size: clamp(48px, 5vw, 76px); }
 @media (max-width: 640px) { .hero h1 { font-size: clamp(38px, 11vw, 52px); } }
 </style>
@@ -564,33 +664,37 @@ img { display: block; max-width: 100%; }
           <a href="#how">So funktioniert es</a>
           <a href="#privacy">Datenschutz</a>
           <a href="#features">Funktionen</a>
+          
+          <a href="#faq">Fragen</a>
           <button class="nav-text-button" type="button" data-auth-open="login">Anmelden</button>
         </div>
         <div class="lang-switch"><a href="/" hreflang="en" aria-current="false" lang="en">EN</a><a href="/de" hreflang="de" aria-current="true" lang="de">DE</a></div>
-        <button class="button button-dark nav-cta" type="button" data-auth-open="signup">Konto erstellen</button>
+        <a class="button button-dark nav-cta" href="https://play.google.com/store/apps/details?id=com.trimio.app&amp;referrer=utm_source%3Dsite%26utm_medium%3Dlanding%26utm_campaign%3Dde">App holen</a>
       </nav>
     </header>
 
     <main id="top">
       <section class="hero container">
         <div class="hero-copy">
-          <h1>Sieh, was auf dich zukommt, <span>bevor abgebucht wird.</span></h1>
-          <p class="hero-lead">Trimio zeigt dir jede Verlängerung rechtzeitig, dazu Schritt-für-Schritt-Anleitungen zum Kündigen für über 30 Dienste. Ohne Zugriff auf dein Bankkonto.</p>
+          <h1>Der Abo-Tracker, der dich warnt, <span>bevor abgebucht wird.</span></h1>
+          <p class="hero-lead">Trimio warnt dich, bevor eine Verlängerung oder eine Testphase Geld kostet. Ohne Bankzugang, immer.</p>
           <div class="hero-actions">
-            <button class="button button-dark" type="button" data-auth-open="signup">Konto erstellen</button>
-            <a class="button button-outline" href="https://play.google.com/store/apps/details?id=com.trimio.app&amp;referrer=utm_source%3Dsite%26utm_medium%3Dlanding%26utm_campaign%3Dde">Bei Google Play laden</a>
+            <a class="button button-action" href="https://play.google.com/store/apps/details?id=com.trimio.app&amp;referrer=utm_source%3Dsite%26utm_medium%3Dlanding%26utm_campaign%3Dde">Bei Google Play laden</a>
+            <button class="button button-outline" type="button" data-auth-open="signup">Konto erstellen</button>
           </div>
           <div class="trust-row">
             <span>Kein Bankzugang</span>
             <span>Keine Kartendaten</span>
             <span>14 Tage Premium kostenlos</span>
+            <span>Über 30 Kündigungsanleitungen, Schritt für Schritt</span>
+            
           </div>
         </div>
 
-        <div class="hero-visual" role="img" aria-label="Trimio auf einem Android Smartphone: die Monatssumme und die nächsten Verlängerungen">
+        <div class="hero-visual">
           <div class="device">
             <div class="device-status"><span>9:41</span><i></i></div>
-            <img class="device-screen" src="/site/app-dashboard-de.webp" width="390" height="844" alt="" fetchpriority="high" decoding="async" />
+            <img class="device-screen" src="/site/app-dashboard-de.webp" width="390" height="844" alt="Trimio-Übersicht mit der Monatssumme aller Abos und den nächsten Verlängerungen" fetchpriority="high" decoding="async" />
           </div>
           <div class="notification-card floating-card">
             <img src="/mark.svg" alt="" />
@@ -601,6 +705,7 @@ img { display: block; max-width: 100%; }
 
       <section class="statement container reveal">
         <h2>Die meisten Finanz-Apps sagen dir, was passiert ist. Trimio sagt dir, was gleich passiert.</h2>
+        <p class="statement-body">Die Testphase, die du vergessen hast zu kündigen. Das Jahresabo, das sich über Nacht verlängert hat. Die Abbuchung am Konto, die dir nichts sagt. Trimio warnt dich vorher, solange du noch Nein sagen kannst.</p>
       </section>
 
       <section id="how" class="how container">
@@ -646,6 +751,7 @@ img { display: block; max-width: 100%; }
             <h3 id="demoTitle">Netflix verlängert sich in 3 Tagen</h3>
             <p id="demoText">17,99&nbsp;€ wird bald fällig. Du hast noch Zeit zu entscheiden.</p>
             <div class="notification-actions"><span>Behalten</span><span>Ansehen</span></div>
+            <p class="demo-result" id="demoResult">Kündige rechtzeitig, und du behältst 215,88&nbsp;€ im Jahr.</p>
           </div>
         </div>
       </section>
@@ -659,7 +765,7 @@ img { display: block; max-width: 100%; }
             <div class="feature-copy">
               <span class="feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>
               <h3>Sieh, was deine Abos wirklich kosten</h3>
-              <p>Monats- und Jahressummen machen sichtbar, wenn die laufenden Kosten anfangen zu steigen.</p>
+              <p>Sieh, wie viel du wirklich im Jahr zahlst, nicht nur im Monat. Beide Summen zeigen dir, wenn die Kosten langsam steigen.</p>
             </div>
             <img class="feature-shot" src="/site/app-stats-de.webp" width="390" height="310" alt="Statistik in Trimio: die Monatssumme und die Ausgaben nach Kategorie" loading="lazy" decoding="async" />
           </article>
@@ -671,7 +777,7 @@ img { display: block; max-width: 100%; }
           <article class="feature-card reveal delay-2">
             <span class="feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.5-.6-3-1.6M12 6.5V8M12 16v1.5"/></svg></span>
             <h3>Sparmöglichkeiten finden</h3>
-            <p>Erkenne Überschneidungen und finde praktische Wege, laufende Kosten zu senken.</p>
+            <p>Trimio zeigt dir, wenn du zwei Dienste derselben Art hast, und schätzt, was du mit jährlicher statt monatlicher Zahlung sparen könntest.</p>
           </article>
           <article class="feature-card reveal">
             <span class="feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/></svg></span>
@@ -683,9 +789,20 @@ img { display: block; max-width: 100%; }
             <h3>Nichts geht verloren</h3>
             <p>Setze Abos auf inaktiv, ohne zu verlieren, was du bisher gezahlt hast.</p>
           </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 5-3M22 8.5a15 15 0 0 0-10-4M5.5 12.5a10 10 0 0 1 4-2.3M18.5 12.5a10 10 0 0 0-3-2M9 16a5 5 0 0 1 6 0M12 19.5h.01M3 3l18 18"/></svg></span>
+            <h3>Funktioniert offline</h3>
+            <p>Keine Verbindung? Deine Liste öffnet sich trotzdem, und ein neues Abo wird gespeichert, sobald du wieder online bist.</p>
+          </article>
+          <article class="feature-card reveal delay-1">
+            <span class="feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h8l5 5V21a.5.5 0 0 1-.5.5h-12A.5.5 0 0 1 6 21V2.5z"/><path d="M14 2.5V8h5M12 11.5v6M9.5 15l2.5 2.5 2.5-2.5"/></svg></span>
+            <h3>Bereit für die Steuer</h3>
+            <p>Du bist selbstständig? Mit Premium exportierst du deine Abos mit Preisen und Kategorien als CSV-Datei.</p>
+          </article>
         </div>
       </section>
 
+      
       <section id="privacy" class="privacy-section container">
         <div class="privacy-card reveal">
           <div class="privacy-copy">
@@ -699,21 +816,41 @@ img { display: block; max-width: 100%; }
             <div><span>Transaktionsverlauf</span><strong>Nicht nötig</strong></div>
             <div class="privacy-positive"><span>Überblick über Verlängerungen</span><strong>Eingebaut</strong></div>
           </div>
+          <p class="privacy-note">Was Trimio speichert: dein Konto und die Namen, Preise und Termine, die du einträgst. Alles wird verschlüsselt über HTTPS übertragen und nie verkauft, und du kannst es in der App löschen. <a href="/de/datenschutz">Alle beteiligten Dienste ansehen</a></p>
         </div>
       </section>
 
+      
       <section class="founder container reveal">
+        
         <div class="founder-mark">“</div>
         <blockquote>Ich habe Trimio gebaut, weil ich die Warnung vor der Abbuchung wollte, nicht die Erklärung danach.</blockquote>
         <p>Ismael, Gründer von Trimio · Wien, Österreich</p>
+        <p class="founder-contact">Fragen? Schreib mir: <a href="mailto:trimio@subtrimio.com">trimio@subtrimio.com</a></p>
       </section>
+
+      <section id="updates" class="updates container reveal">
+        <h2>Letzte Updates</h2>
+        <ol><li><time datetime="2026-12-27">27. Dezember 2026</time><p>Testphasen, die bald etwas kosten, stehen jetzt ganz oben in der Übersicht, und der wichtigste Button ist leichter zu erkennen.</p></li><li><time datetime="2026-12-16">16. Dezember 2026</time><p>Version 1.0.7 bei Google Play. Neue Versionen werden jetzt geladen, während du die App benutzt.</p></li><li><time datetime="2026-11-28">28. November 2026</time><p>Deine Liste öffnet sich auch ohne Verbindung, und wenn du ein Abo als gekündigt markierst, siehst du, was du jedes Jahr behältst.</p></li></ol>
+      </section>
+
+      <section id="faq" class="faq container reveal">
+        <h2>Fragen vor dem Installieren</h2>
+        <details><summary><h3>Ist Trimio kostenlos?</h3></summary><p>Ja, für bis zu fünf Abos, mit Erinnerungen auf dem Handy und allen Kündigungsanleitungen. Jedes neue Konto startet außerdem mit 14 Tagen Premium kostenlos, ganz ohne Karte.</p></details>
+        <details><summary><h3>Bucht Trimio etwas ab, wenn die 14 Tage vorbei sind?</h3></summary><p>Nein. Danach wird nichts abgebucht: Wähle einen Plan oder nutze die kostenlose Version weiter. Einen Jahres- oder Monatsplan kannst du jederzeit in Google Play kündigen und behältst Premium bis zum Ende des bezahlten Zeitraums. Erstattungen regelt Google.</p></details>
+        <details><summary><h3>Braucht Trimio meinen Bankzugang?</h3></summary><p>Nein. Du fügst deine Abos selbst hinzu: über eine fertige Vorlage, von Hand oder indem du eine Bestätigungsmail einfügst, aus der Trimio die Details übernimmt. Das heißt auch: Trimio kennt nur die Abos, die du hinzufügst.</p></details>
+        <details><summary><h3>Wie werden meine Daten geschützt?</h3></summary><p>Trimio speichert dein Konto und die Namen, Preise und Termine, die du einträgst, damit deine Liste auch auf einem neuen Handy da ist. Alles wird verschlüsselt über HTTPS übertragen, dein Passwort wird nie im Klartext gespeichert, und deine Daten werden nie verkauft. Dein Konto und alles darin kannst du direkt in der App löschen.</p></details>
+        <details><summary><h3>Funktioniert Trimio ohne Internet?</h3></summary><p>Ja. Trimio öffnet sich auch ohne Verbindung und zeigt deine zuletzt gespeicherte Liste. Ein Abo, das du offline hinzufügst, bleibt auf deinem Handy und wird in deinem Konto gespeichert, sobald du wieder online bist.</p></details>
+        <details><summary><h3>Für wen ist Trimio nicht gedacht?</h3></summary><p>Trimio passt nicht zu dir, wenn du eine App suchst, die dein Bankkonto ausliest und deine Abos von selbst findet, oder wenn du ein iPhone hast: Trimio gibt es nur für Android. Trimio kann auch nicht für dich kündigen. Es zeigt dir die Schritte, den Knopf drückst du.</p></details>
+      </section>
+
 
       <section class="final-cta container reveal">
         <div class="final-cta-inner">
           <img src="/mark.svg" alt="Trimio-Symbol" />
           <h2>Denk einmal kurz über jedes Abo nach, bevor es sich verlängert.</h2>
-          <p>Starte kostenlos mit bis zu fünf Abos.</p>
-          <a class="button button-mint" href="https://play.google.com/store/apps/details?id=com.trimio.app&amp;referrer=utm_source%3Dsite%26utm_medium%3Dlanding%26utm_campaign%3Dde">Trimio bei Google Play holen</a>
+          <p>Starte kostenlos mit bis zu fünf Abos. Ohne Karte, und nach deinen 14 Tagen Premium wird nichts abgebucht.</p>
+          <a class="button button-action" href="https://play.google.com/store/apps/details?id=com.trimio.app&amp;referrer=utm_source%3Dsite%26utm_medium%3Dlanding%26utm_campaign%3Dde">Trimio bei Google Play holen</a>
         </div>
       </section>
     
@@ -730,11 +867,11 @@ img { display: block; max-width: 100%; }
           </div>
           <div class="account-card">
             <h3>Leg los mit Trimio</h3>
-            <p>Erstelle dein Konto in wenigen Sekunden und mach in der Android-App weiter.</p>
+            <p>Hol dir die App und registriere dich dort, oder erstelle dein Konto zuerst hier und melde dich am Handy an.</p>
             <div class="account-actions">
-              <button class="button button-mint" type="button" data-auth-open="signup">Konto erstellen</button>
+              <a class="button button-action" href="https://play.google.com/store/apps/details?id=com.trimio.app&amp;referrer=utm_source%3Dsite%26utm_medium%3Dlanding%26utm_campaign%3Dde">Google Play öffnen</a>
+              <button class="button button-outline" type="button" data-auth-open="signup">Konto erstellen</button>
               <button class="button button-outline" type="button" data-auth-open="login">Anmelden</button>
-              <a class="button button-outline" href="https://play.google.com/store/apps/details?id=com.trimio.app&amp;referrer=utm_source%3Dsite%26utm_medium%3Dlanding%26utm_campaign%3Dde">Google Play öffnen</a>
             </div>
           </div>
         </div>
@@ -745,7 +882,7 @@ img { display: block; max-width: 100%; }
     <footer class="footer container">
       <a href="#top" class="brand"><img src="/mark.svg" alt="" class="brand-icon" /><span>Trimio</span></a>
       <p>© 2026 Trimio · Wien, Österreich</p>
-      <div><a href="/de/kuendigen">Kündigungsanleitungen</a><a href="/de/nutzungsbedingungen">Nutzungsbedingungen</a><a href="/de/datenschutz">Datenschutz</a><a href="/impressum">Impressum</a><a href="mailto:trimio@subtrimio.com">Kontakt</a></div>
+      <div><a href="#faq">Fragen</a><a href="/de/kuendigen">Kündigungsanleitungen</a><a href="/de/trimio-oder-trimsub">Trimio oder Trimsub</a><a href="/de/beste-abo-app-android">Abo-Apps für Android</a><a href="/de/nutzungsbedingungen">Nutzungsbedingungen</a><a href="/de/datenschutz">Datenschutz</a><a href="/impressum">Impressum</a><a href="mailto:trimio@subtrimio.com">Kontakt</a></div>
     </footer>
   </div>
   <script>
@@ -769,6 +906,7 @@ if (revealObserver && !prefersLessMotion) {
 const demoButtons = document.querySelectorAll('.demo-buttons button');
 const demoTitle = document.getElementById('demoTitle');
 const demoText = document.getElementById('demoText');
+const demoResult = document.getElementById('demoResult');
 
 demoButtons.forEach((button) => {
   button.addEventListener('click', () => {
@@ -779,6 +917,8 @@ demoButtons.forEach((button) => {
     const days = button.dataset.days;
     demoTitle.textContent = `${service} verlängert sich in ${days} Tagen`;
     demoText.textContent = `${price.replace('.', ',')}\u00a0€ wird bald fällig. Du hast noch Zeit zu entscheiden.`;
+    const yearly = (price * 12).toFixed(2);
+    demoResult.textContent = `Kündige rechtzeitig, und du behältst ${yearly.replace('.', ',')}\u00a0€ im Jahr.`;
   });
 });
 
@@ -993,7 +1133,7 @@ demoButtons.forEach((button) => {
     var link = event.target.closest && event.target.closest('a[href*="play.google.com"]');
     if (!link) return;
     var section = link.closest('section');
-    window.trimioTrack('landing_play_store_click', { section: (section && section.id) || 'unkjetztn' });
+    window.trimioTrack('landing_play_store_click', { section: (section && section.id) || 'unknown' });
   });
 
   signupForm.addEventListener('submit', async (event) => {

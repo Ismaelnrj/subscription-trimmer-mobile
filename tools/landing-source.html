@@ -421,9 +421,11 @@ img { display: block; max-width: 100%; }
           <a href="#how">How it works</a>
           <a href="#privacy">Privacy</a>
           <a href="#features">Features</a>
+          <!--PRICING-NAV-->
+          <a href="#faq">Questions</a>
           <button class="nav-text-button" type="button" data-auth-open="login">Sign in</button>
         </div>
-        <button class="button button-dark nav-cta" type="button" data-auth-open="signup">Create account</button>
+        <a class="button button-dark nav-cta" href="https://play.google.com/store/apps/details?id=com.trimio.app">Get the app</a>
       </nav>
     </header>
 
@@ -431,16 +433,18 @@ img { display: block; max-width: 100%; }
       <section class="hero container">
         <div class="hero-copy reveal">
           <div class="eyebrow"><span class="pulse"></span> Subscription clarity, before the charge</div>
-          <h1>See what is coming <span>before you pay.</span></h1>
-          <p class="hero-lead">Trimio shows every renewal in time, plus step by step cancellation guides for over 30 services. No bank access, ever.</p>
+          <h1>The subscription tracker that warns you <span>before you pay.</span></h1>
+          <p class="hero-lead">Trimio warns you before a renewal or a free trial turns into a charge. No bank access, ever.</p>
           <div class="hero-actions">
-            <button class="button button-dark" type="button" data-auth-open="signup">Create your account</button>
-            <a class="button button-outline" href="https://play.google.com/store/apps/details?id=com.trimio.app">Get it on Google Play</a>
+            <a class="button button-action" href="https://play.google.com/store/apps/details?id=com.trimio.app">Get it on Google Play</a>
+            <button class="button button-outline" type="button" data-auth-open="signup">Create your account</button>
           </div>
           <div class="trust-row">
             <span>No bank login</span>
             <span>No card details</span>
             <span>14 days of Premium free</span>
+            <span>Over 30 step by step cancellation guides</span>
+            <!--EARLY-ADOPTERS-->
           </div>
         </div>
 
@@ -489,6 +493,7 @@ img { display: block; max-width: 100%; }
       <section class="statement container reveal">
         <p class="kicker">The Trimio difference</p>
         <h2>Most money apps tell you what happened. Trimio tells you what is about to happen.</h2>
+        <p class="statement-body">The free trial you forgot to cancel. The yearly plan that renewed overnight. The charge on your statement you do not recognise. Trimio warns you before it charges, while you can still say no.</p>
       </section>
 
       <section id="how" class="how container">
@@ -539,6 +544,7 @@ img { display: block; max-width: 100%; }
             <h3 id="demoTitle">Netflix renews in 3 days</h3>
             <p id="demoText">€17.99 is due soon. You still have time to decide.</p>
             <div class="notification-actions"><span>Keep</span><span>Review</span></div>
+            <p class="demo-result" id="demoResult">Cancel in time and you keep €215.88 a year.</p>
           </div>
         </div>
       </section>
@@ -553,7 +559,7 @@ img { display: block; max-width: 100%; }
             <div class="feature-copy">
               <span class="feature-icon">↗</span>
               <h3>See your real subscription cost</h3>
-              <p>Monthly and yearly totals make it obvious when recurring spending starts to creep up.</p>
+              <p>See how much per year you really pay, not only per month. Both totals make it obvious when it starts to creep up.</p>
             </div>
             <div class="chart">
               <span style="height:42%"></span><span style="height:51%"></span><span style="height:48%"></span><span style="height:63%"></span><span style="height:58%"></span><span style="height:74%"></span><span style="height:82%"></span>
@@ -567,7 +573,7 @@ img { display: block; max-width: 100%; }
           <article class="feature-card reveal delay-2">
             <span class="feature-icon">✦</span>
             <h3>Find saving opportunities</h3>
-            <p>Surface overlaps and practical ways to reduce recurring costs.</p>
+            <p>Trimio points out two services of the same kind, and estimates what paying yearly instead of monthly could save you.</p>
           </article>
           <article class="feature-card reveal">
             <span class="feature-icon">✓</span>
@@ -579,9 +585,20 @@ img { display: block; max-width: 100%; }
             <h3>Keep your history</h3>
             <p>Turn subscriptions inactive without losing the record of what you paid.</p>
           </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon">≋</span>
+            <h3>Works offline</h3>
+            <p>No connection? Your list still opens, and a subscription you add is saved once you are back online.</p>
+          </article>
+          <article class="feature-card reveal delay-1">
+            <span class="feature-icon">▤</span>
+            <h3>Ready for tax time</h3>
+            <p>Do you work for yourself? Premium exports your subscriptions with their prices and categories as a CSV file.</p>
+          </article>
         </div>
       </section>
 
+      <!--TESTIMONIALS-->
       <section id="privacy" class="privacy-section container">
         <div class="privacy-card reveal">
           <div class="privacy-copy">
@@ -595,22 +612,29 @@ img { display: block; max-width: 100%; }
             <div><span>Transaction history</span><strong>Not required</strong></div>
             <div class="privacy-positive"><span>Renewal awareness</span><strong>Built in</strong></div>
           </div>
+          <p class="privacy-note">What Trimio stores: your account and the names, prices and dates you enter. They travel encrypted over HTTPS and are never sold, and you can delete all of it in the app. <a href="/privacy-policy">See every service involved</a></p>
         </div>
       </section>
 
+      <!--PRICING-->
       <section class="founder container reveal">
+        <!--FOUNDER-PHOTO-->
         <div class="founder-mark">“</div>
         <blockquote>I built Trimio because I wanted the warning before the charge, not the explanation after it.</blockquote>
         <p>Ismael, founder of Trimio · Vienna, Austria</p>
+        <p class="founder-contact">Questions? Write to me: <a href="mailto:trimio@subtrimio.com">trimio@subtrimio.com</a><!--FOUNDER-LINK--></p>
       </section>
+
+      <!--UPDATES-->
+      <!--FAQ-->
 
       <section class="final-cta container reveal">
         <div class="final-cta-inner">
           <img src="/mark.svg" alt="Trimio icon" />
           <p class="kicker">Know before you pay</p>
           <h2>Give every subscription a moment of thought before it renews.</h2>
-          <p>Start free with up to five subscriptions.</p>
-          <a class="button button-mint" href="https://play.google.com/store/apps/details?id=com.trimio.app">Get Trimio on Google Play</a>
+          <p>Start free with up to five subscriptions. No card, and nothing is charged when your 14 days of Premium end.</p>
+          <a class="button button-action" href="https://play.google.com/store/apps/details?id=com.trimio.app">Get Trimio on Google Play</a>
         </div>
       </section>
     
@@ -628,11 +652,11 @@ img { display: block; max-width: 100%; }
           </div>
           <div class="account-card">
             <h3>Start with Trimio</h3>
-            <p>Create your account in a few seconds, then continue in the Android app.</p>
+            <p>Get the app and sign up there, or create your account here first and sign in on your phone.</p>
             <div class="account-actions">
-              <button class="button button-mint" type="button" data-auth-open="signup">Create account</button>
+              <a class="button button-action" href="https://play.google.com/store/apps/details?id=com.trimio.app">Open Google Play</a>
+              <button class="button button-outline" type="button" data-auth-open="signup">Create account</button>
               <button class="button button-outline" type="button" data-auth-open="login">Sign in</button>
-              <a class="button button-outline" href="https://play.google.com/store/apps/details?id=com.trimio.app">Open Google Play</a>
             </div>
           </div>
         </div>
@@ -661,6 +685,7 @@ revealItems.forEach((item) => revealObserver.observe(item));
 const demoButtons = document.querySelectorAll('.demo-buttons button');
 const demoTitle = document.getElementById('demoTitle');
 const demoText = document.getElementById('demoText');
+const demoResult = document.getElementById('demoResult');
 
 demoButtons.forEach((button) => {
   button.addEventListener('click', () => {
@@ -671,6 +696,8 @@ demoButtons.forEach((button) => {
     const days = button.dataset.days;
     demoTitle.textContent = `${service} renews in ${days} days`;
     demoText.textContent = `€${price} is due soon. You still have time to decide.`;
+    const yearly = (price * 12).toFixed(2);
+    demoResult.textContent = `Cancel in time and you keep €${yearly} a year.`;
   });
 });
 
