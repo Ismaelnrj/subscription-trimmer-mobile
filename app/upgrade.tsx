@@ -9,7 +9,7 @@ import { useTranslation } from "react-i18next";
 import { PurchasesPackage } from "react-native-purchases";
 import {
   setupIAP, checkIsPremium, getOfferings,
-  purchasePackage, restorePremium, isUserCancelled, PRODUCT_IDS,
+  purchasePackage, restorePremium, isUserCancelled, isPaymentPending, syncPremiumWithBackend, PRODUCT_IDS,
   type PremiumSync,
 } from "../lib/iap";
 import { useAuthStore } from "../lib/auth-store";
@@ -165,6 +165,10 @@ export default function UpgradeScreen() {
              `user.isPaid`, so leaving it alone is strictly better than
              overwriting a known-good answer with a failure. */
           if (premium !== null) setIsPremium(premium);
+          /* The store knows a purchase the account does not. The screen would
+             say "already Premium" and hide Restore while every feature stayed
+             locked, so the server is asked to look, and its answer wins. */
+          if (premium === true && !hasPaidPlan(user)) applyServerVerdict(await syncPremiumWithBackend(true));
         }
       } finally {
         /* In a finally, and set even when setupIAP said not ready, or the
@@ -270,7 +274,10 @@ export default function UpgradeScreen() {
     } catch (e: any) {
       // Typed flag first, so a reworded SDK message cannot turn a cancellation
       // into a "purchase failed" alert.
-      if (!isUserCancelled(e)) {
+      if (isPaymentPending(e)) {
+        track("billing_flow_failed", { plan: selectedPlan, layout: PAYWALL_LAYOUT, category: "payment_pending" });
+        Alert.alert(t("upgrade.paymentPendingTitle"), t("upgrade.paymentPendingMsg"));
+      } else if (!isUserCancelled(e)) {
         // A category only: an SDK message can carry account or order details.
         track("billing_flow_failed", { plan: selectedPlan, layout: PAYWALL_LAYOUT, category: "purchase_error" });
         Alert.alert(t("upgrade.purchaseFailedTitle"), t("upgrade.purchaseFailedMsg"));

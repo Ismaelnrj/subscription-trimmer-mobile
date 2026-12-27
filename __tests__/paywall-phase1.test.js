@@ -117,7 +117,7 @@ describe("the screen", () => {
   it("counts a purchase only on the server's verdict, and reports failures as a category", () => {
     expect(SCREEN).toMatch(/if \(applyServerVerdict\(sync\) === true\) \{\s*track\("upgrade_completed"/);
     const failures = SCREEN.match(/track\("billing_flow_failed", \{[^}]*\}/g) || [];
-    expect(failures.length).toBe(3);
+    expect(failures.length).toBe(4);
     for (const f of failures) {
       expect(f).toMatch(/category: "[a-z_]+"/);
       expect(f).not.toMatch(/message|\be\b|error:/);

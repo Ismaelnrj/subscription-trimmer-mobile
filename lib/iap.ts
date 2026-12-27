@@ -20,9 +20,11 @@ import Purchases, {
   PurchasesPackage,
   CustomerInfo,
   LOG_LEVEL,
+  PURCHASES_ERROR_CODE,
 } from "react-native-purchases";
 import * as SecureStore from "expo-secure-store";
 import apiClient from "./api";
+import { hasPaidPlan } from "./premium-status";
 
 // RevenueCat public SDK key (Google platform) — safe to ship in client code,
 // it only authorizes this app to talk to RevenueCat and carries no secret
@@ -152,6 +154,48 @@ export async function retryPendingPremiumSync(): Promise<PremiumSync | null> {
   return syncPremiumWithBackend(pending === "true");
 }
 
+/* A PURCHASE THAT WAS STARTED AND NEVER REPORTED BACK (2026-12-27).
+   Paying often leaves the app: a bank app confirms the card, and Android may
+   end Trimio while it waits. The charge then sits in Google Play and only the
+   RevenueCat SDK can report it, but the SDK is configured on the purchase
+   screen and the tip jar alone, so nothing did until the person happened to
+   open one of them, and Google refunds a purchase nobody acknowledges within
+   three days. The same holds for a payment Play confirms later.
+   So the start is written down before Play is asked, and the next launches
+   look for the answer until there is one. Named with the account that started
+   it, so it is never looked up under another. */
+const PURCHASE_STARTED_KEY = "purchase_started";
+const PURCHASE_WATCH_MS = 7 * 24 * 60 * 60 * 1000;
+
+const forgetStartedPurchase = () => SecureStore.deleteItemAsync(PURCHASE_STARTED_KEY).catch(() => {});
+
+function settledByServer(sync: PremiumSync): boolean {
+  return sync.status === "verified" && hasPaidPlan(sync.user);
+}
+
+export async function resumeStartedPurchase(appUserID: string | undefined): Promise<PremiumSync | null> {
+  const raw = await SecureStore.getItemAsync(PURCHASE_STARTED_KEY);
+  if (!raw || !appUserID) return null;
+  let started: { appUserID?: unknown; at?: unknown } | null = null;
+  try {
+    started = JSON.parse(raw);
+  } catch {
+    // Unreadable is treated as expired below.
+  }
+  if (typeof started?.at !== "number" || Date.now() - started.at > PURCHASE_WATCH_MS) {
+    await forgetStartedPurchase();
+    return null;
+  }
+  if (started.appUserID !== appUserID || !(await setupIAP(appUserID))) return null;
+  /* The cached answer is from before the purchase. Without it the SDK reports
+     what Play is holding first and answers after. */
+  await Purchases.invalidateCustomerInfoCache().catch(() => {});
+  if ((await checkIsPremium()) !== true) return null;
+  const sync = await syncPremiumWithBackend(true);
+  if (settledByServer(sync)) await forgetStartedPurchase();
+  return sync;
+}
+
 /** `null` means the lookup FAILED, which is not the same as "not premium".
  *  Returning false for both is what let an offline phone tell a paying
  *  customer they had no subscription. Every caller must treat null as
@@ -179,6 +223,13 @@ export function isUserCancelled(e: any): boolean {
   return typeof e?.message === "string" && e.message.toLowerCase().includes("cancel");
 }
 
+/** Play accepted the order but the money has not moved yet: a bank that confirms
+ *  later, cash at a till, a parent's approval. Not a failure, and saying so is
+ *  how somebody pays twice. */
+export function isPaymentPending(e: any): boolean {
+  return String(e?.code) === PURCHASES_ERROR_CODE.PAYMENT_PENDING_ERROR;
+}
+
 /** Returns the current offering packages, or [] on failure. */
 export async function getOfferings(): Promise<PurchasesPackage[]> {
   try {
@@ -202,7 +253,18 @@ export async function getOfferings(): Promise<PurchasesPackage[]> {
  * a Premium welcome: a 2xx and a paid account were the same value.
  */
 export async function purchasePackage(pkg: PurchasesPackage): Promise<{ active: boolean; sync: PremiumSync }> {
-  const { customerInfo } = await Purchases.purchasePackage(pkg);
+  await Purchases.getAppUserID()
+    .then((appUserID) => SecureStore.setItemAsync(PURCHASE_STARTED_KEY, JSON.stringify({ appUserID, at: Date.now() })))
+    .catch(() => {});
+  let customerInfo: CustomerInfo;
+  try {
+    ({ customerInfo } = await Purchases.purchasePackage(pkg));
+  } catch (e) {
+    /* Only a cancellation proves nothing was charged. Any other error can come
+       after Play took the money and before RevenueCat could be told. */
+    if (isUserCancelled(e)) await forgetStartedPurchase();
+    throw e;
+  }
   let active = customerInfo.entitlements.active[ENTITLEMENT_ID] !== undefined;
 
   for (let attempt = 0; !active && attempt < 3; attempt++) {
@@ -216,6 +278,7 @@ export async function purchasePackage(pkg: PurchasesPackage): Promise<{ active: 
   }
 
   const sync = await syncPremiumWithBackend(active);
+  if (settledByServer(sync)) await forgetStartedPurchase();
   return { active, sync };
 }
 

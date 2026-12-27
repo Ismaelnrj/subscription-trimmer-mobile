@@ -13,7 +13,7 @@ import { useAuthStore } from "../lib/auth-store";
 import { useCurrencyStore } from "../lib/currency-store";
 import { useThemeStore } from "../lib/theme-store";
 import { prepareNotifications } from "../lib/notifications";
-import { retryPendingPremiumSync } from "../lib/iap";
+import { retryPendingPremiumSync, resumeStartedPurchase } from "../lib/iap";
 import { initAnalytics, track } from "../lib/analytics";
 import { canonicalCategory } from "../lib/category-label";
 import { startOfflineCache } from "../lib/offline-cache";
@@ -175,7 +175,9 @@ export default function RootLayout() {
              The id is re-read at APPLY time rather than captured above,
              because this resolves after an await and the session can change
              underneath it. A mismatch means it is not ours to write. */
+          const { openId } = useAuthStore.getState().user ?? {};
           retryPendingPremiumSync()
+            .then((sync) => sync ?? resumeStartedPurchase(openId))
             .then((sync) => {
               if (!sync || sync.status !== "verified") return;
               const current = useAuthStore.getState().user;
