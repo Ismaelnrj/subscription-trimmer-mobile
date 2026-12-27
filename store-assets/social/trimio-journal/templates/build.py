@@ -33,7 +33,7 @@ def e(s):
 
 def masthead(r, f, logo=True):
     # The handle on every slide (formats.md); the mark beside it except where the closing lockup carries it.
-    brand = (f'<span class="brand"><img src="/img/brand/{f["mark"]}" alt="">@gettrimio</span>' if logo else '<span>@gettrimio</span>')
+    brand = (f'<span class="brand"><img src="/img/brand/{f["mark"]}" alt="">@trimio.subscriptiontracker</span>' if logo else '<span>@trimio.subscriptiontracker</span>')
     # Over a photo the masthead takes the full ink colour: the soft tone measured 4.40:1 on a shaded corner.
     return f'<div class="mast" style="color:{f["ink"] if r.get("art") else f["soft"]}">{brand}<span class="label">{e(r["footer"])}</span></div>'
 
@@ -95,10 +95,10 @@ CSS = """
 body{background:#888;font-family:M;-webkit-font-smoothing:antialiased}
 .slide{position:relative;width:1080px;height:1350px;overflow:hidden;padding:104px 120px 100px}
 .art{position:absolute;inset:0;background-size:cover;background-position:center}
-.mast{position:relative;display:flex;justify-content:space-between;align-items:center;height:44px;font:600 32px/1 M;letter-spacing:.02em}
+.mast{position:relative;display:flex;justify-content:space-between;align-items:center;gap:24px;height:44px;font:600 30px/1 M;letter-spacing:.01em}
 .brand{display:flex;align-items:center;gap:14px}
 .brand img{height:40px}
-.label{font-weight:600}
+.label{font-weight:600;white-space:nowrap}
 h1{font:700 100px/1.04 M;letter-spacing:-.025em;text-wrap:balance}
 .support,.closing,.context,.audit li{text-wrap:balance}
 .hero{position:relative;margin-top:44px}
