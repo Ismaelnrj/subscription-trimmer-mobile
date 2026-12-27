@@ -42,7 +42,10 @@ describe("finding 1: an expired session must not leak its cache into the next on
 
   it("restoring a session goes through the same setter", () => {
     // restoreToken used a bare set(), bypassing the identity check entirely.
-    expect(AUTH).toMatch(/get\(\)\.setUser\(res\.data\)/);
+    const restore = AUTH.slice(AUTH.indexOf("restoreToken: async"));
+    expect(restore).toMatch(/const openWith = async \(user: User\) => \{\s*get\(\)\.setUser\(user\);/);
+    // The one bare set() that touches the user is the sign out.
+    expect(restore.match(/set\(\{ user:[^}]*\}/g)).toEqual(["set({ user: null, isAuthenticated: false }"]);
   });
 });
 

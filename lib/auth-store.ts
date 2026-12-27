@@ -12,6 +12,18 @@ import { isTransientFailure } from "./session-errors";
    can still open the app signed in. See restoreToken. */
 const CACHED_USER_KEY = "auth_user";
 
+// How long the splash waits for the server before the last known user opens the app.
+const SLOW_SERVER_MS = 2500;
+
+async function readCachedUser(): Promise<User | null> {
+  try {
+    const user = JSON.parse((await SecureStore.getItemAsync(CACHED_USER_KEY)) ?? "null");
+    return user && typeof user === "object" ? user : null;
+  } catch {
+    return null;
+  }
+}
+
 interface User {
   id: number;
   openId: string;
@@ -168,21 +180,45 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   },
 
   restoreToken: async () => {
+    // Through setUser, not a bare set(), so restoring a session runs the same
+    // identity check and analytics identify as every other path.
+    const openWith = async (user: User) => {
+      get().setUser(user);
+      /* Before the splash lifts, so the first screen paints from the saved copy
+         while its own fetch is still in flight. */
+      if (user?.id != null) {
+        await restoreOfflineCache(user.id);
+        // After the copy, so waiting entries land on top of the saved list.
+        await loadPending(user.id);
+      }
+    };
+    let lastUser: User | null = null;
     try {
       const token = await SecureStore.getItemAsync("auth_token");
       if (token) {
         const apiClient = (await import("./api")).default;
-        const res = await apiClient.get("/auth/me");
-        // Through setUser, not a bare set(), so restoring a session runs the
-        // same identity check and analytics identify as every other path.
-        get().setUser(res.data);
-        /* Before the splash lifts, so the first screen paints from the saved
-           copy while its own fetch is still in flight. */
-        if (res.data?.id != null) {
-          await restoreOfflineCache(res.data.id);
-          // After the copy, so waiting entries land on top of the saved list.
-          await loadPending(res.data.id);
+        const answer: Promise<User> = apiClient.get("/auth/me").then((res) => res.data);
+        answer.catch(() => {});
+        lastUser = await readCachedUser();
+        const opened = lastUser;
+        /* A SERVER THAT ONLY HANGS DOES NOT HOLD THE LAUNCH (2026-12-27). The
+           call has 20 seconds and two retries, so a dead connection kept the
+           splash up for about a minute. The last known user opens the app
+           after a moment, as it does offline, and the answer is applied when
+           it comes, unless the session or its user changed in between. */
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        const slow = opened !== null && await Promise.race([
+          answer.then(() => false, () => false),
+          new Promise<boolean>((resolve) => { timer = setTimeout(() => resolve(true), SLOW_SERVER_MS); }),
+        ]);
+        clearTimeout(timer);
+        if (slow && opened) {
+          await openWith(opened);
+          // A refusal needs nothing here: lib/api.ts signs out on one by itself.
+          answer.then((user) => { if (get().user === opened) get().setUser(user); }).catch(() => {});
+          return;
         }
+        await openWith(await answer);
       }
     } catch (error) {
       /* Only a server that REFUSED the session ends it. This used to delete
@@ -190,24 +226,11 @@ export const useAuthStore = create<AuthState>((set, get) => ({
          minute a Railway deploy restarts the server, signed the person out.
          On a transient failure the tokens stay, and the last known user opens
          the app; screens then show their own offline errors, and the next
-         launch with a connection refreshes the user properly. */
+         launch with a connection refreshes the user properly. Without a usable
+         copy it falls through to the login screen, tokens intact, so signing in
+         again simply replaces them. */
       if (isTransientFailure(error)) {
-        try {
-          const cached = await SecureStore.getItemAsync(CACHED_USER_KEY);
-          if (cached) {
-            const user = JSON.parse(cached);
-            get().setUser(user);
-            /* The reason the copy exists: no server, so the screens would
-               otherwise open on an error. */
-            if (user?.id != null) {
-              await restoreOfflineCache(user.id);
-              await loadPending(user.id);
-            }
-          }
-        } catch {
-          // No usable copy: fall through to the login screen, tokens intact,
-          // so signing in again simply replaces them.
-        }
+        if (lastUser) await openWith(lastUser).catch(() => {});
       } else {
         await SecureStore.deleteItemAsync("auth_token").catch(() => {});
         await SecureStore.deleteItemAsync("refresh_token").catch(() => {});

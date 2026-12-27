@@ -1,0 +1,121 @@
+/* The launch does not wait for a server that hangs (2026-12-27). Runs the real
+   lib/auth-store.ts, compiled here because jest cannot follow its import()
+   calls; storage, server and the caches are stand ins. */
+import { readFileSync } from "fs";
+import { join } from "path";
+import * as ts from "typescript";
+
+const storage = new Map<string, string>();
+let ask: () => Promise<any>;
+const quiet = async () => {};
+const modules: Record<string, any> = {
+  zustand: jest.requireActual("zustand"),
+  "expo-secure-store": {
+    getItemAsync: async (k: string) => storage.get(k) ?? null,
+    setItemAsync: async (k: string, v: string) => void storage.set(k, v),
+    deleteItemAsync: async (k: string) => void storage.delete(k),
+  },
+  "./api": { __esModule: true, default: { get: () => ask() } },
+  "./analytics": { identifyUser: () => {}, resetAnalytics: () => {} },
+  "./query-client": { resetQueryCache: quiet },
+  "./offline-cache": { forgetOfflineCache: quiet, restoreOfflineCache: quiet },
+  "./pending-subscriptions": { forgetPending: quiet, loadPending: quiet },
+  "./currency-store": { useCurrencyStore: { getState: () => ({ clearCurrencyChoice: quiet }) } },
+  "./notification-scheduler": { cancelAllReminders: quiet, setFreePremiumEnd: quiet },
+  "./premium-status": jest.requireActual("../lib/premium-status"),
+  "./session-errors": jest.requireActual("../lib/session-errors"),
+};
+const { outputText } = ts.transpileModule(readFileSync(join(__dirname, "../lib/auth-store.ts"), "utf8"), {
+  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020, esModuleInterop: true },
+});
+const exported: any = {};
+new Function("exports", "require", outputText)(exported, (name: string) => {
+  if (!(name in modules)) throw new Error(`no stand in for ${name}`);
+  return modules[name];
+});
+const { useAuthStore } = exported;
+
+const saved = { id: 7, name: "saved", isPaid: false };
+const fresh = { id: 7, name: "fresh", isPaid: true };
+const state = () => useAuthStore.getState();
+const tick = async (ms: number) => { await jest.advanceTimersByTimeAsync(ms); };
+
+let answer: (user: any) => void;
+let refuse: (error: any) => void;
+
+beforeEach(() => {
+  jest.useFakeTimers();
+  storage.clear();
+  storage.set("auth_token", "a");
+  storage.set("refresh_token", "r");
+  storage.set("auth_user", JSON.stringify(saved));
+  ask = () => new Promise((resolve, reject) => { answer = (data) => resolve({ data }); refuse = reject; });
+  useAuthStore.setState({ user: null, isAuthenticated: false, isLoading: true });
+});
+afterEach(() => jest.useRealTimers());
+
+it("a hanging server opens the app with the last known user, and the late answer lands", async () => {
+  state().restoreToken();
+  await tick(2000);
+  expect(state().isLoading).toBe(true);
+  await tick(1000);
+  expect(state()).toMatchObject({ isLoading: false, isAuthenticated: true, user: { name: "saved" } });
+  answer(fresh);
+  await tick(0);
+  expect(state().user).toMatchObject({ name: "fresh", isPaid: true });
+});
+
+it("a server that answers in time is the only one asked for", async () => {
+  state().restoreToken();
+  await tick(300);
+  answer(fresh);
+  await tick(0);
+  expect(state()).toMatchObject({ isLoading: false, user: { name: "fresh" } });
+  expect(jest.getTimerCount()).toBe(0);
+});
+
+it("a late failure changes nothing: the session and its tokens stay", async () => {
+  state().restoreToken();
+  await tick(3000);
+  refuse({ message: "Network Error" });
+  await tick(0);
+  expect(state().isAuthenticated).toBe(true);
+  expect(storage.get("refresh_token")).toBe("r");
+});
+
+it("a refusal in time still ends the session", async () => {
+  state().restoreToken();
+  await tick(300);
+  refuse({ response: { status: 401 } });
+  await tick(0);
+  expect(state()).toMatchObject({ isAuthenticated: false, user: null, isLoading: false });
+  expect(storage.has("refresh_token")).toBe(false);
+});
+
+it("a late answer never brings back a session that was signed out meanwhile", async () => {
+  state().restoreToken();
+  await tick(3000);
+  state().setUser(null);
+  answer(fresh);
+  await tick(0);
+  expect(state().user).toBeNull();
+});
+
+it("with no saved user it waits for the server, and offline still opens the saved one", async () => {
+  storage.delete("auth_user");
+  state().restoreToken();
+  await tick(10000);
+  expect(state().isLoading).toBe(true);
+  answer(fresh);
+  await tick(0);
+  expect(state().user).toMatchObject({ name: "fresh" });
+
+  storage.set("auth_user", JSON.stringify(saved));
+  useAuthStore.setState({ user: null, isAuthenticated: false, isLoading: true });
+  state().restoreToken();
+  await tick(100);
+  refuse({ message: "Network Error" });
+  await tick(0);
+  expect(state()).toMatchObject({ isLoading: false, user: { name: "saved" } });
+  expect(storage.get("auth_token")).toBe("a");
+});

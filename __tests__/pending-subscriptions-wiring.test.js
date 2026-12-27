@@ -102,8 +102,10 @@ describe("whose they are", () => {
   });
 
   it("both launch paths load them after the offline copy, for the same user", () => {
-    expect(auth).toMatch(/await restoreOfflineCache\(res\.data\.id\);[\s\S]{0,120}await loadPending\(res\.data\.id\);/);
-    expect(auth).toMatch(/await restoreOfflineCache\(user\.id\);\s*await loadPending\(user\.id\);/);
+    // One helper opens the app, with the server's answer or the last known user.
+    expect(auth).toMatch(/const openWith = async \(user: User\) => \{[\s\S]*?await restoreOfflineCache\(user\.id\);[\s\S]{0,120}await loadPending\(user\.id\);/);
+    expect(auth).toMatch(/await openWith\(await answer\);/);
+    expect((auth.match(/await openWith\((opened|lastUser)\)/g) || []).length).toBe(2);
   });
 
   it("the offline copy never stores a waiting row as if it were saved", () => {
