@@ -101,11 +101,6 @@ export default function AccountSettingsScreen() {
     onError: () => Alert.alert(t("common.error"), t("accountSettings.errSettings")),
   });
 
-  // A save button is filled once there is something to save, so the screen has
-  // one main action: the field the person is in.
-  const nameDirty = name.trim() !== (user?.name || "");
-  const passwordDirty = !!(currentPassword || newPassword || confirmPassword);
-
   const handleSaveName = () => profileMutation.mutate({ name: name.trim() });
 
   const handleDeleteAccount = () => {
@@ -245,10 +240,10 @@ export default function AccountSettingsScreen() {
                 {settings?.budgetGoal != null ? `\n${t("accountSettings.currentGoal", { amount: `${fmtC(settings.budgetGoal)}` })}` : ""}
               </Text>
               <View style={{ flexDirection: "row", gap: space.s, marginTop: space.m }}>
-                <TouchableOpacity style={[styles.saveButton, !budgetDirty && styles.saveButtonIdle, { flex: 1 }]} onPress={handleSaveBudget} disabled={settingsMutation.isLoading} accessibilityRole="button">
+                <TouchableOpacity style={[styles.saveButton, { flex: 1 }]} onPress={handleSaveBudget} disabled={settingsMutation.isLoading} accessibilityRole="button">
                   {settingsMutation.isLoading
-                    ? <ActivityIndicator color={budgetDirty ? c.onAction : c.text} />
-                    : <Text style={[styles.saveButtonText, !budgetDirty && styles.saveButtonTextIdle]}>{t("accountSettings.saveGoal")}</Text>
+                    ? <ActivityIndicator color={c.onAction} />
+                    : <Text style={styles.saveButtonText}>{t("accountSettings.saveGoal")}</Text>
                   }
                 </TouchableOpacity>
                 {settings?.budgetGoal != null && (
@@ -283,10 +278,10 @@ export default function AccountSettingsScreen() {
                 />
               </View>
               <Text style={styles.infoText}>{t("accountSettings.thresholdHint", { amount: fmtC(50, currency.code) })}</Text>
-              <TouchableOpacity style={[styles.saveButton, !thresholdDirty && styles.saveButtonIdle, { marginTop: space.m }]} onPress={handleSaveAlertThreshold} disabled={settingsMutation.isLoading} accessibilityRole="button">
+              <TouchableOpacity style={[styles.saveButton, { marginTop: space.m }]} onPress={handleSaveAlertThreshold} disabled={settingsMutation.isLoading} accessibilityRole="button">
                 {settingsMutation.isLoading
-                  ? <ActivityIndicator color={thresholdDirty ? c.onAction : c.text} />
-                  : <Text style={[styles.saveButtonText, !thresholdDirty && styles.saveButtonTextIdle]}>{t("accountSettings.saveThreshold")}</Text>
+                  ? <ActivityIndicator color={c.onAction} />
+                  : <Text style={styles.saveButtonText}>{t("accountSettings.saveThreshold")}</Text>
                 }
               </TouchableOpacity>
             </View>
@@ -311,10 +306,10 @@ export default function AccountSettingsScreen() {
               editable={false}
             />
             <Text style={styles.infoText}>{t("accountSettings.emailCannotChange")}</Text>
-            <TouchableOpacity style={[styles.saveButton, !nameDirty && styles.saveButtonIdle, { marginTop: space.m }]} onPress={handleSaveName} disabled={profileMutation.isLoading} accessibilityRole="button">
+            <TouchableOpacity style={[styles.saveButton, { marginTop: space.m }]} onPress={handleSaveName} disabled={profileMutation.isLoading} accessibilityRole="button">
               {profileMutation.isLoading
-                ? <ActivityIndicator color={nameDirty ? c.onAction : c.text} />
-                : <Text style={[styles.saveButtonText, !nameDirty && styles.saveButtonTextIdle]}>{t("accountSettings.saveName")}</Text>
+                ? <ActivityIndicator color={c.onAction} />
+                : <Text style={styles.saveButtonText}>{t("accountSettings.saveName")}</Text>
               }
             </TouchableOpacity>
           </View>
@@ -337,10 +332,10 @@ export default function AccountSettingsScreen() {
             <Text style={styles.label}>{t("accountSettings.confirmPassword")}</Text>
             <TextInput style={styles.input} value={confirmPassword} onChangeText={setConfirmPassword}
               placeholder={t("accountSettings.confirmPasswordPlaceholder")} placeholderTextColor={c.placeholder} secureTextEntry autoComplete="new-password" accessibilityLabel={t("accountSettings.confirmPassword")} />
-            <TouchableOpacity style={[styles.saveButton, !passwordDirty && styles.saveButtonIdle]} onPress={handleChangePassword} disabled={passwordMutation.isLoading} accessibilityRole="button">
+            <TouchableOpacity style={styles.saveButton} onPress={handleChangePassword} disabled={passwordMutation.isLoading} accessibilityRole="button">
               {passwordMutation.isLoading
-                ? <ActivityIndicator color={passwordDirty ? c.onAction : c.text} />
-                : <Text style={[styles.saveButtonText, !passwordDirty && styles.saveButtonTextIdle]}>{t("accountSettings.changePasswordBtn")}</Text>
+                ? <ActivityIndicator color={c.onAction} />
+                : <Text style={styles.saveButtonText}>{t("accountSettings.changePasswordBtn")}</Text>
               }
             </TouchableOpacity>
           </View>
@@ -481,8 +476,6 @@ function makeStyles(c: AppColors) {
       alignItems: "center", justifyContent: "center", marginTop: space.xs,
     },
     saveButtonText: { ...typeScale.bodyStrong, color: c.onAction },
-    saveButtonIdle: { backgroundColor: c.card, borderWidth: 1, borderColor: c.border },
-    saveButtonTextIdle: { color: c.text },
     infoText: { ...typeScale.caption, color: c.textSecondary, marginTop: space.xs },
     note: { ...typeScale.body, color: c.textSecondary },
     currencyRow: {

@@ -28,8 +28,15 @@ export type Announcement = { id: string; date: string; items: { icon: string; ke
 
 export const ANNOUNCEMENTS: Announcement[] = [
   {
-    // The design pass, trials first and the audit's app fixes, 2026-12-27. Dated just AFTER
-    // the expected publish; re-date it first if the publish happens later.
+    // The save buttons in Account settings, 2026-12-27. Dated just AFTER the
+    // expected publish; re-date it first if the publish happens later.
+    id: "2026-12-29-save-buttons",
+    date: "2026-12-29T23:00:00Z",
+    items: [{ icon: "content-save-outline", key: "whatsNew.saveButtons" }],
+  },
+  {
+    // The design pass, trials first and the audit's app fixes, published
+    // 2026-12-27T22:44:13Z; dated just after it.
     id: "2026-12-28-calmer",
     date: "2026-12-28T23:00:00Z",
     items: [

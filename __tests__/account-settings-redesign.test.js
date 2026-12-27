@@ -42,10 +42,11 @@ describe("the Account settings screen", () => {
     expect([...SRC.matchAll(/set(?:Budget|Threshold)Dirty\(false\)/g)]).toHaveLength(2);
   });
 
-  it("fills a save button only when there is something to save", () => {
-    for (const d of ["budgetDirty", "thresholdDirty", "nameDirty", "passwordDirty"]) {
-      expect(SRC).toContain(`!${d} && styles.saveButtonIdle`);
-      expect(SRC).toContain(`!${d} && styles.saveButtonTextIdle`);
-    }
+  // White until something was typed read as "not a button" (the owner,
+  // 2026-12-27: "those buttons should be like the rest").
+  it("shows all four save buttons in the bright fill, always", () => {
+    expect(SRC.match(/<TouchableOpacity style=\{(\[styles\.saveButton, \{ (flex: 1|marginTop: space\.m) \}\]|styles\.saveButton)\}/g)).toHaveLength(4);
+    expect(SRC).toMatch(/saveButton: \{\s*backgroundColor: c\.action,/);
+    expect(SRC).not.toMatch(/saveButton\w*Idle/);
   });
 });
