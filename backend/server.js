@@ -2971,11 +2971,12 @@ app.post('/api/auth/refresh', async (req, res) => {
            THE TOKEN WAS COPIED: the replacement has been used, so two holders
            exist, and every session ends (audit 2026-12-15). A thief who presents
            the copy while the replacement is still unused gets a session until
-           the owner's phone presents that withdrawn replacement, which names no
-           successor and so lands here and ends them all.
+           the owner's phone presents the withdrawn replacement, which ends them
+           all at once, with no grace: a withdrawn token in use is two holders.
            FOR UPDATE, so two retries of one token queue up instead of the
            second reading the first as a theft. */
         const REUSE_GRACE_MS = 60 * 1000;
+        const WITHDRAWN = 'withdrawn';
         const spent = await client.query('SELECT user_id, spent_at, successor_hash FROM spent_refresh_tokens WHERE token_hash = $1 FOR UPDATE', [hash]);
         const was = spent.rows[0];
         const unused = was && was.successor_hash
@@ -2984,14 +2985,14 @@ app.post('/api/auth/refresh', async (req, res) => {
         if (unused.rows[0] && new Date(unused.rows[0].expires_at) >= new Date()) {
           issued = await issueTokens(was.user_id, client);
           await client.query(
-            'INSERT INTO spent_refresh_tokens (token_hash, user_id, spent_at) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING',
-            [was.successor_hash, was.user_id, new Date()]
+            'INSERT INTO spent_refresh_tokens (token_hash, user_id, spent_at, successor_hash) VALUES ($1, $2, $3, $4) ON CONFLICT DO NOTHING',
+            [was.successor_hash, was.user_id, new Date(), WITHDRAWN]
           );
           await client.query(
             'UPDATE spent_refresh_tokens SET successor_hash = $1 WHERE token_hash = $2',
             [hashToken(issued.refreshToken), hash]
           );
-        } else if (was && Date.now() - new Date(was.spent_at).getTime() > REUSE_GRACE_MS) {
+        } else if (was && (was.successor_hash === WITHDRAWN || Date.now() - new Date(was.spent_at).getTime() > REUSE_GRACE_MS)) {
           await client.query('DELETE FROM refresh_tokens WHERE user_id = $1', [was.user_id]);
           await client.query(
             'UPDATE users SET sessions_revoked_at = $1, refresh_token_hash = NULL, refresh_token_expires = NULL WHERE id = $2',

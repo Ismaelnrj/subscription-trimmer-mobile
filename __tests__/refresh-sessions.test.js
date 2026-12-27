@@ -171,7 +171,7 @@ describe("refresh tokens are per session", () => {
     const owner = await t.refresh(phone.refreshToken); // the phone holds this one
     const thief = await t.refresh(phone.refreshToken); // the copied old token
     expect(thief.status).toBe(200);
-    t.spent.get(t.hashToken(owner.body.refreshToken)).spent_at = new Date(Date.now() - 120 * 1000);
+    // At once, inside the minute in which an ordinary spent token is only refused.
     expect((await t.refresh(owner.body.refreshToken)).status).toBe(401);
     expect(t.revoked).toEqual([7]);
     expect((await t.refresh(thief.body.refreshToken)).status).toBe(401);
