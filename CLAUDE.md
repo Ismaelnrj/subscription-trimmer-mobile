@@ -336,19 +336,16 @@ history. It had reached 505 KB, about 126,000 tokens read into every session.
 
 Keep this short and current. As of 2026-12-27.
 
-- WAITING FOR ONE `eas update` by the owner, everything on master: the audit of 2026-12-27
-  (its backend half is live; purchases picked up at the next launch, the launch on a
-  hanging server, screen reader names) [grep: THE DEEP AUDIT, MONEY, DATA, CRASHES AND DOWNTIME FIRST]
-  and the design pass with the bright mint main button (60-30-10)
-  [grep: THE DESIGN PASS IS APPROVED, AND THE BUTTON TO PRESS IS BRIGHT]; and trials first
-  with Add in the dashboard's header [grep: TRIALS FIRST, AND ADD IN THE HEADER].
-- PHONES run the update published `2026-12-16T17:10:15.267Z`, `Update ID:
-  01a27fd5-4de3-7e06-b05d-3385dfe0c558`, read off the owner's build 44 screenshot
-  2026-12-16 (1.0.7, runtime 1.0.6, not embedded, Play updates up to date): the
-  yearly plan in money, on runtime 1.0.6 (builds 43 and 44, internal testing)
-  [grep: THE PAYWALL MONEY PUBLISH LANDED]. Builds 40 to 42 (production) stay on
-  the age check, `01a27a11-264f-7109-ba5e-faee8d035ff2` of 2026-12-15T14:17:53.999Z,
-  their last [grep: THE AGE CHECK PUBLISH LANDED].
+- WAITING FOR ONE SMALL `eas update` by the owner: the four save buttons in Account
+  settings are bright too [grep: THE SAVE BUTTONS ARE BRIGHT TOO].
+- PHONES run the update published `2026-12-27T22:44:13.356Z`, `Update ID:
+  01a2b9ad-03ac-7bee-ac28-61036764a50e`, read off the owner's build 44 screenshot
+  2026-12-27 (1.0.7, runtime 1.0.6, not embedded, Play updates up to date), from
+  `c1919c6b`: the audit's app fixes, the design pass, trials first
+  [grep: THE DESIGN AND AUDIT PUBLISH LANDED]. The one before it was
+  `01a27fd5-4de3-7e06-b05d-3385dfe0c558` [grep: THE PAYWALL MONEY PUBLISH LANDED].
+  Builds 40 to 42 stay on the age check, `01a27a11-264f-7109-ba5e-faee8d035ff2` of
+  2026-12-15T14:17:53.999Z, their last [grep: THE AGE CHECK PUBLISH LANDED].
   The owner reported setting `MIN_ANDROID_VERSION_CODE=42` in Railway (not
   read from here), so builds 40 and 41 are asked to update; it goes to 44 on or
   after 2026-12-30.

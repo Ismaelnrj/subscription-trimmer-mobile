@@ -1,6 +1,6 @@
 # Session handoff
 
-Written: 2026-12-27 about 22:30Z, by the Claude session on `claude/tender-johnson-o9n236`.
+Written: 2026-12-27 about 23:00Z, by the Claude session on `claude/tender-johnson-o9n236`.
 Read this right after CLAUDE.md. It can be stale: check `git log --since=2026-12-27`
 before trusting it, and REWRITE it (do not append) before a session ends.
 `docs/history.md` stays the append only log; this file is only "where we are".
@@ -15,13 +15,14 @@ passes, stay on this model. Levers: `trimio-lean`, "The weekly budget".
 ## 2. Current state
 
 - APP: build 44 (1.0.7, runtime 1.0.6) live on Play at 100% since 2026-12-16; phones on
-  update `01a27fd5-...` (2026-12-16T17:10:15Z). Next versionCode 45.
+  update `01a2b9ad-...` (2026-12-27T22:44:13Z, from `c1919c6b`). Next versionCode 45.
 - THE AUDIT and THE DESIGN PASS (2026-12-27) are on master. The audit's backend half went
-  out with the push; everything on phones waits for ONE `eas update` by the owner, who
-  asked for it (history: THE DEEP AUDIT; THE DESIGN PASS IS APPROVED). The main button is
+  out with the push, the app half with that update (history: THE DEEP AUDIT; THE DESIGN
+  PASS IS APPROVED). The main button is
   now Soft Mint with a navy label (`action`, `onAction`); chosen states stay navy.
-  Also in that publish: trials first and Add in the dashboard's header, from the owner's
+  Also in that update: trials first and Add in the dashboard's header, from the owner's
   `Trimio_UI.md` (history: TRIALS FIRST, AND ADD IN THE HEADER).
+  WAITING for a small `eas update`: the save buttons in Account settings, `0e7d193a`.
 - SITE: real app screenshots, every Play button carries `utm_source=site`. Google Ads not
   yet. Search Console never read; Bing Webmaster Tools never set up.
 - INSTAGRAM, run by this chat (not YouTube). SCHEDULED in vidIQ, all with the owner's yes:
@@ -75,9 +76,10 @@ and trials first, `f148742e`, both merged at the owner's yes.
 
 One task per chat.
 
-1. THE `eas update`: the owner pulls, compares `git rev-parse HEAD`, publishes and sends
-   the Build Info text or screenshot (a new Update ID, not `01a27fd5-...`); then record it
-   here and in CLAUDE.md. Re-date the What's new entry if it is after 2026-12-28T23:00Z.
+1. THE SMALL `eas update` (the save buttons): the owner pulls, compares `git rev-parse
+   HEAD`, publishes and sends the Build Info (a new Update ID, not `01a2b9ad-...`); then
+   record it here and in CLAUDE.md. Re-date the What's new entry if it is after
+   2026-12-29T23:00Z.
    ALSO OPEN: a yes or no for the 28 December post on Instagram, before Mon 17:15 UTC.
 2. THE FOUNDER VIDEO, first minute only: needs a screenshot of the owner's own Stats
    screen (`tools/reels/README.md`, "The founder video").

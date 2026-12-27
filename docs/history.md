@@ -10992,3 +10992,20 @@ owner's yes the same evening, on phones with the next publish.
   target under 48 dp. The 150% was emulated in the browser, not a phone's font setting: there
   a total over 1,000 was cut (Android has `adjustsFontSizeToFit`) and the German tab labels
   touch, the tab bar untouched. The spec's fallback colours were not needed.
+
+## 2026-12-27: THE DESIGN AND AUDIT PUBLISH LANDED, AND THE SAVE BUTTONS ARE BRIGHT TOO
+
+READ off the owner's screenshot of the panel (build 44, 1.0.7, runtime 1.0.6, channel
+production, embedded false): Update ID `01a2b9ad-03ac-7bee-ac28-61036764a50e`, published
+2026-12-27T22:44:13.356Z, "You are on the latest version". New against `01a27fd5-...`.
+Master stood at `c1919c6b` from 22:19Z, so that is what it carries: the audit's app fixes,
+the design pass and trials first. The two phone checks asked for with it (a total over
+1,000 at the largest font, the German tab labels) were not reported on.
+
+The owner's second screenshot, Account settings: "those buttons should be like the rest as
+well and not completely white". The four save buttons (goal, threshold, name, password)
+were white until something was typed; a button that can be pressed reads as one only in
+the bright fill. Commit `0e7d193a`, always filled now, the test turned round and seen to fail
+on the old screen. Still white on purpose: a button that cannot be pressed yet (the
+paywall without a price, the code screen while it waits) and a second choice beside a
+bright one (redeeming a code under sharing yours, a screen's second Premium card).
