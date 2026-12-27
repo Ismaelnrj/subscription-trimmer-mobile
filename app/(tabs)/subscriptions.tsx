@@ -1045,9 +1045,6 @@ export default function SubscriptionsScreen() {
                 <MaterialCommunityIcons name="receipt" size={52} color={c.border} style={{ marginBottom: space.m }} />
                 <Text style={styles.emptyStateTitle}>{t("subscriptions.emptyTitle")}</Text>
                 <Text style={styles.emptyStateSubtext}>{t("subscriptions.emptySubtext")}</Text>
-                <TouchableOpacity style={styles.emptyStateButton} onPress={openAdd} accessibilityRole="button">
-                  <Text style={styles.emptyStateButtonText}>{t("subscriptions.addExpense")}</Text>
-                </TouchableOpacity>
                 <TouchableOpacity
                   accessibilityRole="button"
                   style={styles.examplesButton}
@@ -1095,7 +1092,7 @@ export default function SubscriptionsScreen() {
                     ? {
                         text: trialDaysLeft === 0
                           ? t("subscriptions.trialEndsSoon_today")
-                          : t("subscriptions.trialEndsSoon_days", { days: trialDaysLeft }),
+                          : t("subscriptions.trialEndsSoon_days", { count: trialDaysLeft }),
                         color: c.warning,
                       }
                     : {
@@ -1130,7 +1127,7 @@ export default function SubscriptionsScreen() {
                       <LogoImage name={sub.name} category={sub.category} size={ROW_LOGO} />
                       <View style={styles.subText}>
                         <Text style={styles.subName} numberOfLines={1}>{sub.name}</Text>
-                        <Text style={[styles.subMeta, { color: meta.color }]} numberOfLines={1}>{meta.text}</Text>
+                        <Text style={[styles.subMeta, { color: meta.color }]} numberOfLines={2}>{meta.text}</Text>
                         {sub.priceIncrease && (
                           <Text style={[styles.subMeta, { color: c.danger }]} numberOfLines={1}>
                             {t("subscriptions.priceUp", { amount: fmtC(sub.priceIncrease.to - sub.priceIncrease.from, sub.currency) })}

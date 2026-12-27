@@ -25,7 +25,7 @@ const ROOT = path.join(__dirname, "..");
 const ALLOWED = {
   "app/insights.tsx": {
     'tip.id === "all-good" ? c.success': "the all clear tip: nothing to fix",
-    "savingsLine: {": "money a recommendation would save",
+    "savingsFigure: {": "money a recommendation would save",
     "savingsHint: {": "money a recommendation would save",
   },
   "app/alerts.tsx": {

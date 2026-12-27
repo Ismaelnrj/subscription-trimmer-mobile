@@ -3,6 +3,7 @@ import { View, Text, Image, StyleSheet, TouchableOpacity, useWindowDimensions } 
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 import { useTranslation } from "react-i18next";
+import { StageGlow } from "./StageGlow";
 import { useTheme, useIsDark, space, STAGE, type as typeScale } from "../lib/theme";
 
 // Cut by tools/make-app-marks.py from the generator's own mark; never drawn
@@ -69,6 +70,7 @@ export function AuthStage({ title, lead, compact = false, onBack }: StageProps) 
         resizeMode="stretch"
         {...hidden}
       />
+      <StageGlow />
       {!compact && textHeight !== null ? (
         <Image
           source={STAGE_LENS}

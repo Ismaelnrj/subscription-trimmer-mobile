@@ -167,6 +167,16 @@ export const STAGE = {
   bottom: "#1B4A4C",
   ink: "#F2F1EC",
   lead: "#C5D0D6",
+  /* The glow in the corner and the frosted panels, 2026-12-27. Measured at the
+     worst point, the glow at full strength on the stage's lightest colour: lead
+     on the glow 4.58:1, ink on glass over the glow 4.98:1. So glass takes ink
+     only (lead on it is 3.58:1), and neither may get lighter.
+     There is no blur, which is why glass exists only here, over art we drew.
+     Over a list, what is behind it decides the contrast and nobody can measure
+     that, so the tab bar and the sheets stay solid. */
+  glow: ["rgba(85,198,163,0.18)", "rgba(85,198,163,0.10)", "rgba(85,198,163,0.04)", "rgba(85,198,163,0)", "rgba(85,198,163,0)"],
+  glass: "rgba(255,255,255,0.10)",
+  glassEdge: "rgba(255,255,255,0.16)",
 } as const;
 
 /* THE SWITCH TOKENS, 2026-11-12. Android draws a React Native Switch with

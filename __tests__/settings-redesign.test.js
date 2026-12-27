@@ -8,8 +8,8 @@
      that looked tappable and did nothing;
    - theme and language are segmented controls in ink, never white on primary
      (4.02:1 in dark mode);
-   - the floating add button covers this screen too, so it reserves the same
-     clearance as every other screen that draws it. */
+   - no floating add button: it sat on the last row's chevron, and nothing is
+     added in Settings (2026-12-27). */
 const fs = require("fs");
 const path = require("path");
 const ROOT = path.join(__dirname, "..");
@@ -47,8 +47,8 @@ describe("the Settings screen", () => {
     expect((SRC.match(/accessibilityRole="radiogroup"/g) || []).length).toBe(2);
   });
 
-  it("reserves room for the floating add button", () => {
-    expect(SRC).toContain("paddingBottom: FAB_SCROLL_CLEARANCE");
+  it("carries no floating add button: nothing is added in Settings", () => {
+    expect(SRC).not.toContain("FAB_SCROLL_CLEARANCE");
   });
 
   it("keeps every size on the scale, nothing under 13, no uppercase labels", () => {

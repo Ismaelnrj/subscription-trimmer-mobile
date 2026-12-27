@@ -41,10 +41,10 @@ export function GlobalFab() {
     router.push("/(tabs)/subscriptions?from=fab");
   };
 
-  // Subscriptions already has its own persistent add button, so the
-  // floating one would just duplicate it (and could sit over the last row
-  // of a long list) — skip rendering it there.
-  if (pathname === "/subscriptions") return null;
+  // One main action per screen (2026-12-27). Adding is it on the dashboard and
+  // the calendar. Subscriptions has its own add button; on Stats this one sat on
+  // the chart, and in Settings on the last row's chevron.
+  if (pathname !== "/" && pathname !== "/calendar") return null;
 
   const bottomOffset = TAB_BAR_CONTENT_HEIGHT + Math.max(insets.bottom, 8) + FAB_GAP_ABOVE_BAR;
 

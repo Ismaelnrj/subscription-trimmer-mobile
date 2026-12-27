@@ -171,3 +171,50 @@ describe("the greys that failed cannot come back", () => {
     expect(values).not.toContain(hex);
   });
 });
+
+/* The navy stage carries a glow in its corner and frosted panels (2026-12-27).
+   Neither has one ground, so the ratios are taken at the worst point: the glow
+   at full strength on the stage's lightest colour. */
+describe("text on the stage's glow and glass", () => {
+  const at = SRC.indexOf("export const STAGE = {");
+  const block = SRC.slice(at, SRC.indexOf("} as const;", at));
+  const rgba = (key) => {
+    const m = new RegExp(`${key}: \\[?"rgba\\((\\d+),(\\d+),(\\d+),([\\d.]+)\\)"`).exec(block);
+    return { c: [m[1], m[2], m[3]].map(Number), a: Number(m[4]) };
+  };
+  const over = ({ c, a }, hex) =>
+    "#" + [1, 3, 5].map((i, n) => Math.round(c[n] * a + parseInt(hex.substr(i, 2), 16) * (1 - a)).toString(16).padStart(2, "0")).join("");
+  const S = theme("STAGE");
+  const lit = over(rgba("glow"), S.bottom);
+
+  it("the glow starts at its strongest and ends clear", () => {
+    const steps = [...block.slice(block.indexOf("glow: [")).split("]")[0].matchAll(/,([\d.]+)\)"/g)].map((m) => Number(m[1]));
+    expect(steps.length).toBe(5);
+    expect(steps).toEqual([...steps].sort((a, b) => b - a));
+    expect(steps.slice(-2)).toEqual([0, 0]);
+  });
+
+  it("ink and lead clear the floor on the glow", () => {
+    expect(ratio(S.ink, lit)).toBeGreaterThanOrEqual(NORMAL_TEXT);
+    expect(ratio(S.lead, lit)).toBeGreaterThanOrEqual(NORMAL_TEXT);
+  });
+
+  it("ink clears it on glass over the glow, and only ink is set there", () => {
+    expect(ratio(S.ink, over(rgba("glass"), lit))).toBeGreaterThanOrEqual(NORMAL_TEXT);
+    const stage = fs.readFileSync(path.join(__dirname, "..", "components", "ScreenStage.tsx"), "utf8");
+    expect(stage).toMatch(/style=\{styles\.glass\}><Text style=\{styles\.meta\}/);
+    expect(stage).toMatch(/meta: \{[^}]*color: STAGE\.ink/);
+  });
+
+  it("glass stays on the stage: over a list nobody can measure what is behind it", () => {
+    const users = [];
+    const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).forEach((e) => {
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) return walk(p);
+      if (e.name.endsWith(".tsx") && /STAGE\.glass/.test(fs.readFileSync(p, "utf8"))) users.push(e.name);
+    });
+    walk(path.join(__dirname, "..", "app"));
+    walk(path.join(__dirname, "..", "components"));
+    expect(users).toEqual(["ScreenStage.tsx"]);
+  });
+});

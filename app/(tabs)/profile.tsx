@@ -9,7 +9,6 @@ import { useDateFormat } from "../../lib/date-locale";
 import { useTheme, AppColors, space, radius, STAGE, type as typeScale, font } from "../../lib/theme";
 import { useLanguageStore } from "../../lib/language-store";
 import { useThemeStore, ThemeMode } from "../../lib/theme-store";
-import { FAB_SCROLL_CLEARANCE } from "../../components/GlobalFab";
 import { ScreenStage } from "../../components/ScreenStage";
 
 /* Each language by its own name, never translated: somebody who cannot read
@@ -217,7 +216,7 @@ export default function ProfileScreen() {
 function makeStyles(c: AppColors) {
   return StyleSheet.create({
     container: { flex: 1, backgroundColor: c.bg },
-    scrollContent: { paddingHorizontal: space.l, paddingTop: space.xl, paddingBottom: FAB_SCROLL_CLEARANCE },
+    scrollContent: { paddingHorizontal: space.l, paddingTop: space.xl, paddingBottom: space.xxl },
 
     profileHeader: { flexDirection: "row", alignItems: "center", gap: space.l, marginTop: space.xl },
     avatar: {

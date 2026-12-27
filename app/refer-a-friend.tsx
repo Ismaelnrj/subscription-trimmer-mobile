@@ -156,7 +156,7 @@ export default function ReferAFriendScreen() {
                       disabled={!redeemCode.trim() || redeeming}
                       accessibilityRole="button"
                     >
-                      {redeeming ? <ActivityIndicator color={c.bg} size="small" /> : <Text style={styles.redeemButtonText}>{t("referFriend.apply")}</Text>}
+                      {redeeming ? <ActivityIndicator color={c.text} size="small" /> : <Text style={styles.redeemButtonText}>{t("referFriend.apply")}</Text>}
                     </TouchableOpacity>
                   </View>
                 </>
@@ -203,10 +203,10 @@ function makeStyles(c: AppColors) {
       paddingHorizontal: space.m, minHeight: 48, color: c.text,
     },
     redeemButton: {
-      backgroundColor: c.text, borderRadius: radius.m, paddingHorizontal: space.l,
+      backgroundColor: c.card, borderWidth: 1, borderColor: c.border, borderRadius: radius.m, paddingHorizontal: space.l,
       alignItems: "center", justifyContent: "center", minWidth: 80, minHeight: 48,
     },
-    redeemButtonText: { ...typeScale.bodyStrong, color: c.bg },
+    redeemButtonText: { ...typeScale.bodyStrong, color: c.text },
     bonusCard: { flexDirection: "row", alignItems: "center", gap: space.s, marginBottom: space.s },
     bonusText: { ...typeScale.bodyStrong, color: c.text, flex: 1 },
     errorState: { alignItems: "center", marginTop: space.xxl, gap: space.m, paddingHorizontal: space.xl },

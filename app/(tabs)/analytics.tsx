@@ -13,7 +13,6 @@ import { useAuthStore } from "../../lib/auth-store";
 import { PremiumGate } from "../../components/PremiumGate";
 import { WeeklyBarChart } from "../../components/WeeklyBarChart";
 import { useTheme, AppColors, space, radius, type as typeScale, tabular } from "../../lib/theme";
-import { FAB_SCROLL_CLEARANCE } from "../../components/GlobalFab";
 import { getCategoryIcon } from "../../lib/categories";
 import { useCategoryLabel } from "../../lib/category-label";
 import { getOccurrencesInMonth, isPhantomOccurrence, livePlanned } from "../../lib/recurrence";
@@ -275,7 +274,7 @@ export default function AnalyticsScreen() {
           </View>
         ) : (
           <View style={styles.gateAlone}>
-            <PremiumGate title={t("analytics.weeklySpending")} description={t("analytics.weeklySpendingDesc")} />
+            <PremiumGate quiet={sortedCategories.length > 1} title={t("analytics.weeklySpending")} description={t("analytics.weeklySpendingDesc")} />
           </View>
         )}
 
@@ -305,7 +304,7 @@ export default function AnalyticsScreen() {
 function makeStyles(c: AppColors) {
   return StyleSheet.create({
     container: { flex: 1, backgroundColor: c.bg },
-    scrollContent: { paddingHorizontal: space.l, paddingTop: space.xl, paddingBottom: FAB_SCROLL_CLEARANCE },
+    scrollContent: { paddingHorizontal: space.l, paddingTop: space.xl, paddingBottom: space.xxl },
     loadingContainer: { flex: 1, justifyContent: "center", alignItems: "center", paddingTop: space.xxxl, paddingHorizontal: space.xl },
 
     budgetLine: { ...typeScale.label, marginBottom: space.s },

@@ -327,8 +327,8 @@ function makeStyles(c: AppColors) {
     segmentText: { ...typeScale.label, color: c.textSecondary },
     segmentTextOn: { color: c.bg, fontFamily: font.semibold },
 
-    upgradeButton: { backgroundColor: c.text, borderRadius: radius.pill, minHeight: 40, paddingHorizontal: space.l, justifyContent: "center" },
-    upgradeButtonText: { ...typeScale.label, color: c.bg },
+    upgradeButton: { borderWidth: 1, borderColor: c.border, borderRadius: radius.pill, minHeight: 40, paddingHorizontal: space.l, justifyContent: "center" },
+    upgradeButtonText: { ...typeScale.label, color: c.text },
     upcomingEmails: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.border, paddingTop: space.m, gap: space.xs },
     upcomingLabel: { ...typeScale.label, color: c.textSecondary },
     upcomingRow: { flexDirection: "row", alignItems: "center" },

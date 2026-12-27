@@ -142,7 +142,7 @@ export function PriceRiseCard({ subscriptions }: { subscriptions: Row[] }) {
         accessibilityState={{ busy: saving }}
       >
         {saving
-          ? <ActivityIndicator color={c.bg} />
+          ? <ActivityIndicator color={c.text} />
           : <Text style={[styles.primaryText, tabular]}>{t("priceRise.update", { to })}</Text>}
       </TouchableOpacity>
       <TouchableOpacity style={styles.secondary} onPress={keepPrice} disabled={saving} accessibilityRole="button">
@@ -163,10 +163,10 @@ function makeStyles(c: AppColors) {
     body: { ...typeScale.body, color: c.textSecondary, marginBottom: space.l },
     error: { ...typeScale.caption, color: c.danger, marginBottom: space.s },
     primary: {
-      minHeight: 48, borderRadius: radius.m, backgroundColor: c.text,
+      minHeight: 48, borderRadius: radius.m, borderWidth: 1, borderColor: c.border,
       justifyContent: "center", alignItems: "center", paddingHorizontal: space.l,
     },
-    primaryText: { ...typeScale.bodyStrong, color: c.bg },
+    primaryText: { ...typeScale.bodyStrong, color: c.text },
     secondary: { minHeight: 48, justifyContent: "center", alignItems: "center", marginTop: space.xs },
     secondaryText: { ...typeScale.bodyStrong, color: c.textSecondary },
   });

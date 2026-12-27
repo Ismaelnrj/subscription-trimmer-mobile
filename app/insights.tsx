@@ -385,15 +385,23 @@ export default function InsightsScreen() {
         refreshControl={<RefreshControl refreshing={isRefetching} onRefresh={() => { void onRefresh(); }} colors={[c.primary]} progressBackgroundColor={c.card} tintColor={c.primary} />}
       >
         <View style={styles.content}>
-          {/* What this screen is about, said once, open on the page: what you
-              track, then what you could keep. */}
+          {/* One figure leads: what the tips below could keep, or what the
+              subscriptions cost when there is nothing to save. */}
           <View style={styles.summary}>
-            <Text style={styles.summaryLabel}>{t("insights.spendingSnapshot")}</Text>
-            <Text style={styles.summaryMeta}>
-              {t("insights.snapshot", { count: subscriptions.length, month: fmtC(monthlyTotal), year: fmtC(monthlyTotal * 12) })}
-            </Text>
-            {isPremium && savingsPotential > 0 && (
-              <Text style={styles.savingsLine}>{t("insights.potential", { amount: fmtC(savingsPotential) })}</Text>
+            {isPremium && savingsPotential > 0 ? (
+              <>
+                <Text style={styles.summaryLabel}>{t("insights.potentialLabel")}</Text>
+                <Text style={[styles.figure, styles.savingsFigure]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{fmtC(savingsPotential)}</Text>
+                <Text style={styles.summaryMeta}>
+                  {t("insights.snapshot", { count: subscriptions.length, month: fmtC(monthlyTotal), year: fmtC(monthlyTotal * 12) })}
+                </Text>
+              </>
+            ) : (
+              <>
+                <Text style={styles.summaryLabel}>{t("analytics.perMonth")}</Text>
+                <Text style={styles.figure} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{fmtC(monthlyTotal)}</Text>
+                <Text style={styles.summaryMeta}>{t("analytics.perYearMeta", { amount: fmtC(monthlyTotal * 12) })}</Text>
+              </>
             )}
           </View>
 
@@ -504,8 +512,9 @@ function makeStyles(c: AppColors) {
 
     summary: { marginBottom: space.s },
     summaryLabel: { ...typeScale.caption, color: c.textSecondary },
-    summaryMeta: { ...typeScale.bodyStrong, ...tabular, color: c.text, marginTop: space.xs },
-    savingsLine: { ...typeScale.label, color: c.success, marginTop: space.s },
+    figure: { ...typeScale.display, ...tabular, color: c.text, marginTop: space.xs },
+    savingsFigure: { color: c.success },
+    summaryMeta: { ...typeScale.caption, ...tabular, color: c.textSecondary, marginTop: space.xxs },
 
     loading: { paddingTop: space.xxxl, alignItems: "center" },
     empty: { alignItems: "center", paddingTop: space.xxxl, paddingHorizontal: space.xl },

@@ -170,6 +170,23 @@ export default function SubscriptionDetailsScreen() {
             )}
           </View>
 
+          {isPendingRow(sub) ? (
+            /* No server id yet, so editing waits until it is saved. */
+            <View style={[styles.card, styles.row, styles.pendingCard]}>
+              <MaterialCommunityIcons name="cloud-upload-outline" size={20} color={c.textSecondary} />
+              <Text style={[styles.rowLabel, styles.pendingText]}>{t("subscriptions.pendingBody", { name: sub.name })}</Text>
+            </View>
+          ) : (
+            <TouchableOpacity
+              style={styles.editButton}
+              onPress={() => router.push(`/(tabs)/subscriptions?editId=${sub.id}`)}
+              accessibilityRole="button"
+            >
+              <MaterialCommunityIcons name="pencil-outline" size={20} color={c.bg} />
+              <Text style={styles.editButtonText}>{t("subscriptionDetails.edit")}</Text>
+            </TouchableOpacity>
+          )}
+
           <Text style={styles.sectionTitle} accessibilityRole="header">{t("subscriptionDetails.upcomingRenewals")}</Text>
           {upcoming.length === 0 ? (
             <View style={styles.emptyState}>
@@ -187,25 +204,8 @@ export default function SubscriptionDetailsScreen() {
           )}
 
           <View style={[styles.card, styles.cardAfter]}>
-            {isPendingRow(sub) ? (
-              /* No server id yet, so editing waits until it is saved. */
-              <View style={styles.row}>
-                <MaterialCommunityIcons name="cloud-upload-outline" size={20} color={c.textSecondary} />
-                <Text style={[styles.rowLabel, styles.pendingText]}>{t("subscriptions.pendingBody", { name: sub.name })}</Text>
-              </View>
-            ) : (
-              <TouchableOpacity
-                style={styles.row}
-                onPress={() => router.push(`/(tabs)/subscriptions?editId=${sub.id}`)}
-                accessibilityRole="button"
-              >
-                <MaterialCommunityIcons name="pencil-outline" size={20} color={c.textSecondary} />
-                <Text style={styles.rowLabel}>{t("subscriptionDetails.edit")}</Text>
-                <MaterialCommunityIcons name="chevron-right" size={20} color={c.textMuted} />
-              </TouchableOpacity>
-            )}
             <TouchableOpacity
-              style={[styles.row, styles.rowDivider]}
+              style={styles.row}
               onPress={() => router.push("/notification-preferences")}
               accessibilityRole="button"
               accessibilityHint={t("subscriptionDetails.remindersDesc")}
@@ -264,6 +264,12 @@ function makeStyles(c: AppColors) {
     rowTitle: { ...typeScale.body, color: c.text },
     rowSub: { ...typeScale.caption, color: c.textSecondary, marginTop: space.xxs },
     pendingText: { color: c.textSecondary },
+    pendingCard: { marginTop: space.m, paddingHorizontal: space.l },
+    editButton: {
+      flexDirection: "row", alignItems: "center", justifyContent: "center", gap: space.s,
+      minHeight: 48, borderRadius: radius.m, backgroundColor: c.text, marginTop: space.m,
+    },
+    editButtonText: { ...typeScale.bodyStrong, color: c.bg },
 
     emptyState: { paddingVertical: space.l },
     emptyStateText: { ...typeScale.body, color: c.textSecondary, textAlign: "center", paddingHorizontal: space.xxl },

@@ -7,9 +7,11 @@ import { useTheme, AppColors, space, radius, type as typeScale } from "../lib/th
 type Props = {
   title: string;
   description: string;
+  /** The second gate on a screen is outlined: one filled button each. */
+  quiet?: boolean;
 };
 
-export function PremiumGate({ title, description }: Props) {
+export function PremiumGate({ title, description, quiet = false }: Props) {
   const router = useRouter();
   const c = useTheme();
   const styles = makeStyles(c);
@@ -29,8 +31,8 @@ export function PremiumGate({ title, description }: Props) {
       </View>
       <Text style={styles.title}>{title}</Text>
       <Text style={styles.desc}>{description}</Text>
-      <View style={styles.button}>
-        <MaterialCommunityIcons name="lock-open-outline" size={16} color={c.bg} />
+      <View style={[styles.button, quiet && styles.buttonQuiet]}>
+        <MaterialCommunityIcons name="lock-open-outline" size={16} color={quiet ? c.text : c.bg} />
         {/* NO PRICE ON THIS BANNER, deliberately. It used to read
             "Unlock Premium, from $2.99/mo" with the figure coming from
             PREMIUM_PRICES, which is hardcoded USD. Google Play charges each
@@ -45,7 +47,7 @@ export function PremiumGate({ title, description }: Props) {
             round trips for one line of marketing copy. app/upgrade.tsx stays
             the single surface responsible for a price, and it names only the
             localized priceString Google Play gives it, never a fallback. */}
-        <Text style={styles.buttonText}>{t("profile.unlockPremium")}</Text>
+        <Text style={[styles.buttonText, quiet && styles.buttonTextQuiet]}>{t("profile.unlockPremium")}</Text>
       </View>
     </TouchableOpacity>
   );
@@ -70,5 +72,7 @@ function makeStyles(c: AppColors) {
       flexDirection: "row", alignItems: "center", justifyContent: "center", gap: space.s,
     },
     buttonText: { ...typeScale.bodyStrong, color: c.bg },
+    buttonQuiet: { backgroundColor: c.card, borderWidth: 1, borderColor: c.border },
+    buttonTextQuiet: { color: c.text },
   });
 }

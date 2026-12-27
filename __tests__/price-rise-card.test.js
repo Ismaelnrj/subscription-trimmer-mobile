@@ -48,9 +48,9 @@ describe("the price rise card", () => {
     expect(card).toMatch(/unanswered\(findPriceRises\(/);
   });
 
-  it("follows the design rules: ink button, no mint, theme tokens", () => {
-    expect(card).toMatch(/backgroundColor: c\.text,/);
-    expect(card).toMatch(/color: c\.bg/);
+  it("follows the design rules: outlined button (the add button is the filled one), no mint, theme tokens", () => {
+    expect(card).toMatch(/primary: \{[^}]*borderWidth: 1, borderColor: c\.border/);
+    expect(card).not.toMatch(/backgroundColor: c\.text,/);
     expect(card).not.toMatch(/c\.(success|accent)\b/);
     expect(card).not.toMatch(/#[0-9A-Fa-f]{6}/);
   });

@@ -2,9 +2,10 @@ import { ReactNode } from "react";
 import { View, Text, Image, StyleSheet, TouchableOpacity, useWindowDimensions } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
-import { space, STAGE, type as typeScale, tabular } from "../lib/theme";
+import { space, radius, STAGE, type as typeScale, tabular } from "../lib/theme";
 import { MARK_ON_DARK, STAGE_ART, STAGE_ASPECT, STAGE_LENS } from "./AuthHeader";
 import { CountUpText } from "./Motion";
+import { StageGlow } from "./StageGlow";
 
 // The lens beside the figure on the dashboard: its share of the screen width,
 // and how much of it hangs off the right edge.
@@ -47,7 +48,7 @@ type Props = {
    and a pinned one would eat a quarter of every list.
 
    Only STAGE.ink and STAGE.lead are set on it (12.9:1 and 9.3:1 at the top,
-   8.7:1 and 6.3:1 at the foot). Anything coloured, a budget over its limit, a
+   8.7:1 and 6.3:1 at the foot, 6.4:1 and 4.6:1 in the brightest of the glow). Anything coloured, a budget over its limit, a
    warning, stays below it on the ground, where the theme's own colours were
    measured. */
 export function ScreenStage({ title, lead, label, figure, countUp = true, meta, lens = false, aside, onBack, children }: Props) {
@@ -65,6 +66,7 @@ export function ScreenStage({ title, lead, label, figure, countUp = true, meta, 
         resizeMode="stretch"
         {...hidden}
       />
+      <StageGlow />
       <View style={styles.titleRow}>
         {onBack ? (
           <TouchableOpacity style={styles.back} onPress={onBack} accessibilityRole="button" accessibilityLabel={t("common.a11yBack")} hitSlop={8}>
@@ -106,7 +108,7 @@ export function ScreenStage({ title, lead, label, figure, countUp = true, meta, 
           {aside}
         </View>
       ) : null}
-      {meta ? <Text style={styles.meta}>{meta}</Text> : null}
+      {meta ? <View style={styles.glass}><Text style={styles.meta}>{meta}</Text></View> : null}
       {children}
     </View>
   );
@@ -119,8 +121,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.xl, paddingTop: space.m, paddingBottom: space.xl,
   },
   titleRow: { flexDirection: "row", alignItems: "center", gap: space.s, minHeight: 40 },
-  // 40 square with an 8 hit slop, the arrow flush with the text column.
-  back: { minWidth: 40, minHeight: 40, justifyContent: "center", marginLeft: -space.s, paddingLeft: space.s },
+  // 40 round with an 8 hit slop, frosted like the line under the figure.
+  back: {
+    width: 40, height: 40, borderRadius: radius.pill, alignItems: "center", justifyContent: "center",
+    backgroundColor: STAGE.glass, borderWidth: StyleSheet.hairlineWidth, borderColor: STAGE.glassEdge,
+  },
   titleText: { flex: 1 },
   lockup: { flexDirection: "row", alignItems: "center", gap: space.s, minHeight: 32 },
   // 143 x 152 px at 3x, so 26 x 28 dp keeps its shape.
@@ -133,7 +138,13 @@ const styles = StyleSheet.create({
   label: { ...typeScale.label, color: STAGE.lead },
   afterLead: { marginTop: space.xs },
   figure: { ...typeScale.display, ...tabular, color: STAGE.ink, marginTop: space.xxs },
-  meta: { ...typeScale.body, ...tabular, color: STAGE.lead, marginTop: space.xxs },
+  /* Frosted, without a blur: ink only on it, see STAGE.glass. */
+  glass: {
+    alignSelf: "flex-start", marginTop: space.m, paddingHorizontal: space.m, paddingVertical: space.s,
+    borderRadius: radius.m, backgroundColor: STAGE.glass,
+    borderWidth: StyleSheet.hairlineWidth, borderColor: STAGE.glassEdge,
+  },
+  meta: { ...typeScale.label, ...tabular, color: STAGE.ink },
 });
 
 /* THE INNER SCREENS' TITLE BAR, 2026-11-28, phase 2: the stack's white header
