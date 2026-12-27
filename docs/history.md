@@ -10862,3 +10862,13 @@ covered by the standing rule above: ask first.
   New Year's Eve). Images from commit `b46705c4`, byte sizes matching.
 - caption.py warned "no call to action" on "Send this to someone who...", the share ask;
   it now counts "send this to" (and German "schick das an") as "share this".
+
+## 2026-12-27: THE THREE YEAR-END POSTS ARE SCHEDULED
+
+- The owner: "Yes please", to scheduling the three year-end drafts on Instagram at the
+  times asked. Each read back `scheduled` from vidiq_social_post_publish, no AI label:
+  "Free trial started on Christmas Day?" post `675ad873`, publication `48540f0c`,
+  2026-12-29T17:15:00Z; "What did your subscriptions cost you in 2026?" carousel post
+  `eb459eae`, publication `7f33e436`, 2026-12-30T17:15:00Z; "One resolution that pays
+  you back" post `756cb188`, publication `4f52f778`, 2026-12-31T11:15:00Z.
+- Instagram now has something every day from 29 December to 2 January except 1 January.
