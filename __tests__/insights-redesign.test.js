@@ -42,4 +42,9 @@ describe("the Recommendations screen", () => {
     const en = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "locales", "en.json"), "utf8")).insights;
     expect(en.fyi).not.toBe("FYI");
   });
+
+  it("leads with one figure, and never with a zero while the list is loading", () => {
+    expect(render).toMatch(/\{!isLoading && !isError && subscriptions\.length > 0 && \(\s*<View style=\{styles\.summary\}>/);
+    expect(render).toMatch(/figure: \{ \.\.\.typeScale\.display/);
+  });
 });

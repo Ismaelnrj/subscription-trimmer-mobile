@@ -33,4 +33,19 @@ describe("the Account settings screen", () => {
   it("keeps the German new password hint short enough to show whole", () => {
     expect(loc("de").newPasswordPlaceholder.length).toBeLessThanOrEqual(32);
   });
+
+  /* Saving the currency or the threshold marked a typed goal as saved, and the
+     refetch then wrote the old goal over it (2026-12-27). */
+  it("marks only the field it sent as saved", () => {
+    expect(SRC).toMatch(/if \("budgetGoal" in sent\) setBudgetDirty\(false\)/);
+    expect(SRC).toMatch(/if \("alertThreshold" in sent\) setThresholdDirty\(false\)/);
+    expect([...SRC.matchAll(/set(?:Budget|Threshold)Dirty\(false\)/g)]).toHaveLength(2);
+  });
+
+  it("fills a save button only when there is something to save", () => {
+    for (const d of ["budgetDirty", "thresholdDirty", "nameDirty", "passwordDirty"]) {
+      expect(SRC).toContain(`!${d} && styles.saveButtonIdle`);
+      expect(SRC).toContain(`!${d} && styles.saveButtonTextIdle`);
+    }
+  });
 });

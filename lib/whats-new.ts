@@ -35,7 +35,7 @@ export const ANNOUNCEMENTS: Announcement[] = [
     items: [
       { icon: "palette-outline", key: "whatsNew.calmer" },
       { icon: "speedometer", key: "whatsNew.slowLink" },
-      { icon: "text-to-speech", key: "whatsNew.screenReader" },
+      { icon: "account-voice", key: "whatsNew.screenReader" },
     ],
   },
   {

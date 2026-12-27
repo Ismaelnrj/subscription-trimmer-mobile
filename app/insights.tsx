@@ -386,24 +386,27 @@ export default function InsightsScreen() {
       >
         <View style={styles.content}>
           {/* One figure leads: what the tips below could keep, or what the
-              subscriptions cost when there is nothing to save. */}
-          <View style={styles.summary}>
-            {isPremium && savingsPotential > 0 ? (
-              <>
-                <Text style={styles.summaryLabel}>{t("insights.potentialLabel")}</Text>
-                <Text style={[styles.figure, styles.savingsFigure]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{fmtC(savingsPotential)}</Text>
-                <Text style={styles.summaryMeta}>
-                  {t("insights.snapshot", { count: subscriptions.length, month: fmtC(monthlyTotal), year: fmtC(monthlyTotal * 12) })}
-                </Text>
-              </>
-            ) : (
-              <>
-                <Text style={styles.summaryLabel}>{t("analytics.perMonth")}</Text>
-                <Text style={styles.figure} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{fmtC(monthlyTotal)}</Text>
-                <Text style={styles.summaryMeta}>{t("analytics.perYearMeta", { amount: fmtC(monthlyTotal * 12) })}</Text>
-              </>
-            )}
-          </View>
+              subscriptions cost when there is nothing to save. Not before the
+              list is here: a missing total would lead as zero. */}
+          {!isLoading && !isError && subscriptions.length > 0 && (
+            <View style={styles.summary}>
+              {isPremium && savingsPotential > 0 ? (
+                <>
+                  <Text style={styles.summaryLabel}>{t("insights.potentialLabel")}</Text>
+                  <Text style={[styles.figure, styles.savingsFigure]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{fmtC(savingsPotential)}</Text>
+                  <Text style={styles.summaryMeta}>
+                    {t("insights.snapshot", { count: subscriptions.length, month: fmtC(monthlyTotal), year: fmtC(monthlyTotal * 12) })}
+                  </Text>
+                </>
+              ) : (
+                <>
+                  <Text style={styles.summaryLabel}>{t("analytics.perMonth")}</Text>
+                  <Text style={styles.figure} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{fmtC(monthlyTotal)}</Text>
+                  <Text style={styles.summaryMeta}>{t("analytics.perYearMeta", { amount: fmtC(monthlyTotal * 12) })}</Text>
+                </>
+              )}
+            </View>
+          )}
 
           {isLoading ? (
             <View style={styles.loading}>

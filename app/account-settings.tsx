@@ -90,9 +90,11 @@ export default function AccountSettingsScreen() {
 
   const settingsMutation = useMutation({
     mutationFn: async (data: any) => (await apiClient.post("/trpc/settings.update", data)).data.result.data,
-    onSuccess: () => {
-      setBudgetDirty(false);
-      setThresholdDirty(false);
+    onSuccess: (_saved, sent) => {
+      // Only the field that was sent is saved. Clearing both let the refetch
+      // below overwrite a goal somebody had typed and not saved yet.
+      if ("budgetGoal" in sent) setBudgetDirty(false);
+      if ("alertThreshold" in sent) setThresholdDirty(false);
       queryClient.invalidateQueries({ queryKey: ["settings"] });
       Alert.alert(t("accountSettings.saved"), t("accountSettings.settingsSaved"));
     },
