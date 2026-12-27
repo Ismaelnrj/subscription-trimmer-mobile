@@ -1,6 +1,6 @@
 # Session handoff
 
-Written: 2026-12-27 about 22:00Z, by the Claude session on `claude/tender-johnson-o9n236`.
+Written: 2026-12-27 about 22:30Z, by the Claude session on `claude/tender-johnson-o9n236`.
 Read this right after CLAUDE.md. It can be stale: check `git log --since=2026-12-27`
 before trusting it, and REWRITE it (do not append) before a session ends.
 `docs/history.md` stays the append only log; this file is only "where we are".
@@ -20,6 +20,8 @@ passes, stay on this model. Levers: `trimio-lean`, "The weekly budget".
   out with the push; everything on phones waits for ONE `eas update` by the owner, who
   asked for it (history: THE DEEP AUDIT; THE DESIGN PASS IS APPROVED). The main button is
   now Soft Mint with a navy label (`action`, `onAction`); chosen states stay navy.
+  Also in that publish: trials first and Add in the dashboard's header, from the owner's
+  `Trimio_UI.md` (history: TRIALS FIRST, AND ADD IN THE HEADER).
 - SITE: real app screenshots, every Play button carries `utm_source=site`. Google Ads not
   yet. Search Console never read; Bing Webmaster Tools never set up.
 - INSTAGRAM, run by this chat (not YouTube). SCHEDULED in vidIQ, all with the owner's yes:
@@ -52,7 +54,8 @@ passes, stay on this model. Levers: `trimio-lean`, "The weekly budget".
 ## 4. Changes made
 
 2026-12-27: the 28 December post (a draft); nine audit commits on master, `9577e32a` to
-`133511c6`; the design pass, `e8eb4fe5` to the commit with this file, merged at the owner's yes.
+`133511c6`; the design pass, `e8eb4fe5` to `8d964eef`,
+and trials first, `f148742e`, both merged at the owner's yes.
 
 ## 5. What failed + why
 
@@ -62,6 +65,8 @@ passes, stay on this model. Levers: `trimio-lean`, "The weekly budget".
   total leading the recommendations while loading, and a glow that ended in a visible edge
   (the web gradient ignores the end point's distance, Android does not).
 - Screens spinning in the preview were the API's 60 requests a minute limit, not a bug.
+- NOT CHECKED ON A PHONE, trials first: at 150% text a monthly total over 1,000 (Android
+  should shrink it, the browser cut it) and the German tab labels, which touch.
 - `vidiq_instagram_publish_reel` is gone; the draft tool carries the AI label.
 - A `[grep: ...]` phrase split over two lines fails `claude-md-size.test.js`.
 - Grep the history before saying something was never done.

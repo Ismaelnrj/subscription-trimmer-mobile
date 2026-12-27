@@ -340,7 +340,8 @@ Keep this short and current. As of 2026-12-27.
   (its backend half is live; purchases picked up at the next launch, the launch on a
   hanging server, screen reader names) [grep: THE DEEP AUDIT, MONEY, DATA, CRASHES AND DOWNTIME FIRST]
   and the design pass with the bright mint main button (60-30-10)
-  [grep: THE DESIGN PASS IS APPROVED, AND THE BUTTON TO PRESS IS BRIGHT].
+  [grep: THE DESIGN PASS IS APPROVED, AND THE BUTTON TO PRESS IS BRIGHT]; and trials first
+  with Add in the dashboard's header [grep: TRIALS FIRST, AND ADD IN THE HEADER].
 - PHONES run the update published `2026-12-16T17:10:15.267Z`, `Update ID:
   01a27fd5-4de3-7e06-b05d-3385dfe0c558`, read off the owner's build 44 screenshot
   2026-12-16 (1.0.7, runtime 1.0.6, not embedded, Play updates up to date): the

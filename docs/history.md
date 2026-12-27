@@ -10968,3 +10968,27 @@ covered by the standing rule above: ask first.
   screen): at half strength "Price unavailable" was hard to read in the dark.
 - Code review (low): no important findings. The preview page was not redone, so it still
   shows the pass before the bright button.
+
+## 2026-12-27: TRIALS FIRST, AND ADD IN THE HEADER
+
+The owner's brief, `Trimio_UI.md`: Add covered an Upcoming price, and a price suggestion
+stood above a trial that could charge the next day. Commit `f148742e`, merged at the
+owner's yes the same evening, on phones with the next publish.
+
+- Add moved into the dashboard's header (`HeaderAdd` in `components/GlobalFab.tsx`, the
+  `action` slot of `ScreenStage`), in the loading, failed and loaded states, same flow and
+  name. The decorative mint circle is gone from the dashboard. The floating button is on
+  the calendar only, where it can still cover a price while scrolling: the brief ruled out
+  other screens.
+- Trials ending soon stands right under the summary, before the budget and the price card,
+  amount with its period and deadline in semibold. Which trials show, and when, is unchanged.
+- The price card asks ("Check your Disney+ price") because a list price is a reference and
+  not the person's bill: both figures, the check date, Update price and My price is right.
+  Tapped against the real backend: keeping wrote nothing, updating wrote 10.99 once.
+- Subscription details needed no change.
+- MEASURED at 360 dp, 24 setups (both themes and languages, 100% and 150% text, a trial with
+  a price alert, no trials, 25 rows), contrast from rendered pixels: the lowest text is 5.24
+  (the deadline and Delete, light), the annual summary 5.5, Update price and Edit 6.96. No
+  target under 48 dp. The 150% was emulated in the browser, not a phone's font setting: there
+  a total over 1,000 was cut (Android has `adjustsFontSizeToFit`) and the German tab labels
+  touch, the tab bar untouched. The spec's fallback colours were not needed.
