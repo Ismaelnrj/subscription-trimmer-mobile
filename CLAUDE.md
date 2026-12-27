@@ -336,13 +336,11 @@ history. It had reached 505 KB, about 126,000 tokens read into every session.
 
 Keep this short and current. As of 2026-12-27.
 
-- WAITING FOR ONE `eas update`: the audit of 2026-12-27 is on master, its backend half
-  live with the push, its app half (purchases picked up at the next launch, the launch
-  on a hanging server, screen reader names) not on phones yet
-  [grep: THE DEEP AUDIT, MONEY, DATA, CRASHES AND DOWNTIME FIRST].
-- THE DESIGN PASS (values from the scale, one main action per screen, the glow and the
-  glass on the stage) is built and waits for the owner's yes on its preview page before
-  it merges [grep: THE DESIGN PASS WAITS FOR THE OWNER'S YES].
+- WAITING FOR ONE `eas update` by the owner, everything on master: the audit of 2026-12-27
+  (its backend half is live; purchases picked up at the next launch, the launch on a
+  hanging server, screen reader names) [grep: THE DEEP AUDIT, MONEY, DATA, CRASHES AND DOWNTIME FIRST]
+  and the design pass with the bright mint main button (60-30-10)
+  [grep: THE DESIGN PASS IS APPROVED, AND THE BUTTON TO PRESS IS BRIGHT].
 - PHONES run the update published `2026-12-16T17:10:15.267Z`, `Update ID:
   01a27fd5-4de3-7e06-b05d-3385dfe0c558`, read off the owner's build 44 screenshot
   2026-12-16 (1.0.7, runtime 1.0.6, not embedded, Play updates up to date): the

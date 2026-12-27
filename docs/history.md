@@ -10945,3 +10945,26 @@ covered by the standing rule above: ask first.
 - WEB PREVIEW TRAP: behind the header's rounded corners the web navigator paints its own
   light grey in dark mode; on Android `contentStyle` paints the ground there. And the
   preview's own traffic meets the 60 requests a minute limit: pace the screenshots.
+
+## 2026-12-27: THE DESIGN PASS IS APPROVED, AND THE BUTTON TO PRESS IS BRIGHT
+
+- The owner's yes on the preview, with one change: "The design is ok, but the call to
+  action should be more clear and easy to understand with a brighter colour, for example
+  " update the price " that button", "use the scale 60-30-10 where the 10 is a brighter
+  colour keeping the branding intact please. Once you do that, you can send me the eas
+  update". So the pass merges and the owner publishes it with the audit's app half.
+- WHAT IT IS: ground and cards the 60, Ink Navy the 30 (the stage, chosen states, text),
+  Soft Mint the 10. `lib/theme.ts` gained `action` (#55C6A3) and `onAction` (#142B3A),
+  the same in both themes, 7.0:1. Every main button took them, the floating add included.
+  Measured on rendered screens, mint covers 4 to 8%.
+- THIS NARROWS "MINT MEANS GOOD NEWS" of 2026-11-12: it still holds for `success`,
+  `accent` and `accentLight`; the button fill is the owner's exception, a token of its own.
+  `one-main-action.test.js` keeps the bright fill to buttons and the ink fill to chosen
+  states.
+- The price card's button had been outlined that same day so the add button would lead,
+  and that is what the owner could not read. It is bright again and names the act: "Update
+  the price to €10.99", "Preis auf 10,99 € ändern".
+- A button that cannot be pressed yet is outlined (paywall without a price, the code
+  screen): at half strength "Price unavailable" was hard to read in the dark.
+- Code review (low): no important findings. The preview page was not redone, so it still
+  shows the pass before the bright button.

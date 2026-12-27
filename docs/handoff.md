@@ -1,6 +1,6 @@
 # Session handoff
 
-Written: 2026-12-27 about 20:45Z, by the Claude session on `claude/tender-johnson-o9n236`.
+Written: 2026-12-27 about 22:00Z, by the Claude session on `claude/tender-johnson-o9n236`.
 Read this right after CLAUDE.md. It can be stale: check `git log --since=2026-12-27`
 before trusting it, and REWRITE it (do not append) before a session ends.
 `docs/history.md` stays the append only log; this file is only "where we are".
@@ -16,11 +16,10 @@ passes, stay on this model. Levers: `trimio-lean`, "The weekly budget".
 
 - APP: build 44 (1.0.7, runtime 1.0.6) live on Play at 100% since 2026-12-16; phones on
   update `01a27fd5-...` (2026-12-16T17:10:15Z). Next versionCode 45.
-- THE AUDIT (2026-12-27) is on master at `133511c6`. Its backend half went out with the
-  push; its app half waits for an `eas update` (history: THE DEEP AUDIT).
-- THE DESIGN PASS is on the working branch, NOT on master, waiting for the owner's yes on
-  https://claude.ai/artifact/4adNKKsXxBGWkAqScxcYyt (history: THE DESIGN PASS WAITS FOR
-  THE OWNER'S YES).
+- THE AUDIT and THE DESIGN PASS (2026-12-27) are on master. The audit's backend half went
+  out with the push; everything on phones waits for ONE `eas update` by the owner, who
+  asked for it (history: THE DEEP AUDIT; THE DESIGN PASS IS APPROVED). The main button is
+  now Soft Mint with a navy label (`action`, `onAction`); chosen states stay navy.
 - SITE: real app screenshots, every Play button carries `utm_source=site`. Google Ads not
   yet. Search Console never read; Bing Webmaster Tools never set up.
 - INSTAGRAM, run by this chat (not YouTube). SCHEDULED in vidIQ, all with the owner's yes:
@@ -53,10 +52,12 @@ passes, stay on this model. Levers: `trimio-lean`, "The weekly budget".
 ## 4. Changes made
 
 2026-12-27: the 28 December post (a draft); nine audit commits on master, `9577e32a` to
-`133511c6`; the design pass on the branch, `e8eb4fe5` to the commit with this file.
+`133511c6`; the design pass, `e8eb4fe5` to the commit with this file, merged at the owner's yes.
 
 ## 5. What failed + why
 
+- An outlined price button beside a filled add button: the owner could not tell what to
+  do. The thing to press is the bright one, always.
 - Two of my own changes were wrong and the code review or the pictures caught them: a zero
   total leading the recommendations while loading, and a glow that ended in a visible edge
   (the web gradient ignores the end point's distance, Android does not).
@@ -69,11 +70,10 @@ passes, stay on this model. Levers: `trimio-lean`, "The weekly budget".
 
 One task per chat.
 
-1. THE OWNER'S TWO YESES: the 28 December post on Instagram (before Mon 17:15 UTC), and
-   the design pass. On the design yes: Checks green on the branch head, fast forward
-   master, then the owner pulls and runs one `eas update` for the audit and the design
-   together (load `trimio-release` first; re-date the What's new entry if it is after
-   2026-12-28T23:00Z), and sends the Build Info screenshot.
+1. THE `eas update`: the owner pulls, compares `git rev-parse HEAD`, publishes and sends
+   the Build Info text or screenshot (a new Update ID, not `01a27fd5-...`); then record it
+   here and in CLAUDE.md. Re-date the What's new entry if it is after 2026-12-28T23:00Z.
+   ALSO OPEN: a yes or no for the 28 December post on Instagram, before Mon 17:15 UTC.
 2. THE FOUNDER VIDEO, first minute only: needs a screenshot of the owner's own Stats
    screen (`tools/reels/README.md`, "The founder video").
 3. Episode 6 for Friday 15 January (the Gym's LAST VISIT answers) and C08 for Tuesday 26
