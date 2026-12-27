@@ -38,7 +38,7 @@ describe.each(["app/terms-of-service.tsx", "app/privacy-policy.tsx"])("%s", (f) 
   it("reads at body size with no italic intro", () => {
     const styles = stylesOf(code(f));
     expect(styles).not.toMatch(/fontStyle: "italic"|fontSize: 1[23]\b/);
-    expect(styles).toMatch(/sectionBody: \{ \.\.\.typeScale\.body/);
+    expect(styles).toMatch(/sectionBody: \{ \.\.\.typeScale\.reading/);
   });
 });
 

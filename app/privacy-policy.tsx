@@ -71,11 +71,11 @@ export default function PrivacyPolicyScreen() {
 function makeStyles(c: AppColors) {
   return StyleSheet.create({
     container: { flex: 1, backgroundColor: c.bg },
-    content: { paddingHorizontal: space.l, paddingTop: space.xl, paddingBottom: 48 },
+    content: { paddingHorizontal: space.l, paddingTop: space.xl, paddingBottom: space.xxxl },
     updated: { ...typeScale.caption, color: c.textSecondary, marginBottom: space.m },
-    intro: { ...typeScale.body, lineHeight: 23, color: c.text, marginBottom: space.xl },
+    intro: { ...typeScale.reading, color: c.text, marginBottom: space.xl },
     section: { marginBottom: space.xl },
     sectionTitle: { ...typeScale.heading, color: c.text, marginBottom: space.s },
-    sectionBody: { ...typeScale.body, lineHeight: 23, color: c.textSecondary },
+    sectionBody: { ...typeScale.reading, color: c.textSecondary },
   });
 }

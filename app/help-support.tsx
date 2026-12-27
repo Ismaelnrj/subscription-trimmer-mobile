@@ -356,12 +356,12 @@ function makeStyles(c: AppColors) {
     },
     contactItemLast: { borderBottomWidth: 0 },
     contactLabel: { ...typeScale.body, color: c.text },
-    contactValue: { ...typeScale.caption, color: c.textSecondary, marginTop: 2 },
+    contactValue: { ...typeScale.caption, color: c.textSecondary, marginTop: space.xxs },
     contactNote: { ...typeScale.caption, color: c.textSecondary, marginTop: space.s },
     debugBlock: { padding: space.l, gap: space.xs },
     /* Monospace and English on purpose: these are EAS's own field names, quoted
        verbatim by the publish confirmation procedure. 12, not 11, the floor. */
-    debugText: { fontSize: 12, lineHeight: 17, color: c.textSecondary, fontFamily: "monospace" },
+    debugText: { ...typeScale.small, color: c.textSecondary, fontFamily: "monospace" },
     /* minHeight rather than padding: padding leaves the height at the mercy of
        the font size, and 48 is Android's floor. */
     updateButton: {

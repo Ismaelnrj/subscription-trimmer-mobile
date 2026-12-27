@@ -74,7 +74,7 @@ function openingTag(marker) {
 }
 
 const linkStyle = block("cancelGuideLink: {");
-const linkText = block("cancelGuideLinkText: {");
+const linkText = require("../tools/test-scale")(block("cancelGuideLinkText: {"));
 const linkTag = openingTag("style={styles.cancelGuideLink}");
 const hitSlop = /hitSlop=\{\{[^}]*\}\}/.test(linkTag) ? linkTag.match(/hitSlop=\{\{[^}]*\}\}/)[0] : "";
 

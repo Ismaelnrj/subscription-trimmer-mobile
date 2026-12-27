@@ -5,7 +5,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAuthStore } from "../lib/auth-store";
 import apiClient from "../lib/api";
-import { useTheme, AppColors, space, radius, type as typeScale } from "../lib/theme";
+import { useTheme, AppColors, space, radius, type as typeScale, font } from "../lib/theme";
 
 export default function VerifyEmailScreen() {
   const { user, setUser } = useAuthStore();
@@ -114,11 +114,10 @@ function makeStyles(c: AppColors) {
     icon: { marginBottom: space.xl },
     title: { ...typeScale.title, color: c.text, marginBottom: space.s, textAlign: "center" },
     subtitle: { ...typeScale.body, color: c.textSecondary, textAlign: "center", marginBottom: space.xl },
-    email: { fontFamily: "Montserrat-SemiBold", color: c.text },
+    email: { fontFamily: font.semibold, color: c.text },
     codeInput: {
-      /* The one place outside the scale: six digits read at arm's length. */
-      backgroundColor: c.inputBg, borderWidth: 1.5, borderColor: c.text, borderRadius: radius.m,
-      minHeight: 64, fontFamily: "Montserrat-SemiBold", fontSize: 32, letterSpacing: 10,
+      ...typeScale.code, backgroundColor: c.inputBg, borderWidth: 1.5, borderColor: c.text, borderRadius: radius.m,
+      minHeight: 64,
       color: c.text, textAlign: "center", width: 220, marginBottom: space.xl,
     },
     button: {

@@ -16,7 +16,7 @@ import { useAuthStore } from "../lib/auth-store";
 import { hasPaidPlan, freePremiumUntil } from "../lib/premium-status";
 import { parseApiDate } from "../lib/utils";
 import { useDateFormat } from "../lib/date-locale";
-import { useTheme, AppColors, space, radius, type as typeScale, tabular } from "../lib/theme";
+import { useTheme, AppColors, space, radius, type as typeScale, tabular, font } from "../lib/theme";
 import { track } from "../lib/analytics";
 import {
   PAYWALL_LAYOUT, visiblePlans, termsFor, yearlyValue,
@@ -492,7 +492,7 @@ function makeStyles(c: AppColors) {
     container: { flex: 1, backgroundColor: c.bg },
     content: { padding: space.xl, paddingBottom: space.xxl * 2 },
     kicker: { ...typeScale.label, color: c.textSecondary },
-    headline: { ...typeScale.title, fontSize: 24, lineHeight: 30, color: c.text, marginTop: space.xs, marginBottom: space.xl },
+    headline: { ...typeScale.headline, color: c.text, marginTop: space.xs, marginBottom: space.xl },
     section: { ...typeScale.heading, color: c.text, marginTop: space.xl, marginBottom: space.m },
     card: {
       backgroundColor: c.card, borderRadius: radius.l, padding: space.l,
@@ -502,7 +502,7 @@ function makeStyles(c: AppColors) {
     cardFirst: { marginTop: space.l },
     cardRow: { flexDirection: "row", gap: space.m, alignItems: "flex-start" },
     cardTitle: { ...typeScale.bodyStrong, color: c.text },
-    cardBody: { ...typeScale.caption, color: c.textSecondary, marginTop: 2 },
+    cardBody: { ...typeScale.caption, color: c.textSecondary, marginTop: space.xxs },
     plans: { gap: space.s },
     plan: {
       flexDirection: "row", alignItems: "center", gap: space.m, minHeight: 72,
@@ -513,17 +513,17 @@ function makeStyles(c: AppColors) {
        uses for a chosen option; never white on primary. */
     planOn: { borderWidth: 2, borderColor: c.text, paddingHorizontal: space.l - 1 },
     radio: {
-      width: 22, height: 22, borderRadius: 11, borderWidth: 2, borderColor: c.textSecondary,
+      width: 22, height: 22, borderRadius: radius.pill, borderWidth: 2, borderColor: c.textSecondary,
       alignItems: "center", justifyContent: "center",
     },
     radioOn: { borderColor: c.text },
-    radioDot: { width: 10, height: 10, borderRadius: 5, backgroundColor: c.text },
+    radioDot: { width: 10, height: 10, borderRadius: radius.pill, backgroundColor: c.text },
     planTop: { flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: space.s },
     planLabel: { ...typeScale.bodyStrong, color: c.text },
     planSub: { ...typeScale.caption, color: c.textSecondary },
     badge: {
       borderRadius: radius.pill, borderWidth: 1, borderColor: c.success,
-      paddingHorizontal: space.s, paddingVertical: 1,
+      paddingHorizontal: space.s, paddingVertical: space.xxs,
     },
     badgeText: { ...typeScale.label, color: c.success },
     planPrice: { ...typeScale.heading, ...tabular, color: c.text },
@@ -535,8 +535,8 @@ function makeStyles(c: AppColors) {
       alignItems: "center", justifyContent: "center", paddingVertical: space.s,
     },
     buyButtonDisabled: { opacity: 0.5 },
-    buyButtonText: { ...typeScale.bodyStrong, fontFamily: "Montserrat-SemiBold", color: c.bg },
-    buyButtonSub: { ...typeScale.caption, color: c.bg, marginTop: 2 },
+    buyButtonText: { ...typeScale.bodyStrong, fontFamily: font.semibold, color: c.bg },
+    buyButtonSub: { ...typeScale.caption, color: c.bg, marginTop: space.xxs },
     /* The amount and when it is charged, in ink: the brief and Play's policy
        both ask for the real charge to be the most prominent figure. */
     termsLine: { ...typeScale.caption, color: c.text, textAlign: "center", marginTop: space.m },
@@ -559,6 +559,6 @@ function makeStyles(c: AppColors) {
     featureText: { ...typeScale.caption, color: c.text, flexShrink: 1 },
     valueCol: { flex: 1, alignItems: "center" },
     cellText: { ...typeScale.caption, color: c.textSecondary, textAlign: "center" },
-    cellTextStrong: { fontFamily: "Montserrat-Medium", color: c.text },
+    cellTextStrong: { fontFamily: font.medium, color: c.text },
   });
 }

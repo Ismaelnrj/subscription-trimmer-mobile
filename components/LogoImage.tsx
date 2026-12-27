@@ -3,7 +3,7 @@ import Svg, { Path } from "react-native-svg";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { brandMarkFor, monogramFor } from "../lib/brand-marks";
 import { getCategoryIcon } from "../lib/categories";
-import { useTheme } from "../lib/theme";
+import { useTheme, font, LIGHT } from "../lib/theme";
 
 interface Props {
   name: string;
@@ -72,6 +72,6 @@ const styles = StyleSheet.create({
   wrap: { alignItems: "center", justifyContent: "center", overflow: "hidden" },
   ring: { borderWidth: StyleSheet.hairlineWidth },
   // Ink Navy on white in both themes, matching the white ground the marks use.
-  monogramGround: { backgroundColor: "#FFFFFF" },
-  monogram: { color: "#142B3A", fontFamily: "Montserrat-Bold", fontWeight: "700", textAlign: "center", includeFontPadding: false },
+  monogramGround: { backgroundColor: LIGHT.card },
+  monogram: { color: LIGHT.text, fontFamily: font.bold, textAlign: "center", includeFontPadding: false },
 });

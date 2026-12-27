@@ -32,14 +32,7 @@ const STYLE = /(\w+):\s*\{((?:[^{}]|\{[^{}]*\})*)\}/g;
 const HAS_TYPE = /fontSize|fontWeight/;
 const HAS_FAMILY = /fontFamily|\.\.\.(?:typeScale|type)\.\w+/;
 
-/* Deliberate: the error boundary renders when something has failed, possibly
-   before the fonts have loaded, and an emoji draws from the emoji font. */
-const ALLOWED = new Set([
-  "app/_layout.tsx:title",
-  "app/_layout.tsx:message",
-  "app/_layout.tsx:buttonText",
-  "app/(tabs)/subscriptions.tsx:reviewEmoji",
-]);
+const ALLOWED = new Set([]);
 
 function missing() {
   const out = [];
@@ -61,15 +54,13 @@ describe("every text style names a Montserrat face", () => {
   });
 
   it("the scan reads real styles, so a pass is not vacuous", () => {
-    let typed = 0, bare = 0;
+    let typed = 0;
     for (const f of [...tsxFiles("app"), ...tsxFiles("components")]) {
       for (const m of code(read(f)).matchAll(STYLE)) {
         if (HAS_TYPE.test(m[2]) || HAS_FAMILY.test(m[2])) typed++;
-        if (HAS_TYPE.test(m[2])) bare++;
       }
     }
     expect(typed).toBeGreaterThan(250);
-    expect(bare).toBeGreaterThan(20);
   });
 
   it("every allowed exception still exists, so the list cannot go stale", () => {

@@ -20,8 +20,9 @@
 const fs = require("fs");
 const path = require("path");
 
-const SRC = fs.readFileSync(
-  path.join(__dirname, "..", "components", "MonthCalendarGrid.tsx"), "utf8");
+const onScale = require("../tools/test-scale");
+const SRC = onScale(fs.readFileSync(
+  path.join(__dirname, "..", "components", "MonthCalendarGrid.tsx"), "utf8"));
 
 /** One style block, matched by braces.
  *

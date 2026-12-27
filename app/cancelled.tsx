@@ -214,7 +214,7 @@ export default function CancelledScreen() {
 function makeStyles(c: AppColors) {
   return StyleSheet.create({
     screen: { flex: 1, backgroundColor: c.bg },
-    content: { paddingHorizontal: space.l, paddingTop: space.xl, paddingBottom: 40 },
+    content: { paddingHorizontal: space.l, paddingTop: space.xl, paddingBottom: space.xxxl },
     centre: { flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: c.bg, padding: space.xl },
     errorText: { ...typeScale.body, marginTop: space.m, color: c.textSecondary, textAlign: "center" },
     retryButton: {
@@ -222,7 +222,7 @@ function makeStyles(c: AppColors) {
       backgroundColor: c.text, minHeight: 48, justifyContent: "center",
     },
     retryText: { ...typeScale.bodyStrong, color: c.bg },
-    empty: { alignItems: "center", paddingTop: 60, paddingHorizontal: space.xl },
+    empty: { alignItems: "center", paddingTop: space.xxxl, paddingHorizontal: space.xl },
     emptyTitle: { ...typeScale.heading, marginTop: space.l, color: c.text, textAlign: "center" },
     emptyBody: { ...typeScale.body, marginTop: space.s, color: c.textSecondary, textAlign: "center" },
 
@@ -230,7 +230,7 @@ function makeStyles(c: AppColors) {
     totalLabel: { ...typeScale.caption, color: c.textSecondary },
     totalRow: { marginTop: space.xs },
     totalAmount: { ...typeScale.display, color: c.text },
-    totalMeta: { ...typeScale.caption, marginTop: 2, color: c.textSecondary },
+    totalMeta: { ...typeScale.caption, marginTop: space.xxs, color: c.textSecondary },
     explainer: { ...typeScale.caption, color: c.textSecondary, marginBottom: space.l },
 
     card: {
@@ -241,7 +241,7 @@ function makeStyles(c: AppColors) {
     rowDivider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.border },
     cardBody: { flex: 1 },
     cardName: { ...typeScale.bodyStrong, color: c.text },
-    cardMeta: { ...typeScale.caption, marginTop: 2, color: c.textSecondary },
+    cardMeta: { ...typeScale.caption, marginTop: space.xxs, color: c.textSecondary },
     cardSaved: { ...typeScale.label, marginTop: space.xs, color: c.success },
     cardNotYet: { ...typeScale.caption, marginTop: space.xs, color: c.textSecondary },
     iconButton: { width: 48, height: 48, alignItems: "center", justifyContent: "center" },

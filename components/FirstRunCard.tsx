@@ -142,7 +142,7 @@ function makeStyles(c: AppColors) {
   return StyleSheet.create({
     header: { marginBottom: space.l },
     eyebrow: { ...typeScale.caption, color: c.textSecondary },
-    title: { ...typeScale.title, fontSize: 24, lineHeight: 31, color: c.text, marginTop: space.xs },
+    title: { ...typeScale.headline, color: c.text, marginTop: space.xs },
     subtitle: { ...typeScale.body, color: c.textSecondary, marginTop: space.s },
     card: {
       backgroundColor: c.card, borderRadius: radius.m, borderWidth: StyleSheet.hairlineWidth,

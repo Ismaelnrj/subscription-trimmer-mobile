@@ -141,7 +141,7 @@ function makeStyles(c: AppColors) {
     rowDivider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.border },
     tipText: { flex: 1 },
     tipLabel: { ...typeScale.bodyStrong, color: c.text },
-    tipDesc: { ...typeScale.caption, color: c.textSecondary, marginTop: 2 },
+    tipDesc: { ...typeScale.caption, color: c.textSecondary, marginTop: space.xxs },
     tipButton: {
       backgroundColor: c.text, borderRadius: radius.pill, minHeight: 40, minWidth: 80,
       paddingHorizontal: space.l, alignItems: "center", justifyContent: "center",

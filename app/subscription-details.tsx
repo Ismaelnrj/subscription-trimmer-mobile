@@ -247,7 +247,7 @@ function makeStyles(c: AppColors) {
   return StyleSheet.create({
     container: { flex: 1, backgroundColor: c.bg },
     scrollContent: { paddingHorizontal: space.l, paddingTop: space.xl, paddingBottom: space.xxl },
-    loadingContainer: { flex: 1, justifyContent: "center", alignItems: "center", paddingTop: 80, backgroundColor: c.bg },
+    loadingContainer: { flex: 1, justifyContent: "center", alignItems: "center", paddingTop: space.xxxl, backgroundColor: c.bg },
 
 
     sectionTitle: { ...typeScale.heading, color: c.text, marginTop: space.xl, marginBottom: space.s },
@@ -262,7 +262,7 @@ function makeStyles(c: AppColors) {
     rowValue: { ...typeScale.bodyStrong, ...tabular, color: c.text },
     rowText: { flex: 1 },
     rowTitle: { ...typeScale.body, color: c.text },
-    rowSub: { ...typeScale.caption, color: c.textSecondary, marginTop: 2 },
+    rowSub: { ...typeScale.caption, color: c.textSecondary, marginTop: space.xxs },
     pendingText: { color: c.textSecondary },
 
     emptyState: { paddingVertical: space.l },

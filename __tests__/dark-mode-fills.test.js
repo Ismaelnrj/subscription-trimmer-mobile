@@ -59,16 +59,13 @@ describe("no text on a primary fill, and no text set in primary", () => {
     expect(findAll(/(?<![A-Za-z])color:\s*c\.primary\b(?!Light)/g)).toEqual([]);
   });
 
-  /* The error boundary is the one exception: it renders when something has
-     failed, possibly before the theme, so it carries fixed light colours on
-     purpose and white on Ink Navy there is 14.6:1. */
-  it("no screen labels anything with a literal white, outside the error boundary", () => {
+  /* The error boundary renders when something has failed, possibly the theme
+     hook, so it takes the light palette as constants. */
+  it("no screen labels anything with a literal white", () => {
     const WHITE = /(?<![A-Za-z])color(?::\s*|=\{?\s*)["'](?:#fff|#ffffff|white)["']/gi;
-    const hits = findAll(WHITE).filter((h) => !h.startsWith(path.join("app", "_layout.tsx")));
-    expect(hits).toEqual([]);
+    expect(findAll(WHITE)).toEqual([]);
     const layout = code(read("app/_layout.tsx"));
-    expect([...layout.matchAll(WHITE)].length).toBe(1);
-    expect(layout).toMatch(/errStyles = StyleSheet\.create\([\s\S]*?buttonText: \{ color: "#FFFFFF"/);
+    expect(layout).toMatch(/errStyles = StyleSheet\.create\([\s\S]*?button: \{ backgroundColor: LIGHT\.text[\s\S]*?buttonText: \{ [^}]*color: LIGHT\.bg/);
   });
 
   it("the cancel moment sets its mint figure on the card, and swipe delete labels its fill with c.bg", () => {
@@ -78,7 +75,7 @@ describe("no text on a primary fill, and no text set in primary", () => {
     expect(s).toMatch(/keptCard: \{[\s\S]*?backgroundColor: c\.card,/);
     expect(s).toMatch(/keptFigure: \{ \.\.\.typeScale\.display, \.\.\.tabular, color: c\.success,/);
     expect(s).toMatch(/swipeDelete: \{[\s\S]*?backgroundColor: c\.danger/);
-    expect(s).toMatch(/swipeDeleteText: \{ color: c\.bg,/);
+    expect(s).toMatch(/swipeDeleteText: \{ \.\.\.typeScale\.label, color: c\.bg \}/);
   });
 });
 

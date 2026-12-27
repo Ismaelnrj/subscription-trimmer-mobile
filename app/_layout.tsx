@@ -19,7 +19,7 @@ import { canonicalCategory } from "../lib/category-label";
 import { startOfflineCache } from "../lib/offline-cache";
 import { startPendingSync } from "../lib/pending-subscriptions";
 import apiClient from "../lib/api";
-import { useTheme, useIsDark, STAGE } from "../lib/theme";
+import { useTheme, useIsDark, STAGE, space, radius, LIGHT, type as typeScale } from "../lib/theme";
 import { StatusBar } from "expo-status-bar";
 import { useLanguageStore } from "../lib/language-store";
 import { useTranslation } from "react-i18next";
@@ -104,11 +104,11 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { hasError: boole
 }
 
 const errStyles = StyleSheet.create({
-  container: { flex: 1, justifyContent: "center", alignItems: "center", padding: 24, backgroundColor: "#F3F5F6" },
-  title: { fontSize: 20, fontWeight: "700", color: "#142B3A", marginBottom: 12 },
-  message: { fontSize: 13, color: "#52616B", textAlign: "center", marginBottom: 24 },
-  button: { backgroundColor: "#142B3A", paddingVertical: 12, paddingHorizontal: 32, borderRadius: 8 },
-  buttonText: { color: "#FFFFFF", fontSize: 14, fontWeight: "600" },
+  container: { flex: 1, justifyContent: "center", alignItems: "center", padding: space.xl, backgroundColor: LIGHT.bg },
+  title: { ...typeScale.title, color: LIGHT.text, marginBottom: space.m },
+  message: { ...typeScale.caption, color: LIGHT.textSecondary, textAlign: "center", marginBottom: space.xl },
+  button: { backgroundColor: LIGHT.text, minHeight: 48, justifyContent: "center", paddingHorizontal: space.xxl, borderRadius: radius.m },
+  buttonText: { ...typeScale.bodyStrong, color: LIGHT.bg },
 });
 
 SplashScreen.preventAutoHideAsync();

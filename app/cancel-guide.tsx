@@ -40,7 +40,7 @@ export default function CancelGuideScreen() {
 
       {guide.note && (
         <View style={styles.noteBox}>
-          <MaterialCommunityIcons name="information-outline" size={18} color={c.textSecondary} style={{ marginTop: 1 }} />
+          <MaterialCommunityIcons name="information-outline" size={18} color={c.textSecondary} style={{ marginTop: space.xxs }} />
           <Text style={styles.noteText}>{guide.note}</Text>
         </View>
       )}
@@ -89,7 +89,7 @@ export default function CancelGuideScreen() {
 function makeStyles(c: AppColors) {
   return StyleSheet.create({
     container: { flex: 1, backgroundColor: c.bg },
-    content: { paddingHorizontal: space.l, paddingTop: space.xl, paddingBottom: 48 },
+    content: { paddingHorizontal: space.l, paddingTop: space.xl, paddingBottom: space.xxxl },
     heading: { ...typeScale.title, color: c.text, marginBottom: space.l },
     noteBox: { flexDirection: "row", gap: space.s, marginBottom: space.l, alignItems: "flex-start" },
     noteText: { ...typeScale.body, flex: 1, color: c.textSecondary },
@@ -104,7 +104,7 @@ function makeStyles(c: AppColors) {
       backgroundColor: c.text, justifyContent: "center", alignItems: "center", flexShrink: 0,
     },
     stepNumberText: { ...typeScale.label, color: c.bg },
-    stepText: { ...typeScale.body, flex: 1, color: c.text, paddingTop: 3 },
+    stepText: { ...typeScale.body, flex: 1, color: c.text, paddingTop: space.xs },
     linkButton: {
       flexDirection: "row", alignItems: "center", justifyContent: "center",
       gap: space.s, backgroundColor: c.text, borderRadius: radius.m, minHeight: 52, marginBottom: space.xl,

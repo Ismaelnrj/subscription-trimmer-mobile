@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { View, Text, StyleSheet } from "react-native";
 import Animated, { useSharedValue, useAnimatedStyle, withTiming, withDelay, Easing } from "react-native-reanimated";
-import { AppColors, space, type as typeScale, tabular } from "../lib/theme";
+import { AppColors, space, type as typeScale, tabular, radius } from "../lib/theme";
 
 interface Props {
   values: number[];
@@ -81,7 +81,7 @@ export function WeeklyBarChart({ values, labels, formatValue, c }: Props) {
 }
 
 const styles = StyleSheet.create({
-  bar: { width: "100%", borderTopLeftRadius: 4, borderTopRightRadius: 4 },
+  bar: { width: "100%", borderTopLeftRadius: radius.xs, borderTopRightRadius: radius.xs },
 });
 
 function makeStyles(c: AppColors) {

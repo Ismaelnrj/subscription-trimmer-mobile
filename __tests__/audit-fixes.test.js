@@ -207,7 +207,7 @@ describe("the controls people tap most clear the 48dp floor", () => {
        drawn." The comment was arguing against the code above it.
        The reserved slot has to move WITH it or the amount is clipped, which is
        why calendar-grid-geometry.test.js derives dayMeta from these parts. */
-    const src = read("components/MonthCalendarGrid.tsx");
+    const src = require("../tools/test-scale")(read("components/MonthCalendarGrid.tsx"));
     const block = src.slice(src.indexOf("dayTotal: {"), src.indexOf("}", src.indexOf("dayTotal: {")));
     const size = Number((block.match(/fontSize:\s*(\d+)/) || [])[1]);
     expect(size).toBeGreaterThanOrEqual(12);

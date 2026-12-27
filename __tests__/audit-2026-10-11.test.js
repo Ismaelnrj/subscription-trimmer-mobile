@@ -71,6 +71,6 @@ describe("a long profile row wraps instead of running under its chevron", () => 
   it("lets the label shrink and keeps a gap before the chevron", () => {
     const P = fs.readFileSync(path.join(__dirname, "..", "app", "(tabs)", "profile.tsx"), "utf8");
     expect(P).toMatch(/menuItemLabel: \{[^}]*flexShrink: 1/);
-    expect(P).toMatch(/menuItemLeft: \{[^}]*marginRight: 12/);
+    expect(P).toMatch(/menuItemLeft: \{[^}]*marginRight: space\.m/);
   });
 });

@@ -383,9 +383,9 @@ export default function DashboardScreen() {
       <View style={styles.container}>
         <ScreenStage lead={greetingLine} />
         <View style={styles.loadingContainer}>
-          <MaterialCommunityIcons name="alert-circle-outline" size={48} color={c.border} style={{ marginBottom: 12 }} />
+          <MaterialCommunityIcons name="alert-circle-outline" size={48} color={c.border} style={{ marginBottom: space.m }} />
           <Text style={styles.emptyStateText}>{t("dashboard.couldntLoad")}</Text>
-          <TouchableOpacity style={[styles.actionButton, { marginTop: 16, paddingHorizontal: 24 }]} onPress={onRefresh} accessibilityRole="button">
+          <TouchableOpacity style={[styles.actionButton, { marginTop: space.l, paddingHorizontal: space.xl }]} onPress={onRefresh} accessibilityRole="button">
             <Text style={styles.actionButtonText}>{t("dashboard.tryAgain")}</Text>
           </TouchableOpacity>
         </View>
@@ -620,7 +620,7 @@ function makeStyles(c: AppColors) {
   return StyleSheet.create({
     container: { flex: 1, backgroundColor: c.bg },
     scrollContent: { paddingHorizontal: space.l, paddingTop: space.xl, paddingBottom: FAB_SCROLL_CLEARANCE },
-    loadingContainer: { flex: 1, justifyContent: "center", alignItems: "center", paddingTop: 80 },
+    loadingContainer: { flex: 1, justifyContent: "center", alignItems: "center", paddingTop: space.xxxl },
 
     budget: { paddingVertical: space.l, marginBottom: space.l },
     progressTrack: { height: 6, borderRadius: radius.pill, backgroundColor: c.border, overflow: "hidden" },
@@ -639,13 +639,13 @@ function makeStyles(c: AppColors) {
     rowDivider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.border },
     rowText: { flex: 1 },
     rowTitle: { ...typeScale.bodyStrong, color: c.text },
-    rowMeta: { ...typeScale.caption, color: c.textSecondary, marginTop: 2 },
+    rowMeta: { ...typeScale.caption, color: c.textSecondary, marginTop: space.xxs },
     rowAmount: { ...typeScale.bodyStrong, ...tabular, color: c.text },
     rowAside: { ...typeScale.label },
     rowLink: { ...typeScale.bodyStrong, color: c.text, flex: 1 },
-    tag: { backgroundColor: c.primaryLight, borderRadius: radius.pill, paddingHorizontal: space.s, paddingVertical: 2 },
+    tag: { backgroundColor: c.primaryLight, borderRadius: radius.pill, paddingHorizontal: space.s, paddingVertical: space.xxs },
     // c.text, not c.primary: dark primary on primaryLight is 3.35:1, under 4.5.
-    tagText: { ...typeScale.label, fontSize: 12, color: c.text },
+    tagText: { ...typeScale.small, color: c.text },
 
     goal: { paddingVertical: space.l, marginBottom: space.l },
     goalHead: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: space.m },

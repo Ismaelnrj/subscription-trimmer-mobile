@@ -192,19 +192,42 @@ export type AppColors = Record<keyof typeof LIGHT, string>;
    fontFamily ONLY, no fontWeight: on Android a weight beside a custom family
    can make the system pick a different file, which is how a SemiBold heading
    turns into a faux bold. The weight is in the family name. */
-export const space = { xs: 4, s: 8, m: 12, l: 16, xl: 24, xxl: 32 } as const;
-export const radius = { s: 8, m: 12, l: 16, pill: 999 } as const;
+/* COMPLETED 2026-12-27, the owner's design pass: 265 numbers in 38 files still
+   went around it. Steps the app already used on purpose got a name (2 between
+   two lines of one row, 48 around an empty state, the 24 headline, long
+   reading, codes, 12 and 11) and everything else moved to the nearest step.
+   __tests__/on-the-scale.test.js fails on a new hand typed one. */
+export const space = { xxs: 2, xs: 4, s: 8, m: 12, l: 16, xl: 24, xxl: 32, xxxl: 48 } as const;
+/** `xs` is the cap of a chart column and nothing else. */
+export const radius = { xs: 4, s: 8, m: 12, l: 16, pill: 999 } as const;
+/** Under the two things that float: the add button and a card over the page. */
+export const SHADOW = "#000";
+/** For a word that changes weight inside a line. A whole line takes `type`. */
+export const font = {
+  regular: "Montserrat-Regular", medium: "Montserrat-Medium",
+  semibold: "Montserrat-SemiBold", bold: "Montserrat-Bold",
+} as const;
 export const type = {
   /** The one money figure a screen is about. */
   display: { fontFamily: "Montserrat-SemiBold", fontSize: 40, lineHeight: 48, letterSpacing: -1 },
   /** The headline of a screen with no money figure: the sign in flow. */
   hero: { fontFamily: "Montserrat-Bold", fontSize: 34, lineHeight: 40, letterSpacing: -0.8 },
+  /** The headline of a screen already inside the app: the paywall, the tour. */
+  headline: { fontFamily: "Montserrat-SemiBold", fontSize: 24, lineHeight: 31, letterSpacing: -0.3 },
   title: { fontFamily: "Montserrat-SemiBold", fontSize: 20, lineHeight: 26, letterSpacing: -0.3 },
   heading: { fontFamily: "Montserrat-SemiBold", fontSize: 16, lineHeight: 22 },
+  /** Paragraphs that are read, not scanned: the legal pages, the tour. */
+  reading: { fontFamily: "Montserrat-Regular", fontSize: 16, lineHeight: 24 },
   body: { fontFamily: "Montserrat-Regular", fontSize: 15, lineHeight: 21 },
   bodyStrong: { fontFamily: "Montserrat-Medium", fontSize: 15, lineHeight: 21 },
   caption: { fontFamily: "Montserrat-Regular", fontSize: 13, lineHeight: 18 },
   label: { fontFamily: "Montserrat-Medium", fontSize: 13, lineHeight: 18 },
+  /** Where 13 does not fit: a calendar cell, a tag. */
+  small: { fontFamily: "Montserrat-Medium", fontSize: 12, lineHeight: 16 },
+  /** The tab bar only. 11 and not 12, measured: components/CustomTabBar.tsx. */
+  tab: { fontFamily: "Montserrat-Medium", fontSize: 11 },
+  /** Six characters read at arm's length, typed or read aloud. */
+  code: { fontFamily: "Montserrat-SemiBold", fontSize: 32, letterSpacing: 10 },
 } as const;
 /** Figures in a column line up digit under digit. Montserrat carries tnum. */
 export const tabular = { fontVariant: ["tabular-nums"] } as { fontVariant: "tabular-nums"[] };

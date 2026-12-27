@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 import apiClient from "../lib/api";
 import { PasswordStrengthMeter, isPasswordValid, isPasswordTooLong } from "../components/PasswordStrength";
 import { AuthHeader, AuthFooter } from "../components/AuthHeader";
-import { useTheme, AppColors, space, radius, type as typeScale } from "../lib/theme";
+import { useTheme, AppColors, space, radius, type as typeScale, font } from "../lib/theme";
 
 export default function ForgotPasswordScreen() {
   const router = useRouter();
@@ -163,16 +163,15 @@ function makeStyles(c: AppColors) {
     back: { marginBottom: space.l, minHeight: 48, minWidth: 48, justifyContent: "center", alignSelf: "flex-start" },
     form: { gap: space.l },
     label: { ...typeScale.label, color: c.textSecondary, marginBottom: space.s },
-    emailHighlight: { fontFamily: "Montserrat-SemiBold", color: c.text },
+    emailHighlight: { fontFamily: font.semibold, color: c.text },
     input: {
       ...typeScale.body, backgroundColor: c.inputBg, borderWidth: 1, borderColor: c.border,
       borderRadius: radius.l, minHeight: 56, paddingHorizontal: space.l, color: c.text,
     },
     inputFocused: { borderColor: c.text },
     codeInput: {
-      /* The one place outside the scale: six digits read at arm's length. */
-      backgroundColor: c.inputBg, borderWidth: 1.5, borderColor: c.text, borderRadius: radius.l,
-      minHeight: 64, fontFamily: "Montserrat-SemiBold", fontSize: 32, letterSpacing: 10,
+      ...typeScale.code, backgroundColor: c.inputBg, borderWidth: 1.5, borderColor: c.text, borderRadius: radius.l,
+      minHeight: 64,
       color: c.text, textAlign: "center",
     },
     passwordWrapper: {

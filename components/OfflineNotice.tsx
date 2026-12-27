@@ -1,7 +1,7 @@
 import { View, Text, StyleSheet } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
-import { useTheme, AppColors, type as typeScale } from "../lib/theme";
+import { useTheme, AppColors, type as typeScale, space, radius } from "../lib/theme";
 
 /* SAYS THE NUMBERS ARE NOT LIVE.
 
@@ -30,14 +30,14 @@ const makeStyles = (c: AppColors) =>
     box: {
       flexDirection: "row",
       alignItems: "center",
-      gap: 10,
+      gap: space.m,
       backgroundColor: c.card,
       borderColor: c.cardBorder,
       borderWidth: 1,
-      borderRadius: 10,
-      paddingVertical: 10,
-      paddingHorizontal: 14,
-      marginBottom: 12,
+      borderRadius: radius.m,
+      paddingVertical: space.m,
+      paddingHorizontal: space.l,
+      marginBottom: space.m,
     },
     text: { flex: 1, ...typeScale.caption, color: c.textSecondary },
   });

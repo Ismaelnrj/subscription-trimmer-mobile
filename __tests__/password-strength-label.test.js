@@ -23,8 +23,8 @@ describe("the password strength label", () => {
     expect(label).toMatch(/flexShrink: 0/);
   });
   it("is set in Montserrat, as are the requirements", () => {
-    expect(label).toMatch(/fontFamily: "Montserrat-SemiBold"/);
-    expect(reqText).toMatch(/fontFamily: "Montserrat-Regular"/);
+    expect(label).toMatch(/fontFamily: font\.semibold/);
+    expect(reqText).toMatch(/fontFamily: font\.regular/);
   });
   it("the measured label is still the German weak one", () => {
     expect(JSON.parse(read("locales/de.json")).passwordStrength.weak).toBe("Schwach");

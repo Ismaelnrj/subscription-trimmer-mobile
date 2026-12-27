@@ -6,7 +6,7 @@ import * as SecureStore from "expo-secure-store";
 import { useTranslation } from "react-i18next";
 import { useAuthStore } from "../lib/auth-store";
 import apiClient from "../lib/api";
-import { useTheme, AppColors, space, radius, type as typeScale } from "../lib/theme";
+import { useTheme, AppColors, space, radius, type as typeScale, font } from "../lib/theme";
 import { isGoogleAuthConfigured } from "../lib/google-auth";
 import { GoogleSignInButton } from "../components/GoogleSignInButton";
 import { AuthStage } from "../components/AuthHeader";
@@ -203,6 +203,6 @@ function makeStyles(c: AppColors) {
     googleButtonText: { ...typeScale.heading, color: c.text },
     link: { alignItems: "center", justifyContent: "center", minHeight: 44 },
     linkText: { ...typeScale.body, color: c.textSecondary },
-    linkBold: { fontFamily: "Montserrat-SemiBold", color: c.text },
+    linkBold: { fontFamily: font.semibold, color: c.text },
   });
 }

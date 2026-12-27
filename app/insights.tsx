@@ -507,8 +507,8 @@ function makeStyles(c: AppColors) {
     summaryMeta: { ...typeScale.bodyStrong, ...tabular, color: c.text, marginTop: space.xs },
     savingsLine: { ...typeScale.label, color: c.success, marginTop: space.s },
 
-    loading: { paddingTop: 60, alignItems: "center" },
-    empty: { alignItems: "center", paddingTop: 48, paddingHorizontal: space.xl },
+    loading: { paddingTop: space.xxxl, alignItems: "center" },
+    empty: { alignItems: "center", paddingTop: space.xxxl, paddingHorizontal: space.xl },
     emptyTitle: { ...typeScale.heading, color: c.text, marginTop: space.l, marginBottom: space.s, textAlign: "center" },
     emptyText: { ...typeScale.body, color: c.textSecondary, textAlign: "center" },
     addButton: {
@@ -530,17 +530,17 @@ function makeStyles(c: AppColors) {
     gateGap: { marginTop: space.l },
     tipRow: { flexDirection: "row", alignItems: "flex-start", gap: space.m, paddingVertical: space.l },
     rowDivider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.border },
-    tipIcon: { marginTop: 2 },
+    tipIcon: { marginTop: space.xxs },
     tipBody: { flex: 1 },
-    priority: { ...typeScale.label, marginBottom: 2 },
+    priority: { ...typeScale.label, marginBottom: space.xxs },
     tipTitle: { ...typeScale.bodyStrong, color: c.text },
     tipDetail: { ...typeScale.caption, color: c.textSecondary, marginTop: space.xs },
     savingsHint: { ...typeScale.label, color: c.success, marginTop: space.s },
 
-    modalOverlay: { flex: 1, backgroundColor: "rgba(0,0,0,0.5)", justifyContent: "flex-end" },
+    modalOverlay: { flex: 1, backgroundColor: c.overlay, justifyContent: "flex-end" },
     modalSheet: {
       backgroundColor: c.card, borderTopLeftRadius: radius.l, borderTopRightRadius: radius.l,
-      paddingHorizontal: space.xl, paddingTop: space.m, paddingBottom: 40,
+      paddingHorizontal: space.xl, paddingTop: space.m, paddingBottom: space.xxxl,
     },
     sheetHandle: { alignSelf: "center", width: 36, height: 4, borderRadius: radius.pill, backgroundColor: c.border, marginBottom: space.l },
     modalHeader: { flexDirection: "row", alignItems: "center", gap: space.s, marginBottom: space.m },

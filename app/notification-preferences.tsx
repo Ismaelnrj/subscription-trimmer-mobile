@@ -6,7 +6,7 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
 import apiClient from "../lib/api";
 import { fetchSubscriptionList } from "../lib/subscription-list";
-import { useTheme, AppColors, space, radius, type as typeScale } from "../lib/theme";
+import { useTheme, AppColors, space, radius, type as typeScale, font } from "../lib/theme";
 import { useDateFormat, dayMonthPattern } from "../lib/date-locale";
 import { parseApiDate } from "../lib/utils";
 import { useEffect, useState } from "react";
@@ -316,16 +316,16 @@ function makeStyles(c: AppColors) {
     rowDivider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.border },
     rowText: { flex: 1 },
     rowLabel: { ...typeScale.body, color: c.text },
-    rowDesc: { ...typeScale.caption, color: c.textSecondary, marginTop: 2 },
+    rowDesc: { ...typeScale.caption, color: c.textSecondary, marginTop: space.xxs },
 
     segmented: {
-      flexDirection: "row", padding: 4, borderRadius: radius.m, gap: 4,
+      flexDirection: "row", padding: space.xs, borderRadius: radius.m, gap: space.xs,
       backgroundColor: c.bg, borderWidth: StyleSheet.hairlineWidth, borderColor: c.border,
     },
     segment: { flex: 1, minHeight: 40, borderRadius: radius.s, alignItems: "center", justifyContent: "center" },
     segmentOn: { backgroundColor: c.text },
     segmentText: { ...typeScale.label, color: c.textSecondary },
-    segmentTextOn: { color: c.bg, fontFamily: "Montserrat-SemiBold" },
+    segmentTextOn: { color: c.bg, fontFamily: font.semibold },
 
     upgradeButton: { backgroundColor: c.text, borderRadius: radius.pill, minHeight: 40, paddingHorizontal: space.l, justifyContent: "center" },
     upgradeButtonText: { ...typeScale.label, color: c.bg },

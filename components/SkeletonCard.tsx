@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { View, StyleSheet, Animated } from "react-native";
-import { useTheme, AppColors } from "../lib/theme";
+import { useTheme, AppColors, space, radius } from "../lib/theme";
 
 // Placeholder shown while the subscriptions list is loading, shaped to match
 // the real card layout so the loading state doesn't flash the "no
@@ -37,12 +37,12 @@ export function SkeletonCard() {
 function makeStyles(c: AppColors) {
   return StyleSheet.create({
     card: {
-      backgroundColor: c.card, borderRadius: 12, padding: 16, marginBottom: 12,
+      backgroundColor: c.card, borderRadius: radius.m, padding: space.l, marginBottom: space.m,
       borderWidth: 1, borderColor: c.cardBorder, flexDirection: "row",
       justifyContent: "space-between", alignItems: "flex-start",
     },
-    bar: { height: 10, borderRadius: 4, backgroundColor: c.skeleton, marginBottom: 8 },
-    badge: { height: 16, width: 60, borderRadius: 4, backgroundColor: c.skeletonHighlight, marginTop: 4 },
-    iconCircle: { width: 20, height: 20, borderRadius: 10, backgroundColor: c.skeleton },
+    bar: { height: 10, borderRadius: radius.pill, backgroundColor: c.skeleton, marginBottom: space.s },
+    badge: { height: 16, width: 60, borderRadius: radius.s, backgroundColor: c.skeletonHighlight, marginTop: space.xs },
+    iconCircle: { width: 20, height: 20, borderRadius: radius.pill, backgroundColor: c.skeleton },
   });
 }

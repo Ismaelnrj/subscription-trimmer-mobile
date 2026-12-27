@@ -15,7 +15,7 @@ import {
   subMonths,
   format,
 } from "date-fns";
-import { AppColors, space, radius, type as typeScale } from "../lib/theme";
+import { AppColors, space, radius, type as typeScale, font } from "../lib/theme";
 import { useTranslation } from "react-i18next";
 import { useDateFormat, weekdayInitials, weekStartsOnFor, dateLocaleFor } from "../lib/date-locale";
 
@@ -265,27 +265,26 @@ function makeStyles(c: AppColors) {
     navButton: { minWidth: 48, minHeight: 48, alignItems: "center", justifyContent: "center" },
     monthLabel: { ...typeScale.heading, color: c.text },
     weekdayRow: { flexDirection: "row" },
-    weekdayLabel: { flex: 1, textAlign: "center", fontSize: 12, fontFamily: "Montserrat-Medium", color: c.textSecondary, marginBottom: space.xs },
+    weekdayLabel: { flex: 1, textAlign: "center", ...typeScale.small, color: c.textSecondary, marginBottom: space.xs },
     grid: { flexDirection: "column" },
     week: { flexDirection: "row" },
-    cell: { flex: 1, alignItems: "center", paddingVertical: 4 },
-    dayCircle: { width: 32, height: 32, borderRadius: 16, alignItems: "center", justifyContent: "center" },
+    cell: { flex: 1, alignItems: "center", paddingVertical: space.xs },
+    dayCircle: { width: 32, height: 32, borderRadius: radius.pill, alignItems: "center", justifyContent: "center" },
     /* Chosen is ink, the app wide rule: white on dark primary is 4.02:1. */
     dayCircleSelected: { backgroundColor: c.text },
     dayCircleToday: { borderWidth: 1.5, borderColor: c.text },
-    dayText: { fontSize: 13, fontFamily: "Montserrat-Medium", color: c.text },
+    dayText: { ...typeScale.label, color: c.text },
     dayTextMuted: { color: c.textMuted },
-    dayTextSelected: { color: c.bg, fontFamily: "Montserrat-Bold" },
-    /* 23 = the dot row's 3 margin and 8 height, plus the amount's 1 margin and
-       11 line height. Fixed rather than derived so an amount with no dots, or
+    dayTextSelected: { color: c.bg, fontFamily: font.bold },
+    /* 30 = the dot row's 2 margin and 12 height, plus the amount's 16 line height. Fixed rather than derived so an amount with no dots, or
        dots with no amount, still sit at the same y as everywhere else in the
        grid: a number that drifts up half a row on one cell is more distracting
        than one that is simply absent. */
-    dayMeta: { height: 26, alignItems: "center" },
-    dotRow: { flexDirection: "row", alignItems: "center", gap: 3, marginTop: 3, height: 8 },
-    dot: { width: 5, height: 5, borderRadius: 2.5 },
+    dayMeta: { height: 30, alignItems: "center" },
+    dotRow: { flexDirection: "row", alignItems: "center", gap: space.xxs, marginTop: space.xxs, height: 12 },
+    dot: { width: 5, height: 5, borderRadius: radius.pill },
     /* Both of these are c.text, and the obvious choices were all measured and
-       rejected. This is the smallest type in the app at 8 and 9px, so it is the
+       rejected. This is the smallest type on a screen, so it is the
        worst possible place for a low contrast token: textMuted lands at 2.98:1
        on the light card and 3.77:1 on the dark one, and dark primary at 3.94:1,
        all under the 4.5:1 floor. Mint is worse still at 1.9:1. c.text measures
@@ -293,17 +292,17 @@ function makeStyles(c: AppColors) {
        subordinate to the day number without borrowing contrast to do it.
        An amount is information, not decoration: if it cannot be read it may as
        well not be drawn. */
-    dotOverflow: { fontSize: 8, lineHeight: 8, fontFamily: "Montserrat-Bold", color: c.text },
+    dotOverflow: { ...typeScale.small, lineHeight: 12, color: c.text },
     /* SemiBold on every day, the selected one included: a cell is 43 wide on
        a 360dp phone and "1.234 €" is 42.8 in SemiBold 12, 43.7 in Bold, so a
        heavier selected weight would clip a four digit day. The ink circle on
        the day number already marks the selection. */
-    dayTotal: { fontSize: 12, lineHeight: 14, marginTop: 1, color: c.text, fontFamily: "Montserrat-SemiBold" },
+    dayTotal: { ...typeScale.small, color: c.text, fontFamily: font.semibold },
     /* Sits inside the calendar card under a hairline rule, because a legend in
        a card of its own reads as a second thing to look at rather than as a
        footnote to the grid above it. */
     legend: {
-      flexDirection: "row", flexWrap: "wrap", columnGap: 12, rowGap: 6,
+      flexDirection: "row", flexWrap: "wrap", columnGap: space.m, rowGap: space.xs,
       marginTop: space.s, paddingTop: space.m, paddingBottom: space.xs,
       borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.border,
     },
@@ -311,18 +310,18 @@ function makeStyles(c: AppColors) {
        whatever the user typed. A built-in name is one short word, but an item
        wider than the card does not wrap, it overflows, so the name ellipsizes
        instead of pushing its own dot off the edge. */
-    legendItem: { flexDirection: "row", alignItems: "center", gap: 5, maxWidth: "100%" },
+    legendItem: { flexDirection: "row", alignItems: "center", gap: space.xs, maxWidth: "100%" },
     /* 8, where the grid's own dot is 5. They are not the same mark and do not
        need to be the same size: the colour is what carries the match, and seven
        columns is the only reason the grid dot is as small as it is. A 5dp dot
        beside 11px type reads as a full stop. */
-    legendDot: { width: 8, height: 8, borderRadius: 4 },
+    legendDot: { width: 8, height: 8, borderRadius: radius.pill },
     /* capitalize, like every other category surface in the app. It is a no-op
        for these, since each translated name is a single capitalised noun in
        both languages, and it is there for a CUSTOM category, which arrives
        exactly as the user typed it and would otherwise sit lowercase beside
        eleven capitalised ones. c.text rather than textMuted for the same reason
        the day amount is: at 11px, 2.98:1 is not a legible label. */
-    legendName: { fontSize: 12, fontFamily: "Montserrat-Regular", color: c.text, textTransform: "capitalize", flexShrink: 1 },
+    legendName: { ...typeScale.small, color: c.text, textTransform: "capitalize", flexShrink: 1 },
   });
 }

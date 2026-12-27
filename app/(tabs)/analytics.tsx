@@ -306,7 +306,7 @@ function makeStyles(c: AppColors) {
   return StyleSheet.create({
     container: { flex: 1, backgroundColor: c.bg },
     scrollContent: { paddingHorizontal: space.l, paddingTop: space.xl, paddingBottom: FAB_SCROLL_CLEARANCE },
-    loadingContainer: { flex: 1, justifyContent: "center", alignItems: "center", paddingTop: 80, paddingHorizontal: space.xl },
+    loadingContainer: { flex: 1, justifyContent: "center", alignItems: "center", paddingTop: space.xxxl, paddingHorizontal: space.xl },
 
     budgetLine: { ...typeScale.label, marginBottom: space.s },
 
@@ -329,7 +329,7 @@ function makeStyles(c: AppColors) {
     /* Thin split bar: 8px, fully rounded ends, a 2px gap in the card colour
        between parts so neighbours never need to contrast with each other. */
     splitBar: {
-      flexDirection: "row", height: 8, gap: 2, borderRadius: radius.pill,
+      flexDirection: "row", height: 8, gap: space.xxs, borderRadius: radius.pill,
       overflow: "hidden", marginTop: space.l, marginBottom: space.m,
     },
     row: { flexDirection: "row", alignItems: "center", minHeight: 52, paddingVertical: space.m, gap: space.m },

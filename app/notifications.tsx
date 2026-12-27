@@ -77,7 +77,7 @@ export default function NotificationsScreen() {
           )}
 
           {isLoading ? (
-            <ActivityIndicator size="large" color={c.primary} style={{ marginTop: 48 }} />
+            <ActivityIndicator size="large" color={c.primary} style={{ marginTop: space.xxxl }} />
           ) : isError ? (
             <View style={styles.emptyState}>
               <MaterialCommunityIcons name="alert-circle-outline" size={40} color={c.textMuted} style={styles.emptyStateIcon} />
@@ -132,16 +132,16 @@ function makeStyles(c: AppColors) {
     },
     row: { flexDirection: "row", alignItems: "flex-start", gap: space.m, paddingVertical: space.l },
     rowDivider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.border },
-    icon: { marginTop: 2 },
+    icon: { marginTop: space.xxs },
     rowText: { flex: 1 },
     title: { ...typeScale.body, color: c.text },
     titleUnread: { ...typeScale.bodyStrong },
     message: { ...typeScale.caption, color: c.textSecondary, marginTop: space.xs },
     time: { ...typeScale.caption, color: c.textSecondary, marginTop: space.xs },
-    unreadDot: { width: 8, height: 8, borderRadius: radius.pill, backgroundColor: c.text, marginTop: 7 },
+    unreadDot: { width: 8, height: 8, borderRadius: radius.pill, backgroundColor: c.text, marginTop: space.xs + space.xxs },
     markAllButton: { alignSelf: "flex-end", minHeight: 48, justifyContent: "center", paddingHorizontal: space.xs, marginBottom: space.xs },
     markAllButtonText: { ...typeScale.label, color: c.text },
-    emptyState: { alignItems: "center", paddingVertical: 48, paddingHorizontal: space.xl },
+    emptyState: { alignItems: "center", paddingVertical: space.xxxl, paddingHorizontal: space.xl },
     emptyStateIcon: { marginBottom: space.m },
     emptyStateText: { ...typeScale.body, color: c.textSecondary, textAlign: "center" },
   });

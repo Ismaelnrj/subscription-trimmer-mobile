@@ -160,13 +160,13 @@ function makeStyles(c: AppColors) {
     },
     skip: { position: "absolute", top: 56, right: space.xl, minHeight: 40, justifyContent: "center" },
     skipText: { ...typeScale.label, color: c.textSecondary },
-    content: { alignItems: "center", width: "100%", marginBottom: 48 },
+    content: { alignItems: "center", width: "100%", marginBottom: space.xxxl },
     iconCircle: {
       width: 96, height: 96, borderRadius: radius.pill, borderWidth: StyleSheet.hairlineWidth, borderColor: c.border,
       backgroundColor: c.card, justifyContent: "center", alignItems: "center", marginBottom: space.xxl,
     },
-    title: { ...typeScale.title, fontSize: 24, lineHeight: 31, color: c.text, textAlign: "center", marginBottom: space.m },
-    desc: { ...typeScale.body, fontSize: 16, lineHeight: 24, color: c.textSecondary, textAlign: "center", maxWidth: width * 0.82 },
+    title: { ...typeScale.headline, color: c.text, textAlign: "center", marginBottom: space.m },
+    desc: { ...typeScale.reading, color: c.textSecondary, textAlign: "center", maxWidth: width * 0.82 },
     estimateRow: { flexDirection: "row", gap: space.s, marginTop: space.xl, flexWrap: "wrap", justifyContent: "center" },
     estimateChip: {
       minHeight: 48, minWidth: 64, paddingHorizontal: space.l, borderRadius: radius.m,

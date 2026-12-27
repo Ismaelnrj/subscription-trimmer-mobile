@@ -64,8 +64,8 @@ describe("the month grid", () => {
     expect(GRID).toMatch(/navButton: \{ minWidth: 48, minHeight: 48/);
   });
 
-  it("keeps labels at 12 or more; only the +N overflow mark is smaller", () => {
-    const sizes = [...GRID.matchAll(/(\w+): \{[^}]*fontSize: (\d+)/g)].filter(([, , n]) => Number(n) < 12).map(([, name]) => name);
-    expect(sizes).toEqual(["dotOverflow"]);
+  it("keeps every label at 12 or more", () => {
+    const sizes = [...require("../tools/test-scale")(GRID).matchAll(/(\w+): \{[^}]*fontSize: (\d+)/g)].filter(([, , n]) => Number(n) < 12).map(([, name]) => name);
+    expect(sizes).toEqual([]);
   });
 });

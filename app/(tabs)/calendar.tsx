@@ -12,7 +12,7 @@ import { fetchSubscriptionList } from "../../lib/subscription-list";
 import { useFmt, useCurrencyStore, sumMixedInBase, isMixedCurrency } from "../../lib/currency-store";
 import { useDateFormat, dayMonthPattern } from "../../lib/date-locale";
 import { useCycleAdjective } from "../../lib/cycle-label";
-import { useTheme, AppColors, space, radius, type as typeScale, tabular } from "../../lib/theme";
+import { useTheme, AppColors, space, radius, type as typeScale, tabular, font } from "../../lib/theme";
 import { FAB_SCROLL_CLEARANCE } from "../../components/GlobalFab";
 import { MonthCalendarGrid } from "../../components/MonthCalendarGrid";
 import { LogoImage } from "../../components/LogoImage";
@@ -277,7 +277,7 @@ export default function CalendarScreen() {
           </View>
 
           {isLoading ? (
-            <ActivityIndicator size="large" color={c.primary} style={{ marginTop: 48 }} />
+            <ActivityIndicator size="large" color={c.primary} style={{ marginTop: space.xxxl }} />
           ) : isError ? (
             /* Without this branch a failed fetch fell through to the empty
                state, telling people they had no upcoming payments when the
@@ -453,13 +453,13 @@ function makeStyles(c: AppColors) {
     container: { flex: 1, backgroundColor: c.bg },
     scrollContent: { paddingHorizontal: space.l, paddingTop: space.l, paddingBottom: FAB_SCROLL_CLEARANCE },
     segmented: {
-      flexDirection: "row", padding: 4, borderRadius: radius.m, gap: 4, marginBottom: space.l,
+      flexDirection: "row", padding: space.xs, borderRadius: radius.m, gap: space.xs, marginBottom: space.l,
       backgroundColor: c.card, borderWidth: StyleSheet.hairlineWidth, borderColor: c.border,
     },
     segment: { flex: 1, minHeight: 40, borderRadius: radius.s, alignItems: "center", justifyContent: "center" },
     segmentOn: { backgroundColor: c.text },
     segmentText: { ...typeScale.label, color: c.textSecondary },
-    segmentTextOn: { color: c.bg, fontFamily: "Montserrat-SemiBold" },
+    segmentTextOn: { color: c.bg, fontFamily: font.semibold },
 
     sectionTitle: { ...typeScale.heading, color: c.text, marginTop: space.xl, marginBottom: space.s, flexShrink: 1 },
     dayHeaderRow: { flexDirection: "row", alignItems: "baseline", justifyContent: "space-between", gap: space.m },
@@ -479,7 +479,7 @@ function makeStyles(c: AppColors) {
     rowDivider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.border },
     rowText: { flex: 1 },
     subName: { ...typeScale.bodyStrong, color: c.text },
-    subMeta: { ...typeScale.caption, color: c.textSecondary, marginTop: 2 },
+    subMeta: { ...typeScale.caption, color: c.textSecondary, marginTop: space.xxs },
     subPrice: { ...typeScale.bodyStrong, ...tabular, color: c.text },
     statLabel: { ...typeScale.body, color: c.text, flex: 1 },
 

@@ -132,8 +132,8 @@ const styles = StyleSheet.create({
   lead: { ...typeScale.body, color: STAGE.lead },
   label: { ...typeScale.label, color: STAGE.lead },
   afterLead: { marginTop: space.xs },
-  figure: { ...typeScale.display, ...tabular, color: STAGE.ink, marginTop: 2 },
-  meta: { ...typeScale.body, ...tabular, color: STAGE.lead, marginTop: 2 },
+  figure: { ...typeScale.display, ...tabular, color: STAGE.ink, marginTop: space.xxs },
+  meta: { ...typeScale.body, ...tabular, color: STAGE.lead, marginTop: space.xxs },
 });
 
 /* THE INNER SCREENS' TITLE BAR, 2026-11-28, phase 2: the stack's white header

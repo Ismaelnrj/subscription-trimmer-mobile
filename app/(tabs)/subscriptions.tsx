@@ -27,7 +27,7 @@ import { useAuthStore } from "../../lib/auth-store";
 import { useLanguageStore } from "../../lib/language-store";
 import { normaliseDateInput, sanitiseAmountInput, amountForDisplay, daysUntil, parseApiDate } from "../../lib/utils";
 import { parseSubscriptionEmail } from "../../lib/parse-subscription";
-import { useTheme, AppColors, space, radius, type as typeScale, tabular } from "../../lib/theme";
+import { useTheme, AppColors, space, radius, type as typeScale, tabular, font, SHADOW } from "../../lib/theme";
 import { useDateFormat } from "../../lib/date-locale";
 import { DEFAULT_CATEGORIES, guessCategory } from "../../lib/categories";
 import { sendLocalNotification } from "../../lib/notifications";
@@ -1033,7 +1033,7 @@ export default function SubscriptionsScreen() {
             </>
           ) : subscriptionsError ? (
             <View style={styles.emptyState}>
-              <MaterialCommunityIcons name="alert-circle-outline" size={52} color={c.border} style={{ marginBottom: 12 }} />
+              <MaterialCommunityIcons name="alert-circle-outline" size={52} color={c.border} style={{ marginBottom: space.m }} />
               <Text style={styles.emptyStateSubtext}>{t("subscriptions.couldntLoad")}</Text>
               <TouchableOpacity style={styles.emptyStateButton} onPress={() => refetch()} accessibilityRole="button">
                 <Text style={styles.emptyStateButtonText}>{t("common.tryAgain")}</Text>
@@ -1042,7 +1042,7 @@ export default function SubscriptionsScreen() {
           ) : filtered.length === 0 ? (
             total === 0 ? (
               <View style={styles.emptyState}>
-                <MaterialCommunityIcons name="receipt" size={52} color={c.border} style={{ marginBottom: 12 }} />
+                <MaterialCommunityIcons name="receipt" size={52} color={c.border} style={{ marginBottom: space.m }} />
                 <Text style={styles.emptyStateTitle}>{t("subscriptions.emptyTitle")}</Text>
                 <Text style={styles.emptyStateSubtext}>{t("subscriptions.emptySubtext")}</Text>
                 <TouchableOpacity style={styles.emptyStateButton} onPress={openAdd} accessibilityRole="button">
@@ -1063,7 +1063,7 @@ export default function SubscriptionsScreen() {
               </View>
             ) : (
               <View style={styles.emptyState}>
-                <MaterialCommunityIcons name="inbox" size={48} color={c.border} style={{ marginBottom: 12 }} />
+                <MaterialCommunityIcons name="inbox" size={48} color={c.border} style={{ marginBottom: space.m }} />
                 <Text style={styles.emptyStateText}>{t("subscriptions.noResults")}</Text>
               </View>
             )
@@ -1127,7 +1127,7 @@ export default function SubscriptionsScreen() {
                       activeOpacity={0.7}
                       onPress={() => (pending ? showPending(sub) : router.push(`/subscription-details?id=${sub.id}`))}
                     >
-                      <LogoImage name={sub.name} category={sub.category} size={36} />
+                      <LogoImage name={sub.name} category={sub.category} size={ROW_LOGO} />
                       <View style={styles.subText}>
                         <Text style={styles.subName} numberOfLines={1}>{sub.name}</Text>
                         <Text style={[styles.subMeta, { color: meta.color }]} numberOfLines={1}>{meta.text}</Text>
@@ -1279,7 +1279,6 @@ export default function SubscriptionsScreen() {
         <ModalFrame>
         <View style={styles.reviewOverlay}>
           <View style={styles.reviewCard}>
-            <Text style={styles.reviewEmoji}>🎉</Text>
             <Text style={styles.reviewTitle}>{t("review.title")}</Text>
             <Text style={styles.reviewSubtitle}>{t("review.subtitle")}</Text>
             <View style={styles.starRow}>
@@ -1647,15 +1646,18 @@ function SwipeDeleteAction({ progress, styles, children }: {
   return <Reanimated.View style={[styles.swipeDeleteWrapper, slide]}>{children}</Reanimated.View>;
 }
 
+/** The logo in a row; the actions under the row line up with its name. */
+const ROW_LOGO = 36;
+
 function makeStyles(c: AppColors) {
   return StyleSheet.create({
     container: { flex: 1, backgroundColor: c.bg },
-    scrollContent: { padding: 16, paddingBottom: 32 },
+    scrollContent: { padding: space.l, paddingBottom: space.xxl },
     keptCard: {
-      position: "absolute", top: 12, left: 16, right: 16, zIndex: 50,
+      position: "absolute", top: space.m, left: space.l, right: space.l, zIndex: 50,
       backgroundColor: c.card, borderRadius: radius.l, padding: space.l,
       borderWidth: StyleSheet.hairlineWidth, borderColor: c.cardBorder,
-      shadowColor: "#000", shadowOpacity: 0.18, shadowRadius: 16, shadowOffset: { width: 0, height: 6 }, elevation: 8,
+      shadowColor: SHADOW, shadowOpacity: 0.18, shadowRadius: 16, shadowOffset: { width: 0, height: 6 }, elevation: 8,
     },
     keptTitle: { ...typeScale.label, color: c.textSecondary },
     keptFigure: { ...typeScale.display, ...tabular, color: c.success, marginTop: space.xs },
@@ -1690,25 +1692,25 @@ function makeStyles(c: AppColors) {
     subPaused: { opacity: 0.55 },
     subText: { flex: 1, minWidth: 0 },
     subName: { ...typeScale.bodyStrong, color: c.text },
-    subMeta: { ...typeScale.caption, marginTop: 2 },
+    subMeta: { ...typeScale.caption, marginTop: space.xxs },
     subAmountCol: { alignItems: "flex-end" },
     subAmount: { ...typeScale.bodyStrong, ...tabular, color: c.text },
-    subCycle: { ...typeScale.caption, color: c.textSecondary, marginTop: 2 },
+    subCycle: { ...typeScale.caption, color: c.textSecondary, marginTop: space.xxs },
     moreButton: { width: 44, minHeight: 48, alignItems: "flex-end", justifyContent: "center" },
-    actionBar: { flexDirection: "row", flexWrap: "wrap", gap: space.s, paddingBottom: space.m, paddingLeft: 36 + space.m },
+    actionBar: { flexDirection: "row", flexWrap: "wrap", gap: space.s, paddingBottom: space.m, paddingLeft: ROW_LOGO + space.m },
     // Same shape as cancelGuideLink above: 40dp plus 4dp of hitSlop each way.
     actionChip: {
-      flexDirection: "row", alignItems: "center", gap: 6, minHeight: 40, paddingHorizontal: 12,
-      borderRadius: 20, borderWidth: 1, borderColor: c.border,
+      flexDirection: "row", alignItems: "center", gap: space.xs, minHeight: 40, paddingHorizontal: space.m,
+      borderRadius: radius.pill, borderWidth: 1, borderColor: c.border,
     },
     actionChipText: { ...typeScale.label, color: c.text },
     exportRow: { flexDirection: "row", alignItems: "center", gap: space.m, minHeight: 56 },
     exportRowText: { flex: 1, ...typeScale.body, color: c.text },
-    premiumTag: { backgroundColor: c.primaryLight, borderRadius: radius.pill, paddingHorizontal: space.s, paddingVertical: 2 },
+    premiumTag: { backgroundColor: c.primaryLight, borderRadius: radius.pill, paddingHorizontal: space.s, paddingVertical: space.xxs },
     // c.text, not c.primary: dark primary on primaryLight is 3.35:1.
     premiumTagText: { ...typeScale.caption, color: c.text },
     sheetHandle: {
-      alignSelf: "center", width: 40, height: 4, borderRadius: 2, backgroundColor: c.border, marginBottom: space.l,
+      alignSelf: "center", width: 40, height: 4, borderRadius: radius.pill, backgroundColor: c.border, marginBottom: space.l,
     },
     formCard: {
       borderRadius: radius.m, borderWidth: StyleSheet.hairlineWidth, borderColor: c.border,
@@ -1725,40 +1727,40 @@ function makeStyles(c: AppColors) {
     priceInput: { flex: 1, ...typeScale.body, ...tabular, color: c.text, paddingVertical: space.s },
     priceCurrency: { ...typeScale.label, color: c.textSecondary, marginLeft: space.s },
     segmented: {
-      flexDirection: "row", padding: 4, borderRadius: radius.m, gap: 4,
+      flexDirection: "row", padding: space.xs, borderRadius: radius.m, gap: space.xs,
       backgroundColor: c.bg, borderWidth: StyleSheet.hairlineWidth, borderColor: c.border,
     },
     segment: { flex: 1, minHeight: 40, borderRadius: radius.s, alignItems: "center", justifyContent: "center" },
     segmentOn: { backgroundColor: c.text },
     segmentText: { ...typeScale.label, color: c.textSecondary },
-    segmentTextOn: { color: c.bg, fontFamily: "Montserrat-SemiBold" },
+    segmentTextOn: { color: c.bg, fontFamily: font.semibold },
     switchRow: {
       flexDirection: "row", alignItems: "center", gap: space.m, minHeight: 56, marginTop: space.l,
       paddingHorizontal: space.m, borderRadius: radius.m, backgroundColor: c.bg,
       borderWidth: StyleSheet.hairlineWidth, borderColor: c.border,
     },
     switchLabel: { flex: 1, ...typeScale.body, color: c.text },
-    topRow: { flexDirection: "row", gap: 10, marginBottom: 10 },
+    topRow: { flexDirection: "row", gap: space.s, marginBottom: space.m },
     addButton: {
-      flex: 1, backgroundColor: c.text, borderRadius: 8, paddingVertical: 12,
-      flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6,
+      flex: 1, backgroundColor: c.text, borderRadius: radius.m, minHeight: 48,
+      flexDirection: "row", alignItems: "center", justifyContent: "center", gap: space.s,
     },
     /* OUTLINED WHEN LOCKED, never white on grey: white on dark textMuted
        measured 3.08:1, under the 4.5:1 floor. Ink on the card is 12:1 or more. */
     addButtonLocked: { backgroundColor: c.card, borderWidth: 1, borderColor: c.border },
     addButtonTextLocked: { color: c.text },
-    addButtonText: { color: c.bg, fontSize: 14, fontWeight: "600", fontFamily: "Montserrat-SemiBold" },
+    addButtonText: { ...typeScale.bodyStrong, color: c.bg },
     limitBar: {
-      backgroundColor: c.card, borderRadius: 10, padding: 12, marginBottom: 12,
-      borderWidth: 1, borderColor: c.border,
+      backgroundColor: c.card, borderRadius: radius.m, padding: space.m, marginBottom: space.m,
+      borderWidth: StyleSheet.hairlineWidth, borderColor: c.cardBorder,
     },
-    limitRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 6 },
-    limitLabel: { fontSize: 12, color: c.textSecondary, fontWeight: "500", fontFamily: "Montserrat-Medium" },
-    limitCount: { fontSize: 12, fontWeight: "700", fontFamily: "Montserrat-Bold" },
-    limitTrack: { height: 6, backgroundColor: c.border, borderRadius: 3, overflow: "hidden" },
-    limitFill: { height: "100%", borderRadius: 3 },
-    limitHint: { flex: 1, ...typeScale.caption, color: c.textSecondary, marginTop: 5 },
-    emptyState: { alignItems: "center", paddingVertical: 48 },
+    limitRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: space.s },
+    limitLabel: { ...typeScale.label, color: c.textSecondary },
+    limitCount: { ...typeScale.label, ...tabular, fontFamily: font.semibold },
+    limitTrack: { height: 6, backgroundColor: c.border, borderRadius: radius.pill, overflow: "hidden" },
+    limitFill: { height: "100%", borderRadius: radius.pill },
+    limitHint: { flex: 1, ...typeScale.caption, color: c.textSecondary, marginTop: space.xs },
+    emptyState: { alignItems: "center", paddingVertical: space.xxxl },
     emptyStateText: { ...typeScale.body, color: c.textSecondary, textAlign: "center" },
     emptyStateTitle: { ...typeScale.title, color: c.text, marginBottom: space.s, textAlign: "center" },
     emptyStateSubtext: { ...typeScale.body, color: c.textSecondary, textAlign: "center", paddingHorizontal: space.xl, marginBottom: space.l },
@@ -1768,7 +1770,7 @@ function makeStyles(c: AppColors) {
     },
     emptyStateButtonText: { ...typeScale.bodyStrong, color: c.bg },
     emptyStateHint: { ...typeScale.caption, color: c.textMuted, textAlign: "center", paddingHorizontal: space.xxl },
-    countText: { ...typeScale.caption, color: c.textSecondary, marginBottom: 10 },
+    countText: { ...typeScale.caption, color: c.textSecondary, marginBottom: space.m },
     modalOverlay: { flex: 1, backgroundColor: c.overlay, justifyContent: "flex-end" },
     modalContent: {
       backgroundColor: c.card, borderTopLeftRadius: radius.l, borderTopRightRadius: radius.l,
@@ -1790,17 +1792,16 @@ function makeStyles(c: AppColors) {
     chipAdd: { borderStyle: "dashed", borderColor: c.textSecondary },
     chipText: { ...typeScale.label, color: c.text, textTransform: "capitalize" },
     chipTextActive: { color: c.bg },
-    customCatRow: { flexDirection: "row", gap: 8, marginBottom: 12, alignItems: "center" },
+    customCatRow: { flexDirection: "row", gap: space.s, marginBottom: space.m, alignItems: "center" },
     customCatInput: {
-      flex: 1, borderWidth: 1, borderColor: c.primary, borderRadius: 8,
-      paddingVertical: 8, paddingHorizontal: 12, fontSize: 13, fontFamily: "Montserrat-Regular", color: c.text,
-      backgroundColor: c.primaryLight,
+      ...typeScale.body, flex: 1, minHeight: 48, borderWidth: 1, borderColor: c.border, borderRadius: radius.m,
+      paddingHorizontal: space.m, color: c.text, backgroundColor: c.inputBg,
     },
     customCatConfirm: {
-      backgroundColor: c.text, borderRadius: 8, paddingVertical: 8,
-      paddingHorizontal: 14, justifyContent: "center",
+      borderRadius: radius.m, minHeight: 48, paddingHorizontal: space.l, justifyContent: "center",
+      borderWidth: 1, borderColor: c.border, backgroundColor: c.card,
     },
-    customCatConfirmText: { color: c.bg, fontSize: 13, fontWeight: "600", fontFamily: "Montserrat-SemiBold" },
+    customCatConfirmText: { ...typeScale.bodyStrong, color: c.text },
     submitButton: {
       backgroundColor: c.text, borderRadius: radius.m, minHeight: 52, marginTop: space.xl,
       alignItems: "center", justifyContent: "center",
@@ -1817,21 +1818,21 @@ function makeStyles(c: AppColors) {
     currencyNoticeText: { flex: 1, ...typeScale.caption, color: c.warning },
     parsedPreview: { flexDirection: "row", gap: space.s, alignItems: "center", marginTop: space.s },
     parsedPreviewText: { flex: 1, ...typeScale.label, color: c.success },
-    sortRow: { flexDirection: "row", gap: 8, marginBottom: 10 },
+    sortRow: { flexDirection: "row", gap: space.s, marginBottom: space.m },
     sortChip: {
-      paddingVertical: 5, paddingHorizontal: 12, borderRadius: 20,
+      minHeight: 32, justifyContent: "center", paddingHorizontal: space.m, borderRadius: radius.pill,
       backgroundColor: c.card, borderWidth: 1, borderColor: c.border,
     },
     sortChipActive: { backgroundColor: c.text, borderColor: c.text },
-    sortChipText: { fontSize: 12, color: c.textSecondary, fontWeight: "500", fontFamily: "Montserrat-Medium" },
-    sortChipTextActive: { color: c.bg, fontWeight: "700", fontFamily: "Montserrat-Bold" },
-    swipeDeleteWrapper: { justifyContent: "center", marginBottom: 12 },
+    sortChipText: { ...typeScale.label, color: c.textSecondary },
+    sortChipTextActive: { color: c.bg, fontFamily: font.semibold },
+    swipeDeleteWrapper: { justifyContent: "center", marginBottom: space.m },
     swipeDelete: {
       /* c.bg, not white: white on dark danger measured 2.52:1. */
       backgroundColor: c.danger, justifyContent: "center", alignItems: "center",
-      width: 80, borderRadius: 12, height: "100%", gap: 2,
+      width: 80, borderRadius: radius.m, height: "100%", gap: space.xxs,
     },
-    swipeDeleteText: { color: c.bg, fontSize: 12, fontFamily: "Montserrat-SemiBold" },
+    swipeDeleteText: { ...typeScale.label, color: c.bg },
     examplesButton: {
       borderWidth: 1, borderColor: c.border, borderRadius: radius.m, minHeight: 48,
       justifyContent: "center", paddingHorizontal: space.xl, marginBottom: space.m,
@@ -1866,27 +1867,26 @@ function makeStyles(c: AppColors) {
        should read as a link and is wrong here: dark primary #2F8E71 on the
        dark card is 3.94:1 and fails the same floor. Measured, not eyeballed. */
     cancelGuideLink: {
-      flexDirection: "row", alignItems: "center", gap: 6,
-      minHeight: 40, paddingHorizontal: 12,
-      borderWidth: 1, borderColor: c.border, borderRadius: 20,
+      flexDirection: "row", alignItems: "center", gap: space.xs,
+      minHeight: 40, paddingHorizontal: space.m,
+      borderWidth: 1, borderColor: c.border, borderRadius: radius.pill,
     },
-    cancelGuideLinkText: { fontSize: 13, lineHeight: 18, color: c.text, fontFamily: "Montserrat-Medium" },
+    cancelGuideLinkText: { ...typeScale.label, color: c.text },
     reviewOverlay: {
       flex: 1, backgroundColor: c.overlay,
-      justifyContent: "center", alignItems: "center", padding: 32,
+      justifyContent: "center", alignItems: "center", padding: space.xxl,
     },
     reviewCard: {
       backgroundColor: c.card, borderRadius: radius.l, padding: space.xl,
       alignItems: "center", width: "100%",
-      shadowColor: "#000", shadowOpacity: 0.3, shadowRadius: 20,
+      shadowColor: SHADOW, shadowOpacity: 0.3, shadowRadius: 20,
       shadowOffset: { width: 0, height: 8 }, elevation: 10,
       borderWidth: 1, borderColor: c.border,
     },
-    reviewEmoji: { fontSize: 40, marginBottom: 12 },
     reviewTitle: { ...typeScale.title, color: c.text, textAlign: "center", marginBottom: space.s },
     reviewSubtitle: { ...typeScale.body, color: c.textSecondary, textAlign: "center", marginBottom: space.xl },
     starRow: {
-      flexDirection: "row", gap: 10, marginBottom: 8,
+      flexDirection: "row", gap: space.s, marginBottom: space.s,
     },
     /* A control, so 48dp: it was bare 13px text with only a top margin, about
        18dp to hit. */
@@ -1898,7 +1898,7 @@ function makeStyles(c: AppColors) {
       paddingHorizontal: space.xs, paddingVertical: space.m, borderRadius: radius.m,
       backgroundColor: c.bg, borderWidth: StyleSheet.hairlineWidth, borderColor: c.border,
     },
-    quickPickLabel: { ...typeScale.caption, fontFamily: "Montserrat-Medium", color: c.text, textAlign: "center" },
+    quickPickLabel: { ...typeScale.caption, fontFamily: font.medium, color: c.text, textAlign: "center" },
     templateSectionLabel: { ...typeScale.caption, color: c.textSecondary, marginTop: space.m, marginBottom: space.s },
     templateScroll: { flexGrow: 0 },
     templateScrollContent: { gap: space.s, paddingBottom: space.xs },
@@ -1906,7 +1906,7 @@ function makeStyles(c: AppColors) {
       backgroundColor: c.card, borderRadius: radius.m, paddingVertical: space.s, paddingHorizontal: space.m,
       minHeight: 56, justifyContent: "center", borderWidth: 1, borderColor: c.border, minWidth: 112, maxWidth: 160,
     },
-    templateChipName: { ...typeScale.label, color: c.text, marginBottom: 2 },
+    templateChipName: { ...typeScale.label, color: c.text, marginBottom: space.xxs },
     templateChipPrice: { ...typeScale.caption, ...tabular, color: c.textSecondary },
   });
 }

@@ -52,7 +52,7 @@ describe("the Stats screen", () => {
     expect(SRC).not.toContain("DonutChart");
     const bar = styleBody(SRC, "splitBar");
     expect(bar).toMatch(/height: 8\b/);
-    expect(bar).toMatch(/gap: 2\b/);
+    expect(bar).toMatch(/gap: space\.xxs\b/);
     expect(bar).toContain("radius.pill");
   });
 
@@ -98,7 +98,7 @@ describe("the weekly chart", () => {
   it("caps a column at 24px and grows it from one baseline", () => {
     expect(styleBody(CHART, "slot")).toMatch(/width: 24\b/);
     expect(CHART).toContain("baseline");
-    expect(CHART).toMatch(/borderTopLeftRadius: 4, borderTopRightRadius: 4/);
+    expect(CHART).toMatch(/borderTopLeftRadius: radius\.xs, borderTopRightRadius: radius\.xs/);
   });
 
   it("reads each week aloud with its amount", () => {

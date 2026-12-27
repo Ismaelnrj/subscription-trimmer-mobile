@@ -99,7 +99,7 @@ export default function ReferAFriendScreen() {
 
         <View style={styles.body}>
           {loading ? (
-            <ActivityIndicator color={c.primary} style={{ marginTop: 24 }} />
+            <ActivityIndicator color={c.primary} style={{ marginTop: space.xl }} />
           ) : loadError ? (
             <View style={styles.errorState}>
               <MaterialCommunityIcons name="alert-circle-outline" size={36} color={c.textMuted} />
@@ -180,7 +180,7 @@ function makeStyles(c: AppColors) {
     header: { paddingHorizontal: space.l, paddingTop: space.xl },
     headerTitle: { ...typeScale.title, color: c.text },
     headerDesc: { ...typeScale.body, color: c.textSecondary, marginTop: space.s },
-    body: { paddingHorizontal: space.l, paddingTop: space.xl, paddingBottom: 40 },
+    body: { paddingHorizontal: space.l, paddingTop: space.xl, paddingBottom: space.xxxl },
     sectionLabel: { ...typeScale.heading, color: c.text, marginBottom: space.s, marginTop: space.l },
     /* The code is the thing a person reads aloud or types, so it gets the
        display size; the share button sits under it at full width. */
@@ -188,7 +188,7 @@ function makeStyles(c: AppColors) {
       backgroundColor: c.card, borderRadius: radius.m, padding: space.l, marginBottom: space.s,
       borderWidth: StyleSheet.hairlineWidth, borderColor: c.cardBorder, gap: space.l,
     },
-    codeText: { ...typeScale.display, color: c.text, letterSpacing: 2, textAlign: "center" },
+    codeText: { ...typeScale.code, color: c.text, textAlign: "center" },
     shareButton: {
       backgroundColor: c.text, borderRadius: radius.m, minHeight: 48,
       flexDirection: "row", alignItems: "center", justifyContent: "center", gap: space.s,
@@ -200,7 +200,7 @@ function makeStyles(c: AppColors) {
          right edge, which it did before this change too. */
       ...typeScale.body, flex: 1, minWidth: 0, backgroundColor: c.inputBg, borderRadius: radius.s,
       borderWidth: StyleSheet.hairlineWidth, borderColor: c.border,
-      paddingHorizontal: space.m, minHeight: 48, color: c.text, letterSpacing: 1,
+      paddingHorizontal: space.m, minHeight: 48, color: c.text,
     },
     redeemButton: {
       backgroundColor: c.text, borderRadius: radius.m, paddingHorizontal: space.l,

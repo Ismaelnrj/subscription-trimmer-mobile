@@ -6,7 +6,7 @@ import { useAuthStore } from "../../lib/auth-store";
 import { freePremiumUntil } from "../../lib/premium-status";
 import { parseApiDate } from "../../lib/utils";
 import { useDateFormat } from "../../lib/date-locale";
-import { useTheme, AppColors, space, radius, STAGE, type as typeScale } from "../../lib/theme";
+import { useTheme, AppColors, space, radius, STAGE, type as typeScale, font } from "../../lib/theme";
 import { useLanguageStore } from "../../lib/language-store";
 import { useThemeStore, ThemeMode } from "../../lib/theme-store";
 import { FAB_SCROLL_CLEARANCE } from "../../components/GlobalFab";
@@ -227,7 +227,7 @@ function makeStyles(c: AppColors) {
     avatarText: { ...typeScale.title, color: STAGE.top },
     profileText: { flex: 1 },
     profileName: { ...typeScale.title, color: STAGE.ink },
-    profileEmail: { ...typeScale.caption, color: STAGE.lead, marginTop: 2 },
+    profileEmail: { ...typeScale.caption, color: STAGE.lead, marginTop: space.xxs },
 
     sectionTitle: { ...typeScale.heading, color: c.text, marginTop: space.xl, marginBottom: space.s },
     card: {
@@ -240,20 +240,20 @@ function makeStyles(c: AppColors) {
     /* flexShrink on the label, or a long one runs under the chevron instead of
        wrapping: "Refer a Friend, get up to 30 days free" did exactly that on a
        real phone, and the German line is longer still. */
-    menuItemLeft: { flexDirection: "row", alignItems: "center", gap: 12, flex: 1, marginRight: 12 },
+    menuItemLeft: { flexDirection: "row", alignItems: "center", gap: space.m, flex: 1, marginRight: space.m },
     rowText: { flexShrink: 1 },
     menuItemLabel: { ...typeScale.body, color: c.text, flexShrink: 1 },
-    rowSub: { ...typeScale.caption, color: c.textSecondary, marginTop: 2 },
+    rowSub: { ...typeScale.caption, color: c.textSecondary, marginTop: space.xxs },
 
     controlRow: { paddingVertical: space.m, gap: space.s },
     controlLabel: { ...typeScale.body, color: c.text },
     segmented: {
-      flexDirection: "row", padding: 4, borderRadius: radius.m, gap: 4,
+      flexDirection: "row", padding: space.xs, borderRadius: radius.m, gap: space.xs,
       backgroundColor: c.bg, borderWidth: StyleSheet.hairlineWidth, borderColor: c.border,
     },
     segment: { flex: 1, minHeight: 40, borderRadius: radius.s, alignItems: "center", justifyContent: "center" },
     segmentOn: { backgroundColor: c.text },
     segmentText: { ...typeScale.label, color: c.textSecondary },
-    segmentTextOn: { color: c.bg, fontFamily: "Montserrat-SemiBold" },
+    segmentTextOn: { color: c.bg, fontFamily: font.semibold },
   });
 }

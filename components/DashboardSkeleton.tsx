@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { View, StyleSheet, Animated } from "react-native";
-import { useTheme, AppColors } from "../lib/theme";
+import { useTheme, AppColors, space, radius } from "../lib/theme";
 
 // Generic placeholder shown while the dashboard's summary data is loading.
 // Approximates the general shape (a summary block, a row of stat tiles, a
@@ -40,10 +40,10 @@ export function DashboardSkeleton() {
 
 function makeStyles(c: AppColors) {
   return StyleSheet.create({
-    container: { padding: 16 },
-    summaryBlock: { height: 110, borderRadius: 16, backgroundColor: c.skeleton, marginBottom: 16 },
-    statRow: { flexDirection: "row", gap: 10, marginBottom: 16 },
-    statTile: { flex: 1, height: 64, borderRadius: 12, backgroundColor: c.skeleton },
-    listRow: { height: 56, borderRadius: 12, backgroundColor: c.skeletonHighlight, marginBottom: 10 },
+    container: { padding: space.l },
+    summaryBlock: { height: 110, borderRadius: radius.l, backgroundColor: c.skeleton, marginBottom: space.l },
+    statRow: { flexDirection: "row", gap: space.s, marginBottom: space.l },
+    statTile: { flex: 1, height: 64, borderRadius: radius.m, backgroundColor: c.skeleton },
+    listRow: { height: 56, borderRadius: radius.m, backgroundColor: c.skeletonHighlight, marginBottom: space.s },
   });
 }

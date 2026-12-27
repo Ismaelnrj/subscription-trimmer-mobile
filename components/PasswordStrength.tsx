@@ -1,7 +1,7 @@
 import { View, Text, StyleSheet } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
-import { useTheme, AppColors } from "../lib/theme";
+import { useTheme, AppColors, space, radius, font, type as typeScale } from "../lib/theme";
 
 export interface PasswordScore {
   score: 0 | 1 | 2 | 3;
@@ -119,17 +119,17 @@ function Req({ met, text }: { met: boolean; text: string }) {
 }
 
 const styles = StyleSheet.create({
-  container: { marginBottom: 4 },
-  bars: { flexDirection: "row", alignItems: "center", gap: 4, marginBottom: 8 },
-  bar: { flex: 1, height: 4, borderRadius: 2 },
+  container: { marginBottom: space.xs },
+  bars: { flexDirection: "row", alignItems: "center", gap: space.xs, marginBottom: space.s },
+  bar: { flex: 1, height: 4, borderRadius: radius.pill },
   /* NOT a fixed width. It was width 44, and German "Schwach" is 55.8 in
      Montserrat SemiBold 12 (about 50 in Roboto), so on the German sign up
      screen it broke mid word into "Schwa" / "ch". minWidth 60 clears the
      widest label in both languages, so the bars do not shift as the label
      changes while typing; flexShrink 0 means a larger system font grows the
      label and shortens the bars rather than wrapping the word. */
-  label: { fontSize: 12, fontFamily: "Montserrat-SemiBold", marginLeft: 4, minWidth: 60, flexShrink: 0, textAlign: "right" },
-  reqs: { gap: 4 },
-  req: { flexDirection: "row", alignItems: "center", gap: 6 },
-  reqText: { fontSize: 12, fontFamily: "Montserrat-Regular" },
+  label: { ...typeScale.small, fontFamily: font.semibold, marginLeft: space.xs, minWidth: 60, flexShrink: 0, textAlign: "right" },
+  reqs: { gap: space.xs },
+  req: { flexDirection: "row", alignItems: "center", gap: space.xs },
+  reqText: { ...typeScale.small, fontFamily: font.regular },
 });
