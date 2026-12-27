@@ -214,8 +214,11 @@ export const useAuthStore = create<AuthState>((set, get) => ({
         clearTimeout(timer);
         if (slow && opened) {
           await openWith(opened);
-          // A refusal needs nothing here: lib/api.ts signs out on one by itself.
-          answer.then((user) => { if (get().user === opened) get().setUser(user); }).catch(() => {});
+          answer
+            .then((user) => { if (get().user === opened) get().setUser(user); })
+            // lib/api.ts signs out on a refused token; this is the deleted account.
+            .catch((error) => { if (get().user === opened && !isTransientFailure(error)) return get().logout(); })
+            .catch(() => {});
           return;
         }
         await openWith(await answer);

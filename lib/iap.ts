@@ -253,6 +253,7 @@ export async function getOfferings(): Promise<PurchasesPackage[]> {
  * a Premium welcome: a 2xx and a paid account were the same value.
  */
 export async function purchasePackage(pkg: PurchasesPackage): Promise<{ active: boolean; sync: PremiumSync }> {
+  const earlier = await SecureStore.getItemAsync(PURCHASE_STARTED_KEY).catch(() => null);
   await Purchases.getAppUserID()
     .then((appUserID) => SecureStore.setItemAsync(PURCHASE_STARTED_KEY, JSON.stringify({ appUserID, at: Date.now() })))
     .catch(() => {});
@@ -261,8 +262,12 @@ export async function purchasePackage(pkg: PurchasesPackage): Promise<{ active: 
     ({ customerInfo } = await Purchases.purchasePackage(pkg));
   } catch (e) {
     /* Only a cancellation proves nothing was charged. Any other error can come
-       after Play took the money and before RevenueCat could be told. */
-    if (isUserCancelled(e)) await forgetStartedPurchase();
+       after Play took the money and before RevenueCat could be told. And it
+       proves it for THIS attempt: an earlier one still waiting stays waited for. */
+    if (isUserCancelled(e)) {
+      if (earlier) await SecureStore.setItemAsync(PURCHASE_STARTED_KEY, earlier).catch(() => {});
+      else await forgetStartedPurchase();
+    }
     throw e;
   }
   let active = customerInfo.entitlements.active[ENTITLEMENT_ID] !== undefined;

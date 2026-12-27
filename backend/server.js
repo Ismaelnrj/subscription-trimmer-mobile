@@ -5065,10 +5065,11 @@ app.get('/health', async (_, res) => {
 // attempt took the whole service down (2026-10-24). Only errors that mean "the
 // database is not reachable YET" are retried; anything else, a failing
 // migration included, still exits at once. 57P03 is PostgreSQL saying it is still
-// starting up, and a connect timeout carries no code at all (2026-12-27).
+// starting up, and a timeout carries no code at all (2026-12-27): connecting, or
+// a migration still waiting behind the old instance, which the retry finds done.
 const DB_BOOT_RETRYABLE = new Set(['ENOTFOUND', 'EAI_AGAIN', 'ECONNREFUSED', 'ETIMEDOUT', 'ECONNRESET', '57P03']);
 const isDbNotReachableYet = (err) => !!err
-  && (DB_BOOT_RETRYABLE.has(err.code) || (!err.code && /connect/i.test(err.message) && /timeout/i.test(err.message)));
+  && (DB_BOOT_RETRYABLE.has(err.code) || (!err.code && /(connect|query read).*timeout|timeout.*connect/i.test(err.message)));
 const DB_BOOT_ATTEMPTS = 10;
 
 async function initDBWithRetry() {

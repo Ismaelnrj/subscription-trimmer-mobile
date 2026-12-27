@@ -74,7 +74,8 @@ describe('database startup retry', () => {
   });
 
   it('waits after a connect timeout, which carries no code', async () => {
-    for (const message of ['timeout exceeded when trying to connect', 'Connection terminated due to connection timeout']) {
+    // The last one is a migration that hit DB_QUERY_TIMEOUT_MS behind a lock.
+    for (const message of ['timeout exceeded when trying to connect', 'Connection terminated due to connection timeout', 'Query read timeout']) {
       let calls = 0;
       const { run } = load(async () => { calls++; if (calls < 3) throw new Error(message); return 'ready'; });
       expect(await run()).toBe('ready');

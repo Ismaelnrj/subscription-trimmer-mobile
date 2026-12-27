@@ -91,6 +91,14 @@ it("only a cancellation forgets the start", async () => {
   }
 });
 
+it("cancelling a second attempt keeps an earlier purchase that is still waiting", async () => {
+  const first = JSON.stringify({ appUserID: "user-7", at: Date.now() - 60000 });
+  mockStorage.set(KEY, first);
+  mockStore.purchase = async () => { throw { userCancelled: true, code: "1" }; };
+  await expect(purchasePackage(pkg)).rejects.toBeTruthy();
+  expect(mockStorage.get(KEY)).toBe(first);
+});
+
 it("a start is never looked up under another account, and it ends after a week", async () => {
   mockStore.active = mockServer.paid = true;
   mockStorage.set(KEY, JSON.stringify({ appUserID: "user-7", at: Date.now() }));

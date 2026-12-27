@@ -15,7 +15,7 @@ const modules: Record<string, any> = {
     setItemAsync: async (k: string, v: string) => void storage.set(k, v),
     deleteItemAsync: async (k: string) => void storage.delete(k),
   },
-  "./api": { __esModule: true, default: { get: () => ask() } },
+  "./api": { __esModule: true, default: { get: () => ask(), post: quiet } },
   "./analytics": { identifyUser: () => {}, resetAnalytics: () => {} },
   "./query-client": { resetQueryCache: quiet },
   "./offline-cache": { forgetOfflineCache: quiet, restoreOfflineCache: quiet },
@@ -81,6 +81,16 @@ it("a late failure changes nothing: the session and its tokens stay", async () =
   await tick(0);
   expect(state().isAuthenticated).toBe(true);
   expect(storage.get("refresh_token")).toBe("r");
+});
+
+it("a late answer that the account is gone signs out", async () => {
+  state().restoreToken();
+  await tick(3000);
+  refuse({ response: { status: 404 } });
+  await tick(0);
+  await tick(3000);
+  expect(state()).toMatchObject({ isAuthenticated: false, user: null });
+  expect(storage.has("auth_token")).toBe(false);
 });
 
 it("a refusal in time still ends the session", async () => {
