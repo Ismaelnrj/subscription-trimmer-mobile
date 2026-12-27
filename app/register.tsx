@@ -163,9 +163,9 @@ export default function RegisterScreen() {
                 />
               </View>
               {emailError ? (
-                <View style={styles.errorBox}>
+                <View style={styles.errorBox} accessibilityRole="alert" accessibilityLiveRegion="polite">
                   <Text style={styles.errorText}>{emailError}</Text>
-                  <TouchableOpacity onPress={() => router.push("/login")}>
+                  <TouchableOpacity onPress={() => router.push("/login")} accessibilityRole="button">
                     <Text style={styles.errorLink}>{t("register.signInLink")}</Text>
                   </TouchableOpacity>
                 </View>
@@ -203,7 +203,7 @@ export default function RegisterScreen() {
         )}
         {/* Both modes, so the email form is never a dead end: with Google
             unavailable the screen opens on it and has no way back. */}
-        <TouchableOpacity style={styles.link} hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }} onPress={() => router.push("/login")}>
+        <TouchableOpacity style={styles.link} hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }} onPress={() => router.push("/login")} accessibilityRole="link">
           <Text style={styles.linkText}>{t("register.alreadyHaveAccount")} <Text style={styles.linkBold}>{t("register.signIn")}</Text></Text>
         </TouchableOpacity>
       </View>

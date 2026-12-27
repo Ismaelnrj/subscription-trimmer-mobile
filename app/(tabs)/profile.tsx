@@ -152,7 +152,7 @@ export default function ProfileScreen() {
           )}
         </View>
 
-        <Text style={styles.sectionTitle}>{t("profile.settings")}</Text>
+        <Text style={styles.sectionTitle} accessibilityRole="header">{t("profile.settings")}</Text>
         <View style={styles.card}>
           <View style={styles.controlRow}>
             <Text style={styles.controlLabel}>{t("profile.appearance")}</Text>
@@ -198,7 +198,7 @@ export default function ProfileScreen() {
           <Row {...rowProps} icon="account-cog-outline" label={t("profile.accountSettings")} onPress={() => router.push("/account-settings")} />
         </View>
 
-        <Text style={styles.sectionTitle}>{t("profile.helpLegal")}</Text>
+        <Text style={styles.sectionTitle} accessibilityRole="header">{t("profile.helpLegal")}</Text>
         <View style={styles.card}>
           <Row {...rowProps} first icon="help-circle-outline" label={t("profile.helpSupport")} onPress={() => router.push("/help-support")} />
           <Row {...rowProps} icon="shield-lock-outline" label={t("profile.privacyPolicy")} onPress={() => router.push("/privacy-policy")} />

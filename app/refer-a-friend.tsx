@@ -141,6 +141,7 @@ export default function ReferAFriendScreen() {
                   <Text style={styles.sectionLabel}>{t("referFriend.haveCode")}</Text>
                   <View style={styles.redeemRow}>
                     <TextInput
+                      accessibilityLabel={t("referFriend.haveCode")}
                       style={styles.redeemInput}
                       placeholder={t("referFriend.codePlaceholder")}
                       placeholderTextColor={c.placeholder}

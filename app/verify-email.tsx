@@ -74,6 +74,7 @@ export default function VerifyEmailScreen() {
         </Text>
 
         <TextInput
+          accessibilityLabel={t("forgotPassword.codeLabel")}
           style={styles.codeInput}
           autoComplete="one-time-code"
           value={code}
@@ -85,20 +86,20 @@ export default function VerifyEmailScreen() {
           textAlign="center"
         />
 
-        <TouchableOpacity style={styles.button} onPress={handleVerify} disabled={loading || code.length !== 6}>
+        <TouchableOpacity style={styles.button} onPress={handleVerify} disabled={loading || code.length !== 6} accessibilityRole="button">
           {loading
             ? <ActivityIndicator color={c.bg} />
             : <Text style={styles.buttonText}>{t("verifyEmail.verifyBtn")}</Text>
           }
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.resendButton} hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }} onPress={handleResend} disabled={resending}>
+        <TouchableOpacity style={styles.resendButton} hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }} onPress={handleResend} disabled={resending} accessibilityRole="button">
           <Text style={styles.resendText}>
             {resending ? t("verifyEmail.sending") : resent ? `${t("verifyEmail.codeSent")} ✓` : t("verifyEmail.resendCode")}
           </Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.skipButton} hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }} onPress={() => router.replace("/(tabs)")}>
+        <TouchableOpacity style={styles.skipButton} hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }} onPress={() => router.replace("/(tabs)")} accessibilityRole="button">
           <Text style={styles.skipText}>{t("verifyEmail.skipForNow")}</Text>
         </TouchableOpacity>
       </View>

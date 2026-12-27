@@ -206,7 +206,7 @@ export default function AnalyticsScreen() {
         {/* "Per month" is said once, here, rather than as "/Monat" on every
             row, which pushed German category names into an ellipsis. */}
         <View style={styles.sectionHeader}>
-          <Text style={styles.sectionHeaderTitle}>{t("analytics.spendingByCategory")}</Text>
+          <Text style={styles.sectionHeaderTitle} accessibilityRole="header">{t("analytics.spendingByCategory")}</Text>
           <Text style={styles.sectionHeaderNote}>{t("analytics.perMonth")}</Text>
         </View>
 
@@ -263,7 +263,7 @@ export default function AnalyticsScreen() {
 
         {/* Without Premium the card below carries this title itself, so the
             section heading would say it twice. */}
-        {isPremium && <Text style={styles.sectionTitle}>{t("analytics.weeklySpending")}</Text>}
+        {isPremium && <Text style={styles.sectionTitle} accessibilityRole="header">{t("analytics.weeklySpending")}</Text>}
         {isPremium ? (
           <View style={[styles.card, styles.chartCard]}>
             <WeeklyBarChart
@@ -279,7 +279,7 @@ export default function AnalyticsScreen() {
           </View>
         )}
 
-        <Text style={styles.sectionTitle}>{t("analytics.summary")}</Text>
+        <Text style={styles.sectionTitle} accessibilityRole="header">{t("analytics.summary")}</Text>
         <View style={styles.card}>
           <View style={styles.row}>
             <Text style={styles.rowTitle}>{t("analytics.activeNow")}</Text>

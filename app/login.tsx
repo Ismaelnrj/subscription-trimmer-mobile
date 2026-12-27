@@ -160,7 +160,7 @@ export default function LoginScreen() {
         )}
         {/* Both modes, so the email form is never a dead end: with Google
             unavailable the screen opens on it and has no way back. */}
-        <TouchableOpacity style={styles.link} hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }} onPress={() => router.push("/register")}>
+        <TouchableOpacity style={styles.link} hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }} onPress={() => router.push("/register")} accessibilityRole="link">
           <Text style={styles.linkText}>{t("login.noAccount")} <Text style={styles.linkBold}>{t("login.signUp")}</Text></Text>
         </TouchableOpacity>
       </View>

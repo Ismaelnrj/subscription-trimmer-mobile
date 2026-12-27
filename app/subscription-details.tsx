@@ -170,7 +170,7 @@ export default function SubscriptionDetailsScreen() {
             )}
           </View>
 
-          <Text style={styles.sectionTitle}>{t("subscriptionDetails.upcomingRenewals")}</Text>
+          <Text style={styles.sectionTitle} accessibilityRole="header">{t("subscriptionDetails.upcomingRenewals")}</Text>
           {upcoming.length === 0 ? (
             <View style={styles.emptyState}>
               <Text style={styles.emptyStateText}>{t("subscriptionDetails.noUpcoming")}</Text>

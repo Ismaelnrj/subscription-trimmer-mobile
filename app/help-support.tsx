@@ -204,7 +204,7 @@ export default function HelpSupportScreen() {
       <Stack.Screen options={{ title: t("screenTitles.helpSupport") }} />
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
         <View style={styles.scrollContent}>
-          <Text style={styles.sectionTitle}>{t("helpSupport.faq")}</Text>
+          <Text style={styles.sectionTitle} accessibilityRole="header">{t("helpSupport.faq")}</Text>
           <View style={styles.faqCard}>
             {FAQ.map((item, i) => (
               <View key={i} style={[styles.faqItem, i === FAQ.length - 1 && styles.faqItemLast]}>
@@ -226,16 +226,16 @@ export default function HelpSupportScreen() {
             ))}
           </View>
 
-          <Text style={styles.sectionTitle}>{t("helpSupport.contactUs")}</Text>
+          <Text style={styles.sectionTitle} accessibilityRole="header">{t("helpSupport.contactUs")}</Text>
           <View style={styles.contactCard}>
-            <TouchableOpacity style={styles.contactItem} onPress={() => Linking.openURL("mailto:Trimio@subtrimio.com")}>
+            <TouchableOpacity style={styles.contactItem} onPress={() => Linking.openURL("mailto:Trimio@subtrimio.com")} accessibilityRole="link">
               <MaterialCommunityIcons name="email-outline" size={20} color={c.textSecondary} />
               <View>
                 <Text style={styles.contactLabel}>{t("helpSupport.emailSupport")}</Text>
                 <Text style={styles.contactValue}>Trimio@subtrimio.com</Text>
               </View>
             </TouchableOpacity>
-            <TouchableOpacity style={[styles.contactItem, styles.contactItemLast]} onPress={() => Linking.openURL(PRIVACY_URL(i18n.language))}>
+            <TouchableOpacity style={[styles.contactItem, styles.contactItemLast]} onPress={() => Linking.openURL(PRIVACY_URL(i18n.language))} accessibilityRole="link">
               <MaterialCommunityIcons name="shield-outline" size={20} color={c.textSecondary} />
               <View>
                 <Text style={styles.contactLabel}>{t("helpSupport.privacyPolicy")}</Text>
@@ -245,7 +245,7 @@ export default function HelpSupportScreen() {
           </View>
           <Text style={styles.contactNote}>{t("helpSupport.footerNote")}</Text>
 
-          <Text style={styles.sectionTitle}>Build Info</Text>
+          <Text style={styles.sectionTitle} accessibilityRole="header">Build Info</Text>
           <View style={styles.contactCard}>
             <View style={styles.debugBlock}>
               <Text style={styles.debugText}>App version: {nativeBuild().version ?? "n/a"}</Text>

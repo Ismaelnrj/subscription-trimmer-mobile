@@ -913,6 +913,7 @@ export default function SubscriptionsScreen() {
           </View>
           <View style={styles.keptRule} />
           <TouchableOpacity
+            accessibilityRole="button"
             style={styles.keptInvite}
             onPress={() => {
               if (removedTimer.current) clearTimeout(removedTimer.current);
@@ -945,20 +946,21 @@ export default function SubscriptionsScreen() {
               plan, the search. The exports moved to the end of the list. */}
           <View style={styles.topRow}>
             <TouchableOpacity
+              accessibilityRole="button"
               style={[styles.addButton, atLimit && styles.addButtonLocked]}
               onPress={openAdd}
             >
               <MaterialCommunityIcons name={atLimit ? "lock" : "plus"} size={20} color={atLimit ? c.text : c.bg} />
               <Text style={[styles.addButtonText, atLimit && styles.addButtonTextLocked]}>{atLimit ? t("subscriptions.limitReached") : t("subscriptions.add")}</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.pasteButton} onPress={openPaste}>
+            <TouchableOpacity style={styles.pasteButton} onPress={openPaste} accessibilityRole="button">
               <MaterialCommunityIcons name="email-fast-outline" size={20} color={c.text} />
               <Text style={styles.pasteButtonText}>{t("subscriptions.pasteEmail")}</Text>
             </TouchableOpacity>
           </View>
 
           {!isPremium && (
-            <TouchableOpacity style={styles.limitBar} onPress={() => router.push("/upgrade")} activeOpacity={0.7}>
+            <TouchableOpacity style={styles.limitBar} onPress={() => router.push("/upgrade")} activeOpacity={0.7} accessibilityRole="button">
               <View style={styles.limitRow}>
                 <Text style={styles.limitLabel}>{t("subscriptions.freePlan")}</Text>
                 {/* `{total} / {FREE_LIMIT} subscriptions` was a bare English
@@ -990,6 +992,7 @@ export default function SubscriptionsScreen() {
             <View style={styles.searchBox}>
               <MaterialCommunityIcons name="magnify" size={20} color={c.textMuted} />
               <TextInput
+                accessibilityLabel={t("subscriptions.search")}
                 style={styles.searchInput}
                 placeholder={t("subscriptions.search")}
                 placeholderTextColor={c.placeholder}
@@ -1004,6 +1007,8 @@ export default function SubscriptionsScreen() {
             <View style={styles.sortRow}>
               {([ ["date", t("subscriptions.recent")], ["name", "A-Z"], ["price_desc", `${t("subscriptions.priceDesc")} ↓`] ] as ["date"|"name"|"price_desc", string][]).map(([key, label]) => (
                 <TouchableOpacity
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: sort === key }}
                   key={key}
                   style={[styles.sortChip, sort === key && styles.sortChipActive]}
                   onPress={() => setSort(key)}
@@ -1030,7 +1035,7 @@ export default function SubscriptionsScreen() {
             <View style={styles.emptyState}>
               <MaterialCommunityIcons name="alert-circle-outline" size={52} color={c.border} style={{ marginBottom: 12 }} />
               <Text style={styles.emptyStateSubtext}>{t("subscriptions.couldntLoad")}</Text>
-              <TouchableOpacity style={styles.emptyStateButton} onPress={() => refetch()}>
+              <TouchableOpacity style={styles.emptyStateButton} onPress={() => refetch()} accessibilityRole="button">
                 <Text style={styles.emptyStateButtonText}>{t("common.tryAgain")}</Text>
               </TouchableOpacity>
             </View>
@@ -1040,10 +1045,11 @@ export default function SubscriptionsScreen() {
                 <MaterialCommunityIcons name="receipt" size={52} color={c.border} style={{ marginBottom: 12 }} />
                 <Text style={styles.emptyStateTitle}>{t("subscriptions.emptyTitle")}</Text>
                 <Text style={styles.emptyStateSubtext}>{t("subscriptions.emptySubtext")}</Text>
-                <TouchableOpacity style={styles.emptyStateButton} onPress={openAdd}>
+                <TouchableOpacity style={styles.emptyStateButton} onPress={openAdd} accessibilityRole="button">
                   <Text style={styles.emptyStateButtonText}>{t("subscriptions.addExpense")}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
+                  accessibilityRole="button"
                   style={styles.examplesButton}
                   onPress={handleLoadExamples}
                   disabled={loadingExamples}
@@ -1106,7 +1112,7 @@ export default function SubscriptionsScreen() {
                   rightThreshold={40}
                   renderRightActions={(progress) => (
                     <SwipeDeleteAction progress={progress} styles={styles}>
-                      <TouchableOpacity style={styles.swipeDelete} onPress={() => confirmDelete(sub)}>
+                      <TouchableOpacity style={styles.swipeDelete} onPress={() => confirmDelete(sub)} accessibilityRole="button">
                         <MaterialCommunityIcons name="trash-can-outline" size={22} color={c.bg} />
                         <Text style={styles.swipeDeleteText}>{t("subscriptions.delete")}</Text>
                       </TouchableOpacity>
@@ -1116,6 +1122,7 @@ export default function SubscriptionsScreen() {
                 <View style={[styles.subItem, i > 0 && styles.subDivider]}>
                   <View style={styles.subRow}>
                     <TouchableOpacity
+                      accessibilityRole="button"
                       style={[styles.subMain, paused && styles.subPaused]}
                       activeOpacity={0.7}
                       onPress={() => (pending ? showPending(sub) : router.push(`/subscription-details?id=${sub.id}`))}
@@ -1335,6 +1342,8 @@ export default function SubscriptionsScreen() {
 
                   <View style={styles.formCard}>
                     <TouchableOpacity
+                      accessibilityRole="button"
+                      accessibilityState={{ expanded: showTemplatePicker }}
                       style={styles.formRow}
                       onPress={() => { setShowTemplatePicker(!showTemplatePicker); if (showTemplatePicker) setTemplateSearch(""); }}
                     >
@@ -1348,6 +1357,7 @@ export default function SubscriptionsScreen() {
                     {showTemplatePicker && (
                       <View style={styles.formPanel}>
                         <TextInput
+                          accessibilityLabel={t("subscriptions.searchServices")}
                           style={styles.input}
                           placeholder={t("subscriptions.searchServices")}
                           placeholderTextColor={c.placeholder}
@@ -1360,7 +1370,7 @@ export default function SubscriptionsScreen() {
                         )}
                         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.templateScroll} contentContainerStyle={styles.templateScrollContent}>
                           {filteredTemplates.map((tpl) => (
-                            <TouchableOpacity key={tpl.id} style={styles.templateChip} onPress={() => applyTemplate(tpl)}>
+                            <TouchableOpacity key={tpl.id} style={styles.templateChip} onPress={() => applyTemplate(tpl)} accessibilityRole="button">
                               <Text style={styles.templateChipName} numberOfLines={1}>{tpl.name}</Text>
                               <Text style={styles.templateChipPrice}>{formatTemplatePrice(tpl, i18n.language)}</Text>
                             </TouchableOpacity>
@@ -1370,6 +1380,8 @@ export default function SubscriptionsScreen() {
                     )}
 
                     <TouchableOpacity
+                      accessibilityRole="button"
+                      accessibilityState={{ expanded: showEmailPaste }}
                       style={[styles.formRow, styles.formRowDivider]}
                       onPress={() => setShowEmailPaste(!showEmailPaste)}
                     >
@@ -1384,6 +1396,7 @@ export default function SubscriptionsScreen() {
                       <View style={styles.formPanel}>
                         <Text style={styles.emailPasteLabel}>{t("subscriptions.emailPasteLabel")}</Text>
                         <TextInput
+                          accessibilityLabel={t("subscriptions.autoFillEmail")}
                           style={styles.emailPasteInput}
                           multiline
                           numberOfLines={5}
@@ -1554,6 +1567,7 @@ export default function SubscriptionsScreen() {
                 })}
                 {isPremium && !showCustomInput && (
                   <TouchableOpacity
+                    accessibilityRole="button"
                     style={[styles.chip, styles.chipAdd]}
                     onPress={() => setShowCustomInput(true)}
                   >
@@ -1566,6 +1580,7 @@ export default function SubscriptionsScreen() {
               {isPremium && showCustomInput && (
                 <View style={styles.customCatRow}>
                   <TextInput
+                    accessibilityLabel={t("subscriptions.customCategory")}
                     style={styles.customCatInput}
                     placeholder={t("subscriptions.customCategoryPlaceholder")}
                     maxLength={40}
@@ -1576,7 +1591,7 @@ export default function SubscriptionsScreen() {
                     onSubmitEditing={addCustomCategory}
                     returnKeyType="done"
                   />
-                  <TouchableOpacity style={styles.customCatConfirm} onPress={addCustomCategory}>
+                  <TouchableOpacity style={styles.customCatConfirm} onPress={addCustomCategory} accessibilityRole="button">
                     <Text style={styles.customCatConfirmText}>{t("subscriptions.add")}</Text>
                   </TouchableOpacity>
                 </View>
@@ -1597,7 +1612,7 @@ export default function SubscriptionsScreen() {
               />
               <Text style={styles.priceHint}>{t("subscriptions.nextBillingHint")}</Text>
 
-              <TouchableOpacity style={styles.submitButton} onPress={handleSubmit} disabled={isPending}>
+              <TouchableOpacity style={styles.submitButton} onPress={handleSubmit} disabled={isPending} accessibilityRole="button">
                 {isPending
                   ? <ActivityIndicator color={c.bg} />
                   : <Text style={styles.submitButtonText}>
@@ -1605,7 +1620,7 @@ export default function SubscriptionsScreen() {
                     </Text>
                 }
               </TouchableOpacity>
-              <TouchableOpacity style={styles.cancelButton} onPress={closeModal}>
+              <TouchableOpacity style={styles.cancelButton} onPress={closeModal} accessibilityRole="button">
                 <Text style={styles.cancelButtonText}>{t("subscriptions.cancel")}</Text>
               </TouchableOpacity>
             </View>

@@ -419,7 +419,7 @@ export default function InsightsScreen() {
           ) : (
             <>
               <View style={styles.sectionHeader}>
-                <Text style={styles.sectionTitle}>{t("insights.recommendationCount", { count: tips.length })}</Text>
+                <Text style={styles.sectionTitle} accessibilityRole="header">{t("insights.recommendationCount", { count: tips.length })}</Text>
                 {highCount > 0 && (
                   <Text style={[styles.sectionNote, { color: c.danger }]}>{t("insights.needAttention", { count: highCount })}</Text>
                 )}
@@ -463,8 +463,8 @@ export default function InsightsScreen() {
 
               <Modal visible={!!selectedTip} transparent animationType="slide" onRequestClose={() => setSelectedTip(null)}>
                 <ModalFrame>
-                <Pressable style={styles.modalOverlay} onPress={() => setSelectedTip(null)}>
-                  <Pressable style={styles.modalSheet} onPress={() => {}}>
+                <Pressable style={styles.modalOverlay} onPress={() => setSelectedTip(null)} accessible={false}>
+                  <Pressable style={styles.modalSheet} onPress={() => {}} accessible={false}>
                     {selectedTip && (
                       <>
                         <View style={styles.sheetHandle} />

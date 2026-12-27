@@ -93,7 +93,7 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { hasError: boole
         <View style={errStyles.container}>
           <Text style={errStyles.title}>{safeT("common.somethingWentWrong", "Something went wrong")}</Text>
           <Text style={errStyles.message}>{this.state.error}</Text>
-          <TouchableOpacity style={errStyles.button} onPress={() => this.setState({ hasError: false, error: "" })}>
+          <TouchableOpacity style={errStyles.button} onPress={() => this.setState({ hasError: false, error: "" })} accessibilityRole="button">
             <Text style={errStyles.buttonText}>{safeT("common.tryAgain", "Try again")}</Text>
           </TouchableOpacity>
         </View>

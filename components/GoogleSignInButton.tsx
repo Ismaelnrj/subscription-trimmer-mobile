@@ -40,7 +40,7 @@ export function GoogleSignInButton({ label, onIdToken, disabled, buttonStyle, te
   };
 
   return (
-    <TouchableOpacity style={buttonStyle} onPress={handlePress} disabled={disabled || loading}>
+    <TouchableOpacity style={buttonStyle} onPress={handlePress} disabled={disabled || loading} accessibilityRole="button">
       <Image source={GOOGLE_G} style={{ width: 18, height: 18 }} accessibilityIgnoresInvertColors />
       <Text style={textStyle}>{label}</Text>
     </TouchableOpacity>

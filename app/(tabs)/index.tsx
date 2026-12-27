@@ -370,7 +370,7 @@ export default function DashboardScreen() {
 
   const isFirstRun = subscriptions.length === 0;
   const verifyBanner = user && !user.isVerified ? (
-    <TouchableOpacity style={styles.verifyBanner} onPress={() => router.push("/verify-email")}>
+    <TouchableOpacity style={styles.verifyBanner} onPress={() => router.push("/verify-email")} accessibilityRole="button">
       <MaterialCommunityIcons name="email-alert" size={20} color={c.warning} />
       <Text style={styles.verifyBannerText}>{t("dashboard.verifyEmail")}</Text>
       <Text style={styles.verifyBannerLink}>{t("dashboard.verifyLink")}</Text>
@@ -385,7 +385,7 @@ export default function DashboardScreen() {
         <View style={styles.loadingContainer}>
           <MaterialCommunityIcons name="alert-circle-outline" size={48} color={c.border} style={{ marginBottom: 12 }} />
           <Text style={styles.emptyStateText}>{t("dashboard.couldntLoad")}</Text>
-          <TouchableOpacity style={[styles.actionButton, { marginTop: 16, paddingHorizontal: 24 }]} onPress={onRefresh}>
+          <TouchableOpacity style={[styles.actionButton, { marginTop: 16, paddingHorizontal: 24 }]} onPress={onRefresh} accessibilityRole="button">
             <Text style={styles.actionButtonText}>{t("dashboard.tryAgain")}</Text>
           </TouchableOpacity>
         </View>
@@ -504,14 +504,14 @@ export default function DashboardScreen() {
 
         {trialsSoon.length > 0 && (
           <>
-            <Text style={styles.sectionTitle}>{t("dashboard.trialsEndingSoon")}</Text>
+            <Text style={styles.sectionTitle} accessibilityRole="header">{t("dashboard.trialsEndingSoon")}</Text>
             <View style={styles.card}>
               {trialsSoon.map((sub: any, i: number) => {
                 // trialsSoon already filtered these to a readable date in range.
                 const days = daysUntil(sub.trialEndDate) ?? 0;
                 const urgency = days <= 3 ? c.danger : c.warning;
                 return (
-                  <TouchableOpacity key={sub.id} style={[styles.row, i > 0 && styles.rowDivider]} onPress={() => router.push(`/subscription-details?id=${sub.id}`)}>
+                  <TouchableOpacity key={sub.id} style={[styles.row, i > 0 && styles.rowDivider]} onPress={() => router.push(`/subscription-details?id=${sub.id}`)} accessibilityRole="button">
                     <LogoImage name={sub.name} category={sub.category} size={36} />
                     <View style={styles.rowText}>
                       <Text style={styles.rowTitle} numberOfLines={1}>{sub.name}</Text>
@@ -531,7 +531,7 @@ export default function DashboardScreen() {
 
         {/* The next charges in date order, in the calendar timeline's row: logo,
             name, when, and the amount in the row's own currency on the right. */}
-        <Text style={styles.sectionTitle}>{t("dashboard.upcoming")}</Text>
+        <Text style={styles.sectionTitle} accessibilityRole="header">{t("dashboard.upcoming")}</Text>
         <View style={styles.card}>
           {upcoming.length === 0 && (
             <View style={styles.row}>
@@ -539,7 +539,7 @@ export default function DashboardScreen() {
             </View>
           )}
           {upcoming.map(({ sub, date, days }, i) => (
-            <TouchableOpacity key={sub.id} style={[styles.row, i > 0 && styles.rowDivider]} onPress={() => router.push(`/subscription-details?id=${sub.id}`)}>
+            <TouchableOpacity key={sub.id} style={[styles.row, i > 0 && styles.rowDivider]} onPress={() => router.push(`/subscription-details?id=${sub.id}`)} accessibilityRole="button">
               <LogoImage name={sub.name} category={sub.category} size={36} />
               <View style={styles.rowText}>
                 <Text style={styles.rowTitle} numberOfLines={1}>{sub.name}</Text>
@@ -548,7 +548,7 @@ export default function DashboardScreen() {
               <Text style={styles.rowAmount}>{fmtC(sub.price, sub.currency)}</Text>
             </TouchableOpacity>
           ))}
-          <TouchableOpacity style={[styles.row, styles.rowDivider]} onPress={() => router.push("/(tabs)/subscriptions")}>
+          <TouchableOpacity style={[styles.row, styles.rowDivider]} onPress={() => router.push("/(tabs)/subscriptions")} accessibilityRole="button">
             <Text style={styles.rowLink}>{t("dashboard.viewAllSubscriptions")}</Text>
             <MaterialCommunityIcons name="chevron-right" size={20} color={c.textMuted} />
           </TouchableOpacity>
@@ -588,7 +588,7 @@ function QuietRow({ r, divider, styles, c, dismissLabel }: {
   r: MoreRow; divider: boolean; styles: ReturnType<typeof makeStyles>; c: AppColors; dismissLabel: string;
 }) {
   return (
-    <TouchableOpacity style={[styles.row, divider && styles.rowDivider]} onPress={r.onPress} activeOpacity={0.7}>
+    <TouchableOpacity style={[styles.row, divider && styles.rowDivider]} onPress={r.onPress} activeOpacity={0.7} accessibilityRole="button">
       <MaterialCommunityIcons name={r.icon as any} size={22} color={r.tone ?? c.textSecondary} />
       <View style={styles.rowText}>
         <Text style={[styles.rowTitle, r.tone ? { color: r.tone } : null]}>{r.title}</Text>

@@ -296,6 +296,7 @@ export default function CalendarScreen() {
               <View style={styles.card}>
                 {upcoming.map(({ sub, date }, i) => (
                   <TouchableOpacity
+                    accessibilityRole="button"
                     key={`${sub.id}-${date.toISOString()}-${i}`}
                     style={[styles.row, i > 0 && styles.rowDivider]}
                     onPress={() => router.push(`/subscription-details?id=${sub.id}`)}
@@ -339,7 +340,7 @@ export default function CalendarScreen() {
               </View>
 
               <View style={styles.dayHeaderRow}>
-                <Text style={styles.sectionTitle}>
+                <Text style={styles.sectionTitle} accessibilityRole="header">
                   {selectedDate ? fmtD(selectedDate, dayMonthPattern(i18n.language, { weekday: true })) : t("calendar.selectDay")}
                 </Text>
                 {selectedDayTotal > 0 && (
@@ -357,10 +358,11 @@ export default function CalendarScreen() {
                   </View>
                   {nextUp.length > 0 && (
                     <>
-                      <Text style={styles.sectionTitle}>{t("calendar.nextUp")}</Text>
+                      <Text style={styles.sectionTitle} accessibilityRole="header">{t("calendar.nextUp")}</Text>
                       <View style={styles.card}>
                         {nextUp.map(({ sub, date }, i) => (
                           <TouchableOpacity
+                            accessibilityRole="button"
                             key={`next-${sub.id}-${date.toISOString()}-${i}`}
                             style={[styles.row, i > 0 && styles.rowDivider]}
                             onPress={() => router.push(`/subscription-details?id=${sub.id}`)}
@@ -381,6 +383,7 @@ export default function CalendarScreen() {
                 <View style={styles.card}>
                   {selectedDaySubs.map((sub: any, i: number) => (
                     <TouchableOpacity
+                      accessibilityRole="button"
                       key={`${sub.id}-${i}`}
                       style={[styles.row, i > 0 && styles.rowDivider]}
                       onPress={() => router.push(`/subscription-details?id=${sub.id}`)}

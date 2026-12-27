@@ -199,10 +199,10 @@ export default function AccountSettingsScreen() {
             </View>
           )}
 
-          <Text style={styles.sectionTitle}>{t("accountSettings.currency")}</Text>
+          <Text style={styles.sectionTitle} accessibilityRole="header">{t("accountSettings.currency")}</Text>
           <View style={styles.card}>
             <Text style={styles.label}>{t("accountSettings.displayCurrency")}</Text>
-            <TouchableOpacity style={styles.currencyButton} onPress={() => setShowCurrencyPicker(true)}>
+            <TouchableOpacity style={styles.currencyButton} onPress={() => setShowCurrencyPicker(true)} accessibilityRole="button">
               <View style={styles.currencyButtonLeft}>
                 <Text style={styles.currencySymbol}>{currency.symbol}</Text>
                 <View>
@@ -215,7 +215,7 @@ export default function AccountSettingsScreen() {
             <Text style={styles.infoText}>{t("accountSettings.currencyInfo")}</Text>
           </View>
 
-          <Text style={styles.sectionTitle}>{t("accountSettings.budgetGoal")}</Text>
+          <Text style={styles.sectionTitle} accessibilityRole="header">{t("accountSettings.budgetGoal")}</Text>
           {!isPremium ? (
             <PremiumGate
               title={t("accountSettings.premiumBudgetTitle")}
@@ -225,6 +225,7 @@ export default function AccountSettingsScreen() {
             <View style={styles.card}>
               <Text style={styles.label}>{t("accountSettings.monthlyLimit", { symbol: currency.symbol })}</Text>
               <TextInput
+                accessibilityLabel={t("accountSettings.monthlyLimit", { symbol: currency.symbol })}
                 style={styles.input}
                 value={amountForDisplay(budgetInput, i18n.language)}
                 onChangeText={(v) => { setBudgetDirty(true); setBudgetInput(sanitiseAmountInput(v)); }}
@@ -237,14 +238,14 @@ export default function AccountSettingsScreen() {
                 {settings?.budgetGoal != null ? `\n${t("accountSettings.currentGoal", { amount: `${fmtC(settings.budgetGoal)}` })}` : ""}
               </Text>
               <View style={{ flexDirection: "row", gap: space.s, marginTop: space.m }}>
-                <TouchableOpacity style={[styles.saveButton, { flex: 1 }]} onPress={handleSaveBudget} disabled={settingsMutation.isLoading}>
+                <TouchableOpacity style={[styles.saveButton, { flex: 1 }]} onPress={handleSaveBudget} disabled={settingsMutation.isLoading} accessibilityRole="button">
                   {settingsMutation.isLoading
                     ? <ActivityIndicator color={c.bg} />
                     : <Text style={styles.saveButtonText}>{t("accountSettings.saveGoal")}</Text>
                   }
                 </TouchableOpacity>
                 {settings?.budgetGoal != null && (
-                  <TouchableOpacity style={styles.clearButton} onPress={() => { setBudgetInput(""); settingsMutation.mutate({ budgetGoal: null, currency: currency.code, currencySymbol: currency.symbol }); }}>
+                  <TouchableOpacity style={styles.clearButton} onPress={() => { setBudgetInput(""); settingsMutation.mutate({ budgetGoal: null, currency: currency.code, currencySymbol: currency.symbol }); }} accessibilityRole="button">
                     <Text style={styles.clearButtonText}>{t("accountSettings.clear")}</Text>
                   </TouchableOpacity>
                 )}
@@ -252,7 +253,7 @@ export default function AccountSettingsScreen() {
             </View>
           )}
 
-          <Text style={styles.sectionTitle}>{t("accountSettings.alertThreshold")}</Text>
+          <Text style={styles.sectionTitle} accessibilityRole="header">{t("accountSettings.alertThreshold")}</Text>
           {!isPremium ? (
             <PremiumGate
               title={t("accountSettings.premiumThresholdTitle")}
@@ -264,6 +265,7 @@ export default function AccountSettingsScreen() {
               <View style={styles.prefixInputRow}>
                 <Text style={styles.prefixSymbol}>{currency.symbol}</Text>
                 <TextInput
+                  accessibilityLabel={t("accountSettings.alertWhen")}
                   style={[styles.input, styles.prefixInput]}
                   value={amountForDisplay(alertThresholdInput, i18n.language)}
                   onChangeText={(v) => { setThresholdDirty(true); setAlertThresholdInput(sanitiseAmountInput(v)); }}
@@ -273,7 +275,7 @@ export default function AccountSettingsScreen() {
                 />
               </View>
               <Text style={styles.infoText}>{t("accountSettings.thresholdHint", { amount: fmtC(50, currency.code) })}</Text>
-              <TouchableOpacity style={[styles.saveButton, { marginTop: space.m }]} onPress={handleSaveAlertThreshold} disabled={settingsMutation.isLoading}>
+              <TouchableOpacity style={[styles.saveButton, { marginTop: space.m }]} onPress={handleSaveAlertThreshold} disabled={settingsMutation.isLoading} accessibilityRole="button">
                 {settingsMutation.isLoading
                   ? <ActivityIndicator color={c.bg} />
                   : <Text style={styles.saveButtonText}>{t("accountSettings.saveThreshold")}</Text>
@@ -282,10 +284,11 @@ export default function AccountSettingsScreen() {
             </View>
           )}
 
-          <Text style={styles.sectionTitle}>{t("accountSettings.profileSection")}</Text>
+          <Text style={styles.sectionTitle} accessibilityRole="header">{t("accountSettings.profileSection")}</Text>
           <View style={styles.card}>
             <Text style={styles.label}>{t("accountSettings.displayName")}</Text>
             <TextInput
+              accessibilityLabel={t("accountSettings.displayName")}
               style={styles.input}
               value={name}
               onChangeText={setName}
@@ -294,12 +297,13 @@ export default function AccountSettingsScreen() {
             />
             <Text style={styles.label}>{t("accountSettings.email")}</Text>
             <TextInput
+              accessibilityLabel={t("accountSettings.email")}
               style={[styles.input, styles.inputReadOnly]}
               value={user?.email || ""}
               editable={false}
             />
             <Text style={styles.infoText}>{t("accountSettings.emailCannotChange")}</Text>
-            <TouchableOpacity style={[styles.saveButton, { marginTop: space.m }]} onPress={handleSaveName} disabled={profileMutation.isLoading}>
+            <TouchableOpacity style={[styles.saveButton, { marginTop: space.m }]} onPress={handleSaveName} disabled={profileMutation.isLoading} accessibilityRole="button">
               {profileMutation.isLoading
                 ? <ActivityIndicator color={c.bg} />
                 : <Text style={styles.saveButtonText}>{t("accountSettings.saveName")}</Text>
@@ -307,7 +311,7 @@ export default function AccountSettingsScreen() {
             </TouchableOpacity>
           </View>
 
-          <Text style={styles.sectionTitle}>{t("accountSettings.changePassword")}</Text>
+          <Text style={styles.sectionTitle} accessibilityRole="header">{t("accountSettings.changePassword")}</Text>
           {user?.hasPassword === false ? (
             <View style={styles.card}>
               <Text style={styles.note}>
@@ -318,14 +322,14 @@ export default function AccountSettingsScreen() {
           <View style={styles.card}>
             <Text style={styles.label}>{t("accountSettings.currentPassword")}</Text>
             <TextInput style={styles.input} value={currentPassword} onChangeText={setCurrentPassword}
-              placeholder={t("accountSettings.currentPasswordPlaceholder")} placeholderTextColor={c.placeholder} secureTextEntry autoComplete="current-password" />
+              placeholder={t("accountSettings.currentPasswordPlaceholder")} placeholderTextColor={c.placeholder} secureTextEntry autoComplete="current-password" accessibilityLabel={t("accountSettings.currentPassword")} />
             <Text style={styles.label}>{t("accountSettings.newPassword")}</Text>
             <TextInput style={styles.input} value={newPassword} onChangeText={setNewPassword}
-              placeholder={t("accountSettings.newPasswordPlaceholder")} placeholderTextColor={c.placeholder} secureTextEntry autoComplete="new-password" />
+              placeholder={t("accountSettings.newPasswordPlaceholder")} placeholderTextColor={c.placeholder} secureTextEntry autoComplete="new-password" accessibilityLabel={t("accountSettings.newPassword")} />
             <Text style={styles.label}>{t("accountSettings.confirmPassword")}</Text>
             <TextInput style={styles.input} value={confirmPassword} onChangeText={setConfirmPassword}
-              placeholder={t("accountSettings.confirmPasswordPlaceholder")} placeholderTextColor={c.placeholder} secureTextEntry autoComplete="new-password" />
-            <TouchableOpacity style={styles.saveButton} onPress={handleChangePassword} disabled={passwordMutation.isLoading}>
+              placeholder={t("accountSettings.confirmPasswordPlaceholder")} placeholderTextColor={c.placeholder} secureTextEntry autoComplete="new-password" accessibilityLabel={t("accountSettings.confirmPassword")} />
+            <TouchableOpacity style={styles.saveButton} onPress={handleChangePassword} disabled={passwordMutation.isLoading} accessibilityRole="button">
               {passwordMutation.isLoading
                 ? <ActivityIndicator color={c.bg} />
                 : <Text style={styles.saveButtonText}>{t("accountSettings.changePasswordBtn")}</Text>
@@ -339,7 +343,7 @@ export default function AccountSettingsScreen() {
           <View style={styles.deleteSection}>
             <View style={styles.deleteCard}>
               <Text style={styles.deleteDesc}>{t("accountSettings.deleteDesc")}</Text>
-              <TouchableOpacity style={styles.deleteButton} onPress={handleDeleteAccount}>
+              <TouchableOpacity style={styles.deleteButton} onPress={handleDeleteAccount} accessibilityRole="button">
                 <Text style={styles.deleteButtonText}>{t("accountSettings.deleteBtn")}</Text>
               </TouchableOpacity>
             </View>
@@ -356,7 +360,7 @@ export default function AccountSettingsScreen() {
               data={CURRENCIES}
               keyExtractor={(item) => item.code}
               renderItem={({ item }) => (
-                <TouchableOpacity style={styles.currencyRow} onPress={() => handleSelectCurrency(item)}>
+                <TouchableOpacity style={styles.currencyRow} onPress={() => handleSelectCurrency(item)} accessibilityRole="button">
                   <View style={{ flexDirection: "row", alignItems: "center", gap: space.m }}>
                     <Text style={styles.currencySymbol}>{item.symbol}</Text>
                     <View>
@@ -404,6 +408,7 @@ export default function AccountSettingsScreen() {
               </Text>
             ) : (
               <TextInput
+                accessibilityLabel={t("accountSettings.deletePasswordPlaceholder")}
                 style={styles.input}
                 autoComplete="current-password"
                 value={deletePassword}
@@ -416,13 +421,14 @@ export default function AccountSettingsScreen() {
             )}
             <View style={{ flexDirection: "row", gap: space.s }}>
               <TouchableOpacity
+                accessibilityRole="button"
                 style={[styles.clearButton, { flex: 1, backgroundColor: c.card, borderColor: c.border }]}
                 onPress={() => setShowDeleteModal(false)}
                 disabled={deleting}
               >
                 <Text style={[styles.clearButtonText, { color: c.text }]}>{t("accountSettings.deleteCancel")}</Text>
               </TouchableOpacity>
-              <TouchableOpacity style={[styles.deleteButton, { flex: 1 }]} onPress={handleConfirmDelete} disabled={deleting}>
+              <TouchableOpacity style={[styles.deleteButton, { flex: 1 }]} onPress={handleConfirmDelete} disabled={deleting} accessibilityRole="button">
                 {deleting
                   ? <ActivityIndicator color={c.danger} />
                   : <Text style={styles.deleteButtonText}>

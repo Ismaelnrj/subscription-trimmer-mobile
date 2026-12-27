@@ -453,7 +453,7 @@ export default function UpgradeScreen() {
               </TouchableOpacity>
             )}
 
-            <TouchableOpacity style={styles.restoreButton} onPress={handleRestore} disabled={restoring}>
+            <TouchableOpacity style={styles.restoreButton} onPress={handleRestore} disabled={restoring} accessibilityRole="button">
               <Text style={styles.restoreText}>{restoring ? t("upgrade.restoring") : t("upgrade.restorePurchase")}</Text>
             </TouchableOpacity>
             <View style={styles.legalLinks}>

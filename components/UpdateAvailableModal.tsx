@@ -127,10 +127,10 @@ export function UpdateAvailableModal({ ready }: { ready: boolean }) {
           <MaterialCommunityIcons name="cellphone-arrow-down" size={40} color={c.text} />
           <Text style={styles.title}>{t("updateAvailable.title")}</Text>
           <Text style={styles.message}>{t("updateAvailable.message")}</Text>
-          <TouchableOpacity style={styles.updateButton} onPress={() => Linking.openURL(updateUrl)}>
+          <TouchableOpacity style={styles.updateButton} onPress={() => Linking.openURL(updateUrl)} accessibilityRole="button">
             <Text style={styles.updateButtonText}>{t("updateAvailable.updateNow")}</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.laterButton} onPress={later}>
+          <TouchableOpacity style={styles.laterButton} onPress={later} accessibilityRole="button">
             <Text style={styles.laterButtonText}>{t("updateAvailable.later")}</Text>
           </TouchableOpacity>
         </View>

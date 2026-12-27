@@ -139,7 +139,7 @@ export default function ForgotPasswordScreen() {
               {loading ? <ActivityIndicator color={c.bg} /> : <Text style={styles.buttonText}>{t("forgotPassword.resetPassword")}</Text>}
             </TouchableOpacity>
 
-            <TouchableOpacity style={styles.resend} hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }} onPress={handleSendCode} disabled={loading}>
+            <TouchableOpacity style={styles.resend} hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }} onPress={handleSendCode} disabled={loading} accessibilityRole="button">
               <Text style={styles.resendText}>{t("forgotPassword.resendCode")}</Text>
             </TouchableOpacity>
           </View>
@@ -147,7 +147,7 @@ export default function ForgotPasswordScreen() {
       )}
 
       <AuthFooter>
-        <TouchableOpacity style={styles.backToLogin} hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }} onPress={() => router.replace("/login")}>
+        <TouchableOpacity style={styles.backToLogin} hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }} onPress={() => router.replace("/login")} accessibilityRole="button">
           <Text style={styles.backToLoginText}>{t("forgotPassword.backToSignIn")}</Text>
         </TouchableOpacity>
       </AuthFooter>

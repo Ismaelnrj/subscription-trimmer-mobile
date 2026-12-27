@@ -150,7 +150,7 @@ export default function NotificationPreferencesScreen() {
               </TouchableOpacity>
             </View>
           )}
-          <Text style={styles.sectionTitle}>{t("notifPrefs.alerts")}</Text>
+          <Text style={styles.sectionTitle} accessibilityRole="header">{t("notifPrefs.alerts")}</Text>
           <View style={styles.card}>
             <View style={styles.row}>
               <View style={styles.rowText}>
@@ -207,7 +207,7 @@ export default function NotificationPreferencesScreen() {
             </View>
           </View>
 
-          <Text style={styles.sectionTitle}>{t("notifPrefs.emailSection")}</Text>
+          <Text style={styles.sectionTitle} accessibilityRole="header">{t("notifPrefs.emailSection")}</Text>
           <View style={styles.card}>
             <View style={styles.rowColumn}>
               <View style={styles.rowInner}>

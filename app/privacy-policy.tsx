@@ -55,7 +55,7 @@ export default function PrivacyPolicyScreen() {
           <Text style={styles.intro}>{intro}</Text>
           {sections.map((s) => (
             <View key={s.title} style={styles.section}>
-              <Text style={styles.sectionTitle}>{s.title}</Text>
+              <Text style={styles.sectionTitle} accessibilityRole="header">{s.title}</Text>
               <Text style={styles.sectionBody}>{s.body}</Text>
             </View>
           ))}
