@@ -11077,3 +11077,12 @@ right) and it is on the site with 3.99 a month (`tools/site-content.json`, `09d5
 Lifetime is NOT going to 49.99 (the owner: "I don't think [it] is a good idea"); theirs is
 29.99, Play listed 30.99 for Austria and Germany, so the site leaves it out until it
 is settled.
+
+## 2026-12-28: THE PLAY SCREEN POST IS SCHEDULED FOR TODAY
+
+The owner: "Yes, schedule it for today at 18:15" (asked by name: the Google Play
+subscriptions screen, Instagram). vidIQ post `bc646fdf-276c-4696-9007-4e00db891d54`, revision
+`16200cbf`, publication `c6c47b7a-cc3f-450f-96c4-8e46fe05540a`, status scheduled for
+2026-12-28T17:15:00Z on Instagram only. One still image made in code, so no AI label and no
+music. Its Instagram link is not known yet: read `vidiq_social_post_status` after that time.
+Preview page of the four questions: https://claude.ai/artifact/Sv5M6g42XKihZ7U7R4z7bW.

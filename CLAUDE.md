@@ -450,7 +450,7 @@ Keep this short and current. As of 2026-12-28.
   [grep: COMMITTEE EPISODE 5 AND C07 ARE SCHEDULED]; still posts and carousels are back, a
   carousel each Wednesday: the January check and Journal S01 are SCHEDULED in vidIQ for
   Instagram 6 and 4 January [grep: THE JANUARY CHECK AND S01 ARE SCHEDULED, THREE YEAR-END POSTS ARE DRAFTS],
-  three year-end posts SCHEDULED for 29, 30, 31 December [grep: THE THREE YEAR-END POSTS ARE SCHEDULED]; the clay countdowns stay, every other
+  the Play screen post SCHEDULED for 28 December 17:15 UTC [grep: THE PLAY SCREEN POST IS SCHEDULED FOR TODAY], three year-end posts SCHEDULED for 29, 30, 31 December [grep: THE THREE YEAR-END POSTS ARE SCHEDULED]; the clay countdowns stay, every other
   Tuesday, about 46 Higgsfield credits in January [grep: THE CLAY COUNTDOWNS STAY]; bars read 2027-01-30, in
   `tools/reels/INSTAGRAM-STRATEGY.md` [grep: THE INSTAGRAM STRATEGY FOR FOLLOWERS].
 - THE RENEWAL COMMITTEE and EXPERIMENT E01 (`tools/reels/committee/`, the plan

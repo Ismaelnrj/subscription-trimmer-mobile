@@ -24,16 +24,16 @@ passes, stay on this model. Levers: `trimio-lean`, "The weekly budget".
   `Trimio_UI.md` (history: TRIALS FIRST, AND ADD IN THE HEADER).
   WAITING for one `eas update`: THE FOUR QUESTIONS before sign up with an offer that can be
   skipped (history: THE FOUR QUESTIONS AND THE OFFER), and the save buttons, `0e7d193a`.
-  Preview page: the owner has the link; the server half is live with the push.
+  Preview: https://claude.ai/artifact/Sv5M6g42XKihZ7U7R4z7bW; the server half is live with the push.
 - SITE: the owner's website audit is applied (history: THE WEBSITE AUDIT IS APPLIED). Facts
   live in `tools/site-content.json`; null shows nothing. 24.99 a year and 3.99 a month are
   shown since 2026-12-28; lifetime waits for the owner. Real app screenshots, every Play button carries `utm_source=site`. Google Ads not
   yet. Search Console never read; Bing Webmaster Tools never set up.
 - INSTAGRAM, run by this chat (not YouTube). SCHEDULED in vidIQ, all with the owner's yes:
-  29 Dec 17:15 `675ad873`; 30 Dec 17:15 `eb459eae`; 31 Dec 11:15 `756cb188`; 2 Jan 17:15
+  28 Dec 17:15 the Play screen `bc646fdf`; 29 Dec 17:15 `675ad873`; 30 Dec 17:15 `eb459eae`; 31 Dec 11:15 `756cb188`; 2 Jan 17:15
   Committee episode 4 `300c9bd1`; 4 Jan S01 `877c3d8f`; 6 Jan the January check
   `2f0ab5ea`; 8 Jan episode 5 `5687df4d`; 12 Jan countdown C07 `61660452` (the last four
-  17:15, all UTC). A DRAFT, NOT scheduled: 28 Dec 17:15 `bc646fdf`, revision `16200cbf`.
+  17:15, all UTC).
   C01 to C06 were scheduled for 22 to 26 December. 9 followers on 2026-12-25.
 - YOUTUBE is the anime chat's (Mia): episodes 1, 2, 3 and 9, the dragon, the long video
   and Mia's Christmas Short are public; the couple `vFw4WrX3MjE` was set for 2026-12-26
@@ -91,7 +91,6 @@ One task per chat.
    HEAD`, publishes and sends the Build Info (a new Update ID, not `01a2b9ad-...`); then
    record it here and in CLAUDE.md. Re-date the What's new entry if it is after
    2026-12-29T23:00Z.
-   ALSO OPEN: a yes or no for the 28 December post on Instagram, before Mon 17:15 UTC.
    THE PRICE: lifetime is 29.99 by the owner's word and 30.99 on Play; once they settle it,
    fill `lifetime` in `tools/site-content.json` and rebuild.
    THEN COUNT: 30 new accounts from that publish on (`/api/admin/funnel`, PostHog
