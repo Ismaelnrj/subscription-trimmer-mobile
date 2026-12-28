@@ -16,6 +16,7 @@ import { useTheme, AppColors, space, radius, type as typeScale } from "../lib/th
 import { sanitiseAmountInput, amountForDisplay } from "../lib/utils";
 import { signInWithGoogle } from "../lib/google-auth";
 import { hasPaidPlan } from "../lib/premium-status";
+import { forgetAnswer } from "../lib/first-setup";
 import * as SecureStore from "expo-secure-store";
 import { ModalFrame } from "../components/KeyboardSafe";
 
@@ -90,6 +91,7 @@ export default function AccountSettingsScreen() {
 
   const settingsMutation = useMutation({
     mutationFn: async (data: any) => (await apiClient.post("/trpc/settings.update", data)).data.result.data,
+    onMutate: (sent) => { if ("currency" in sent) forgetAnswer("currency"); },
     onSuccess: (_saved, sent) => {
       // Only the field that was sent is saved. Clearing both let the refetch
       // below overwrite a goal somebody had typed and not saved yet.

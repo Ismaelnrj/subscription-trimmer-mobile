@@ -67,6 +67,13 @@ describe("findPriceRises", () => {
     expect(us.to).toBe(19.99);
   });
 
+  it("says nothing about a price typed within the last day, and speaks after it", () => {
+    const rises = (created_at) => findPriceRises([row({ created_at })], SERVICE_TEMPLATES, "EUR", NOW);
+    expect(rises("2026-11-14T09:00:00Z")).toHaveLength(0);
+    expect(rises("2026-11-13T09:00:00Z")).toHaveLength(1);
+    expect(rises(null)).toHaveLength(1);
+  });
+
   it("reads a row with no currency as the account's", () => {
     expect(findPriceRises([row({ currency: null })], SERVICE_TEMPLATES, "EUR", NOW)).toHaveLength(1);
     expect(findPriceRises([row({ currency: null })], SERVICE_TEMPLATES, "USD", NOW)[0].to).toBe(19.99);

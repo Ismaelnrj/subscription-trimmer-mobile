@@ -14,7 +14,8 @@ import {
 } from "../lib/iap";
 import { useAuthStore } from "../lib/auth-store";
 import { hasPaidPlan, freePremiumUntil } from "../lib/premium-status";
-import { parseApiDate } from "../lib/utils";
+import { daysUntil, parseApiDate } from "../lib/utils";
+import { useSetup } from "../lib/first-setup";
 import { useDateFormat } from "../lib/date-locale";
 import { useTheme, AppColors, space, radius, type as typeScale, tabular, font } from "../lib/theme";
 import { track } from "../lib/analytics";
@@ -42,6 +43,12 @@ export default function UpgradeScreen() {
      still sees the plans, with when its free Premium ends above them. */
   const [isPremium, setIsPremium] = useState(hasPaidPlan(user));
   const freeUntil = freePremiumUntil(user);
+  /* Opened once by the dashboard right after sign up, this same screen is the
+     welcome offer: a headline for what the person came for, and the way on
+     without paying always in view (the owner, 2026-12-28). Read once, so any
+     later visit is the ordinary screen. Nothing about buying differs. */
+  const [welcome] = useState(() => useSetup.getState().welcome);
+  const freeDays = daysUntil(freeUntil);
   const fmtD = useDateFormat();
   const [iapReady, setIapReady] = useState(false);
   const [packages, setPackages] = useState<PurchasesPackage[]>([]);
@@ -149,7 +156,11 @@ export default function UpgradeScreen() {
   ];
 
   useEffect(() => {
-    track("paywall_viewed", { layout: PAYWALL_LAYOUT });
+    track("paywall_viewed", { layout: PAYWALL_LAYOUT, source: welcome ? "welcome" : "app" });
+    if (welcome) {
+      track("welcome_offer_viewed", { reason: welcome.reason });
+      useSetup.setState({ welcome: null });
+    }
   }, []);
 
   useEffect(() => {
@@ -321,6 +332,16 @@ export default function UpgradeScreen() {
     }
   };
 
+  const headline =
+    welcome?.reason === "trial" ? t("upgrade.welcomeTrial")
+    : welcome?.reason === "cancel" ? t("upgrade.welcomeCancel")
+    : welcome?.reason === "total" && welcome.yearly ? t("upgrade.welcomeTotal", { amount: welcome.yearly })
+    : t("upgrade.headline");
+  const continueFree = () => {
+    track("welcome_offer_continued", { reason: welcome?.reason });
+    router.back();
+  };
+
   const selectedPlanInfo = PLANS.find((p) => p.key === selectedPlan)!;
   const selectedTerms = termsFor(selectedPlan, getPackageForPlan(selectedPlan));
   const selectedTermsText = termsText(selectedTerms);
@@ -349,7 +370,7 @@ export default function UpgradeScreen() {
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}>
         <Text style={styles.kicker}>{t("upgrade.heroTitle")}</Text>
         {/* The pitch is for somebody deciding; a paying customer gets the card. */}
-        {!isPremium && <Text style={styles.headline} accessibilityRole="header">{t("upgrade.headline")}</Text>}
+        {!isPremium && <Text style={styles.headline} accessibilityRole="header">{headline}</Text>}
 
         {isPremium ? (
           <View style={[styles.card, styles.cardFirst]}>
@@ -483,6 +504,15 @@ export default function UpgradeScreen() {
           </>
         )}
       </ScrollView>
+      {welcome && !isPremium && (
+        <View style={styles.continueBar}>
+          <TouchableOpacity style={styles.continueButton} onPress={continueFree} accessibilityRole="button">
+            <Text style={styles.continueText}>
+              {freeDays != null && freeDays > 0 ? t("upgrade.continueFree", { count: freeDays }) : t("upgrade.continueFreePlan")}
+            </Text>
+          </TouchableOpacity>
+        </View>
+      )}
     </>
   );
 }
@@ -552,6 +582,15 @@ function makeStyles(c: AppColors) {
     legalLinkText: { ...typeScale.caption, color: c.textSecondary, textDecorationLine: "underline" },
     restoreButton: { minHeight: 48, alignItems: "center", justifyContent: "center", marginTop: space.s },
     restoreText: { ...typeScale.bodyStrong, color: c.text },
+    continueBar: {
+      backgroundColor: c.bg, paddingHorizontal: space.xl, paddingVertical: space.m,
+      borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.border,
+    },
+    continueButton: {
+      minHeight: 52, alignItems: "center", justifyContent: "center", paddingHorizontal: space.m,
+      borderRadius: radius.m, borderWidth: 1, borderColor: c.border, backgroundColor: c.card,
+    },
+    continueText: { ...typeScale.bodyStrong, color: c.text, textAlign: "center" },
     tableHead: { flexDirection: "row", alignItems: "center", paddingBottom: space.s },
     headText: { flex: 1, ...typeScale.label, color: c.textSecondary, textAlign: "center" },
     tableRow: {

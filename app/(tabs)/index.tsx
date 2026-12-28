@@ -1,8 +1,8 @@
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet, RefreshControl, Animated, Easing } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useQuery } from "@tanstack/react-query";
-import { useRouter } from "expo-router";
-import { useState, useEffect, useRef } from "react";
+import { useRouter, useFocusEffect } from "expo-router";
+import { useState, useEffect, useRef, useCallback } from "react";
 import * as SecureStore from "expo-secure-store";
 import apiClient from "../../lib/api";
 import { fetchSubscriptionList } from "../../lib/subscription-list";
@@ -11,7 +11,7 @@ import { daysUntil, parseApiDate } from "../../lib/utils";
 import { useDateFormat, dayMonthPattern } from "../../lib/date-locale";
 import { useCurrencyStore, useFmt, useMixedTotalInBase, isMixedCurrency } from "../../lib/currency-store";
 import { useAuthStore } from "../../lib/auth-store";
-import { freePremiumUntil } from "../../lib/premium-status";
+import { freePremiumUntil, hasPaidPlan } from "../../lib/premium-status";
 import { FirstRunCard } from "../../components/FirstRunCard";
 import { scheduleRenewalReminders } from "../../lib/notification-scheduler";
 import { useTheme, AppColors, space, radius, type as typeScale, tabular } from "../../lib/theme";
@@ -22,7 +22,7 @@ import { FillBar, Rise } from "../../components/Motion";
 import { LogoImage } from "../../components/LogoImage";
 import { buildTips, DEFAULT_SINGLE_SUB_THRESHOLD } from "../insights";
 import { useCycleLabel } from "../../lib/cycle-label";
-import { USER_ESTIMATE_KEY, estimateRange } from "../onboarding";
+import { applySetup, useSetup, welcomeFor } from "../../lib/first-setup";
 import { useTranslation } from "react-i18next";
 import { OfflineNotice } from "../../components/OfflineNotice";
 import { PendingNotice } from "../../components/PendingNotice";
@@ -30,7 +30,6 @@ import { PriceRiseCard } from "../../components/PriceRiseCard";
 import { track } from "../../lib/analytics";
 
 const RECO_BANNER_DISMISSED_UNTIL_KEY = "reco_banner_dismissed_until";
-const ESTIMATE_BANNER_SHOWN_KEY = "estimate_banner_shown";
 const INVITE_BANNER_DISMISSED_UNTIL_KEY = "invite_banner_dismissed_until";
 /* THE FIRST THREE, 2026-11-12. One subscription on a money dashboard is a
    total that means nothing yet, and the first session is where people stop:
@@ -47,7 +46,6 @@ export default function DashboardScreen() {
   const [recoBannerDismissed, setRecoBannerDismissed] = useState(true);
   const [inviteBannerDismissed, setInviteBannerDismissed] = useState(true);
   const [goalDismissed, setGoalDismissed] = useState(true);
-  const [estimateBanner, setEstimateBanner] = useState<{ guess: number; actual: number } | null>(null);
   const { currency, baseCurrencyCode, rates } = useCurrencyStore();
   const fmtC = useFmt();
   const c = useTheme();
@@ -75,7 +73,7 @@ export default function DashboardScreen() {
     queryFn: async () => (await apiClient.get("/trpc/notifications.getPreferences")).data.result.data,
   });
 
-  const { data: subscriptions = [], isLoading: subsLoading, isLoadingError: subsError, isRefetchError: subsStale, refetch: refetchSubs } = useQuery({
+  const { data: subscriptions = [], isLoading: subsLoading, isLoadingError: subsError, isRefetchError: subsStale, isSuccess: subsLoaded, isFetching: subsFetching, refetch: refetchSubs } = useQuery({
     queryKey: ["subscriptions", "list"],
     queryFn: fetchSubscriptionList,
     /* `notifPrefs ?? {}` was the bug here, and it is the SAME one
@@ -132,7 +130,35 @@ export default function DashboardScreen() {
   const { user } = useAuthStore();
   const mixedTotalInBase = useMixedTotalInBase();
   const isPremium = user?.isPaid ?? false;
-  const isLoading = summaryLoading || subsLoading;
+
+  /* THE ANSWERS GIVEN BEFORE THE ACCOUNT EXISTED (lib/first-setup.ts) are
+     applied here, the first screen that knows whether the account is empty.
+     Then the offer opens over the dashboard, so Android's back button is
+     "continue" too, and somebody who came to cancel gets their guide next. */
+  const setup = useSetup((s) => s.setup);
+  const settingUp = !!setup && setup.userId === undefined && !subsError;
+  const guideNext = useRef<string | null>(null);
+  const openGuide = (name: string) => router.push({ pathname: "/cancel-guide", params: { name } });
+  useEffect(() => {
+    if (!setup || !user || !subsLoaded || subsFetching) return;
+    applySetup(user.id, subscriptions.length === 0).then((done) => {
+      if (!done) return;
+      if (hasPaidPlan(user)) {
+        if (done.cancelFirst) openGuide(done.cancelFirst);
+        return;
+      }
+      guideNext.current = done.cancelFirst;
+      useSetup.setState({ welcome: welcomeFor(done, i18n.language) });
+      router.push("/upgrade");
+    });
+  }, [setup, user?.id, subsLoaded, subsFetching]);
+  useFocusEffect(useCallback(() => {
+    const name = guideNext.current;
+    guideNext.current = null;
+    if (name) openGuide(name);
+  }, []));
+
+  const isLoading = summaryLoading || subsLoading || settingUp;
   const isError = summaryError || subsError;
 
   const budgetGoal = settings?.budgetGoal;
@@ -244,28 +270,6 @@ export default function DashboardScreen() {
       setInviteBannerDismissed(!!dismissedUntil && new Date(dismissedUntil) > new Date());
     })();
   }, []);
-
-  useEffect(() => {
-    if (subsLoading) return;
-    (async () => {
-      const [estimateStr, alreadyShown] = await Promise.all([
-        SecureStore.getItemAsync(USER_ESTIMATE_KEY),
-        SecureStore.getItemAsync(ESTIMATE_BANNER_SHOWN_KEY),
-      ]);
-      if (!estimateStr || alreadyShown || subscriptions.length === 0) return;
-      setEstimateBanner({ guess: parseInt(estimateStr, 10), actual: subscriptions.length });
-      await SecureStore.setItemAsync(ESTIMATE_BANNER_SHOWN_KEY, "true");
-    })();
-  }, [subsLoading, subscriptions.length]);
-
-  /* The banner says the RANGE the person tapped, as progress rather than a
-     verdict (2026-12-06). It shows on the first add, so "You guessed 5. You
-     actually have 1" quoted a number nobody chose and read as a correction. */
-  const guessRange = estimateBanner ? estimateRange(estimateBanner.guess) : null;
-  const guessLabel = !estimateBanner ? ""
-    : !guessRange ? String(estimateBanner.guess)
-    : guessRange.high == null ? t("dashboard.guessAtLeast", { low: guessRange.low })
-    : t("dashboard.guessRange", { low: guessRange.low, high: guessRange.high });
 
   const singleSubThreshold = isPremium ? (settings?.alertThreshold ?? DEFAULT_SINGLE_SUB_THRESHOLD) : DEFAULT_SINGLE_SUB_THRESHOLD;
   const allRecoTips = subscriptions.length >= 2
@@ -522,18 +526,6 @@ export default function DashboardScreen() {
 
         {verifyBanner}
 
-        {estimateBanner && (
-          <View style={[styles.card, styles.note]}>
-            <MaterialCommunityIcons name="target" size={20} color={c.textSecondary} />
-            <Text style={styles.noteText}>
-              {t("dashboard.youGuessed", { guess: guessLabel, actual: estimateBanner.actual, count: estimateBanner.actual })}
-            </Text>
-            <TouchableOpacity accessibilityRole="button" accessibilityLabel={t("common.a11yDismiss")} onPress={() => setEstimateBanner(null)} style={styles.dismiss}>
-              <MaterialCommunityIcons name="close" size={18} color={c.textMuted} />
-            </TouchableOpacity>
-          </View>
-        )}
-
         {/* The next charges in date order, in the calendar timeline's row: logo,
             name, when, and the amount in the row's own currency on the right. */}
         <Text style={styles.sectionTitle} accessibilityRole="header">{t("dashboard.upcoming")}</Text>
@@ -669,8 +661,6 @@ function makeStyles(c: AppColors) {
       minHeight: 48, marginTop: space.s,
     },
     goalButtonText: { ...typeScale.label, color: c.text },
-    note: { flexDirection: "row", alignItems: "center", gap: space.m, paddingVertical: space.m, marginBottom: space.l },
-    noteText: { ...typeScale.caption, color: c.text, flex: 1 },
 
     verifyBanner: {
       flexDirection: "row", alignItems: "center", gap: space.s, backgroundColor: c.warningLight,

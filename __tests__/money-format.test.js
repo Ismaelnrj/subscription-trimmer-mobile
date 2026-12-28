@@ -106,8 +106,6 @@ describe("a subscription is an Abo in German", () => {
     ["dashboard", "addExpense"],
     ["dashboard", "recentExpenses"],
     ["dashboard", "emptyExpenses"],
-    ["dashboard", "youGuessed_one"],
-    ["dashboard", "youGuessed_other"],
     ["subscriptionDetails", "couldntLoad"],
     ["helpSupport", "faq1A"],
     ["helpSupport", "faq2A"],

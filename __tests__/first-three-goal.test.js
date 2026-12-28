@@ -25,14 +25,14 @@ describe("the first three goal", () => {
   });
 
   it("its next step opens the add form, and analytics records the action only", () => {
-    const card = DASH.slice(DASH.indexOf("{showGoal && ("), DASH.indexOf("{estimateBanner && ("));
+    const card = DASH.slice(DASH.indexOf("{showGoal && ("), DASH.indexOf("{verifyBanner}", DASH.indexOf("{showGoal && (")));
     expect(card).toMatch(/track\("first_run_action", \{ action: "another" \}\)/);
     expect(card).toMatch(/params: \{ from: "fab" \}/);
     expect(card).toMatch(/accessibilityLabel=\{t\("common\.a11yDismiss"\)\}/);
   });
 
   it("progress is ink, never mint: mint is kept for money kept", () => {
-    const card = DASH.slice(DASH.indexOf("{showGoal && ("), DASH.indexOf("{estimateBanner && ("));
+    const card = DASH.slice(DASH.indexOf("{showGoal && ("), DASH.indexOf("{verifyBanner}", DASH.indexOf("{showGoal && (")));
     expect(card).toMatch(/i < subscriptions\.length \? c\.text : c\.border/);
     expect(card).not.toMatch(/c\.(success|accent)/);
   });

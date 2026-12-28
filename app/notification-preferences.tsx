@@ -9,6 +9,7 @@ import { fetchSubscriptionList } from "../lib/subscription-list";
 import { useTheme, AppColors, space, radius, type as typeScale, font } from "../lib/theme";
 import { useDateFormat, dayMonthPattern } from "../lib/date-locale";
 import { parseApiDate } from "../lib/utils";
+import { forgetAnswer } from "../lib/first-setup";
 import { useEffect, useState } from "react";
 import { readReminderDiagnostics, registerForPushNotificationsAsync, type ReminderDiagnostics } from "../lib/notifications";
 
@@ -51,6 +52,7 @@ export default function NotificationPreferencesScreen() {
   const updateMutation = useMutation({
     mutationFn: async (data: any) =>
       (await apiClient.post("/trpc/notifications.updatePreferences", data)).data.result.data,
+    onMutate: (sent) => { if ("renewalAlertDays" in sent) forgetAnswer("leadDays"); },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["notifications", "preferences"] }),
     onError: () => Alert.alert(t("common.error"), t("notifPrefs.errSave")),
   });

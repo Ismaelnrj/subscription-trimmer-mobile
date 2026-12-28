@@ -41,6 +41,8 @@ export type CreatePayload = {
   name: string;
   price: number;
   nextBillingDate?: string;
+  /** The day of the month chosen, when the date above had to be a shorter month's last day. */
+  billingDay?: number;
   billingCycle: string;
   category: string;
   trialEndDate: string | null;
@@ -74,7 +76,7 @@ type Storage = {
 /* Loaded on first use inside a try, for the reason lib/offline-cache.ts gives:
    a top level import that throws would crash every launch. */
 let storage: Storage | null | undefined;
-function getStorage(): Storage | null {
+export function getStorage(): Storage | null {
   if (storage === undefined) {
     try {
       const mod = require("@react-native-async-storage/async-storage");

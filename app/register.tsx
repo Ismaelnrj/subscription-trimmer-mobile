@@ -12,6 +12,7 @@ import { isGoogleAuthConfigured } from "../lib/google-auth";
 import { GoogleSignInButton } from "../components/GoogleSignInButton";
 import { AuthStage } from "../components/AuthHeader";
 import { track } from "../lib/analytics";
+import { useSetup } from "../lib/first-setup";
 
 export default function RegisterScreen() {
   const router = useRouter();
@@ -100,12 +101,14 @@ export default function RegisterScreen() {
   }, [mode, google]);
 
   const choosing = mode === "choose";
+  // The list made in the questions before this screen (lib/first-setup.ts).
+  const listReady = useSetup((s) => (s.setup?.rows.length ?? 0) > 0);
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
       <AuthStage
         title={choosing ? t("auth.headline") : t("register.subtitle")}
-        lead={choosing ? t("auth.stageLead") : undefined}
+        lead={choosing ? t(listReady ? "auth.listReady" : "auth.stageLead") : undefined}
         compact={!choosing}
         onBack={!choosing && google ? () => setMode("choose") : undefined}
       />

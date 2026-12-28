@@ -18,6 +18,7 @@ import { initAnalytics, track } from "../lib/analytics";
 import { canonicalCategory } from "../lib/category-label";
 import { startOfflineCache } from "../lib/offline-cache";
 import { startPendingSync } from "../lib/pending-subscriptions";
+import { loadSetup } from "../lib/first-setup";
 import apiClient from "../lib/api";
 import { useTheme, useIsDark, STAGE, space, radius, LIGHT, type as typeScale } from "../lib/theme";
 import { StatusBar } from "expo-status-bar";
@@ -154,6 +155,7 @@ export default function RootLayout() {
           loadCurrency(),
           SecureStore.getItemAsync("onboarding_done"),
           loadMode(),
+          loadSetup(),
           // Capped at GATE_WAIT_MS; any failure lets the person in.
           ageGateOnLaunch().then((g) => useAgeGate.getState().setGate(g), () => useAgeGate.getState().setGate(false)),
         ]);

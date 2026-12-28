@@ -65,6 +65,7 @@ export type TrackedRow = {
   isActive?: boolean;
   cancelledAt?: string | null;
   pending?: boolean;
+  created_at?: string | null;
 };
 
 export type PriceRise = {
@@ -81,6 +82,7 @@ export type PriceRise = {
 };
 
 const CENT = 0.005;
+const DAY_MS = 86400000;
 
 export function findPriceRises(
   rows: TrackedRow[],
@@ -93,6 +95,10 @@ export function findPriceRises(
     // Paused, cancelled and not yet saved rows are not being charged.
     if (row.isActive === false || row.cancelledAt || row.pending || row.id < 0) continue;
     if (typeof row.price !== "number" || !Number.isFinite(row.price)) continue;
+    /* Typed within the last day: asking "is this right?" about a price the
+       person has just entered is noise, and after the questions before sign up
+       it was the first thing on their first dashboard (2026-12-28). */
+    if (row.created_at && now.getTime() - new Date(row.created_at).getTime() < DAY_MS) continue;
     const currency = row.currency || baseCurrencyCode;
     const name = String(row.name ?? "").trim().toLowerCase();
     const match = templates.find((t) =>
