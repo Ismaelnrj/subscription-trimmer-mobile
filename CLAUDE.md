@@ -337,8 +337,9 @@ history. It had reached 505 KB, about 126,000 tokens read into every session.
 Keep this short and current. As of 2026-12-28.
 
 - THE FOUR QUESTIONS before sign up and an offer that can be skipped are published, BUT a
-  fresh install from Play still opens build 44's old onboarding: build 45 has to carry them,
-  waiting for the owner's yes [grep: A FRESH INSTALL OPENS THE BUNDLE BAKED INTO ITS BUILD].
+  fresh install from Play still opens build 44's old onboarding [grep: A FRESH INSTALL OPENS THE BUNDLE BAKED INTO ITS BUILD].
+  BUILD 45 (1.0.8, runtimeVersion KEPT 1.0.6) is on master with five fixes from a recheck,
+  waiting for the owner's `eas update`, Codemagic and Play [grep: BUILD 45 IS PREPARED].
   AGREED (owner, 2026-12-28): if none of the next 30 new accounts (that saw the offer) pays,
   new accounts must subscribe after their 14 free days, no card at the start; existing accounts
   keep the free version; bar 2 of 30 paid [grep: THE FOUR QUESTIONS AND THE OFFER YOU CAN SKIP].

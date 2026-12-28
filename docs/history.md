@@ -11151,3 +11151,46 @@ completed, read from vidIQ after 17:15Z. No AI label (made in code).
   Bar at 28 days: 100 views, half watched, 3 link taps. Before it is made: read the four steps again.
 - The first long video stays public until the new one is live; then private is the reversible step,
   at the owner's word.
+
+## 2026-12-28: BUILD 45 IS PREPARED, AFTER A RECHECK THAT FOUND FIVE THINGS
+
+The owner: "Yes; but, before that, please, rethink and recheck if everything is ok in the app
+or something needs to be fix, implement or improve if so, please do it and then we can do the
+build 45 to ship all together." Each fix is its own commit with a test, walked on the real
+backend and PostgreSQL in Chromium (English and German, light and dark, 320 to 390 wide).
+
+1. AN OUTAGE AT THE HOST SIGNED PEOPLE OUT (`c13c771f`). With no deployment running, Railway
+   answers for us with its own 404 "Application not found"; `isTransientFailure` read any 404
+   as a deleted account, ended the session and dropped the offline copy and what was waiting
+   to be saved. Every refusal `backend/server.js` sends carries an `error` text, so only an
+   answer with one counts now; `session-errors.test.ts` holds the server to that. NOT seen
+   happening to anybody: found by reading, from the host's documented answer.
+2. COMING BACK THE NEXT DAY SHOWED YESTERDAY (`436cbc09`). Android keeps the app in memory for
+   days and nothing refetched on return. `lib/app-resume.ts`: five minutes away, or another
+   day, asks for the open screens, the account (`refreshUser`) and the rates again, and
+   `useToday()` redraws every screen that counts days. A purchase confirmed while the account
+   is being asked for is never undone. `focusManager` is not used on purpose: it would pause
+   the retries of whatever is in flight.
+3. A TAPPED REMINDER ONLY OPENED THE APP (`b3780ef0`). It carried its subscription all along
+   and nothing read it. `lib/reminder-tap.ts` opens that subscription, or the plans for the
+   free Premium reminder (`reminder_opened` in PostHog, with the kind only). The routes are
+   written in the file, never taken from the notification.
+4. THE SIGN UP LEFT HALFWAY CAME BACK TO SIGN IN (`4fdf37b9`). Answers waiting for an account
+   now open `/register` at the next launch.
+5. FREE PREMIUM ENDED IN SILENCE (`f6d6c67a`). The plans open once over the dashboard, with
+   what stays and "Continue with the free version" always in view. `paywall_viewed` has
+   source `ended`; it never sends `welcome_offer_viewed`, which defines the 30 accounts. The
+   code review (run on the branch) caught that a former customer would have been told the
+   same, fixed in `73775728`.
+
+DEPENDENCY WARNINGS READ THE SAME DAY: backend 0. The app's lockfile 25 (5 high), all in build
+tools or in code Trimio never calls, except axios 1.20.0, which does run: its two concern the
+fetch adapter and a baseURL that is only a slash, and the app uses neither. Left alone on
+purpose, so the build does not carry a new HTTP library; bump axios to 1.22 after it.
+
+BUILD 45: version 1.0.8, versionCode 45, runtimeVersion KEPT 1.0.6 (no native input changed
+since `9bf2717b`), notes in `store-assets/release-notes/1.0.8.txt`, preflight five of five.
+Advised order: publish the same master over the air first, so the owner's build 44 phone
+tries it, then Codemagic, then Play.
+NOT CHECKED ON A PHONE: a real tap on a real reminder, with the app closed and open; Android's
+notification question in the questions; Google sign in; Play's prices on the offer.

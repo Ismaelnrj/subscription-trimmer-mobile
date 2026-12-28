@@ -1,6 +1,6 @@
 # Session handoff
 
-Written: 2026-12-28, evening UTC, by the Claude session on `claude/tender-johnson-o9n236`.
+Written: 2026-12-28, late evening UTC, by the Claude session on `claude/tender-johnson-o9n236`.
 Read this right after CLAUDE.md. It can be stale: check `git log --since=2026-12-28`
 before trusting it, and REWRITE it (do not append) before a session ends.
 `docs/history.md` stays the append only log; this file is only "where we are".
@@ -24,8 +24,9 @@ passes, stay on this model. Levers: `trimio-lean`, "The weekly budget".
   `Trimio_UI.md` (history: TRIALS FIRST, AND ADD IN THE HEADER).
   THE FOUR QUESTIONS with an offer that can be skipped are published and the save buttons
   too, BUT NEW INSTALLS DO NOT SEE THE QUESTIONS YET: their first launch runs build 44's own
-  bundle (history: THE FOUR QUESTIONS PUBLISH LANDED). Build 45 is advised, the owner's yes
-  is open. Preview: https://claude.ai/artifact/Sv5M6g42XKihZ7U7R4z7bW.
+  bundle (history: THE FOUR QUESTIONS PUBLISH LANDED).
+  BUILD 45 IS PREPARED on master (1.0.8, versionCode 45, runtime kept 1.0.6), with five fixes
+  from a recheck of the app (history: BUILD 45 IS PREPARED). Not built, not published.
 - SITE: the owner's website audit is applied (history: THE WEBSITE AUDIT IS APPLIED). Facts
   live in `tools/site-content.json`; null shows nothing. 24.99 a year and 3.99 a month are
   shown since 2026-12-28; lifetime waits for the owner. Real app screenshots, every Play button carries `utm_source=site`. Google Ads not
@@ -54,6 +55,8 @@ passes, stay on this model. Levers: `trimio-lean`, "The weekly budget".
   tests `on-the-scale`, `one-main-action`, `theme-contrast`; `tools/test-scale.js`.
 - Onboarding: `app/onboarding.tsx`, `lib/first-setup.ts`, the welcome part of
   `app/upgrade.tsx`, `applySetup` in `app/(tabs)/index.tsx`; test `first-setup`.
+- The recheck: `lib/app-resume.ts`, `lib/reminder-tap.ts`, `lib/session-errors.ts`,
+  `freePremiumEnded` in `lib/premium-status.ts`; tests of the same names.
 - Audit: `backend/server.js` (refresh tokens, the pool), `lib/iap.ts` (the started
   purchase), `lib/auth-store.ts` (`SLOW_SERVER_MS`).
 - Website: `tools/landing-source.html`, `landing-de.json`, `site-content.json`,
@@ -67,7 +70,7 @@ passes, stay on this model. Levers: `trimio-lean`, "The weekly budget".
 ## 4. Changes made
 
 2026-12-28: website prices, `09d5fe33`; the four questions and the skippable offer, with
-the server keeping the 31st.
+the server keeping the 31st; the recheck's five fixes, `c13c771f` to `73775728`; build 45.
 
 2026-12-27: the 28 December post (a draft); nine audit commits on master, `9577e32a` to
 `133511c6`; the design pass, `e8eb4fe5` to `8d964eef`,
@@ -91,10 +94,12 @@ and trials first, `f148742e`, both merged at the owner's yes; the save buttons, 
 
 One task per chat.
 
-1. BUILD 45, once the owner says yes: version 1.0.8, versionCode 45, runtimeVersion KEPT
-   1.0.6 (only JS moved), `preflight.py`, release notes `1.0.8.txt` from build 44, Codemagic
-   from master, Play. It is also the first real run of Play's in-app update prompt on a
-   build 44 phone.
+1. BUILD 45 IS THE OWNER'S TO SHIP: `eas update` from master, a look at the phone (tap a
+   real reminder, the Build Info panel), Codemagic from master, Play's internal test (the
+   notification question, Google sign in, Play's prices), then production. Test accounts are
+   left out of the 30. It is also the first real run of Play's in-app update prompt on a
+   build 44 phone. Record the Update ID and that versionCode 45 is spent. Afterwards bump
+   axios to 1.22, in its own commit.
    THE PRICE: lifetime is 29.99 by the owner's word and 30.99 on Play; once they settle it,
    fill `lifetime` in `tools/site-content.json` and rebuild.
    THEN COUNT: 30 new accounts that saw the offer (`/api/admin/funnel`, PostHog
