@@ -6,6 +6,7 @@ import { useRouter, useLocalSearchParams } from "expo-router";
 import { useTranslation } from "react-i18next";
 import apiClient from "../lib/api";
 import { fetchSubscriptionList } from "../lib/subscription-list";
+import { useToday } from "../lib/app-resume";
 import { isPendingRow, removePending } from "../lib/pending-subscriptions";
 import { rescheduleRemindersFromCache } from "../lib/reminders-from-cache";
 import { useFmt } from "../lib/currency-store";
@@ -42,9 +43,10 @@ export default function SubscriptionDetailsScreen() {
   });
 
   const sub = (subscriptions as any[]).find((s) => String(s.id) === id);
+  const today = useToday();
   const upcoming = useMemo(
-    () => (sub ? getUpcomingOccurrences([sub], new Date(), 180) : []),
-    [sub]
+    () => (sub ? getUpcomingOccurrences([sub], today, 180) : []),
+    [sub, today]
   );
 
   const deleteMutation = useMutation({

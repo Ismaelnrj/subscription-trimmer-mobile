@@ -86,9 +86,9 @@ describe("the weekly spending chart only counts charges that happen", () => {
     expect(src).toMatch(/if \(isPhantomOccurrence\(sub, date, today\)\) continue;/);
   });
 
-  it("holds today in a memo rather than reading it inline", () => {
+  it("holds today steady rather than reading it inline", () => {
     // Read inline, the bucket memo takes a new dependency every render.
-    expect(src).toMatch(/const today = useMemo\(\(\) => new Date\(\), \[\]\)/);
+    expect(src).toMatch(/const today = useToday\(\);/);
     // Membership: the memo also depends on the rates it converts with.
     expect(src).toMatch(/\}, \[subscriptions, today[^\]]*\]\)/);
   });

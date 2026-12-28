@@ -138,3 +138,40 @@ it("with no saved user it waits for the server, and offline still opens the save
   expect(state()).toMatchObject({ isLoading: false, user: { name: "saved" } });
   expect(storage.get("auth_token")).toBe("a");
 });
+
+describe("asking for the account again when somebody comes back", () => {
+  const open = () => useAuthStore.setState({ user: saved, isAuthenticated: true, isLoading: false });
+
+  it("brings in what changed meanwhile", async () => {
+    open();
+    state().refreshUser();
+    await tick(0);
+    answer(fresh);
+    await tick(0);
+    expect(state().user).toMatchObject({ name: "fresh", isPaid: true });
+  });
+
+  it("never undoes a purchase confirmed while it was asking", async () => {
+    open();
+    state().refreshUser();
+    await tick(0);
+    state().setUser({ ...saved, name: "bought", isPaid: true });
+    answer(saved);
+    await tick(0);
+    expect(state().user).toMatchObject({ name: "bought", isPaid: true });
+  });
+
+  it("offline changes nothing, and signed out asks nothing", async () => {
+    open();
+    state().refreshUser();
+    await tick(0);
+    refuse({ message: "Network Error" });
+    await tick(0);
+    expect(state()).toMatchObject({ isAuthenticated: true, user: { name: "saved" } });
+
+    useAuthStore.setState({ user: null, isAuthenticated: false });
+    ask = jest.fn();
+    await state().refreshUser();
+    expect(ask).not.toHaveBeenCalled();
+  });
+});

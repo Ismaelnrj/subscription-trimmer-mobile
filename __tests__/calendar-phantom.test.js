@@ -131,7 +131,7 @@ describe("the calendar screen applies it in the one place that feeds everything"
 
   it("holds today steady instead of reading the clock every render", () => {
     // new Date() inline would give the memo a new dependency on every pass.
-    expect(SRC).toMatch(/const today = useMemo\(\(\) => startOfDay\(new Date\(\)\), \[\]\)/);
+    expect(SRC).toMatch(/const today = useToday\(\);/);
     const memo = SRC.slice(SRC.indexOf("const occurrencesByDay = useMemo"));
     const deps = memo.slice(memo.indexOf("}, ["));
     /* `today` is the one this test is actually about, and `month` decides

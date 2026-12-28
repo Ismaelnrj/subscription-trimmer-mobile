@@ -6,6 +6,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import * as SecureStore from "expo-secure-store";
 import apiClient from "../../lib/api";
 import { fetchSubscriptionList } from "../../lib/subscription-list";
+import { useToday } from "../../lib/app-resume";
 import { livePlanned } from "../../lib/recurrence";
 import { daysUntil, parseApiDate } from "../../lib/utils";
 import { useDateFormat, dayMonthPattern } from "../../lib/date-locale";
@@ -52,6 +53,7 @@ export default function DashboardScreen() {
   const fmtD = useDateFormat();
   const styles = makeStyles(c);
   const { t, i18n } = useTranslation();
+  useToday();
 
   const cycleLabel = useCycleLabel();
   /* isLoadingError, not isError: a refetch that fails (offline, or the server

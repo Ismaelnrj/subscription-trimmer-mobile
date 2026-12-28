@@ -14,6 +14,7 @@ import { useTranslation } from "react-i18next";
 import { OfflineNotice } from "../../components/OfflineNotice";
 import apiClient from "../../lib/api";
 import { fetchSubscriptionList } from "../../lib/subscription-list";
+import { useToday } from "../../lib/app-resume";
 import { addPending, removePending, retryPending, newClientRef, isPendingRow } from "../../lib/pending-subscriptions";
 import { rescheduleRemindersFromCache } from "../../lib/reminders-from-cache";
 import { isTransientFailure } from "../../lib/session-errors";
@@ -110,6 +111,7 @@ export default function SubscriptionsScreen() {
   const c = useTheme();
   const styles = makeStyles(c);
   const { t, i18n } = useTranslation();
+  useToday();
   const fmtD = useDateFormat();
 
   const [showModal, setShowModal] = useState(false);

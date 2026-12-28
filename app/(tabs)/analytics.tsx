@@ -8,6 +8,7 @@ import { ScreenStage } from "../../components/ScreenStage";
 import { RevealBar, Rise } from "../../components/Motion";
 import apiClient from "../../lib/api";
 import { fetchSubscriptionList } from "../../lib/subscription-list";
+import { useToday } from "../../lib/app-resume";
 import { useFmt, useCurrencyStore, sumMixedInBase, isMixedCurrency } from "../../lib/currency-store";
 import { useAuthStore } from "../../lib/auth-store";
 import { PremiumGate } from "../../components/PremiumGate";
@@ -53,10 +54,8 @@ export default function AnalyticsScreen() {
     queryFn: fetchSubscriptionList,
   });
 
-  /* Held in a useMemo with no dependencies rather than read inline, or the
-     bucket memo below takes a new dependency on every render. Same reason the
-     calendar screen holds its own `today` this way. */
-  const today = useMemo(() => new Date(), []);
+  // The same object until the day changes, so the memo below stays a memo.
+  const today = useToday();
 
   const weeklyBuckets = useMemo(() => {
     const buckets = new Array(WEEK_COUNT).fill(0);

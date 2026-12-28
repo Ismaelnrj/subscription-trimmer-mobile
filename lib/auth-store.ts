@@ -47,6 +47,8 @@ interface AuthState {
   setLoading: (loading: boolean) => void;
   logout: () => Promise<void>;
   restoreToken: () => Promise<void>;
+  /** Asks the server for this account again, when somebody returns to the app. */
+  refreshUser: () => Promise<void>;
 }
 
 export const useAuthStore = create<AuthState>((set, get) => ({
@@ -214,11 +216,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
         clearTimeout(timer);
         if (slow && opened) {
           await openWith(opened);
-          answer
-            .then((user) => { if (get().user === opened) get().setUser(user); })
-            // lib/api.ts signs out on a refused token; this is the deleted account.
-            .catch((error) => { if (get().user === opened && !isTransientFailure(error)) return get().logout(); })
-            .catch(() => {});
+          applyWhenAnswered(answer, opened);
           return;
         }
         await openWith(await answer);
@@ -246,4 +244,23 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       set({ isLoading: false });
     }
   },
+
+  refreshUser: async () => {
+    const { user } = get();
+    if (!user) return;
+    const apiClient = (await import("./api")).default;
+    await applyWhenAnswered(apiClient.get("/auth/me").then((res) => res.data), user);
+  },
 }));
+
+/* For an answer that comes while the app is already open. Only applied if the
+   session still holds the very user it was asked for: a purchase confirmed
+   meanwhile has written a newer one, and this must not undo it. */
+function applyWhenAnswered(answer: Promise<User>, asked: User): Promise<void> {
+  const current = () => useAuthStore.getState();
+  return answer
+    .then((user) => { if (current().user === asked) current().setUser(user); })
+    // lib/api.ts signs out on a refused token; this is the deleted account.
+    .catch((error) => { if (current().user === asked && !isTransientFailure(error)) return current().logout(); })
+    .catch(() => {});
+}

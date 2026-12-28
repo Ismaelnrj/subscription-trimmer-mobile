@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet, ActivityIndicator, AccessibilityInfo } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useQuery } from "@tanstack/react-query";
@@ -7,8 +7,9 @@ import { useTranslation } from "react-i18next";
 import { formatMoney } from "../../lib/currencies";
 import { OfflineNotice } from "../../components/OfflineNotice";
 import { ScreenStage } from "../../components/ScreenStage";
-import { format, differenceInCalendarDays, addMonths, subMonths, startOfDay } from "date-fns";
+import { format, differenceInCalendarDays, addMonths, subMonths } from "date-fns";
 import { fetchSubscriptionList } from "../../lib/subscription-list";
+import { useToday } from "../../lib/app-resume";
 import { useFmt, useCurrencyStore, sumMixedInBase, isMixedCurrency } from "../../lib/currency-store";
 import { useDateFormat, dayMonthPattern } from "../../lib/date-locale";
 import { useCycleAdjective } from "../../lib/cycle-label";
@@ -79,11 +80,16 @@ export default function CalendarScreen() {
     queryFn: fetchSubscriptionList,
   });
 
-  /* Fixed once per mount rather than read per render, so the memo below does
-     not recompute on every pass. A calendar left open across midnight keeps
-     yesterday's answer until the screen remounts, which is a day boundary
-     nobody is watching and not worth a timer for. */
-  const today = useMemo(() => startOfDay(new Date()), []);
+  /* The same object until the day changes (lib/app-resume.ts). Somebody who
+     left the calendar on today and comes back tomorrow is moved along with it;
+     a day they picked themselves stays picked. */
+  const today = useToday();
+  const shownToday = useRef(today);
+  useEffect(() => {
+    const before = shownToday.current;
+    shownToday.current = today;
+    if (before !== today && selectedDate && dayKey(selectedDate) === dayKey(before)) goToToday();
+  }, [today]);
 
   /* Paused rows have no planned charge. Computed ONCE and used by all three
      consumers below (the day map, the timeline and the Next up list), for the
@@ -195,8 +201,8 @@ export default function CalendarScreen() {
   const selectedDayTotal = selectedDaySubs.reduce((sum: number, sub: any) => sum + inBase(sub), 0);
 
   const upcoming = useMemo(
-    () => getUpcomingOccurrences(planned, new Date(), TIMELINE_WINDOW_DAYS),
-    [planned]
+    () => getUpcomingOccurrences(planned, today, TIMELINE_WINDOW_DAYS),
+    [planned, today]
   );
 
   /* What is due AFTER the day being looked at, for the days that have nothing

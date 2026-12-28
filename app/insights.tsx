@@ -6,6 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import apiClient from "../lib/api";
 import { fetchSubscriptionList } from "../lib/subscription-list";
+import { useToday } from "../lib/app-resume";
 import { useFmt, useCurrencyStore, sumMixedInBase } from "../lib/currency-store";
 import { useAuthStore } from "../lib/auth-store";
 import { PremiumGate } from "../components/PremiumGate";
@@ -327,6 +328,7 @@ export default function InsightsScreen() {
   const c = useTheme();
   const styles = makeStyles(c);
   const { t } = useTranslation();
+  useToday();
 
   const { data: subscriptions = [], isLoading: subsLoading, isLoadingError: subsError, refetch: refetchSubs, isRefetching: subsRefetching } = useQuery<Sub[]>({
     queryKey: ["subscriptions", "list"],

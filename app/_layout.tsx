@@ -19,6 +19,7 @@ import { canonicalCategory } from "../lib/category-label";
 import { startOfflineCache } from "../lib/offline-cache";
 import { startPendingSync } from "../lib/pending-subscriptions";
 import { loadSetup } from "../lib/first-setup";
+import { startResumeRefresh } from "../lib/app-resume";
 import apiClient from "../lib/api";
 import { useTheme, useIsDark, STAGE, space, radius, LIGHT, type as typeScale } from "../lib/theme";
 import { StatusBar } from "expo-status-bar";
@@ -60,6 +61,11 @@ startPendingSync({
   onSaved: (saved: any) =>
     track("subscription_added", { billing_cycle: saved?.billingCycle, category: canonicalCategory(saved?.category), queued: true }),
   appState: AppState,
+});
+
+startResumeRefresh(AppState, () => {
+  useAuthStore.getState().refreshUser().catch(() => {});
+  useCurrencyStore.getState().fetchRates();
 });
 
 /* The error boundary is the last thing standing when everything else has
