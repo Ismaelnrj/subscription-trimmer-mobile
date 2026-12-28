@@ -41,10 +41,11 @@ passes, stay on this model. Levers: `trimio-lean`, "The weekly budget".
 - YOUTUBE is the anime chat's (Mia): episodes 1, 2, 3 and 9, the dragon, the long video
   and both Christmas Shorts are public. Titles stay until a video is 7 days old, and Chess.com
   took off in search (history: TITLES STAY, AND CHESS.COM TOOK OFF). Episode 7 (Adobe) is public since 28 December (`Llij_kYOlis`);
-  4, 5, 6 and 8 wait for a yes each. The new long video, "The Wooden Horse", is a script
-  (`tools/reels/anime/long02-script.txt`) waiting for a yes to about 11 credits. The German Short: "Not yet, maybe
+  4, 5, 6 and 8 wait for a yes each. The new long video, "The Wooden Horse", has its
+  opening scene on the review page (`tools/reels/anime/make_wide.py`, `long02.json`); the rest, about
+  55 credits, waits for the owner's yes after watching it. The German Short: "Not yet, maybe
   later" (owner), do not ask.
-- CREDITS: Higgsfield December 512.95 of 400, so nothing more this month without the
+- CREDITS: Higgsfield December 523.70 of 400, so nothing more this month without the
   owner's word; 120 a month from January. vidIQ renews 2027-01-13.
 - SCHEDULED TASKS: none live.
 

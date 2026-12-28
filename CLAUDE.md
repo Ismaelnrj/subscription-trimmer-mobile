@@ -496,7 +496,7 @@ Keep this short and current. As of 2026-12-28.
   C04, C05 and C06 MADE the same day, 71.5 Higgsfield [grep: COUNTDOWNS C04, C05 AND C06 ARE MADE],
   SCHEDULED in vidIQ for Instagram on 24, 25 and 26 December 07:15 UTC at the
   owner's yes [grep: C04, C05 AND C06 ARE SCHEDULED FOR INSTAGRAM]. DECEMBER'S HIGGSFIELD SPEND IS
-  512.95 OF 400 (both chats, after C07); none more this month without the owner's word
+  523.70 OF 400 (both chats, after the Wooden Horse opening); none more this month without the owner's word
   [grep: DECEMBER'S HIGGSFIELD CAP WAS CROSSED] [grep: COMMITTEE EPISODE 5 AND C07 ARE MADE].
 - THE ANIME SERIES (Mia, YouTube only): pilot 2026-12-21, Muse won; EPISODE 1
   "Just two" MADE the same day [grep: ANIME EPISODE 1 IS MADE], PUBLIC on
@@ -523,7 +523,8 @@ Keep this short and current. As of 2026-12-28.
   Play link is not reached [grep: THE CHANNEL CHECK, SEARCH WORKS AND THE LINK IS NOT REACHED]. THE LONG 16:9 MIA VIDEO
   (six free trials, 0 credits) PUBLIC the same day with the AI disclosure, `TTWW1MIhsHQ`, its
   thumbnail added by the owner; the owner finds it boring (2026-12-28), a new one, "The Wooden
-  Horse", is scripted and waits for a yes on its first scene [grep: THE ADOBE EPISODE IS PUBLIC]. THE GERMAN
+  Horse", has its opening scene MADE (10.75 credits), on the review page; the rest waits for the owner's
+  yes after watching it [grep: THE WOODEN HORSE, OPENING SCENE]. THE GERMAN
   YOUTUBE PREMIUM SHORT "Diesmal nicht" MADE 2026-12-24 from episode 3's clips, 0 Higgsfield, a draft on
   the review page; "Not yet, maybe later" (owner, the same day), so do not ask [grep: THE GERMAN YOUTUBE PREMIUM SHORT IS MADE].
   TWO CHRISTMAS SHORTS on the Amazon Prime trial MADE 2026-12-24 [grep: TWO CHRISTMAS SHORTS ARE MADE]: the couple,
@@ -533,7 +534,7 @@ Keep this short and current. As of 2026-12-28.
   as they are until a video is 7 days old [grep: TITLES STAY, AND CHESS.COM TOOK OFF].
   At the same age Mia gets about a quarter of the older Shorts on the same service; a how-to
   goes in Howto & Style, not Film & Animation [grep: MIA AGAINST THE OLDER SHORTS AT THE SAME AGE]. DECEMBER'S 400 HIGGSFIELD CREDITS ARE SPENT,
-  512.95 over all chats: nothing more is generated this month without the owner's yes.
+  523.70 over all chats: nothing more is generated this month without the owner's yes.
 - THE FOUNDER VIDEO, planned 2026-12-17, not made: 3 minutes on YouTube for people
   with the problem, the owner's reason as text on screen, a vidIQ narrator for the
   tips, the first minute tested on Instagram first; plan in `tools/reels/README.md`

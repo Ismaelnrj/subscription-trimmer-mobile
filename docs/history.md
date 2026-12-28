@@ -11194,3 +11194,23 @@ Advised order: publish the same master over the air first, so the owner's build 
 tries it, then Codemagic, then Play.
 NOT CHECKED ON A PHONE: a real tap on a real reminder, with the app closed and open; Android's
 notification question in the questions; Google sign in; Play's prices on the offer.
+
+## 2026-12-28: THE WOODEN HORSE, OPENING SCENE
+
+- The owner: "yes, make the opening scene of The Wooden Horse". Made the same day, 10.9 s, 16:9: Mia
+  in a bronze war helmet before a city gate, "Amazon named its cancel process after a war story.",
+  the man in the red uniform at a hatch, "Are you sure?", the helmet drops over her eyes, "I only
+  wanted free shipping.", the title "How to cancel Amazon Prime". Nothing else is made.
+- 10.75 credits: key frame `1617a3b6` (Nano Banana 3, 2K, 0.75), clip `226d974d` (Muse Video 2.0,
+  10 s, 10), both first takes. References: Mia's sheet, his face from the Adobe staircase frame,
+  both voice samples. Balance 487.05 to 476.30, so December is 523.70 of 400 over both chats.
+- NEW BUILDER `tools/reels/anime/make_wide.py` with `long02.json`: full frame 16:9 clips, spoken
+  lines as boxes, a title, war drums and a low drone made in code. `make_long.py` stays for
+  vertical clips side by side. The rest of the video goes into the same spec.
+- "Source: US FTC complaint, 2023" is on screen while the line is spoken: it is the FTC's claim.
+- READ AGAIN through search: Amazon's own page still gives four steps (Accounts & Lists, Prime
+  Membership, Manage Membership, End Membership, then the prompts), $14.99 a month, 30 days free.
+- CHECKED: frames looked at, has_audio PASS, copy clean, a recogniser hears the lines. Not checked:
+  how it sounds to a person. safe_zone.py is for vertical video, so it was not run.
+- NEXT, only on the owner's yes: four more scenes, about 55 credits. Advised: from 1 January, inside
+  January's 120 (about 46 are planned for Instagram).

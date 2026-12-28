@@ -1,0 +1,10 @@
+{
+ "_about": "'The Wooden Horse', the new long video. Only the opening scene so far (the owner watches it before the rest is made). h1.mp4 is Muse job 226d974d, drawn from the gate frame 1617a3b6. 'Amazon named its cancel process after a war story': the FTC's complaint of 2023 says Amazon called it Iliad. The rest of the script: long02-script.txt.",
+ "clips": [["h1.mp4", 0.0, 10.0, 0.9]],
+ "subs": [["Amazon named its cancel process", 0.35, 2.25], ["after a war story.", 2.25, 3.52], ["Are you sure?", 4.2, 5.45], ["I only wanted free shipping.", 6.85, 8.5]],
+ "texts": [["<div class=\"s\">Source: US FTC complaint, 2023</div>", 60, 56, 0, 0.5, 3.52], ["<div class=\"t\">How to cancel Amazon Prime</div>", "c", 826, 1780, 8.8, 10.9]],
+ "hits": [[8.8, "boom", 0.55]],
+ "war": [[0.0, 3.54], [8.8, 10.57]],
+ "music_level": 0.24,
+ "bpm": 135.6
+}
