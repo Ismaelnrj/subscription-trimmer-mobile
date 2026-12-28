@@ -1,6 +1,6 @@
 # Session handoff
 
-Written: 2026-12-28, afternoon UTC, by the Claude session on `claude/tender-johnson-o9n236`.
+Written: 2026-12-28, evening UTC, by the Claude session on `claude/tender-johnson-o9n236`.
 Read this right after CLAUDE.md. It can be stale: check `git log --since=2026-12-28`
 before trusting it, and REWRITE it (do not append) before a session ends.
 `docs/history.md` stays the append only log; this file is only "where we are".
@@ -15,26 +15,28 @@ passes, stay on this model. Levers: `trimio-lean`, "The weekly budget".
 ## 2. Current state
 
 - APP: build 44 (1.0.7, runtime 1.0.6) live on Play at 100% since 2026-12-16; phones on
-  update `01a2b9ad-...` (2026-12-27T22:44:13Z, from `c1919c6b`). Next versionCode 45.
+  update `01a2be51-...` (2026-12-28T20:22:19Z, from `c818131d`). Next versionCode 45.
 - THE AUDIT and THE DESIGN PASS (2026-12-27) are on master. The audit's backend half went
   out with the push, the app half with that update (history: THE DEEP AUDIT; THE DESIGN
   PASS IS APPROVED). The main button is
   now Soft Mint with a navy label (`action`, `onAction`); chosen states stay navy.
   Also in that update: trials first and Add in the dashboard's header, from the owner's
   `Trimio_UI.md` (history: TRIALS FIRST, AND ADD IN THE HEADER).
-  WAITING for one `eas update`: THE FOUR QUESTIONS before sign up with an offer that can be
-  skipped (history: THE FOUR QUESTIONS AND THE OFFER), and the save buttons, `0e7d193a`.
-  Preview: https://claude.ai/artifact/Sv5M6g42XKihZ7U7R4z7bW; the server half is live with the push.
+  THE FOUR QUESTIONS with an offer that can be skipped are published and the save buttons
+  too, BUT NEW INSTALLS DO NOT SEE THE QUESTIONS YET: their first launch runs build 44's own
+  bundle (history: THE FOUR QUESTIONS PUBLISH LANDED). Build 45 is advised, the owner's yes
+  is open. Preview: https://claude.ai/artifact/Sv5M6g42XKihZ7U7R4z7bW.
 - SITE: the owner's website audit is applied (history: THE WEBSITE AUDIT IS APPLIED). Facts
   live in `tools/site-content.json`; null shows nothing. 24.99 a year and 3.99 a month are
   shown since 2026-12-28; lifetime waits for the owner. Real app screenshots, every Play button carries `utm_source=site`. Google Ads not
   yet. Search Console never read; Bing Webmaster Tools never set up.
 - INSTAGRAM, run by this chat (not YouTube). SCHEDULED in vidIQ, all with the owner's yes:
-  28 Dec 17:15 the Play screen `bc646fdf`; 29 Dec 17:15 `675ad873`; 30 Dec 17:15 `eb459eae`; 31 Dec 11:15 `756cb188`; 2 Jan 17:15
+  29 Dec 17:15 `675ad873`; 30 Dec 17:15 `eb459eae`; 31 Dec 11:15 `756cb188`; 2 Jan 17:15
   Committee episode 4 `300c9bd1`; 4 Jan S01 `877c3d8f`; 6 Jan the January check
   `2f0ab5ea`; 8 Jan episode 5 `5687df4d`; 12 Jan countdown C07 `61660452` (the last four
   17:15, all UTC).
-  C01 to C06 were scheduled for 22 to 26 December. 9 followers on 2026-12-25.
+  The Play screen post is live since 28 December (`DhgA_iACS1Y`). C01 to C06 were scheduled
+  for 22 to 26 December. 9 followers on 2026-12-25.
 - YOUTUBE is the anime chat's (Mia): episodes 1, 2, 3 and 9, the dragon, the long video
   and Mia's Christmas Short are public; the couple `vFw4WrX3MjE` was set for 2026-12-26
   15:00 UTC. Episodes 4 to 8 wait for a yes each. The German Short: "Not yet, maybe
@@ -87,13 +89,13 @@ and trials first, `f148742e`, both merged at the owner's yes; the save buttons, 
 
 One task per chat.
 
-1. THE `eas update` (the four questions, the save buttons): the owner pulls, compares `git rev-parse
-   HEAD`, publishes and sends the Build Info (a new Update ID, not `01a2b9ad-...`); then
-   record it here and in CLAUDE.md. Re-date the What's new entry if it is after
-   2026-12-29T23:00Z.
+1. BUILD 45, once the owner says yes: version 1.0.8, versionCode 45, runtimeVersion KEPT
+   1.0.6 (only JS moved), `preflight.py`, release notes `1.0.8.txt` from build 44, Codemagic
+   from master, Play. It is also the first real run of Play's in-app update prompt on a
+   build 44 phone.
    THE PRICE: lifetime is 29.99 by the owner's word and 30.99 on Play; once they settle it,
    fill `lifetime` in `tools/site-content.json` and rebuild.
-   THEN COUNT: 30 new accounts from that publish on (`/api/admin/funnel`, PostHog
+   THEN COUNT: 30 new accounts that saw the offer (`/api/admin/funnel`, PostHog
    `onboarding_step_viewed`, `welcome_offer_viewed`, `welcome_offer_continued`). 2 paid:
    keep it. None: the hard step agreed in the history.
 2. THE FOUNDER VIDEO, first minute only: needs a screenshot of the owner's own Stats

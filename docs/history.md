@@ -11086,3 +11086,30 @@ subscriptions screen, Instagram). vidIQ post `bc646fdf-276c-4696-9007-4e00db891d
 2026-12-28T17:15:00Z on Instagram only. One still image made in code, so no AI label and no
 music. Its Instagram link is not known yet: read `vidiq_social_post_status` after that time.
 Preview page of the four questions: https://claude.ai/artifact/Sv5M6g42XKihZ7U7R4z7bW.
+
+## 2026-12-28: THE FOUR QUESTIONS PUBLISH LANDED, AND NEW INSTALLS DO NOT SEE IT YET
+
+READ off the owner's screenshot of the panel (build 44, 1.0.7, runtime 1.0.6, channel
+production, embedded false, Play updates up to date, 3 reminders queued): Update ID
+`01a2be51-76bc-7ad5-adfb-513a15893572`, published 2026-12-28T20:22:19.580Z. New against
+`01a2b9ad-...`. Master stood at `c818131d` from 11:19Z, so that is what it carries: the four
+questions, the offer that can be skipped, the bright save buttons.
+
+A FRESH INSTALL OPENS THE BUNDLE BAKED INTO ITS BUILD. `fallbackToCacheTimeout` is 0 on
+purpose, so the first launch never waits: it runs what the build carries and downloads the
+update for the NEXT launch. Build 44 was built on 2026-12-16, so somebody installing from
+Play today still gets the old three slides and the guess, signs up, and has finished before
+the new questions reach the phone; on the second launch `onboarding_done` is set and there
+is no setup waiting, so the offer never opens either. MISSED when the work was handed over:
+"it reaches phones with the publish" is true of people who already have the app, and these
+two screens are only for people who do not.
+- So: anything meant for the first session needs a native build to be seen in it. Build 45
+  from master carries it (JS only, so runtimeVersion stays 1.0.6). ADVISED to the owner,
+  who has to say yes to a native build.
+- The 30 accounts are counted from accounts that saw the offer (PostHog
+  `welcome_offer_viewed`), not from this publish date.
+- Waiting at launch for the download was rejected before and still is: it would hold up
+  every cold start of everybody.
+
+THE PLAY SCREEN POST went out: Instagram `DhgA_iACS1Y`, media 18437897341154487, status
+completed, read from vidIQ after 17:15Z. No AI label (made in code).

@@ -336,21 +336,21 @@ history. It had reached 505 KB, about 126,000 tokens read into every session.
 
 Keep this short and current. As of 2026-12-28.
 
-- WAITING FOR ONE `eas update` by the owner: the four question onboarding with an offer
-  that can be skipped, and the bright save buttons in Account settings. AGREED (owner,
-  2026-12-28): if none of the next 30 new accounts pays, new accounts must subscribe after
-  their 14 free days, no card at the start; existing accounts keep the free version; bar 2 of
-  30 paid [grep: THE FOUR QUESTIONS AND THE OFFER YOU CAN SKIP].
+- THE FOUR QUESTIONS before sign up and an offer that can be skipped are published, BUT a
+  fresh install from Play still opens build 44's old onboarding: build 45 has to carry them,
+  waiting for the owner's yes [grep: A FRESH INSTALL OPENS THE BUNDLE BAKED INTO ITS BUILD].
+  AGREED (owner, 2026-12-28): if none of the next 30 new accounts (that saw the offer) pays,
+  new accounts must subscribe after their 14 free days, no card at the start; existing accounts
+  keep the free version; bar 2 of 30 paid [grep: THE FOUR QUESTIONS AND THE OFFER YOU CAN SKIP].
 - THE WEBSITE AUDIT is applied (2026-12-27), the monthly and yearly price shown since
   2026-12-28; lifetime, testimonials, user count and founder
   photo are null in `tools/site-content.json` until the owner gives them, never invented
   [grep: THE WEBSITE AUDIT IS APPLIED].
-- PHONES run the update published `2026-12-27T22:44:13.356Z`, `Update ID:
-  01a2b9ad-03ac-7bee-ac28-61036764a50e`, read off the owner's build 44 screenshot
-  2026-12-27 (1.0.7, runtime 1.0.6, not embedded, Play updates up to date), from
-  `c1919c6b`: the audit's app fixes, the design pass, trials first
-  [grep: THE DESIGN AND AUDIT PUBLISH LANDED]. The one before it was
-  `01a27fd5-4de3-7e06-b05d-3385dfe0c558` [grep: THE PAYWALL MONEY PUBLISH LANDED].
+- PHONES run the update published `2026-12-28T20:22:19.580Z`, `Update ID:
+  01a2be51-76bc-7ad5-adfb-513a15893572`, read off the owner's build 44 screenshot
+  2026-12-28 (1.0.7, runtime 1.0.6, not embedded), from `c818131d`: the four questions, the
+  offer, the bright save buttons [grep: THE FOUR QUESTIONS PUBLISH LANDED]. The one before it was
+  `01a2b9ad-03ac-7bee-ac28-61036764a50e` [grep: THE DESIGN AND AUDIT PUBLISH LANDED].
   Builds 40 to 42 stay on the age check, `01a27a11-264f-7109-ba5e-faee8d035ff2` of
   2026-12-15T14:17:53.999Z, their last [grep: THE AGE CHECK PUBLISH LANDED].
   The owner reported setting `MIN_ANDROID_VERSION_CODE=42` in Railway (not
@@ -450,7 +450,7 @@ Keep this short and current. As of 2026-12-28.
   [grep: COMMITTEE EPISODE 5 AND C07 ARE SCHEDULED]; still posts and carousels are back, a
   carousel each Wednesday: the January check and Journal S01 are SCHEDULED in vidIQ for
   Instagram 6 and 4 January [grep: THE JANUARY CHECK AND S01 ARE SCHEDULED, THREE YEAR-END POSTS ARE DRAFTS],
-  the Play screen post SCHEDULED for 28 December 17:15 UTC [grep: THE PLAY SCREEN POST IS SCHEDULED FOR TODAY], three year-end posts SCHEDULED for 29, 30, 31 December [grep: THE THREE YEAR-END POSTS ARE SCHEDULED]; the clay countdowns stay, every other
+  the Play screen post LIVE since 2026-12-28 17:15 UTC (`DhgA_iACS1Y`) [grep: THE PLAY SCREEN POST went out], three year-end posts SCHEDULED for 29, 30, 31 December [grep: THE THREE YEAR-END POSTS ARE SCHEDULED]; the clay countdowns stay, every other
   Tuesday, about 46 Higgsfield credits in January [grep: THE CLAY COUNTDOWNS STAY]; bars read 2027-01-30, in
   `tools/reels/INSTAGRAM-STRATEGY.md` [grep: THE INSTAGRAM STRATEGY FOR FOLLOWERS].
 - THE RENEWAL COMMITTEE and EXPERIMENT E01 (`tools/reels/committee/`, the plan
@@ -608,6 +608,8 @@ A rule a test can enforce lives in a test, not here (pstack's no-prose): see
   asking for a publish. [grep: check WHAT the gap contains]
 - `needs_native_build.py <last published commit>` before a publish, bare before
   a build. [grep: PASS IT THE RIGHT BASELINE]
+- A change to the first session (onboarding, sign up, the first dashboard) reaches new
+  installs only in a native build; an update applies from their second launch. [grep: A FRESH INSTALL OPENS THE BUNDLE BAKED INTO ITS BUILD]
 - After an OTA, a build 40 phone still says Native build 40 and 1.0.3; that is
   correct. [grep: THE BUILD INFO PANEL READ THE WRONG BUILD NUMBER]
 - No `Updates.reloadAsync` anywhere until expo-asset 12: it crashed a phone
