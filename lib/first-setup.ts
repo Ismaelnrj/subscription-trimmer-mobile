@@ -114,6 +114,12 @@ export async function loadSetup(): Promise<void> {
   }
 }
 
+/** True while the answers of somebody without an account are waiting for one. */
+export function signUpWaiting(): boolean {
+  const { setup } = useSetup.getState();
+  return !!setup && setup.userId === undefined;
+}
+
 /** Somebody who changes one of these in Settings has answered again, so an
  *  answer still waiting for a connection must not come back and undo it. */
 export async function forgetAnswer(key: "currency" | "leadDays"): Promise<void> {

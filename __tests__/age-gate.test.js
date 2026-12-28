@@ -114,7 +114,7 @@ describe("the wiring", () => {
 
   test("the layout sends a gated launch to the age screen before any sign in route", () => {
     const gate = layout.indexOf('router.replace("/age-check")');
-    const auth = layout.indexOf('router.replace(onboardingDone ? "/login" : "/onboarding")');
+    const auth = layout.indexOf('router.replace(signedOutHome(onboardingDone))');
     expect(gate).toBeGreaterThan(-1);
     expect(gate).toBeLessThan(auth);
     expect(layout).toMatch(/ready=\{[^}]*ageGate !== null/);

@@ -18,7 +18,7 @@ import { initAnalytics, track } from "../lib/analytics";
 import { canonicalCategory } from "../lib/category-label";
 import { startOfflineCache } from "../lib/offline-cache";
 import { startPendingSync } from "../lib/pending-subscriptions";
-import { loadSetup } from "../lib/first-setup";
+import { loadSetup, signUpWaiting } from "../lib/first-setup";
 import { startResumeRefresh } from "../lib/app-resume";
 import { useReminderTap } from "../lib/reminder-tap";
 import apiClient from "../lib/api";
@@ -123,6 +123,12 @@ SplashScreen.preventAutoHideAsync();
 
 // Left as soon as somebody is signed in.
 const AUTH_SCREENS = ["login", "register", "onboarding", "forgot-password"];
+
+/* Somebody who answered the questions and closed the app before signing up
+   has no account yet, so they come back to sign up, where their answers wait,
+   and not to a form for people who have one. */
+const signedOutHome = (onboardingDone: boolean) =>
+  !onboardingDone ? "/onboarding" : signUpWaiting() ? "/register" : "/login";
 
 export default function RootLayout() {
   const { isAuthenticated, isLoading, restoreToken } = useAuthStore();
@@ -244,7 +250,7 @@ export default function RootLayout() {
       return;
     }
     if (segments[0] === "age-check") {
-      router.replace(isAuthenticated ? "/(tabs)" : onboardingDone ? "/login" : "/onboarding");
+      router.replace(isAuthenticated ? "/(tabs)" : signedOutHome(onboardingDone));
       return;
     }
 
@@ -252,7 +258,7 @@ export default function RootLayout() {
 
     if (!isAuthenticated) {
       if (!inAuthGroup) {
-        router.replace(onboardingDone ? "/login" : "/onboarding");
+        router.replace(signedOutHome(onboardingDone));
       }
     } else {
       if (inAuthGroup) router.replace("/(tabs)");

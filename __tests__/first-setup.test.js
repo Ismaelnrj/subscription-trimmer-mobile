@@ -203,6 +203,25 @@ describe("handing the answers to the account", () => {
   });
 });
 
+describe("somebody who closed the app before signing up", () => {
+  it("comes back to sign up while the answers wait, and to sign in once an account has them", async () => {
+    expect(S.signUpWaiting()).toBe(false);
+    await S.saveSetup(answers({ rows: [] }));
+    expect(S.signUpWaiting()).toBe(true);
+    mockPost.mockRejectedValue(new Error("offline"));
+    await S.applySetup(5, true);
+    await tick();
+    // Only the warning still waits for a connection; the account exists.
+    expect(S.useSetup.getState().setup).toMatchObject({ userId: 5 });
+    expect(S.signUpWaiting()).toBe(false);
+  });
+  it("the launch file asks", () => {
+    const layout = code("app/_layout.tsx");
+    expect(layout).toMatch(/!onboardingDone \? "\/onboarding" : signUpWaiting\(\) \? "\/register" : "\/login"/);
+    expect(layout.match(/signedOutHome\(onboardingDone\)/g)).toHaveLength(2);
+  });
+});
+
 describe("the offer after sign up", () => {
   const UP = code("app/upgrade.tsx");
   const DASH = code("app/(tabs)/index.tsx");

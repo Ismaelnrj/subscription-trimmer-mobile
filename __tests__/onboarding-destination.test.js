@@ -32,7 +32,8 @@ describe("where a finished onboarding sends people", () => {
   it("still sends a RETURNING signed-out user to /login", () => {
     // Someone with onboarding_done already true is a returning user, so the
     // sign in form is right for them. Changing both would be the overcorrection.
-    expect(LAYOUT).toMatch(/onboardingDone \? "\/login" : "\/onboarding"/);
+    // The one exception has answers waiting for an account (first-setup.test.js).
+    expect(LAYOUT).toMatch(/!onboardingDone \? "\/onboarding" : signUpWaiting\(\) \? "\/register" : "\/login"/);
   });
 
   it("keeps register inside the auth group, or the redirect fights it", () => {
