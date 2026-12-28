@@ -721,6 +721,8 @@
   },
   "whatsNew": {
     "title": "What's new in Trimio",
+    "reminderTap": "Tap a reminder and Trimio opens the subscription it is about",
+    "freshDay": "Come back the next day and your dates and totals are already up to date",
     "saveButtons": "The save buttons in Account settings are now easy to spot too",
     "calmer": "Clearer screens: one number leads, and the button to press is bright mint",
     "trialsFirst": "Trials that are about to charge you now come first on the dashboard",

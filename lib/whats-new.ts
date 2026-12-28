@@ -28,6 +28,16 @@ export type Announcement = { id: string; date: string; items: { icon: string; ke
 
 export const ANNOUNCEMENTS: Announcement[] = [
   {
+    // Inside build 45, and on build 44 with the publish beside it. Dated just
+    // AFTER both; re-date it first if they happen later.
+    id: "2026-12-30-reminder-tap",
+    date: "2026-12-30T23:00:00Z",
+    items: [
+      { icon: "bell-ring-outline", key: "whatsNew.reminderTap" },
+      { icon: "calendar-refresh-outline", key: "whatsNew.freshDay" },
+    ],
+  },
+  {
     // The save buttons in Account settings, 2026-12-27. Dated just AFTER the
     // expected publish; re-date it first if the publish happens later.
     id: "2026-12-29-save-buttons",
