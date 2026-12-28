@@ -1,0 +1,20 @@
+<en-US>
+• New here? Four quick questions set up your list and your reminders
+• Tap a reminder and Trimio opens the subscription it is about
+• Trials that are about to charge you now come first on the dashboard
+• The main button on each screen is now bright and easy to spot
+• Dates and totals are up to date when you come back the next day
+• Opens quickly on a slow connection too
+• Easier to use with a screen reader
+• New accounts get 14 days of Premium free, no card needed
+</en-US>
+<de-DE>
+• Neu hier? Vier kurze Fragen richten deine Liste und Erinnerungen ein
+• Tippst du auf eine Erinnerung, öffnet Trimio das passende Abo
+• Testphasen, die bald etwas kosten, stehen ganz oben
+• Der wichtigste Button leuchtet jetzt auf jedem Bildschirm
+• Am nächsten Tag sind Tage und Summen schon aktuell
+• Öffnet sich auch bei langsamer Verbindung schnell
+• Leichter mit Screenreader zu bedienen
+• Neue Konten bekommen 14 Tage Premium kostenlos, ohne Karte
+</de-DE>
