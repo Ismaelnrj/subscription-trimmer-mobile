@@ -8,6 +8,8 @@
    and was measured separately: the real api.ts and auth-store.ts, run on Node
    type stripping against stubbed storage and a stubbed server, pass 10 of 10
    scenarios, and the previous versions fail the six offline and deploy ones. */
+import { readFileSync } from "fs";
+import { join } from "path";
 import { isTransientFailure, SESSION_UNVERIFIED } from "../lib/session-errors";
 
 describe("isTransientFailure", () => {
@@ -28,8 +30,23 @@ describe("isTransientFailure", () => {
 
   it("treats a refusal as final: 400, 401, 403 and a deleted account's 404", () => {
     for (const status of [400, 401, 403, 404]) {
-      expect(isTransientFailure({ response: { status } })).toBe(false);
+      expect(isTransientFailure({ response: { status, data: { error: "User not found" } } })).toBe(false);
     }
+  });
+
+  it("does not take the host's answer for ours: a 404 while nothing is deployed is an outage", () => {
+    const railway = { status: "error", code: 404, message: "Application not found" };
+    expect(isTransientFailure({ response: { status: 404, data: railway } })).toBe(true);
+    for (const data of ["<html>Forbidden</html>", "", undefined, null]) {
+      expect(isTransientFailure({ response: { status: 403, data } })).toBe(true);
+    }
+  });
+
+  it("holds only while every refusal the server sends says `error`", () => {
+    const server = readFileSync(join(__dirname, "../backend/server.js"), "utf8");
+    const refusals = server.match(/\.status\(4\d\d\)\.json\([\s\S]{0,40}|status: 4\d\d, body: \{[\s\S]{0,20}/g) ?? [];
+    expect(refusals.length).toBeGreaterThan(80);
+    expect(refusals.filter((r) => !/error:/.test(r))).toEqual([]);
   });
 
   it("lets a stale 401 through when the refresh that would have settled it could not run", () => {

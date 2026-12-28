@@ -86,7 +86,7 @@ it("a late failure changes nothing: the session and its tokens stay", async () =
 it("a late answer that the account is gone signs out", async () => {
   state().restoreToken();
   await tick(3000);
-  refuse({ response: { status: 404 } });
+  refuse({ response: { status: 404, data: { error: "User not found" } } });
   await tick(0);
   await tick(3000);
   expect(state()).toMatchObject({ isAuthenticated: false, user: null });
@@ -96,10 +96,19 @@ it("a late answer that the account is gone signs out", async () => {
 it("a refusal in time still ends the session", async () => {
   state().restoreToken();
   await tick(300);
-  refuse({ response: { status: 401 } });
+  refuse({ response: { status: 401, data: { error: "Invalid token" } } });
   await tick(0);
   expect(state()).toMatchObject({ isAuthenticated: false, user: null, isLoading: false });
   expect(storage.has("refresh_token")).toBe(false);
+});
+
+it("the host answering for a server that is not running signs nobody out", async () => {
+  state().restoreToken();
+  await tick(300);
+  refuse({ response: { status: 404, data: { status: "error", code: 404, message: "Application not found" } } });
+  await tick(0);
+  expect(state()).toMatchObject({ isAuthenticated: true, user: { name: "saved" } });
+  expect(storage.get("refresh_token")).toBe("r");
 });
 
 it("a late answer never brings back a session that was signed out meanwhile", async () => {
