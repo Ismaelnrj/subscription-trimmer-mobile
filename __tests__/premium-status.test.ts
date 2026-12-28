@@ -49,6 +49,10 @@ describe("freePremiumEnded", () => {
     for (const none of [null, undefined, "soon"]) expect(freePremiumEnded({ ...free, bonusPremiumUntil: none as any }, now)).toBeNull();
     expect(freePremiumEnded(null, now)).toBeNull();
   });
+  it("says nothing to somebody whose bought plan ran out: that one was not free", () => {
+    expect(freePremiumEnded({ ...free, bonusPremiumUntil: ago, paidAt: "2026-10-24T12:00:00.000Z" }, now)).toBeNull();
+    expect(freePremiumEnded({ ...free, bonusPremiumUntil: ago, paidAt: null }, now)).toBe(ago);
+  });
   it("is old news after a month: nobody back after a year is told about it", () => {
     expect(freePremiumEnded({ ...free, bonusPremiumUntil: "2026-10-09T12:00:00.000Z" }, now)).not.toBeNull();
     expect(freePremiumEnded({ ...free, bonusPremiumUntil: "2026-10-08T12:00:00.000Z" }, now)).toBeNull();

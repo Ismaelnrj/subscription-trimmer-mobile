@@ -22,6 +22,8 @@ type PremiumUser = {
   isPaid?: boolean;
   hasPaidPlan?: boolean;
   bonusPremiumUntil?: string | null;
+  /** The first purchase. Stays set after the plan has run out. */
+  paidAt?: string | null;
 } | null | undefined;
 
 /** True when a purchase stands behind the account's Premium. */
@@ -42,9 +44,10 @@ export function freePremiumUntil(user: PremiumUser, now: Date = new Date()): str
 const ENDED_NEWS_DAYS = 30;
 
 /** When free Premium ended, while that is still news: the account is on the
- *  free version now and was not a month ago. Null for everybody else. */
+ *  free version now and was not a month ago. Null for everybody else, and for
+ *  somebody who once bought a plan: what ended for them is not a free one. */
 export function freePremiumEnded(user: PremiumUser, now: Date = new Date()): string | null {
-  if (!user || user.isPaid || !user.bonusPremiumUntil) return null;
+  if (!user || user.isPaid || user.paidAt || !user.bonusPremiumUntil) return null;
   const ago = now.getTime() - Date.parse(user.bonusPremiumUntil);
   return ago >= 0 && ago < ENDED_NEWS_DAYS * 86400000 ? user.bonusPremiumUntil : null;
 }
