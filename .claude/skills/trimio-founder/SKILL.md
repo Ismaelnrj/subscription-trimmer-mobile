@@ -16,7 +16,7 @@ one the job needs, after this file. Provenance: `UPSTREAM.md`.
 | Question | Decision | What reopens it |
 |---|---|---|
 | Price | €3.99 a month, €24.99 a year, lifetime kept (owner, 2026-11-07; live in Play 2026-11-08) | Real funnel numbers: `paywall_viewed` against `upgrade_completed` in PostHog, `trial.paid` and `atFreeLimit` from `/api/admin/funnel`. Never a simulated panel |
-| Trial | Reverse trial: 14 days of Premium for every new account, no card | Fewer than 1 in 15 new accounts paying within 30 days; the agreed fallback is a hard paywall with a priced Play trial |
+| Trial | Reverse trial: 14 days of Premium for every new account, no card; an offer that can be skipped right after sign up (2026-12-28) | None of the next 30 new accounts paying: then new accounts must subscribe after the 14 days, no card at the start, existing accounts keep the free version (owner, 2026-12-28) |
 | Free tier | 5 subscriptions (`FREE_SUBSCRIPTION_LIMIT`) | The owner |
 | Name | Trimio stays (TMview clear, 2026-10-18) | Only a legal problem. founder-brand's naming step does not apply |
 | Look and copy | trimio-design owns colour, type and every rule for words | founder-brand's look brief does not apply |

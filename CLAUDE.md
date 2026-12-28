@@ -334,11 +334,15 @@ history. It had reached 505 KB, about 126,000 tokens read into every session.
 
 ## Current state
 
-Keep this short and current. As of 2026-12-27.
+Keep this short and current. As of 2026-12-28.
 
-- WAITING FOR ONE SMALL `eas update` by the owner: the four save buttons in Account
-  settings are bright too [grep: THE SAVE BUTTONS ARE BRIGHT TOO].
-- THE WEBSITE AUDIT is applied (2026-12-27); prices, testimonials, user count and founder
+- WAITING FOR ONE `eas update` by the owner: the four question onboarding with an offer
+  that can be skipped, and the bright save buttons in Account settings. AGREED (owner,
+  2026-12-28): if none of the next 30 new accounts pays, new accounts must subscribe after
+  their 14 free days, no card at the start; existing accounts keep the free version; bar 2 of
+  30 paid [grep: THE FOUR QUESTIONS AND THE OFFER YOU CAN SKIP].
+- THE WEBSITE AUDIT is applied (2026-12-27), the monthly and yearly price shown since
+  2026-12-28; lifetime, testimonials, user count and founder
   photo are null in `tools/site-content.json` until the owner gives them, never invented
   [grep: THE WEBSITE AUDIT IS APPLIED].
 - PHONES run the update published `2026-12-27T22:44:13.356Z`, `Update ID:
@@ -377,7 +381,7 @@ Keep this short and current. As of 2026-12-27.
 - THE SITE shows the real app (Android frame, real screenshots in `backend/site/`)
   since 2026-12-16, pass 20 of `tools/build-landing.py`, checked on the owner's
   phone [grep: THE SITE SHOWS THE REAL APP].
-- PRICES: Premium 3.99 a month, 24.99 a year, lifetime in Play Console. Every
+- PRICES: Premium 3.99 a month, 24.99 a year, lifetime 29.99 (Play showed 30.99 on 2026-12-28, the owner's to settle). Every
   new account gets 14 days of Premium free. Free tier 5 active rows.
 - STORY REELS: Parts 1 to 6 are public on YouTube and on Instagram (Part 5
   on Instagram 2026-11-23, `DgFdY-NAWhh`; Part 6 on Instagram 2026-11-24,

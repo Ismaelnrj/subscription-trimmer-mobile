@@ -11035,3 +11035,45 @@ Rival claims are quotes from their own Play listings, each checked against the s
   DueDay, SubTrackr. The page never says which product a range belongs to. ADVISED: keep
   3.99 and 24.99, since no funnel number argues against them; lifetime is only 6 above one
   year, so raise it to about 49.99 for new buyers. The owner's call, not taken yet.
+
+## 2026-12-28: THE FOUR QUESTIONS AND THE OFFER YOU CAN SKIP
+
+The owner: "create a hard pay wall [...] and the onboarding improve it to create more
+questions that it does now. And depending of their answer will be X or Y." One grilling
+round; "The questions and the answer yes. They are on point." AGREED:
+1. The new onboarding ships first, with an offer that can be skipped (easy to undo).
+2. THE HARD STEP, LATER: if none of the next 30 new accounts pays, new accounts must
+   subscribe after their 14 free days, still with no card at the start; accounts that
+   exist keep the free version. This replaces the older fallback (a priced Play trial).
+3. Bars: 2 of the next 30 new accounts pay; 60% add a subscription (29% on 5 December).
+   The quiz adds the list itself, so the second mostly measures finishing it: 2 in 30 paid
+   is the bar that counts.
+Evidence used: RevenueCat 2026, 10.7% paid by day 35 behind a hard paywall against 2.1%
+freemium, one year retention nearly the same; 41 signups, 12 with a subscription, 0 paid.
+
+WHAT IT DOES. `app/onboarding.tsx`: what brought you here (a trial, too much, cancel);
+which do you pay for; a trial running now, or "which first" for somebody here to cancel
+with two or more guides; how many days' warning. Then their yearly total with prices they
+can change, the account, and the purchase screen with a headline for their first answer
+and "Continue with 14 days free, no card" always in view. `lib/first-setup.ts` keeps the
+answers on the phone and the dashboard applies them once, only to an account whose list
+is empty; the rows go through the offline queue, so nothing is saved twice. Everything is
+saved as monthly. The guess question and its dashboard banner are gone. Analytics gets the
+question, the reason and counts, never a service or a price.
+- The price check card leaves a price alone for a day after it was typed.
+- The server takes `billingDay` beside the date, so the 31st added in February stays the
+  31st (`chosenAnchorDay`). Installed builds send nothing and are unchanged.
+- code-review found four real ones, all fixed with a test: that 31st, a trial left ticked as
+  paid after the answer changed, a retry undoing a newer setting, a yearly catalogue price
+  read as monthly. Ten faults put in on purpose all failed a test.
+- Checked: 1,928 tests; the real backend on PostgreSQL walked in both languages, 320 to
+  390 wide, light and dark, all three answers, skipping, and an old account signing in
+  after a reinstall (its list and currency untouched, no offer).
+- NOT CHECKED: a phone (Android's notification question, Google sign in from here, Play's
+  prices on the offer: the browser preview has none).
+
+PRICES THE SAME DAY: the owner set the yearly price to 24.99 euro (22.49 in the UK is
+right) and it is on the site with 3.99 a month (`tools/site-content.json`, `09d5fe33`).
+Lifetime is NOT going to 49.99 (the owner: "I don't think [it] is a good idea"); theirs is
+29.99, Play listed 30.99 for Austria and Germany, so the site leaves it out until it
+is settled.

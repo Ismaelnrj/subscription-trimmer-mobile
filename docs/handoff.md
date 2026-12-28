@@ -1,7 +1,7 @@
 # Session handoff
 
-Written: 2026-12-27, late evening UTC, by the Claude session on `claude/tender-johnson-o9n236`.
-Read this right after CLAUDE.md. It can be stale: check `git log --since=2026-12-27`
+Written: 2026-12-28, afternoon UTC, by the Claude session on `claude/tender-johnson-o9n236`.
+Read this right after CLAUDE.md. It can be stale: check `git log --since=2026-12-28`
 before trusting it, and REWRITE it (do not append) before a session ends.
 `docs/history.md` stays the append only log; this file is only "where we are".
 
@@ -22,10 +22,12 @@ passes, stay on this model. Levers: `trimio-lean`, "The weekly budget".
   now Soft Mint with a navy label (`action`, `onAction`); chosen states stay navy.
   Also in that update: trials first and Add in the dashboard's header, from the owner's
   `Trimio_UI.md` (history: TRIALS FIRST, AND ADD IN THE HEADER).
-  WAITING for a small `eas update`: the save buttons in Account settings, `0e7d193a`.
+  WAITING for one `eas update`: THE FOUR QUESTIONS before sign up with an offer that can be
+  skipped (history: THE FOUR QUESTIONS AND THE OFFER), and the save buttons, `0e7d193a`.
+  Preview page: the owner has the link; the server half is live with the push.
 - SITE: the owner's website audit is applied (history: THE WEBSITE AUDIT IS APPLIED). Facts
-  live in `tools/site-content.json`; null shows nothing. Prices are held until the owner
-  decides. Real app screenshots, every Play button carries `utm_source=site`. Google Ads not
+  live in `tools/site-content.json`; null shows nothing. 24.99 a year and 3.99 a month are
+  shown since 2026-12-28; lifetime waits for the owner. Real app screenshots, every Play button carries `utm_source=site`. Google Ads not
   yet. Search Console never read; Bing Webmaster Tools never set up.
 - INSTAGRAM, run by this chat (not YouTube). SCHEDULED in vidIQ, all with the owner's yes:
   29 Dec 17:15 `675ad873`; 30 Dec 17:15 `eb459eae`; 31 Dec 11:15 `756cb188`; 2 Jan 17:15
@@ -46,6 +48,8 @@ passes, stay on this model. Levers: `trimio-lean`, "The weekly budget".
 - Design: `lib/theme.ts` (the scale, `STAGE.glow`, `STAGE.glass`),
   `components/StageGlow.tsx`, `ScreenStage.tsx`, `GlobalFab.tsx`, `PremiumGate.tsx`;
   tests `on-the-scale`, `one-main-action`, `theme-contrast`; `tools/test-scale.js`.
+- Onboarding: `app/onboarding.tsx`, `lib/first-setup.ts`, the welcome part of
+  `app/upgrade.tsx`, `applySetup` in `app/(tabs)/index.tsx`; test `first-setup`.
 - Audit: `backend/server.js` (refresh tokens, the pool), `lib/iap.ts` (the started
   purchase), `lib/auth-store.ts` (`SLOW_SERVER_MS`).
 - Website: `tools/landing-source.html`, `landing-de.json`, `site-content.json`,
@@ -57,6 +61,9 @@ passes, stay on this model. Levers: `trimio-lean`, "The weekly budget".
 - Anime: `tools/reels/anime/`; finals on the review page only (`v/e05.mp4` to `e09.mp4`).
 
 ## 4. Changes made
+
+2026-12-28: website prices, `09d5fe33`; the four questions and the skippable offer, with
+the server keeping the 31st.
 
 2026-12-27: the 28 December post (a draft); nine audit commits on master, `9577e32a` to
 `133511c6`; the design pass, `e8eb4fe5` to `8d964eef`,
@@ -80,14 +87,16 @@ and trials first, `f148742e`, both merged at the owner's yes; the save buttons, 
 
 One task per chat.
 
-1. THE SMALL `eas update` (the save buttons): the owner pulls, compares `git rev-parse
+1. THE `eas update` (the four questions, the save buttons): the owner pulls, compares `git rev-parse
    HEAD`, publishes and sends the Build Info (a new Update ID, not `01a2b9ad-...`); then
    record it here and in CLAUDE.md. Re-date the What's new entry if it is after
    2026-12-29T23:00Z.
    ALSO OPEN: a yes or no for the 28 December post on Instagram, before Mon 17:15 UTC.
-   THE PRICE: the owner decides whether the site shows 24.99 and 3.99 (fill `prices` in
-   `tools/site-content.json`, rebuild) and whether lifetime rises to about 49.99 (Play
-   Console, theirs). Then the owner re-runs the audit.
+   THE PRICE: lifetime is 29.99 by the owner's word and 30.99 on Play; once they settle it,
+   fill `lifetime` in `tools/site-content.json` and rebuild.
+   THEN COUNT: 30 new accounts from that publish on (`/api/admin/funnel`, PostHog
+   `onboarding_step_viewed`, `welcome_offer_viewed`, `welcome_offer_continued`). 2 paid:
+   keep it. None: the hard step agreed in the history.
 2. THE FOUNDER VIDEO, first minute only: needs a screenshot of the owner's own Stats
    screen (`tools/reels/README.md`, "The founder video").
 3. Episode 6 for Friday 15 January (the Gym's LAST VISIT answers) and C08 for Tuesday 26
