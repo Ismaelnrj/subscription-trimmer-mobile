@@ -2121,6 +2121,18 @@ function nextBillingDate(billingCycle) {
   return addMonthsUTC(today, 1, anchorDay).toISOString();
 }
 
+/* The day a new row renews on. Somebody charged on the 31st who adds it in
+   February sends 28 February, the day of the next charge, and would be kept on
+   the 28th for good. So the app may send the chosen day beside the date, and it
+   counts only where the date is its clamped form: a month's last day, earlier
+   than the day chosen. Anything else is ignored rather than refused. */
+function chosenAnchorDay(billingDate, chosen) {
+  const d = new Date(billingDate);
+  const day = d.getUTCDate();
+  const last = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate();
+  return Number.isInteger(chosen) && chosen > day && chosen <= 31 && day === last ? chosen : day;
+}
+
 function toMonthly(price, billingCycle) {
   if (billingCycle === 'weekly') return price * 52 / 12;
   if (billingCycle === 'yearly') return price / 12;
@@ -3880,7 +3892,7 @@ app.post('/api/trpc/subscriptions.create', authMiddleware, async (req, res) => {
     const userResult = await pool.query('SELECT is_paid, email, bonus_premium_until FROM users WHERE id = $1', [req.userId]);
     const isPaid = userResult.rows[0]?.is_paid || hasBonusPremium(userResult.rows[0] || {});
     /* Resolved before the lock: it reads settings, not the rows being counted. */
-    const anchorDay = new Date(billingDate).getUTCDate();
+    const anchorDay = chosenAnchorDay(billingDate, nextBillingDateInput && req.body.billingDay);
     const currency = await resolveCurrency(req.userId, req.body.currency);
     const outcome = await withSubscriptionLimitLock(req.userId, async (db) => {
     /* A RETRY OF A CREATE ALREADY SAVED gets the row it made, and this comes

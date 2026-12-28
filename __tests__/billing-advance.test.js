@@ -27,7 +27,7 @@ eval(helpers);
    of server.js, checked rather than assumed: addMonthsUTC, advanceBillingDate,
    startOfUtcDay and nextBillingDate. Declaring them keeps no-undef ON for the
    rest of the file rather than disabling a real rule across the test suite. */
-/* global addMonthsUTC, advanceBillingDate, startOfUtcDay, nextBillingDate */
+/* global addMonthsUTC, advanceBillingDate, startOfUtcDay, nextBillingDate, chosenAnchorDay */
 
 /* parseCalendarDateStrict sits AFTER toMonthly, deliberately outside the slice
    above so that adding it could not disturb what that eval already defines. The
@@ -248,6 +248,24 @@ describe("editing a subscription does not throw the anchor away", () => {
        unchanged dates for as long as somebody skips an update. */
     const code = BLOCK.replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, "");
     expect(code).toMatch(/submittedDay !== storedDay/);
+  });
+});
+
+describe("a charge on the 31st, added in a shorter month", () => {
+  /* Found in review 2026-12-28: the questions before sign up ask for the day,
+     and somebody answering 31 in February was kept on the 28th for good. */
+  it("keeps the chosen day when the date is its clamped form", () => {
+    expect(chosenAnchorDay("2027-02-28T00:00:00.000Z", 31)).toBe(31);
+    expect(chosenAnchorDay("2027-04-30T00:00:00.000Z", 31)).toBe(31);
+    const next = advanceBillingDate(utc("2027-02-28"), "monthly", utc("2027-03-01"), chosenAnchorDay(utc("2027-02-28"), 31));
+    expect(day(next.date)).toBe("2027-03-31");
+  });
+  it("ignores a day the date does not support, or none at all", () => {
+    for (const chosen of [undefined, null, "31", 15, 28, 32, 30.5]) expect(chosenAnchorDay("2027-02-28T00:00:00.000Z", chosen)).toBe(28);
+    expect(chosenAnchorDay("2027-02-12T00:00:00.000Z", 31)).toBe(12);
+  });
+  it("is asked only about a date the app sent", () => {
+    expect(SERVER).toMatch(/chosenAnchorDay\(billingDate, nextBillingDateInput && req\.body\.billingDay\)/);
   });
 });
 
