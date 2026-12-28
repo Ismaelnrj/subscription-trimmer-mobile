@@ -81,7 +81,9 @@ export default function OnboardingScreen() {
   const popular = marksFirst(getRegionalPopularTemplates(prefersDachCatalogue(code, i18n.language)));
   const trial = hasTrial ? trialName.trim() : "";
   // Asked after the trial, "which do you pay for" leaves the trial out: it is free for now.
-  const services = reason === "trial" ? popular.filter((s) => s.name.toLowerCase() !== trial.toLowerCase()) : popular;
+  const offered = reason === "trial" ? popular.filter((s) => s.name.toLowerCase() !== trial.toLowerCase()) : popular;
+  // Three to a row: the last one is left out rather than stand alone below the others.
+  const services = offered.length % 3 === 1 ? offered.slice(0, -1) : offered;
   const cancellable = picks.filter(hasCancellationGuide);
   const steps = stepsFor(reason, cancellable.length);
   const step: Step | "result" = at < steps.length ? steps[at] : "result";
