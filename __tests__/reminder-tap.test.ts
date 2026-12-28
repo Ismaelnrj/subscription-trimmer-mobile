@@ -30,7 +30,8 @@ jest.mock("react", () => ({
 import { targetOf, useReminderTap } from "../lib/reminder-tap";
 
 const tap = (data: any) => ({ notification: { request: { identifier: "n1", content: { data } } } });
-const draw = (state: "wait" | "open" | "drop") => { useReminderTap(state); mockMounted = true; };
+const run = useReminderTap; // Called by the test, not by a component.
+const draw = (state: "wait" | "open" | "drop") => { run(state); mockMounted = true; };
 const read = (p: string) => readFileSync(join(__dirname, "..", p), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
 
 beforeEach(() => {
