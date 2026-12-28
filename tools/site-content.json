@@ -1,9 +1,9 @@
 {
   "_note": "Copy and facts for the parts of the landing page that tools/build-landing.py renders itself (pass 22, the website audit of 2026-12-27). Both languages sit side by side. A null or an empty list here means the page shows nothing for it: never fill one with an invented value.",
   "prices": {
-    "_note": "EUR as Google Play charges them, for example \"24.99\". ALL NULL ON PURPOSE: on 2026-12-27 the owner said to wait on the price while they decide it. The numbers to fill in once they say yes: yearly 24.99 (the owner, read on Google Play that day) and monthly 3.99 (their record of 2026-11-08). Lifetime reads as 30.99 from the top of Google Play's public range for Austria. A price changed in Play Console changes here the same day. yearly null removes the pricing section, its links and the paid offers in the structured data.",
-    "yearly": null,
-    "monthly": null,
+    "_note": "EUR as Google Play charges them, for example \"24.99\". yearly 24.99 (the owner, 2026-12-28, set and read in Play Console) and monthly 3.99 (their record of 2026-11-08). lifetime is null ON PURPOSE: the owner's price is 29.99, but on 2026-12-28 Google Play still listed 30.99 at the top of its public range for Austria and Germany. Fill it in only once Play and the owner say the same number. A price changed in Play Console changes here the same day. yearly null removes the pricing section, its links and the paid offers in the structured data.",
+    "yearly": "24.99",
+    "monthly": "3.99",
     "lifetime": null
   },
   "founder": {

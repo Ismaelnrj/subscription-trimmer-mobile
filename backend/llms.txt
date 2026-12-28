@@ -2,7 +2,7 @@
 
 > Trimio is a subscription tracker for Android. It warns you before a renewal or a free trial turns into a charge, without asking for a bank login.
 
-Free for up to five subscriptions. Trimio Premium is a paid plan. Google Play shows its price before you confirm. Every new account starts with 14 days of Premium free, no card needed. English and German. Android only. Last updated 2026-12-27.
+Free for up to five subscriptions. Trimio Premium costs €24.99 a year or €3.99 a month. Every new account starts with 14 days of Premium free, no card needed. English and German. Android only. Last updated 2026-12-27.
 
 ## Pages
 
