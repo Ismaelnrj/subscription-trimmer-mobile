@@ -38,8 +38,8 @@ passes, stay on this model. Levers: `trimio-lean`, "The weekly budget".
   The Play screen post is live since 28 December (`DhgA_iACS1Y`). C01 to C06 were scheduled
   for 22 to 26 December. 9 followers on 2026-12-25.
 - YOUTUBE is the anime chat's (Mia): episodes 1, 2, 3 and 9, the dragon, the long video
-  and Mia's Christmas Short are public; the couple `vFw4WrX3MjE` was set for 2026-12-26
-  15:00 UTC. Episodes 4 to 8 wait for a yes each. The German Short: "Not yet, maybe
+  and both Christmas Shorts are public. Titles stay until a video is 7 days old, and Chess.com
+  took off in search (history: TITLES STAY, AND CHESS.COM TOOK OFF). Episodes 4 to 8 wait for a yes each. The German Short: "Not yet, maybe
   later" (owner), do not ask.
 - CREDITS: Higgsfield December 512.95 of 400, so nothing more this month without the
   owner's word; 120 a month from January. vidIQ renews 2027-01-13.

@@ -113,7 +113,7 @@ something the app does not do.
 | Anime episode 9, "Checkmate" | How to cancel Chess.com subscription before the free trial ends. | how to cancel chess.com subscription, chess.com free trial | YouTube only, public 2026-12-23 (`wVUz-eqvAyc`, read back off oEmbed), title "How to cancel Chess.com subscription before the free trial ends" |
 | The long Mia video, 16:9 | How to cancel YouTube Premium free trial, Amazon Prime and four more before they charge you. | how to cancel youtube premium free trial, how to cancel amazon prime free trial, free trial | YouTube only, public 2026-12-23 (`TTWW1MIhsHQ`, read back off oEmbed), title "How to cancel YouTube Premium free trial, Amazon Prime and 4 more before they charge you" |
 | The German YouTube Premium Short (Mia) | YouTube Premium kündigen in 4 Schritten, bevor die Testphase endet | youtube premium kündigen, youtube premium testphase kündigen (no volume known in DE) | YouTube only, a draft since 2026-12-24 |
-| The couple's Christmas Short, "The shipping was" | How to cancel an Amazon Prime free trial membership after Christmas, in 4 steps | how to cancel amazon prime free trial membership (~3,700, 33) | YouTube only, scheduled for 2026-12-26 15:00 UTC (`vFw4WrX3MjE`), title "How to cancel Amazon Prime free trial membership after Christmas" |
+| The couple's Christmas Short, "The shipping was" | How to cancel an Amazon Prime free trial membership after Christmas, in 4 steps | how to cancel amazon prime free trial membership (~3,700, 33) | YouTube only, public since 2026-12-26 15:00 UTC (`vFw4WrX3MjE`), title "How to cancel Amazon Prime free trial membership after Christmas" |
 | Mia's Christmas Short, "Return to sender" | Amazon Prime free trial from Christmas? How to cancel it in 4 steps | amazon prime free trial, how to cancel amazon prime | YouTube only, public 2026-12-24 (`aFu6R84aVO8`, title "Amazon Prime free trial from Christmas? How to cancel it", read back off oEmbed) |
 
 Change "proposed" to "live" only once the title is read back off
@@ -145,3 +145,10 @@ kündigen" alone first at 51, everything else 7. The four Shorts on those two
 services have 498, 263, 118 and 112 views; the median of the other 17 made
 before the anime is 32. So YouTube Premium and German "kündigen" titles are proven;
 ChatGPT, CapCut, Adobe, Canva and Chess.com are bets on vidIQ's volumes.
+
+2026-12-28: Chess.com (competition 8 to 12) had 17 views at 48 hours, then 86 and 83 on
+25 and 26 December, 269 in all, 175 of the first 185 from search. Amazon Prime with the same
+Mia: 26 and 15. So a crowded phrase beats a good title, and a Short in search can wake up after
+two days: do not judge or retitle one before it is 7 days old. vidIQ's title score is about
+clicks, not search: four of its five suggestions drop "How to cancel" from the front
+and all add three hashtags.

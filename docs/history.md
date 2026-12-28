@@ -11113,3 +11113,20 @@ two screens are only for people who do not.
 
 THE PLAY SCREEN POST went out: Instagram `DhgA_iACS1Y`, media 18437897341154487, status
 completed, read from vidIQ after 17:15Z. No AI label (made in code).
+
+## 2026-12-28: TITLES STAY, AND CHESS.COM TOOK OFF
+
+- The owner asked whether to use vidIQ's title suggestions. ADVISED no for now, nothing changed.
+  Asked for five on the couple (`vFw4WrX3MjE`): scores 82 to 87, all with three hashtags, only
+  one starting with "How to cancel". The score rates clicks; these videos live on search.
+- THE COUPLE at 48 hours: 55, bar 66 at 50 hours, missed by a little, five times Mia's 11 on the
+  same service that week. 63 at 55 hours. The 6.6 hour reading ("moves like Mia's") was wrong.
+- MIA'S CHESS.COM (`wVUz-eqvAyc`): 17 at 48 hours, 86 and 83 on 25 and 26 December, 269 on the 28th, 175
+  of the first 185 from YouTube search. Its bar (30 search views by 2027-01-06) is passed. "Mia
+  does not pull views" was too wide: she does not on Amazon Prime.
+- WHY WAIT: a title changed at day two would have hit Chess.com just before it woke up. YouTube
+  Help: the change itself is not punished, what viewers do after it counts, and do not change
+  what works. The one live video retitled here (`g4iHBnntRrM`, 2026-11-17) has 20 views.
+- LATER: both Christmas titles go stale about 2027-01-24, when a trial from Christmas has ended.
+  For the couple "How to cancel your Amazon Prime trial in 4 steps" fits then, without hashtags.
+- 30 vidIQ credits, 67 left.

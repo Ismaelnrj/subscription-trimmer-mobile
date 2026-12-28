@@ -517,16 +517,17 @@ Keep this short and current. As of 2026-12-28.
   EPISODES 5 TO 9 (ChatGPT, CapCut, Adobe, Canva, Chess.com, one service each) MADE
   2026-12-22, 94 credits, on the review page [grep: ANIME EPISODES 5 TO 9 ARE MADE]. EPISODE 9
   (Chess.com) PUBLIC 2026-12-23 with the AI disclosure, `wVUz-eqvAyc`, bar 30 search views by
-  2027-01-06; 5 to 8 wait for a yes each. CHANNEL READ the same day: search carries it, the
+  2027-01-06 PASSED (175 by 26 December); 5 to 8 wait for a yes each. CHANNEL READ the same day: search carries it, the
   Play link is not reached [grep: THE CHANNEL CHECK, SEARCH WORKS AND THE LINK IS NOT REACHED]. THE LONG 16:9 MIA VIDEO
   (six free trials, 0 credits) PUBLIC the same day with the AI disclosure, `TTWW1MIhsHQ`, its
   thumbnail added by the owner; read 2027-01-20 [grep: THE LONG MIA VIDEO HAS ITS THUMBNAIL]. THE GERMAN
   YOUTUBE PREMIUM SHORT "Diesmal nicht" MADE 2026-12-24 from episode 3's clips, 0 Higgsfield, a draft on
   the review page; "Not yet, maybe later" (owner, the same day), so do not ask [grep: THE GERMAN YOUTUBE PREMIUM SHORT IS MADE].
   TWO CHRISTMAS SHORTS on the Amazon Prime trial MADE 2026-12-24 [grep: TWO CHRISTMAS SHORTS ARE MADE]: the couple,
-  the owner's one exception to Mia only (15.5 credits), SCHEDULED on YouTube for 2026-12-26 15:00 UTC with the AI
-  disclosure, `vFw4WrX3MjE`, bar 66 views by 2026-12-28 15:00 UTC [grep: THE COUPLE IS SCHEDULED ON YOUTUBE];
-  Mia (0) PUBLIC with the AI disclosure since 2026-12-24, `aFu6R84aVO8`, 11 views at 48 hours; the couple is read 2026-12-28 [grep: MIA'S CHRISTMAS SHORT AT 48 HOURS].
+  the owner's one exception to Mia only (15.5 credits), PUBLIC on YouTube since 2026-12-26 15:00 UTC with the AI
+  disclosure, `vFw4WrX3MjE`, 55 at 48 hours against a bar of 66 [grep: THE COUPLE IS SCHEDULED ON YOUTUBE];
+  Mia (0) PUBLIC with the AI disclosure since 2026-12-24, `aFu6R84aVO8`, 11 views at 48 hours against the couple's 55; Mia's Chess.com went 17 to 269 in search, so the service decides and titles stay
+  as they are until a video is 7 days old [grep: TITLES STAY, AND CHESS.COM TOOK OFF].
   At the same age Mia gets about a quarter of the older Shorts on the same service; a how-to
   goes in Howto & Style, not Film & Animation [grep: MIA AGAINST THE OLDER SHORTS AT THE SAME AGE]. DECEMBER'S 400 HIGGSFIELD CREDITS ARE SPENT,
   512.95 over all chats: nothing more is generated this month without the owner's yes.
