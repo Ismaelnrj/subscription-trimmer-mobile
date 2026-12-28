@@ -517,10 +517,12 @@ Keep this short and current. As of 2026-12-28.
   EPISODES 5 TO 9 (ChatGPT, CapCut, Adobe, Canva, Chess.com, one service each) MADE
   2026-12-22, 94 credits, on the review page [grep: ANIME EPISODES 5 TO 9 ARE MADE]. EPISODE 9
   (Chess.com) PUBLIC 2026-12-23 with the AI disclosure, `wVUz-eqvAyc`, bar 30 search views by
-  2027-01-06 PASSED (175 by 26 December); 5 to 8 wait for a yes each. CHANNEL READ the same day: search carries it, the
+  2027-01-06 PASSED (175 by 26 December); EPISODE 7 (Adobe) PUBLIC 2026-12-28, `Llij_kYOlis`, same bar by 2027-01-11
+  [grep: THE ADOBE EPISODE IS PUBLIC]; 5, 6 and 8 wait for a yes each. CHANNEL READ the same day: search carries it, the
   Play link is not reached [grep: THE CHANNEL CHECK, SEARCH WORKS AND THE LINK IS NOT REACHED]. THE LONG 16:9 MIA VIDEO
   (six free trials, 0 credits) PUBLIC the same day with the AI disclosure, `TTWW1MIhsHQ`, its
-  thumbnail added by the owner; read 2027-01-20 [grep: THE LONG MIA VIDEO HAS ITS THUMBNAIL]. THE GERMAN
+  thumbnail added by the owner; the owner finds it boring (2026-12-28), a new one, "The Wooden
+  Horse", is scripted and waits for a yes on its first scene [grep: THE ADOBE EPISODE IS PUBLIC]. THE GERMAN
   YOUTUBE PREMIUM SHORT "Diesmal nicht" MADE 2026-12-24 from episode 3's clips, 0 Higgsfield, a draft on
   the review page; "Not yet, maybe later" (owner, the same day), so do not ask [grep: THE GERMAN YOUTUBE PREMIUM SHORT IS MADE].
   TWO CHRISTMAS SHORTS on the Amazon Prime trial MADE 2026-12-24 [grep: TWO CHRISTMAS SHORTS ARE MADE]: the couple,

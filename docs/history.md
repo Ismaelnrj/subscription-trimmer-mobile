@@ -11130,3 +11130,24 @@ completed, read from vidIQ after 17:15Z. No AI label (made in code).
 - LATER: both Christmas titles go stale about 2027-01-24, when a trial from Christmas has ended.
   For the couple "How to cancel your Amazon Prime trial in 4 steps" fits then, without hashtags.
 - 30 vidIQ credits, 67 left.
+
+## 2026-12-28: THE ADOBE EPISODE IS PUBLIC, AND A NEW LONG VIDEO IS SCRIPTED
+
+- The owner: "yes, post the Adobe one public with the AI label". Episode 7 `Llij_kYOlis`, vidIQ
+  post `0b7e58a4`, rev `97ff4aca`, category 26, AI disclosure true in the draft, stored copy
+  matched by sha256, oEmbed 200 with the right title. Bar: 30 search views by 2027-01-11.
+- THE LONG VIDEO, the owner: "just a recompilation of many of them ... boring and repetitive, we
+  should change it for something better, improved and catchy". The numbers fit: 38 s watched of
+  129 (7 views), 9 views in five days, so it was not found either.
+- PROPOSED, nothing generated: "The Wooden Horse", about 58 s, 16:9, one story, one service, all
+  new pictures. The true hook: the FTC's 2023 complaint says Amazon called its Prime cancel
+  process "Iliad", and four pages, six clicks, fifteen options; Amazon settled for $2.5 billion in
+  September 2025 and must keep cancelling easy (ftc.gov, read through search 2026-12-28). These
+  are the FTC's allegations: the video says "the FTC said". The free trial is the wooden horse.
+  Script `tools/reels/anime/long02-script.txt`, story_loop READY; storyboard on the review page.
+- Quoted: Muse Video 2.0 at 16:9 is 10 credits for 10 s. First scene about 11, all about 65 with
+  one shot made twice. December is over its cap, so even the first scene waits for the owner's yes.
+- RISK SAID: "how to cancel amazon prime" is crowded (59) and Mia's two Prime Shorts were weak.
+  Bar at 28 days: 100 views, half watched, 3 link taps. Before it is made: read the four steps again.
+- The first long video stays public until the new one is live; then private is the reversible step,
+  at the owner's word.
