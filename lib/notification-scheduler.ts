@@ -351,6 +351,8 @@ async function performSchedule(
             content: {
               title: i18n.t("notifications.reminders.freePremiumTitle", { count: reminder.daysBefore }),
               body: i18n.t("notifications.reminders.freePremiumBody"),
+              // Read by lib/reminder-tap.ts, like subscriptionId above.
+              data: { open: "upgrade" },
             },
             trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: reminder.at, channelId: REMINDER_CHANNEL_ID },
           },

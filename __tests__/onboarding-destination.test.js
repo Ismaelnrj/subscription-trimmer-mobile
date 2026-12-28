@@ -40,8 +40,9 @@ describe("where a finished onboarding sends people", () => {
     // user who is NOT in this list back to login or onboarding. Drop "register"
     // from it and the replace above is undone on the very next render, which
     // would look like the button doing nothing rather than like a routing bug.
-    const group = LAYOUT.match(/const inAuthGroup = \[([^\]]*)\]/);
+    const group = LAYOUT.match(/const AUTH_SCREENS = \[([^\]]*)\]/);
     expect(group).not.toBeNull();
     expect(group[1]).toMatch(/"register"/);
+    expect(LAYOUT).toMatch(/const inAuthGroup = AUTH_SCREENS\.includes\(segments\[0\]\)/);
   });
 });

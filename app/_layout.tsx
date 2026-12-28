@@ -20,6 +20,7 @@ import { startOfflineCache } from "../lib/offline-cache";
 import { startPendingSync } from "../lib/pending-subscriptions";
 import { loadSetup } from "../lib/first-setup";
 import { startResumeRefresh } from "../lib/app-resume";
+import { useReminderTap } from "../lib/reminder-tap";
 import apiClient from "../lib/api";
 import { useTheme, useIsDark, STAGE, space, radius, LIGHT, type as typeScale } from "../lib/theme";
 import { StatusBar } from "expo-status-bar";
@@ -119,6 +120,9 @@ const errStyles = StyleSheet.create({
 });
 
 SplashScreen.preventAutoHideAsync();
+
+// Left as soon as somebody is signed in.
+const AUTH_SCREENS = ["login", "register", "onboarding", "forgot-password"];
 
 export default function RootLayout() {
   const { isAuthenticated, isLoading, restoreToken } = useAuthStore();
@@ -244,7 +248,7 @@ export default function RootLayout() {
       return;
     }
 
-    const inAuthGroup = ["login", "register", "onboarding", "forgot-password"].includes(segments[0]);
+    const inAuthGroup = AUTH_SCREENS.includes(segments[0]);
 
     if (!isAuthenticated) {
       if (!inAuthGroup) {
@@ -254,6 +258,10 @@ export default function RootLayout() {
       if (inAuthGroup) router.replace("/(tabs)");
     }
   }, [isAuthenticated, isLoading, onboardingDone, segments, ageGate]);
+
+  const here = segments[0] as string | undefined;
+  const settled = !isLoading && onboardingDone !== null && ageGate === false && !!here && here !== "age-check";
+  useReminderTap(!settled ? "wait" : !isAuthenticated ? "drop" : AUTH_SCREENS.includes(here!) ? "wait" : "open");
 
   /* The status bar takes the colour of whatever sits under it. Nothing set it
      before 2026-11-26, so Android drew the colour baked into the native build:
