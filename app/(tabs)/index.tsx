@@ -12,7 +12,7 @@ import { daysUntil, parseApiDate } from "../../lib/utils";
 import { useDateFormat, dayMonthPattern } from "../../lib/date-locale";
 import { useCurrencyStore, useFmt, useMixedTotalInBase, isMixedCurrency } from "../../lib/currency-store";
 import { useAuthStore } from "../../lib/auth-store";
-import { freePremiumUntil, hasPaidPlan } from "../../lib/premium-status";
+import { freePremiumUntil, freePremiumEnded, hasPaidPlan } from "../../lib/premium-status";
 import { FirstRunCard } from "../../components/FirstRunCard";
 import { scheduleRenewalReminders } from "../../lib/notification-scheduler";
 import { useTheme, AppColors, space, radius, type as typeScale, tabular } from "../../lib/theme";
@@ -40,6 +40,7 @@ const INVITE_BANNER_DISMISSED_UNTIL_KEY = "invite_banner_dismissed_until";
    good, since somebody who really pays for two things should not be nagged. */
 const FIRST_GOAL = 3;
 const FIRST_GOAL_DISMISSED_KEY = "first_goal_dismissed";
+const ENDED_SEEN_KEY = "free_premium_ended_seen";
 
 export default function DashboardScreen() {
   const router = useRouter();
@@ -159,6 +160,28 @@ export default function DashboardScreen() {
     guideNext.current = null;
     if (name) openGuide(name);
   }, []));
+
+  /* THE DAY FREE PREMIUM ENDS IS SAID, ONCE (2026-12-28). It used to end in
+     silence: the row above the list vanished, and the next thing somebody met
+     was a lock. This is the moment they know what they would be paying for, so
+     the plans open over the dashboard, with the way on for free always in view.
+     Only for somebody with a list, and only while they are looking at it: a
+     tapped reminder that opens something else goes first. */
+  const ended = subsLoaded && subscriptions.length > 0 && !setup ? freePremiumEnded(user) : null;
+  // Beside the stored one, or a phone that cannot store it would never get past the plans.
+  const endedSaid = useRef<string | null>(null);
+  useFocusEffect(useCallback(() => {
+    if (!ended) return;
+    let here = true;
+    SecureStore.getItemAsync(ENDED_SEEN_KEY).then((seen) => {
+      if (!here || seen === ended || endedSaid.current === ended) return;
+      endedSaid.current = ended;
+      SecureStore.setItemAsync(ENDED_SEEN_KEY, ended).catch(() => {});
+      useSetup.setState({ welcome: { reason: null, yearly: null, ended: true } });
+      router.push("/upgrade");
+    }).catch(() => {});
+    return () => { here = false; };
+  }, [ended]));
 
   const isLoading = summaryLoading || subsLoading || settingUp;
   const isError = summaryError || subsError;

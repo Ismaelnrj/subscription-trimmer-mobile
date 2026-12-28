@@ -483,7 +483,9 @@
     "welcomeCancel": "Kündigen mit unseren Anleitungen ist kostenlos. Premium zeigt dir, was noch wegkann.",
     "continueFree_one": "{{count}} Tag kostenlos, ohne Karte",
     "continueFree_other": "{{count}} Tage kostenlos, ohne Karte",
-    "continueFreePlan": "Weiter mit der kostenlosen Version"
+    "continueFreePlan": "Weiter mit der kostenlosen Version",
+    "endedTitle": "Dein kostenloses Premium ist zu Ende.",
+    "endedBody": "Deine Liste und die Erinnerungen auf deinem Handy bleiben, wie sie sind. Für mehr als {{count}} Abos brauchst du wieder Premium."
   },
   "accountSettings": {
     "currency": "Währung",

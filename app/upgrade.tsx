@@ -156,11 +156,10 @@ export default function UpgradeScreen() {
   ];
 
   useEffect(() => {
-    track("paywall_viewed", { layout: PAYWALL_LAYOUT, source: welcome ? "welcome" : "app" });
-    if (welcome) {
-      track("welcome_offer_viewed", { reason: welcome.reason });
-      useSetup.setState({ welcome: null });
-    }
+    track("paywall_viewed", { layout: PAYWALL_LAYOUT, source: welcome?.ended ? "ended" : welcome ? "welcome" : "app" });
+    // The new accounts the owner's test counts are the ones with this event.
+    if (welcome && !welcome.ended) track("welcome_offer_viewed", { reason: welcome.reason });
+    if (welcome) useSetup.setState({ welcome: null });
   }, []);
 
   useEffect(() => {
@@ -333,12 +332,13 @@ export default function UpgradeScreen() {
   };
 
   const headline =
-    welcome?.reason === "trial" ? t("upgrade.welcomeTrial")
+    welcome?.ended ? t("upgrade.endedTitle")
+    : welcome?.reason === "trial" ? t("upgrade.welcomeTrial")
     : welcome?.reason === "cancel" ? t("upgrade.welcomeCancel")
     : welcome?.reason === "total" && welcome.yearly ? t("upgrade.welcomeTotal", { amount: welcome.yearly })
     : t("upgrade.headline");
   const continueFree = () => {
-    track("welcome_offer_continued", { reason: welcome?.reason });
+    if (!welcome?.ended) track("welcome_offer_continued", { reason: welcome?.reason });
     router.back();
   };
 
@@ -397,6 +397,8 @@ export default function UpgradeScreen() {
                 </View>
               </View>
             )}
+
+            {welcome?.ended && <Text style={styles.endedBody}>{t("upgrade.endedBody", { count: freeLimit })}</Text>}
 
             <Text style={styles.section}>{t("upgrade.choosePlan")}</Text>
             <View style={styles.plans} accessibilityRole="radiogroup">
@@ -523,6 +525,7 @@ function makeStyles(c: AppColors) {
     content: { padding: space.xl, paddingBottom: space.xxl * 2 },
     kicker: { ...typeScale.label, color: c.textSecondary },
     headline: { ...typeScale.headline, color: c.text, marginTop: space.xs, marginBottom: space.xl },
+    endedBody: { ...typeScale.reading, color: c.textSecondary, marginTop: -space.m },
     section: { ...typeScale.heading, color: c.text, marginTop: space.xl, marginBottom: space.m },
     card: {
       backgroundColor: c.card, borderRadius: radius.l, padding: space.l,

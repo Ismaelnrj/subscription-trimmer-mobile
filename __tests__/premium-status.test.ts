@@ -1,4 +1,4 @@
-import { hasPaidPlan, freePremiumUntil } from "../lib/premium-status";
+import { hasPaidPlan, freePremiumUntil, freePremiumEnded } from "../lib/premium-status";
 
 const now = new Date("2026-11-07T12:00:00Z");
 const in5 = "2026-11-12T12:00:00.000Z";
@@ -34,5 +34,23 @@ describe("freePremiumUntil", () => {
     expect(freePremiumUntil({ isPaid: true, hasPaidPlan: false, bonusPremiumUntil: "soon" }, now)).toBeNull();
     expect(freePremiumUntil({ isPaid: true, hasPaidPlan: false, bonusPremiumUntil: null }, now)).toBeNull();
     expect(freePremiumUntil(null, now)).toBeNull();
+  });
+});
+
+describe("freePremiumEnded", () => {
+  const free = { isPaid: false, hasPaidPlan: false };
+  it("names the end once it has passed", () => {
+    expect(freePremiumEnded({ ...free, bonusPremiumUntil: ago }, now)).toBe(ago);
+    expect(freePremiumEnded({ ...free, bonusPremiumUntil: now.toISOString() }, now)).toBe(now.toISOString());
+  });
+  it("says nothing before it, to somebody who pays, or without a date", () => {
+    expect(freePremiumEnded({ ...free, bonusPremiumUntil: in5 }, now)).toBeNull();
+    expect(freePremiumEnded({ isPaid: true, hasPaidPlan: true, bonusPremiumUntil: ago }, now)).toBeNull();
+    for (const none of [null, undefined, "soon"]) expect(freePremiumEnded({ ...free, bonusPremiumUntil: none as any }, now)).toBeNull();
+    expect(freePremiumEnded(null, now)).toBeNull();
+  });
+  it("is old news after a month: nobody back after a year is told about it", () => {
+    expect(freePremiumEnded({ ...free, bonusPremiumUntil: "2026-10-09T12:00:00.000Z" }, now)).not.toBeNull();
+    expect(freePremiumEnded({ ...free, bonusPremiumUntil: "2026-10-08T12:00:00.000Z" }, now)).toBeNull();
   });
 });

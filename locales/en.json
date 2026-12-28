@@ -483,7 +483,9 @@
     "welcomeCancel": "Cancelling with our guides is free. Premium shows you what else to cut.",
     "continueFree_one": "Continue with {{count}} day free, no card",
     "continueFree_other": "Continue with {{count}} days free, no card",
-    "continueFreePlan": "Continue with the free version"
+    "continueFreePlan": "Continue with the free version",
+    "endedTitle": "Your free Premium has ended.",
+    "endedBody": "Your list and the reminders on your phone stay as they are. To add more than {{count}} subscriptions you need Premium again."
   },
   "accountSettings": {
     "currency": "Currency",

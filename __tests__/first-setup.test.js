@@ -256,6 +256,34 @@ describe("the offer after sign up", () => {
   });
 });
 
+describe("the day free Premium has ended", () => {
+  const UP = code("app/upgrade.tsx");
+  const DASH = code("app/(tabs)/index.tsx");
+  const block = DASH.slice(DASH.indexOf("const ended ="), DASH.indexOf("const isLoading ="));
+
+  it("is said once, over a list, and only while somebody looks at it", () => {
+    expect(block).toMatch(/subsLoaded && subscriptions\.length > 0 && !setup \? freePremiumEnded\(user\) : null/);
+    expect(block).toMatch(/useFocusEffect\(/);
+    expect(block).toMatch(/!here \|\| seen === ended \|\| endedSaid\.current === ended/);
+    expect(block.indexOf("setItemAsync(ENDED_SEEN_KEY")).toBeLessThan(block.indexOf('router.push("/upgrade")'));
+  });
+
+  it("never counts as one of the new accounts that saw the offer", () => {
+    expect(UP).toMatch(/if \(welcome && !welcome\.ended\) track\("welcome_offer_viewed"/);
+    expect(UP).toMatch(/if \(!welcome\?\.ended\) track\("welcome_offer_continued"/);
+  });
+
+  it("says what stays, with the limit from the server", () => {
+    expect(UP).toMatch(/t\("upgrade\.endedBody", \{ count: freeLimit \}\)/);
+    for (const l of ["en", "de"]) {
+      const u = JSON.parse(read(`locales/${l}.json`)).upgrade;
+      expect(u.endedBody).toMatch(/\{\{count\}\}/);
+      // A referral's free time ends the same way, so no number of days here.
+      expect(u.endedTitle).not.toMatch(/\d/);
+    }
+  });
+});
+
 describe("the questions on screen", () => {
   const ONB = code("app/onboarding.tsx");
 

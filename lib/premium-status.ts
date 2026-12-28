@@ -38,3 +38,13 @@ export function freePremiumUntil(user: PremiumUser, now: Date = new Date()): str
   const end = Date.parse(user.bonusPremiumUntil);
   return Number.isFinite(end) && end > now.getTime() ? user.bonusPremiumUntil : null;
 }
+
+const ENDED_NEWS_DAYS = 30;
+
+/** When free Premium ended, while that is still news: the account is on the
+ *  free version now and was not a month ago. Null for everybody else. */
+export function freePremiumEnded(user: PremiumUser, now: Date = new Date()): string | null {
+  if (!user || user.isPaid || !user.bonusPremiumUntil) return null;
+  const ago = now.getTime() - Date.parse(user.bonusPremiumUntil);
+  return ago >= 0 && ago < ENDED_NEWS_DAYS * 86400000 ? user.bonusPremiumUntil : null;
+}

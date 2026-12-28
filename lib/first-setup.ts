@@ -83,8 +83,9 @@ export function phoneCurrency(): string {
 }
 
 /** What the offer after sign up says (app/upgrade.tsx). Never stored: it is
- *  shown once, right after the answers were applied. */
-export type Welcome = { reason: Reason | null; yearly: string | null };
+ *  shown once, right after the answers were applied. `ended` is the same offer
+ *  on the day free Premium has run out. */
+export type Welcome = { reason: Reason | null; yearly: string | null; ended?: boolean };
 
 export function welcomeFor(setup: Setup, language: string): Welcome {
   const total = setup.rows.reduce((sum, r) => sum + (r.trialEndDate ? 0 : r.price * 12), 0);
