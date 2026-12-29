@@ -521,11 +521,11 @@ Keep this short and current. As of 2026-12-28.
   2027-01-06 PASSED (175 by 26 December); EPISODE 7 (Adobe) PUBLIC 2026-12-28, `Llij_kYOlis`, same bar by 2027-01-11
   [grep: THE ADOBE EPISODE IS PUBLIC]; 5, 6 and 8 wait for a yes each. CHANNEL READ the same day: search carries it, the
   Play link is not reached [grep: THE CHANNEL CHECK, SEARCH WORKS AND THE LINK IS NOT REACHED]. THE LONG 16:9 MIA VIDEO
-  (six free trials, 0 credits) PUBLIC the same day with the AI disclosure, `TTWW1MIhsHQ`, its
-  thumbnail added by the owner; the owner finds it boring (2026-12-28), a new one, "The Wooden
+  (six free trials, 0 credits), `TTWW1MIhsHQ`, PRIVATE since 2026-12-29 at the owner's word ("really bad")
+  [grep: THE FIRST LONG VIDEO IS PRIVATE]; the new one, "The Wooden
   Horse" (58 s, Amazon Prime), MADE whole 2026-12-29 at the owner's "just do it now", 66.50 credits,
   PUBLIC the same day with the AI disclosure, `k-BP3LAiTj8`, bar by 2027-01-26: 100 views, half watched, 3 link
-  taps [grep: THE WOODEN HORSE IS PUBLIC]. The first one going private is the owner's to say. THE GERMAN
+  taps [grep: THE WOODEN HORSE IS PUBLIC]. THE GERMAN
   YOUTUBE PREMIUM SHORT "Diesmal nicht" MADE 2026-12-24 from episode 3's clips, 0 Higgsfield, a draft on
   the review page; "Not yet, maybe later" (owner, the same day), so do not ask [grep: THE GERMAN YOUTUBE PREMIUM SHORT IS MADE].
   TWO CHRISTMAS SHORTS on the Amazon Prime trial MADE 2026-12-24 [grep: TWO CHRISTMAS SHORTS ARE MADE]: the couple,

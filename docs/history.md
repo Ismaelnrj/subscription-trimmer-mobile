@@ -11262,3 +11262,13 @@ notification question in the questions; Google sign in; Play's prices on the off
   label was not read, only the draft's answer.
 - Bar, by 2027-01-26: 100 views, half watched on average, 3 taps on the Play link. Under all three, no
   third long video.
+
+## 2026-12-29: THE FIRST LONG VIDEO IS PRIVATE
+
+- The owner, asked whether to set it to private: "Yes please is really bad !". `TTWW1MIhsHQ` is private
+  since about 13:10 UTC (`vidiq_update_video`, 5 vidIQ credits, 57 left), oEmbed 403; not deleted, 9 views.
+  Its bar for 2027-01-20 falls away. "The Wooden Horse" (`k-BP3LAiTj8`) still answers 200.
+- If the owner had set it as "related video" on `7Z1BJQQsmno`, that link leads nowhere now: "The Wooden
+  Horse" takes its place there and on the Amazon Shorts. Only YouTube Studio can set it.
+- What it taught: a list of six services from old clips held people for 38 of 129 seconds. One service
+  and one story is the shape from here.

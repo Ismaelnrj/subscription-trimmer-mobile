@@ -38,12 +38,12 @@ passes, stay on this model. Levers: `trimio-lean`, "The weekly budget".
   17:15, all UTC).
   The Play screen post is live since 28 December (`DhgA_iACS1Y`). C01 to C06 were scheduled
   for 22 to 26 December. 9 followers on 2026-12-25.
-- YOUTUBE is the anime chat's (Mia): episodes 1, 2, 3 and 9, the dragon, the long video
+- YOUTUBE is the anime chat's (Mia): episodes 1, 2, 3 and 9, the dragon
   and both Christmas Shorts are public. Titles stay until a video is 7 days old, and Chess.com
   took off in search (history: TITLES STAY, AND CHESS.COM TOOK OFF). Episode 7 (Adobe) is public since 28 December (`Llij_kYOlis`);
   4, 5, 6 and 8 wait for a yes each. The new long video, "The Wooden Horse" (58 s,
   `tools/reels/anime/make_wide.py`, `long02.json`), is public since 29 December (`k-BP3LAiTj8`); the first long video
-  goes private only at the owner's word. The German Short: "Not yet, maybe
+  (`TTWW1MIhsHQ`) is private since the same day, at the owner's word. The German Short: "Not yet, maybe
   later" (owner), do not ask.
 - CREDITS: Higgsfield December 579.45 of 400, so nothing more this month without the
   owner's word; 120 a month from January. vidIQ renews 2027-01-13.
@@ -114,7 +114,7 @@ One task per chat.
    couple, bar 66 views; 12-29 C01, anime episodes 1 and 2, the dragon (bar 50); Committee
    episode 3 was due 12-26 (211 views, skip under 50%); C02 to C06 at 7 days, 12-30 to
    01-02; Linktree 42 views and 5 clicks by 12-31; anime episode 3 by 01-05 and 9 by
-   01-06, 30 search views each; the long video 01-20; the Instagram strategy 01-30.
+   01-06, 30 search views each; The Wooden Horse 01-26 (100 views, half watched, 3 link taps); the Instagram strategy 01-30.
 5. Owner's items: `MIN_ANDROID_VERSION_CODE` 44 in Railway on or after 12-30; Linktree's
    first button to the tagged Play link; the profile name and bio
    (`tools/reels/bio.txt`); Search Console; Bing Webmaster Tools;
