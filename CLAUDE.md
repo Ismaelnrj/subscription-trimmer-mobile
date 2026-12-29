@@ -523,8 +523,9 @@ Keep this short and current. As of 2026-12-28.
   Play link is not reached [grep: THE CHANNEL CHECK, SEARCH WORKS AND THE LINK IS NOT REACHED]. THE LONG 16:9 MIA VIDEO
   (six free trials, 0 credits) PUBLIC the same day with the AI disclosure, `TTWW1MIhsHQ`, its
   thumbnail added by the owner; the owner finds it boring (2026-12-28), a new one, "The Wooden
-  Horse" (58 s, Amazon Prime), MADE whole 2026-12-29 at the owner's "just do it now", 66.50 credits, on
-  the review page, posting waits for a yes [grep: THE WOODEN HORSE IS MADE]. THE GERMAN
+  Horse" (58 s, Amazon Prime), MADE whole 2026-12-29 at the owner's "just do it now", 66.50 credits,
+  PUBLIC the same day with the AI disclosure, `k-BP3LAiTj8`, bar by 2027-01-26: 100 views, half watched, 3 link
+  taps [grep: THE WOODEN HORSE IS PUBLIC]. The first one going private is the owner's to say. THE GERMAN
   YOUTUBE PREMIUM SHORT "Diesmal nicht" MADE 2026-12-24 from episode 3's clips, 0 Higgsfield, a draft on
   the review page; "Not yet, maybe later" (owner, the same day), so do not ask [grep: THE GERMAN YOUTUBE PREMIUM SHORT IS MADE].
   TWO CHRISTMAS SHORTS on the Amazon Prime trial MADE 2026-12-24 [grep: TWO CHRISTMAS SHORTS ARE MADE]: the couple,

@@ -11247,3 +11247,18 @@ notification question in the questions; Google sign in; Play's prices on the off
 - Building in one ffmpeg pass with every text as an overlay took over five minutes. `make_wide.py` now
   builds each clip with only its own texts, three at a time, then joins them: about a minute as a draft.
 - Bar, 28 days after posting: 100 views, half watched on average, 3 taps on the Play link.
+
+## 2026-12-29: THE WOODEN HORSE IS PUBLIC ON YOUTUBE
+
+- The owner, after watching: "yes, this one is 3x netter , post it public with the AI label".
+  `k-BP3LAiTj8` on @gettrimio, published 2026-12-29 about 13:06 UTC. vidIQ upload `a4b5cbb6-4717-4984-b72a-c90285af6bd4` (sha256
+  187fcdef… read back and matching), thumbnail `4db76f40-4186-4403-b2ad-fd2d789312da`, post
+  `8fda8d42-d8d7-4d5e-8d03-0dafeff5e8f3`, rev `e2e30503`: public, containsSyntheticMedia true, category 26,
+  ten tags, Play link tagged `howto-amazon-prime`, 0 vidIQ credits.
+- vidIQ kept it as "submitted" for minutes with 0 attempts before it went out. It was not sent twice.
+- Text and thumbnail: `store-assets/social/2026-12-29-wooden-horse/`.
+- THE THUMBNAIL WAS TAKEN through the draft's `thumbnailImageId` this time (read back with
+  `vidiq_get_images`, 0 credits), so nobody has to add it by hand any more. oEmbed 200. YouTube's own AI
+  label was not read, only the draft's answer.
+- Bar, by 2027-01-26: 100 views, half watched on average, 3 taps on the Play link. Under all three, no
+  third long video.
