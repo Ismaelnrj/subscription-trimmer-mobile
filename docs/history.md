@@ -11214,3 +11214,16 @@ notification question in the questions; Google sign in; Play's prices on the off
   how it sounds to a person. safe_zone.py is for vertical video, so it was not run.
 - NEXT, only on the owner's yes: four more scenes, about 55 credits. Advised: from 1 January, inside
   January's 120 (about 46 are planned for Instagram).
+
+## 2026-12-29: THE WOODEN HORSE, THE YES FOR THE REST
+
+- The owner, "Yes please !", to making the other four scenes from 1 January, for about 55
+  Higgsfield credits. So nothing is generated before 1 January 2027, and it is January's budget
+  (120, about 46 planned for Instagram). No reminder was set: scheduling is asked first.
+- PREPARED for 0 credits: `tools/reels/anime/long02-shots.json`, the prompts for four frames and
+  four clips (12, 11, 13 and 8 s) with their references and the text drawn in code. 47 credits if
+  every take works, one clip may be made again. `long02-script.txt` has the final lines, READY.
+- `make_wide.py` draws the 16:9 end card (the site's real app screenshot, "The link is in the
+  description"), tried on a 6 s draft: looked at, has_audio PASS.
+- ON THE DAY: read the four cancel steps, $14.99 and the 30 days again, make the four frames and
+  look at them, then the clips, then the whole video on the review page. Posting is its own yes.

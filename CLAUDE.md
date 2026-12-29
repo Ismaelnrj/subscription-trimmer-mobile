@@ -523,8 +523,8 @@ Keep this short and current. As of 2026-12-28.
   Play link is not reached [grep: THE CHANNEL CHECK, SEARCH WORKS AND THE LINK IS NOT REACHED]. THE LONG 16:9 MIA VIDEO
   (six free trials, 0 credits) PUBLIC the same day with the AI disclosure, `TTWW1MIhsHQ`, its
   thumbnail added by the owner; the owner finds it boring (2026-12-28), a new one, "The Wooden
-  Horse", has its opening scene MADE (10.75 credits), on the review page; the rest waits for the owner's
-  yes after watching it [grep: THE WOODEN HORSE, OPENING SCENE]. THE GERMAN
+  Horse", has its opening scene MADE (10.75 credits), on the review page; the owner's YES (2026-12-29)
+  for the other four from 1 January 2027, about 55 credits, all written [grep: THE WOODEN HORSE, THE YES FOR THE REST]. THE GERMAN
   YOUTUBE PREMIUM SHORT "Diesmal nicht" MADE 2026-12-24 from episode 3's clips, 0 Higgsfield, a draft on
   the review page; "Not yet, maybe later" (owner, the same day), so do not ask [grep: THE GERMAN YOUTUBE PREMIUM SHORT IS MADE].
   TWO CHRISTMAS SHORTS on the Amazon Prime trial MADE 2026-12-24 [grep: TWO CHRISTMAS SHORTS ARE MADE]: the couple,

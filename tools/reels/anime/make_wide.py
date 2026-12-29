@@ -4,7 +4,7 @@
 
 make_long.py lays vertical clips side by side; this one is for clips made wide. The spec:
   clips     [file, from, to, hold]: plays from..to of the clip, then holds its last frame
-            `hold` seconds
+            `hold` seconds. The file "card" is the end card: "card_line" beside the real app
   subs      [text, from, to]: a spoken line, bottom centre, in the box style of the Shorts
   texts     [html, x, y, width, from, to]: x "c" centres it; class t is the title, s the source line
   hits      [time, kind, level]: from sound.py, or "boom", the war drum
@@ -35,19 +35,31 @@ for i, (h, x, y, w, *_) in enumerate(spec["texts"]):
     pages[f"t{i}"] = h.replace("class=\"", f'style="top:{y}px;width:{w or "max-content"}{"px" if w else ""};left:{f"{(VW - w) // 2}px" if x == "c" else f"{x}px"}" class="b ', 1)
 for k, h in pages.items():
     (W / f"{k}.html").write_text(f"<!DOCTYPE html><meta charset=utf-8>{CSS}{h}")
+if any(c[0] == "card" for c in clips):                      # the end card: the site's own screenshot of the real app, a chime when it lands
+    mark = (REPO / "backend/mark.svg").read_text().replace("<svg ", "<svg width=110 height=110 ")
+    pages["card"] = f"""<div style="position:absolute;inset:0;background:#F3F5F6"></div><div style="position:absolute;left:120px;top:200px;width:1020px;font:800 92px/1.1 M;text-wrap:balance">{spec["card_line"]}</div>
+<div style="position:absolute;left:120px;top:630px;display:flex;gap:26px;align-items:center">{mark}<b style="font:800 84px M">Trimio</b></div>
+<div style="position:absolute;left:120px;top:790px;color:#1F7A62;font:800 54px/1.25 M">Free on Google Play.<br>The link is in the description.</div>
+<img src="file://{REPO}/backend/site/app-dashboard-en.webp" style="position:absolute;left:1250px;top:70px;width:520px;border-radius:56px;box-shadow:0 14px 36px rgba(20,43,58,.24)">"""
+    (W / "card.html").write_text(f"<!DOCTYPE html><meta charset=utf-8>{CSS}{pages['card']}")
 (W / "pages.json").write_text(json.dumps(list(pages)))
 subprocess.run(["node", "-e", """
 const {chromium}=require('playwright');const fs=require('fs');const dir=process.argv[1];
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1920,height:1080}});
 for(const k of JSON.parse(fs.readFileSync(dir+'/pages.json'))){await p.goto('file://'+dir+'/'+k+'.html',{waitUntil:'networkidle'});
 await p.evaluate(async()=>{await document.fonts.ready;if(![...document.fonts].some(f=>f.status==='loaded'))throw new Error('Montserrat did not load');
-for(const e of document.querySelectorAll('.b')){const r=e.getBoundingClientRect();if(r.left<40||r.right>1880||r.top<30||r.bottom>1050)throw new Error('off the frame: '+e.innerText)}});
+for(const e of document.querySelectorAll('.b')){const r=e.getBoundingClientRect();if(r.left<40||r.right>1880||r.top<30||r.bottom>1050)throw new Error('off the frame: '+e.innerText)}
+for(const i of document.images)if(!i.naturalWidth)throw new Error('image did not load: '+i.src)});
 await p.screenshot({path:dir+'/'+k+'.png',omitBackground:true});}await b.close();})();""", str(W)], check=True)
 
 # sound: the clips' own track, 20 ms fades at each cut
 t = np.arange(int(end * SR)) / SR
 voice, at = np.zeros_like(t), 0.0
 for f, a, b, h in clips:
+    if f == "card":                                        # three notes up, the same chime as the Shorts' card
+        for d, fr in ((0, 1046.5), (.09, 1318.5), (.18, 1568.0)):
+            i = int((at + .15 + d) * SR); tt = t[i:] - t[i]; voice[i:] += .12 * np.exp(-2.2 * tt) * np.sin(2 * np.pi * fr * tt)
+        at += b - a; continue
     x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-ss", str(a), "-t", str(b - a), "-i", str(W / f), "-vn", "-ac", "1", "-ar", str(SR),
                                       "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32).copy()
     r = int(.02 * SR); x[:r] *= np.linspace(0, 1, r); x[-r:] *= np.linspace(1, 0, r)
@@ -83,7 +95,7 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-
 
 inputs, ch = [], []
 for i, (f, a, b, h) in enumerate(clips):
-    inputs += ["-ss", str(a), "-t", str(b - a), "-i", str(W / f)]
+    inputs += ["-loop", "1", "-framerate", str(FPS), "-t", str(b - a), "-i", str(W / "card.png")] if f == "card" else ["-ss", str(a), "-t", str(b - a), "-i", str(W / f)]
     held = f",tpad=stop_mode=clone:stop_duration={h}" if h else ""
     ch.append(f"[{i}:v]scale={VW}:{VH}:flags=lanczos,fps={FPS},setsar=1,trim=duration={b - a:.3f},setpts=PTS-STARTPTS{held}[v{i}]")
 n = len(clips); ch.append("".join(f"[v{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=0[base]"); last = "base"

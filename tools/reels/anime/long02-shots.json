@@ -1,0 +1,215 @@
+{
+ "_about": "Scenes 2 to 5 of 'The Wooden Horse', written 2026-12-29, nothing generated. The owner's yes (2026-12-29) is for making them from 1 January 2027, about 55 Higgsfield credits: 4 frames at 0.75, clips of 12, 11, 13 and 8 s at 1 credit a second = 47, plus at most one clip made again. In each clip replace FRAME with that scene's finished frame job id, in scene 5's frame replace FRAME2 with scene 2's. Order: all four frames, look at them, then the clips. `texts` are drawn in code, never generated. Read the four cancel steps, $14.99 and the 30 days again first.",
+ "scenes": [
+  {
+   "name": "2 The gift",
+   "at": 10.9,
+   "frame": {
+    "model": "nano_banana_3",
+    "use_case": "film_story",
+    "aspect_ratio": "16:9",
+    "resolution": "2k",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "f8e0e22e-6c33-4fd8-98d7-a5dff098fdfc"
+     },
+     {
+      "role": "image_references",
+      "value": "1617a3b6-a0f7-4cf0-9cf5-915534d37966"
+     }
+    ],
+    "prompt": "One single wide 16:9 anime film frame, drawn in the exact style of the reference pictures: modern TV anime, fine clean uniform linework, flat cel shading with one shadow tone, crisp small highlights.\nMia, 24: short black chin length bob with a blunt fringe, small teal clip above her left ear, round thin black glasses, oversized mustard yellow hoodie, grey sweatpants, white socks, no shoes. Evening, a quiet city street, warm light from an old apartment house. She stands small on the doorstep of the open front door on the left, seen from the front three quarters, looking up, deadpan. In front of her, on the right and three times her height, stands a gigantic horse on four wooden wheels, built entirely from plain brown cardboard parcels and packing tape, with a huge red ribbon bow around its neck and a thick pull rope hanging down. Under the belly of the horse a square flap is closed. Its cardboard face looks friendly and a little stupid. The joke is the epic size of the gift.\nA single picture only: no panels, no other people, no text, no letters, no numbers, no logos, no phones, no screens."
+   },
+   "clip": {
+    "model": "muse_video_2_0",
+    "mode": "generate",
+    "aspect_ratio": "16:9",
+    "duration": 12,
+    "count": 1,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "FRAME"
+     },
+     {
+      "role": "image_references",
+      "value": "f8e0e22e-6c33-4fd8-98d7-a5dff098fdfc"
+     },
+     {
+      "role": "audio_references",
+      "value": "10c32a3b-84b5-4a34-828f-eccc0f036210"
+     },
+     {
+      "role": "audio_references",
+      "value": "74af4d1b-5caf-400d-a376-943add78fad4"
+     }
+    ],
+    "prompt": "REFERENCE. The first image shows the place, the characters and the drawing style: match them exactly. The second image is the girl's character sheet. The first audio is the girl's voice, the second audio is the man's voice; both are voice samples only, never repeat their words.\nA 12 second wide 2D anime scene, hand drawn, modern TV anime. The Trojan horse as a free trial: a giant gift with a man hiding inside. The man from the character notes is only heard in shot 1 and only seen in shot 2.\nSHOTS.\n1 (0s to 6.5s) WIDE, framed like the first image, evening. The giant cardboard horse rolls to a stop at her door with a wooden creak. From inside the horse the man's muffled voice calls: \"It's free for thirty days!\" Mia looks up at it, one beat, and says flatly: \"Free? Deal.\" She takes the rope and pulls.\n2 (6.5s to 12s) MEDIUM WIDE, deep night, blue moonlight, her small living room. The horse fills the whole room. Mia sits on the sofa under a blanket, awake, facing us. The flap in the horse's belly drops open behind her with a clap, warm light spills out, and the man leans out of it, delighted, a long blank paper receipt unrolling from his hand down to her. He sings: \"Day thirty-one!\" Mia slowly closes her eyes.\nCHARACTERS. Mia, 24: short black chin length bob with a blunt fringe, small teal clip above her left ear, round thin black glasses, oversized mustard yellow hoodie, grey sweatpants, white socks, no shoes. Low, dry, tired voice. The man, about 50: silver grey hair combed back, eyes closed into two happy curves, a wide polite smile, burgundy uniform with gold trim, black bow tie, white gloves. Warm, sweet, far too polite voice.\nLOOK. modern TV anime, fine clean uniform linework, flat cel shading with one shadow tone, crisp small highlights.\nTALK. English. Only the lines written here, lip synced, by the person named. Keep exactly the shots at these times, no extra cuts, no fades. No music. No captions, no text, no letters, no numbers, no logos on screen."
+   },
+   "texts": [
+    "30 days earlier",
+    "$14.99 a month (at \"Day thirty-one!\")"
+   ]
+  },
+  {
+   "name": "3 The gates",
+   "at": 22.9,
+   "frame": {
+    "model": "nano_banana_3",
+    "use_case": "film_story",
+    "aspect_ratio": "16:9",
+    "resolution": "2k",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "1617a3b6-a0f7-4cf0-9cf5-915534d37966"
+     },
+     {
+      "role": "image_references",
+      "value": "f8e0e22e-6c33-4fd8-98d7-a5dff098fdfc"
+     },
+     {
+      "role": "image_references",
+      "value": "8fb52da6-bfda-4452-bad2-8d05d29f8123"
+     }
+    ],
+    "prompt": "One single wide 16:9 anime film frame, drawn in the exact style of the reference pictures: modern TV anime, fine clean uniform linework, flat cel shading with one shadow tone, crisp small highlights.\nThe same colossal ancient city wall at night with burning torches as in the first picture. Mia, 24: short black chin length bob with a blunt fringe, small teal clip above her left ear, round thin black glasses, oversized mustard yellow hoodie, grey sweatpants, white socks, no shoes, wearing the big bronze Greek war helmet with the dark red crest tilted back so her whole face stays visible, and carrying a gigantic hiking backpack twice her size, stuffed with plain instant noodle cups, a rolled sleeping bag and a cooking pot. She stands in the left third, seen from the knees up, facing the camera, deadpan. On the right the first gigantic wooden gate stands wide open, and behind it, in a straight line getting smaller, stand three more identical closed looking gates one behind the other. In the small open hatch of the second gate we see the head and shoulders of the man: an, about 50: silver grey hair combed back, eyes closed into two happy curves, a wide polite smile, burgundy uniform with gold trim, black bow tie, white gloves.\nA single picture only: no panels, no other people, no text, no letters, no numbers, no logos, no phones, no screens."
+   },
+   "clip": {
+    "model": "muse_video_2_0",
+    "mode": "generate",
+    "aspect_ratio": "16:9",
+    "duration": 11,
+    "count": 1,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "FRAME"
+     },
+     {
+      "role": "image_references",
+      "value": "f8e0e22e-6c33-4fd8-98d7-a5dff098fdfc"
+     },
+     {
+      "role": "audio_references",
+      "value": "10c32a3b-84b5-4a34-828f-eccc0f036210"
+     },
+     {
+      "role": "audio_references",
+      "value": "74af4d1b-5caf-400d-a376-943add78fad4"
+     }
+    ],
+    "prompt": "REFERENCE. The first image shows the place, the characters and the drawing style: match them exactly. The second image is the girl's character sheet. The first audio is the girl's voice, the second audio is the man's voice; both are voice samples only, never repeat their words.\nA 11 second wide 2D anime scene, hand drawn, modern TV anime. Mia tries to cancel and finds a gate behind every gate.\nSHOTS.\n1 (0s to 4.6s) WIDE on the gate, Mia small with her giant backpack from behind at the bottom left. A gigantic gate swings open and behind it is another one. The man pops out of its hatch: \"Are you sure?\" That gate swings open too and behind it is another one, the same man in its hatch: \"Really sure?\" It opens, another one: \"Really, really sure?\"\n2 (4.6s to 8s) MEDIUM CLOSE on Mia, facing the camera, helmet tilted back, backpack towering behind her. She says, dry: \"How do I win a war against a cancel button?\"\n3 (8s to 11s) CLOSE on the man in his hatch. He looks at her backpack with kind interest and asks: \"How much food did you bring?\" Then he keeps smiling and holds still.\nCHARACTERS. Mia, 24: short black chin length bob with a blunt fringe, small teal clip above her left ear, round thin black glasses, oversized mustard yellow hoodie, grey sweatpants, white socks, no shoes. Low, dry, tired voice. The man, about 50: silver grey hair combed back, eyes closed into two happy curves, a wide polite smile, burgundy uniform with gold trim, black bow tie, white gloves. Warm, sweet, far too polite voice.\nLOOK. modern TV anime, fine clean uniform linework, flat cel shading with one shadow tone, crisp small highlights.\nTALK. English. Only the lines written here, lip synced, by the person named. Keep exactly the shots at these times, no extra cuts, no fades. No music. No captions, no text, no letters, no numbers, no logos on screen."
+   },
+   "texts": [
+    "The old way, the FTC said: 4 pages, 6 clicks, 15 options (0 to 4.6 s of the clip)"
+   ]
+  },
+  {
+   "name": "4 The scroll",
+   "at": 33.9,
+   "frame": {
+    "model": "nano_banana_3",
+    "use_case": "film_story",
+    "aspect_ratio": "16:9",
+    "resolution": "2k",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "1617a3b6-a0f7-4cf0-9cf5-915534d37966"
+     },
+     {
+      "role": "image_references",
+      "value": "f8e0e22e-6c33-4fd8-98d7-a5dff098fdfc"
+     },
+     {
+      "role": "image_references",
+      "value": "8fb52da6-bfda-4452-bad2-8d05d29f8123"
+     }
+    ],
+    "prompt": "One single wide 16:9 anime film frame, drawn in the exact style of the reference pictures: modern TV anime, fine clean uniform linework, flat cel shading with one shadow tone, crisp small highlights.\nThe same colossal ancient city wall, now at first light: pale gold and pink sky, the torches almost burnt down. Mia, 24: short black chin length bob with a blunt fringe, small teal clip above her left ear, round thin black glasses, oversized mustard yellow hoodie, grey sweatpants, white socks, no shoes, the big bronze Greek war helmet with the dark red crest tilted back on her head, sits on her rolled sleeping bag beside a tiny camp fire in the left third, eating from a plain instant noodle cup with chopsticks. On the right the gigantic closed wooden gate with a small open hatch: in it the man, an, about 50: silver grey hair combed back, eyes closed into two happy curves, a wide polite smile, burgundy uniform with gold trim, black bow tie, white gloves, but now his eyes are wide open for the first time and his smile is gone. He holds a big blank parchment scroll with a red wax seal, the blank side to us.\nA single picture only: no panels, no other people, no text, no letters, no numbers, no logos, no phones, no screens."
+   },
+   "clip": {
+    "model": "muse_video_2_0",
+    "mode": "generate",
+    "aspect_ratio": "16:9",
+    "duration": 13,
+    "count": 1,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "FRAME"
+     },
+     {
+      "role": "image_references",
+      "value": "f8e0e22e-6c33-4fd8-98d7-a5dff098fdfc"
+     },
+     {
+      "role": "audio_references",
+      "value": "10c32a3b-84b5-4a34-828f-eccc0f036210"
+     },
+     {
+      "role": "audio_references",
+      "value": "74af4d1b-5caf-400d-a376-943add78fad4"
+     }
+    ],
+    "prompt": "REFERENCE. The first image shows the place, the characters and the drawing style: match them exactly. The second image is the girl's character sheet. The first audio is the girl's voice, the second audio is the man's voice; both are voice samples only, never repeat their words.\nA 13 second wide 2D anime scene, hand drawn, modern TV anime. The order from above arrives and the gates give up.\nSHOTS.\n1 (0s to 4.5s) MEDIUM on the hatch at first light. A blank parchment scroll with a red wax seal drops into the man's hands. He reads it. His happy closed eyes open wide, his smile falls, and he says quietly: \"Oh.\"\n2 (4.5s to 11s) WIDE. Mia walks up to the gigantic gate, the helmet tilted back, the noodle cup in one hand, and knocks once with one knuckle. The gate tips backwards and falls flat with a deep thud and dust, and hits the next one. Four gigantic gates fall one after another like dominoes, one every one and a half seconds, each with a heavy thud, until morning sun shines straight through onto her.\n3 (11s to 13s) MEDIUM CLOSE on Mia in the sun, dust in the air, chopsticks still in her hand, facing the camera. She says, flat: \"That's it?\"\nCHARACTERS. Mia, 24: short black chin length bob with a blunt fringe, small teal clip above her left ear, round thin black glasses, oversized mustard yellow hoodie, grey sweatpants, white socks, no shoes. Low, dry, tired voice. The man, about 50: silver grey hair combed back, eyes closed into two happy curves, a wide polite smile, burgundy uniform with gold trim, black bow tie, white gloves. Warm, sweet, far too polite voice.\nLOOK. modern TV anime, fine clean uniform linework, flat cel shading with one shadow tone, crisp small highlights.\nTALK. English. Only the lines written here, lip synced, by the person named. Keep exactly the shots at these times, no extra cuts, no fades. No music. No captions, no text, no letters, no numbers, no logos on screen."
+   },
+   "texts": [
+    "2025: Amazon agrees to pay $2.5 billion and make cancelling easy. Source: FTC",
+    "the four steps, one on each thud: Account &amp; Lists / Prime Membership / Manage Membership / End Membership"
+   ]
+  },
+  {
+   "name": "5 The next horse",
+   "at": 46.9,
+   "frame": {
+    "model": "nano_banana_3",
+    "use_case": "film_story",
+    "aspect_ratio": "16:9",
+    "resolution": "2k",
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "FRAME2"
+     },
+     {
+      "role": "image_references",
+      "value": "f8e0e22e-6c33-4fd8-98d7-a5dff098fdfc"
+     }
+    ],
+    "prompt": "One single wide 16:9 anime film frame, drawn in the exact style of the reference pictures: modern TV anime, fine clean uniform linework, flat cel shading with one shadow tone, crisp small highlights.\nThe same doorstep and street as in the first picture, now a bright fresh morning. Mia, 24: short black chin length bob with a blunt fringe, small teal clip above her left ear, round thin black glasses, oversized mustard yellow hoodie, grey sweatpants, white socks, no shoes, carrying the big bronze Greek war helmet with the dark red crest under her right arm, has just come home and stands still in the left third, seen from the knees up, facing the camera with a sideways look at the horse. On the right, blocking her front door, stands another huge horse on wooden wheels, built from plain brown cardboard parcels and packing tape, this one with a big teal ribbon bow around its neck.\nA single picture only: no panels, no other people, no text, no letters, no numbers, no logos, no phones, no screens."
+   },
+   "clip": {
+    "model": "muse_video_2_0",
+    "mode": "generate",
+    "aspect_ratio": "16:9",
+    "duration": 8,
+    "count": 1,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "FRAME"
+     },
+     {
+      "role": "image_references",
+      "value": "f8e0e22e-6c33-4fd8-98d7-a5dff098fdfc"
+     },
+     {
+      "role": "audio_references",
+      "value": "10c32a3b-84b5-4a34-828f-eccc0f036210"
+     },
+     {
+      "role": "audio_references",
+      "value": "74af4d1b-5caf-400d-a376-943add78fad4"
+     }
+    ],
+    "prompt": "REFERENCE. The first image shows the place, the characters and the drawing style: match them exactly. The second image is the girl's character sheet. The first audio is the girl's voice, the second audio is the man's voice; both are voice samples only, never repeat their words.\nA 8 second wide 2D anime scene, hand drawn, modern TV anime. She has won one war, and the next free trial is already waiting.\nSHOTS.\n1 (0s to 4s) WIDE, framed like the first image, bright morning. Mia comes home and stops. The horse with the teal bow rolls half a step towards her with a wooden creak. From inside it the man's muffled voice calls: \"Free for seven days!\" He is not seen.\n2 (4s to 8s) MEDIUM CLOSE on Mia, facing the camera, the horse out of focus behind her. A phone buzzes in the pocket of her hoodie. She takes it out: we only ever see its plain dark back, no logo, the screen faces her. She glances at it, looks straight into the camera and says, with the smallest smile: \"Not this time.\" She holds still.\nCHARACTERS. Mia, 24: short black chin length bob with a blunt fringe, small teal clip above her left ear, round thin black glasses, oversized mustard yellow hoodie, grey sweatpants, white socks, no shoes. Low, dry, tired voice. The man, about 50: silver grey hair combed back, eyes closed into two happy curves, a wide polite smile, burgundy uniform with gold trim, black bow tie, white gloves. Warm, sweet, far too polite voice.\nLOOK. modern TV anime, fine clean uniform linework, flat cel shading with one shadow tone, crisp small highlights.\nTALK. English. Only the lines written here, lip synced, by the person named. Keep exactly the shots at these times, no extra cuts, no fades. No music. No captions, no text, no letters, no numbers, no logos on screen."
+   },
+   "texts": [
+    "then the end card, 4 s: the real app"
+   ]
+  }
+ ]
+}
