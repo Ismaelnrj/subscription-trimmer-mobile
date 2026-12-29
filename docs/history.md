@@ -11227,3 +11227,23 @@ notification question in the questions; Google sign in; Play's prices on the off
   description"), tried on a 6 s draft: looked at, has_audio PASS.
 - ON THE DAY: read the four cancel steps, $14.99 and the 30 days again, make the four frames and
   look at them, then the clips, then the whole video on the review page. Posting is its own yes.
+
+## 2026-12-29: THE WOODEN HORSE IS MADE
+
+- The owner, asked about a reminder for 1 January: "don't need to, just do it now". So the four
+  scenes were made in December, over the month's cap at their word: 5 frames (3.75) and clips of 12,
+  11, 13, 8 and 8 s (52), 55.75 Higgsfield credits; the whole video 66.50. Balance 420.55, December
+  579.45 of 400 over all chats.
+- 58.7 s, 1920x1080, `tools/reels/anime/long02.json`, not posted. Title "How to cancel Amazon Prime, and
+  why Amazon called it the Iliad". Thumbnail from scene 5's frame with the bow recoloured red, 0 credits.
+- ONE SHOT WAS MADE TWICE. In the first take of scene 4 a gate fell through Mia, the camp fire burned
+  on top of it and four gates still stood at the end. What worked: the camera straight behind her, one
+  point perspective, everything falling AWAY, one gate hiding the next. In the second take the fourth
+  gate appeared from nothing, so it is cut: three gates fall and the light comes in on step 4.
+- THE BOW CHANGES FROM RED TO TEAL ON PURPOSE (a second horse, the next trial). The owner read it as a
+  mistake, so the screen now says "The next free trial" when the second horse appears.
+- NOT HEARD BY A PERSON: the voice from inside the horse came out at about 370 Hz, high for him, so it
+  is lowered by 20% in code (`box` in the spec); the owner is asked to listen at 0:12 and 0:48.
+- Building in one ffmpeg pass with every text as an overlay took over five minutes. `make_wide.py` now
+  builds each clip with only its own texts, three at a time, then joins them: about a minute as a draft.
+- Bar, 28 days after posting: 100 views, half watched on average, 3 taps on the Play link.

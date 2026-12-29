@@ -1,5 +1,5 @@
 {
- "_about": "Scenes 2 to 5 of 'The Wooden Horse', written 2026-12-29, nothing generated. The owner's yes (2026-12-29) is for making them from 1 January 2027, about 55 Higgsfield credits: 4 frames at 0.75, clips of 12, 11, 13 and 8 s at 1 credit a second = 47, plus at most one clip made again. In each clip replace FRAME with that scene's finished frame job id, in scene 5's frame replace FRAME2 with scene 2's. Order: all four frames, look at them, then the clips. `texts` are drawn in code, never generated. Read the four cancel steps, $14.99 and the 30 days again first.",
+ "_about": "Scenes 2 to 5 of 'The Wooden Horse', made 2026-12-29 at the owner's word (\"just do it now\"): 5 frames at 0.75 and clips of 12, 11, 13, 8 and 8 s at 1 credit a second = 55.75 Higgsfield credits. Scene 4's falling gates were made twice (`again`): in the first take a gate fell through Mia and four were still standing. `texts` are the plan; the words as built are in long02.json.",
  "scenes": [
   {
    "name": "2 The gift",
@@ -30,11 +30,15 @@
     "medias": [
      {
       "role": "image_references",
-      "value": "FRAME"
+      "value": "2ed9e0e2-1348-4f28-bbf6-c001aac7deb7"
      },
      {
       "role": "image_references",
       "value": "f8e0e22e-6c33-4fd8-98d7-a5dff098fdfc"
+     },
+     {
+      "role": "image_references",
+      "value": "8fb52da6-bfda-4452-bad2-8d05d29f8123"
      },
      {
       "role": "audio_references",
@@ -45,7 +49,7 @@
       "value": "74af4d1b-5caf-400d-a376-943add78fad4"
      }
     ],
-    "prompt": "REFERENCE. The first image shows the place, the characters and the drawing style: match them exactly. The second image is the girl's character sheet. The first audio is the girl's voice, the second audio is the man's voice; both are voice samples only, never repeat their words.\nA 12 second wide 2D anime scene, hand drawn, modern TV anime. The Trojan horse as a free trial: a giant gift with a man hiding inside. The man from the character notes is only heard in shot 1 and only seen in shot 2.\nSHOTS.\n1 (0s to 6.5s) WIDE, framed like the first image, evening. The giant cardboard horse rolls to a stop at her door with a wooden creak. From inside the horse the man's muffled voice calls: \"It's free for thirty days!\" Mia looks up at it, one beat, and says flatly: \"Free? Deal.\" She takes the rope and pulls.\n2 (6.5s to 12s) MEDIUM WIDE, deep night, blue moonlight, her small living room. The horse fills the whole room. Mia sits on the sofa under a blanket, awake, facing us. The flap in the horse's belly drops open behind her with a clap, warm light spills out, and the man leans out of it, delighted, a long blank paper receipt unrolling from his hand down to her. He sings: \"Day thirty-one!\" Mia slowly closes her eyes.\nCHARACTERS. Mia, 24: short black chin length bob with a blunt fringe, small teal clip above her left ear, round thin black glasses, oversized mustard yellow hoodie, grey sweatpants, white socks, no shoes. Low, dry, tired voice. The man, about 50: silver grey hair combed back, eyes closed into two happy curves, a wide polite smile, burgundy uniform with gold trim, black bow tie, white gloves. Warm, sweet, far too polite voice.\nLOOK. modern TV anime, fine clean uniform linework, flat cel shading with one shadow tone, crisp small highlights.\nTALK. English. Only the lines written here, lip synced, by the person named. Keep exactly the shots at these times, no extra cuts, no fades. No music. No captions, no text, no letters, no numbers, no logos on screen."
+    "prompt": "REFERENCE. The first image shows the place, the characters and the drawing style: match them exactly. The second image is the girl's character sheet. The third image is the man's face and uniform. The first audio is the girl's voice, the second audio is the man's voice; both are voice samples only, never repeat their words.\nA 12 second wide 2D anime scene, hand drawn, modern TV anime. The Trojan horse as a free trial: a giant gift with a man hiding inside. The man from the character notes is only heard in shot 1 and only seen in shot 2.\nSHOTS.\n1 (0s to 6.5s) WIDE, framed like the first image, evening. The giant cardboard horse rolls to a stop at her door with a wooden creak. From inside the horse the man's muffled voice calls: \"It's free for thirty days!\" Mia looks up at it, one beat, and says flatly: \"Free? Deal.\" She takes the rope and pulls.\n2 (6.5s to 12s) MEDIUM WIDE, deep night, blue moonlight, her small living room. The same cardboard horse is squeezed into the room, much too big for it, its neck bent under the ceiling. Mia sits on the sofa under a blanket, awake, facing us. The flap in the horse's belly drops open behind her with a clap, warm light spills out, and the man leans out of it, delighted, a long blank paper receipt unrolling from his hand down to her. He sings: \"Day thirty-one!\" Mia slowly closes her eyes.\nCHARACTERS. Mia, 24: short black chin length bob with a blunt fringe, small teal clip above her left ear, round thin black glasses, oversized mustard yellow hoodie, grey sweatpants, white socks, no shoes. Low, dry, tired voice. The man, about 50: silver grey hair combed back, eyes closed into two happy curves, a wide polite smile, burgundy uniform with gold trim, black bow tie, white gloves. Warm, sweet, far too polite voice.\nLOOK. modern TV anime, fine clean uniform linework, flat cel shading with one shadow tone, crisp small highlights.\nTALK. English. Only the lines written here, lip synced, by the person named. Keep exactly the shots at these times, no extra cuts, no fades. No music. No captions, no text, no letters, no numbers, no logos on screen."
    },
    "texts": [
     "30 days earlier",
@@ -85,11 +89,15 @@
     "medias": [
      {
       "role": "image_references",
-      "value": "FRAME"
+      "value": "dc00dc93-600e-4fde-9d39-c7b4588ee564"
      },
      {
       "role": "image_references",
       "value": "f8e0e22e-6c33-4fd8-98d7-a5dff098fdfc"
+     },
+     {
+      "role": "image_references",
+      "value": "8fb52da6-bfda-4452-bad2-8d05d29f8123"
      },
      {
       "role": "audio_references",
@@ -100,7 +108,7 @@
       "value": "74af4d1b-5caf-400d-a376-943add78fad4"
      }
     ],
-    "prompt": "REFERENCE. The first image shows the place, the characters and the drawing style: match them exactly. The second image is the girl's character sheet. The first audio is the girl's voice, the second audio is the man's voice; both are voice samples only, never repeat their words.\nA 11 second wide 2D anime scene, hand drawn, modern TV anime. Mia tries to cancel and finds a gate behind every gate.\nSHOTS.\n1 (0s to 4.6s) WIDE on the gate, Mia small with her giant backpack from behind at the bottom left. A gigantic gate swings open and behind it is another one. The man pops out of its hatch: \"Are you sure?\" That gate swings open too and behind it is another one, the same man in its hatch: \"Really sure?\" It opens, another one: \"Really, really sure?\"\n2 (4.6s to 8s) MEDIUM CLOSE on Mia, facing the camera, helmet tilted back, backpack towering behind her. She says, dry: \"How do I win a war against a cancel button?\"\n3 (8s to 11s) CLOSE on the man in his hatch. He looks at her backpack with kind interest and asks: \"How much food did you bring?\" Then he keeps smiling and holds still.\nCHARACTERS. Mia, 24: short black chin length bob with a blunt fringe, small teal clip above her left ear, round thin black glasses, oversized mustard yellow hoodie, grey sweatpants, white socks, no shoes. Low, dry, tired voice. The man, about 50: silver grey hair combed back, eyes closed into two happy curves, a wide polite smile, burgundy uniform with gold trim, black bow tie, white gloves. Warm, sweet, far too polite voice.\nLOOK. modern TV anime, fine clean uniform linework, flat cel shading with one shadow tone, crisp small highlights.\nTALK. English. Only the lines written here, lip synced, by the person named. Keep exactly the shots at these times, no extra cuts, no fades. No music. No captions, no text, no letters, no numbers, no logos on screen."
+    "prompt": "REFERENCE. The first image shows the place, the characters and the drawing style: match them exactly. The second image is the girl's character sheet. The third image is the man's face and uniform. The first audio is the girl's voice, the second audio is the man's voice; both are voice samples only, never repeat their words.\nA 11 second wide 2D anime scene, hand drawn, modern TV anime. Mia tries to cancel and finds a gate behind every gate.\nSHOTS.\n1 (0s to 4.6s) WIDE on the gate, Mia small with her giant backpack from behind at the bottom left. A gigantic gate swings open and behind it is another one. The man pops out of its hatch: \"Are you sure?\" That gate swings open too and behind it is another one, the same man in its hatch: \"Really sure?\" It opens, another one: \"Really, really sure?\"\n2 (4.6s to 8s) MEDIUM CLOSE on Mia, facing the camera, helmet tilted back, backpack towering behind her. She says, dry: \"How do I win a war against a cancel button?\"\n3 (8s to 11s) CLOSE on the man in his hatch. He looks at her backpack with kind interest and asks: \"How much food did you bring?\" Then he keeps smiling and holds still.\nCHARACTERS. Mia, 24: short black chin length bob with a blunt fringe, small teal clip above her left ear, round thin black glasses, oversized mustard yellow hoodie, grey sweatpants, white socks, no shoes. Low, dry, tired voice. The man, about 50: silver grey hair combed back, eyes closed into two happy curves, a wide polite smile, burgundy uniform with gold trim, black bow tie, white gloves. Warm, sweet, far too polite voice.\nLOOK. modern TV anime, fine clean uniform linework, flat cel shading with one shadow tone, crisp small highlights.\nTALK. English. Only the lines written here, lip synced, by the person named. Keep exactly the shots at these times, no extra cuts, no fades. No music. No captions, no text, no letters, no numbers, no logos on screen."
    },
    "texts": [
     "The old way, the FTC said: 4 pages, 6 clicks, 15 options (0 to 4.6 s of the clip)"
@@ -139,7 +147,7 @@
     "medias": [
      {
       "role": "image_references",
-      "value": "FRAME"
+      "value": "d7b60204-4455-4dee-bffc-e675e1895a23"
      },
      {
       "role": "image_references",
@@ -154,12 +162,18 @@
       "value": "74af4d1b-5caf-400d-a376-943add78fad4"
      }
     ],
-    "prompt": "REFERENCE. The first image shows the place, the characters and the drawing style: match them exactly. The second image is the girl's character sheet. The first audio is the girl's voice, the second audio is the man's voice; both are voice samples only, never repeat their words.\nA 13 second wide 2D anime scene, hand drawn, modern TV anime. The order from above arrives and the gates give up.\nSHOTS.\n1 (0s to 4.5s) MEDIUM on the hatch at first light. A blank parchment scroll with a red wax seal drops into the man's hands. He reads it. His happy closed eyes open wide, his smile falls, and he says quietly: \"Oh.\"\n2 (4.5s to 11s) WIDE. Mia walks up to the gigantic gate, the helmet tilted back, the noodle cup in one hand, and knocks once with one knuckle. The gate tips backwards and falls flat with a deep thud and dust, and hits the next one. Four gigantic gates fall one after another like dominoes, one every one and a half seconds, each with a heavy thud, until morning sun shines straight through onto her.\n3 (11s to 13s) MEDIUM CLOSE on Mia in the sun, dust in the air, chopsticks still in her hand, facing the camera. She says, flat: \"That's it?\"\nCHARACTERS. Mia, 24: short black chin length bob with a blunt fringe, small teal clip above her left ear, round thin black glasses, oversized mustard yellow hoodie, grey sweatpants, white socks, no shoes. Low, dry, tired voice. The man, about 50: silver grey hair combed back, eyes closed into two happy curves, a wide polite smile, burgundy uniform with gold trim, black bow tie, white gloves. Warm, sweet, far too polite voice.\nLOOK. modern TV anime, fine clean uniform linework, flat cel shading with one shadow tone, crisp small highlights.\nTALK. English. Only the lines written here, lip synced, by the person named. Keep exactly the shots at these times, no extra cuts, no fades. No music. No captions, no text, no letters, no numbers, no logos on screen."
+    "prompt": "REFERENCE. The first image shows the place, the characters and the drawing style: match them exactly. The second image is the girl's character sheet. The first audio is the girl's voice, the second audio is the man's voice; both are voice samples only, never repeat their words.\nA 13 second wide 2D anime scene, hand drawn, modern TV anime. The order from above arrives and the gates give up.\nSHOTS.\n1 (0s to 4.5s) MEDIUM on the hatch at first light. A blank parchment scroll with a red wax seal drops into the man's hands. He reads it. His happy closed eyes open wide, his smile falls, and he says quietly: \"Oh.\"\n2 (4.5s to 11s) WIDE. Mia walks up to the gigantic gate, the helmet tilted back, the noodle cup in one hand, and knocks once with one knuckle. The hatch is empty now, the man has gone. The gate tips backwards and falls flat with a deep thud and dust, and hits the next one. Four gigantic gates fall one after another like dominoes, one every one and a half seconds, each with a heavy thud, until morning sun shines straight through onto her.\n3 (11s to 13s) MEDIUM CLOSE on Mia in the sun, dust in the air, chopsticks still in her hand, facing the camera. She says, flat: \"That's it?\"\nCHARACTERS. Mia, 24: short black chin length bob with a blunt fringe, small teal clip above her left ear, round thin black glasses, oversized mustard yellow hoodie, grey sweatpants, white socks, no shoes. Low, dry, tired voice. The man, about 50: silver grey hair combed back, eyes closed into two happy curves, a wide polite smile, burgundy uniform with gold trim, black bow tie, white gloves. Warm, sweet, far too polite voice.\nLOOK. modern TV anime, fine clean uniform linework, flat cel shading with one shadow tone, crisp small highlights.\nTALK. English. Only the lines written here, lip synced, by the person named. Keep exactly the shots at these times, no extra cuts, no fades. No music. No captions, no text, no letters, no numbers, no logos on screen."
    },
    "texts": [
     "2025: Amazon agrees to pay $2.5 billion and make cancelling easy. Source: FTC",
     "the four steps, one on each thud: Account &amp; Lists / Prime Membership / Manage Membership / End Membership"
-   ]
+   ],
+   "again": {
+    "frame_job": "69e6a5de-caa0-4cc2-b356-50d20951e78e",
+    "clip_job": "15fbe9d5-2074-4624-873f-3d207c2b9a94",
+    "why": "seen straight from behind her, one point perspective, everything falls AWAY from the camera: one gate hides the next, so the model has only one thing to draw at a time",
+    "cut": "# the gate clip: three gates fall, then the light floods in (the fourth gate appeared from nothing, so 5.6 to 6.9 s is left out)\nffmpeg -v error -y -i \"$1\" -filter_complex \"[0:v]trim=0:5.625,setpts=PTS-STARTPTS,fps=24,settb=1/24[a];[0:v]trim=6.9:8,setpts=2*(PTS-STARTPTS),fps=24,settb=1/24[b];[a][b]xfade=transition=fade:duration=0.55:offset=5.05[v];[0:a]atrim=0:5.625,afade=t=out:st=5.4:d=0.2,apad=whole_dur=7.25[s]\" -map \"[v]\" -map \"[s]\" -c:v libx264 -preset slow -crf 12 -pix_fmt yuv420p -c:a aac -b:a 256k -t 7.2 \"$2\""
+   }
   },
   {
    "name": "5 The next horse",
@@ -172,7 +186,7 @@
     "medias": [
      {
       "role": "image_references",
-      "value": "FRAME2"
+      "value": "2ed9e0e2-1348-4f28-bbf6-c001aac7deb7"
      },
      {
       "role": "image_references",
@@ -190,7 +204,7 @@
     "medias": [
      {
       "role": "image_references",
-      "value": "FRAME"
+      "value": "a0770056-53f9-4477-b0c9-1d1161b79945"
      },
      {
       "role": "image_references",

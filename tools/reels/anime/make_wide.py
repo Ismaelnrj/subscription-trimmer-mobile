@@ -9,6 +9,8 @@ make_long.py lays vertical clips side by side; this one is for clips made wide. 
   texts     [html, x, y, width, from, to]: x "c" centres it; class t is the title, s the source line
   hits      [time, kind, level]: from sound.py, or "boom", the war drum
   war       [[from, to]]: where the war drums and the low drone play; silence everywhere else
+  walk      [[from, to]]: light plucks, for the scenes that are not a war
+  box       [[from, to]]: a voice from inside the horse: a little lower and duller, as through cardboard
 Music is made here from sines and noise: ours, no licence. Output: <workdir>/wide.mp4.
 """
 import json, pathlib, subprocess, sys
@@ -20,7 +22,7 @@ spec = json.loads(pathlib.Path(sys.argv[1]).read_text())
 W = pathlib.Path(sys.argv[2])
 DRAFT = "--draft" in sys.argv
 FPS, VW, VH, NAVY = 24, 1920, 1080, "#142B3A"
-clips = [(*c, 0)[:4] for c in spec["clips"]]
+clips = [(f, a, b, round((b - a + h) * FPS) / FPS - (b - a)) for f, a, b, h in ((*c, 0)[:4] for c in spec["clips"])]   # whole frames, so nothing drifts
 end = sum(b - a + h for _, a, b, h in clips)
 FONTS = "".join(f"@font-face{{font-family:M;src:url(file://{REPO}/backend/fonts/Montserrat-{n}.woff2);font-weight:{w}}}"
                 for n, w in (("SemiBold", 600), ("Bold", 700), ("ExtraBold", 800)))
@@ -66,6 +68,18 @@ for f, a, b, h in clips:
     i = int(at * SR); voice[i:i + len(x)] += x[:len(t) - i]; at += b - a + h
 
 
+def through_box(x):                                        # 20% lower in pitch and size, the top taken off; more than that and the recogniser loses the words
+    af = f"asetrate={SR}*0.8,aresample={SR},atempo=1.25,lowpass=f=5000"
+    y = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", af, "-f", "f32le", "-"],
+                                     input=x.astype(np.float32).tobytes(), capture_output=True, check=True).stdout, np.float32)[:len(x)].copy()
+    y = np.pad(y, (0, len(x) - len(y))); y *= np.sqrt((x ** 2).mean() / max((y ** 2).mean(), 1e-9))
+    r = int(.03 * SR); m = np.ones(len(x)); m[:r] = np.linspace(0, 1, r); m[-r:] = np.linspace(1, 0, r)
+    return x * (1 - m) + y * m
+
+
+for a, b in spec.get("box", []): i, j = int(a * SR), int(b * SR); voice[i:j] = through_box(voice[i:j])
+
+
 def boom(n=int(1.4 * SR)):                                 # the war drum: a falling sine, a skin slap and a room tail
     tt = np.arange(n) / SR; nz = np.random.default_rng(5).standard_normal(n)
     lo = np.convolve(nz, np.ones(90) / 90, "same") * 7
@@ -84,6 +98,16 @@ for a, b in spec["war"]:
     mus[i:j] += .2 * dr * np.clip(tt / 2.5, .15, 1) * np.clip((b - a - tt) / .12, 0, 1)
 gate = np.zeros_like(t)
 for a, b in spec["war"]: gate[int(a * SR):int((b + .25) * SR)] = 1        # a drum may ring a moment past the end
+C = [[261.6, 329.6, 392.0, 523.3], [196.0, 293.7, 392.0, 493.9], [220.0, 329.6, 440.0, 523.3], [174.6, 261.6, 349.2, 440.0]]
+for a, b in spec.get("walk", []):                          # short plucks on four chords, a bass note on the beat
+    seg = np.zeros(int((b - a) * SR)); k, half = 0, 30 / 112
+    while k * half < b - a - .1:
+        c = C[(k // 8) % 4]; i = int(k * half * SR); tt = np.arange(min(len(seg) - i, SR)) / SR
+        for f, g, d in [(c[[0, 2, 1, 3, 2, 1, 3, 2][k % 8]] * 2, .34, 7)] + ([(c[0] / 2, .5, 4)] if k % 4 == 0 else []):
+            seg[i:i + len(tt)] += g * np.exp(-d * tt) * np.minimum(tt / .003, 1) * (np.sin(2 * np.pi * f * tt) + .3 * np.sin(4 * np.pi * f * tt))
+        k += 1
+    tt = np.arange(len(seg)) / SR; i = int(a * SR)
+    seg *= np.clip(tt / .2, 0, 1) * np.clip((b - a - tt) / .5, 0, 1); mus[i:i + len(seg)] += seg[:len(t) - i]; gate[i:i + len(seg)] = 1
 gain = gate * spec["music_level"]
 for _, a, b in spec["subs"]: gain[(t > a - .12) & (t < b + .12)] *= .5
 r = int(.12 * SR); cs = np.cumsum(np.pad(gain, (r // 2, r - r // 2), mode="edge")); gain = (cs[r:] - cs[:-r]) / r
@@ -93,17 +117,26 @@ for at, kind, lev in spec["hits"]:
 mix *= np.clip((end - t) / .3, 0, 1)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", str(W / "sound.wav")], input=mix.astype(np.float32).tobytes(), check=True)
 
-inputs, ch = [], []
-for i, (f, a, b, h) in enumerate(clips):
-    inputs += ["-loop", "1", "-framerate", str(FPS), "-t", str(b - a), "-i", str(W / "card.png")] if f == "card" else ["-ss", str(a), "-t", str(b - a), "-i", str(W / f)]
-    held = f",tpad=stop_mode=clone:stop_duration={h}" if h else ""
-    ch.append(f"[{i}:v]scale={VW}:{VH}:flags=lanczos,fps={FPS},setsar=1,trim=duration={b - a:.3f},setpts=PTS-STARTPTS{held}[v{i}]")
-n = len(clips); ch.append("".join(f"[v{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=0[base]"); last = "base"
-for name, a, b in [(f"t{i}", *x[4:6]) for i, x in enumerate(spec["texts"])] + [(f"u{i}", *x[1:3]) for i, x in enumerate(spec["subs"])]:
-    inputs += ["-loop", "1", "-framerate", str(FPS), "-t", f"{end:.3f}", "-i", str(W / f"{name}.png")]
-    fade = f",fade=in:st={a}:d=0.15:alpha=1" if name[0] == "t" else ""
-    ch.append(f"[{n}:v]format=rgba{fade}[p{n}];[{last}][p{n}]overlay=0:0:enable='between(t,{a},{b})'[o{n}]"); last = f"o{n}"; n += 1
-subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-i", str(W / "sound.wav"), "-filter_complex", ";".join(ch), "-map", f"[{last}]", "-map", f"{n}:a",
-                "-c:v", "libx264", "-preset", "veryfast" if DRAFT else "slow", "-crf", "22" if DRAFT else "17", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-c:a", "aac", "-b:a", "192k",
+def scene(i, start):                                       # one clip with only its own words on it: scenes are built side by side, then joined
+    f, a, b, h = clips[i]; n0 = round((b - a + h) * FPS); dur = n0 / FPS
+    inp = ["-loop", "1", "-framerate", str(FPS), "-t", str(b - a), "-i", str(W / "card.png")] if f == "card" else ["-ss", str(a), "-t", str(b - a), "-i", str(W / f)]
+    held = f",tpad=stop_mode=clone:stop_duration={h + .2}"                                    # .2 more, so rounding never leaves a frame short
+    ch, last, n = [f"[0:v]scale={VW}:{VH}:flags=lanczos,fps={FPS},setsar=1{held},trim=end_frame={n0},setpts=PTS-STARTPTS[base]"], "base", 1
+    for name, x, y in [(f"t{k}", *v[4:6]) for k, v in enumerate(spec["texts"])] + [(f"u{k}", *v[1:3]) for k, v in enumerate(spec["subs"])]:
+        x, y = x - start, y - start
+        if y <= .02 or x >= dur - .02: continue
+        inp += ["-loop", "1", "-framerate", str(FPS), "-t", f"{dur:.3f}", "-i", str(W / f"{name}.png")]
+        fade = f",fade=in:st={x:.3f}:d=0.15:alpha=1" if name[0] == "t" and x > 0 else ""
+        ch.append(f"[{n}:v]format=rgba{fade}[p{n}];[{last}][p{n}]overlay=0:0:enable='between(t,{x:.3f},{y:.3f})'[o{n}]"); last = f"o{n}"; n += 1
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *inp, "-filter_complex", ";".join(ch), "-map", f"[{last}]", "-frames:v", str(n0), "-an", "-c:v", "libx264",
+                    "-preset", "veryfast" if DRAFT else "slow", "-crf", "22" if DRAFT else "17", "-pix_fmt", "yuv420p", "-video_track_timescale", "12288", str(W / f"part{i}.mp4")], check=True)
+
+
+from concurrent.futures import ThreadPoolExecutor
+starts = [sum(b - a + h for _, a, b, h in clips[:i]) for i in range(len(clips))]
+with ThreadPoolExecutor(3) as pool: list(pool.map(scene, range(len(clips)), starts))
+(W / "parts.txt").write_text("".join(f"file 'part{i}.mp4'\n" for i in range(len(clips))))
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(W / "parts.txt"), "-i", str(W / "sound.wav"), "-map", "0:v", "-map", "1:a",
+                "-c:v", "copy", "-movflags", "+faststart", "-c:a", "aac", "-b:a", "192k",
                 "-af", "loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,alimiter=limit=0.8:level=false", "-t", f"{end:.3f}", str(W / "wide.mp4")], check=True)
 print(f"wrote {W / 'wide.mp4'}: {end:.2f} s")

@@ -1,10 +1,77 @@
 {
- "_about": "'The Wooden Horse', the new long video. Only the opening scene so far (the owner watches it before the rest is made). h1.mp4 is Muse job 226d974d, drawn from the gate frame 1617a3b6. 'Amazon named its cancel process after a war story': the FTC's complaint of 2023 says Amazon called it Iliad. The rest of the script: long02-script.txt.",
- "clips": [["h1.mp4", 0.0, 10.0, 0.9]],
- "subs": [["Amazon named its cancel process", 0.35, 2.25], ["after a war story.", 2.25, 3.52], ["Are you sure?", 4.2, 5.45], ["I only wanted free shipping.", 6.85, 8.5]],
- "texts": [["<div class=\"s\">Source: US FTC complaint, 2023</div>", 60, 56, 0, 0.5, 3.52], ["<div class=\"t\">How to cancel Amazon Prime</div>", "c", 826, 1780, 8.8, 10.9]],
- "hits": [[8.8, "boom", 0.55]],
- "war": [[0.0, 3.54], [8.8, 10.57]],
+ "_about": "'The Wooden Horse', the whole video, about 60 s. h1.mp4 Muse job 226d974d, h2 33955d2c, h3 00f897ab, h4 ee2ab6d0 (its falling gates are not used), h5 3dc55994, h6 15fbe9d5 (the gates, made again; three fall, then the light floods in: its 5.6 to 6.9 s is left out, where a fourth gate appeared from nothing, and the last 1.1 s plays at half speed). Frames and prompts: long02-shots.json. Facts: the FTC's complaint of 2023 (Iliad; 4 pages, 6 clicks, 15 options), its settlement of September 2025 ($2.5 billion), Amazon's own help pages for the four steps, read 2026-12-28 and 29. Script: long02-script.txt.",
+ "clips": [
+  ["h1.mp4", 0.0, 10.0, 0.9],
+  ["h2.mp4", 0.7, 11.3, 0],
+  ["h3.mp4", 0.0, 10.1, 0],
+  ["h4.mp4", 0.0, 4.1, 0.6],
+  ["h6.mp4", 0.0, 7.2, 1.3],
+  ["h4.mp4", 10.2, 12.4, 0],
+  ["h5.mp4", 0.2, 7.7, 0],
+  ["card", 0, 4.2]
+ ],
+ "card_line": "Trimio reminds you the day before a free trial ends.",
+ "subs": [
+  ["Amazon named its cancel process", 0.35, 2.25],
+  ["after a war story.", 2.25, 3.52],
+  ["Are you sure?", 4.2, 5.45],
+  ["I only wanted free shipping.", 6.85, 8.5],
+  ["It's free for thirty days!", 11.917, 13.917],
+  ["Free? Deal.", 14.167, 15.617],
+  ["Day thirty-one!", 18.267, 19.917],
+  ["Are you sure?", 22.15, 23.1],
+  ["Really sure?", 23.15, 24.3],
+  ["Really, really sure?", 24.45, 26.0],
+  ["How do I win a war", 26.35, 27.85],
+  ["against a cancel button?", 27.85, 29.35],
+  ["How much food did you bring?", 29.7, 31.25],
+  ["Oh.", 33.983, 34.783],
+  ["That's it?", 45.192, 46.092],
+  ["Free for seven days!", 48.1, 50.1],
+  ["Not this time.", 52.55, 53.8]
+ ],
+ "texts": [
+  ["<div class=\"s\">Source: US FTC complaint, 2023</div>", 60, 56, 0, 0.5, 3.52],
+  ["<div class=\"t\">How to cancel Amazon Prime</div>", "c", 826, 1780, 8.8, 10.9],
+  ["<div class=\"s\"><span style=\"font:800 56px/1.2 M\">30 days earlier</span></div>", 60, 56, 0, 11.017, 13.217],
+  ["<div class=\"s\"><span style=\"font:800 72px/1.2 M\">$14.99 a month</span></div>", 1180, 800, 0, 19.967, 21.517],
+  ["<div class=\"s\"><span style=\"font:800 56px/1.2 M\">The old way: 4 pages, 6 clicks, 15 options</span></div>", 60, 56, 0, 21.8, 26.0],
+  ["<div class=\"s\">Source: US FTC complaint, 2023</div>", 60, 166, 0, 21.8, 26.0],
+  ["<div class=\"s\"><span style=\"font:800 50px/1.2 M\">2025: Amazon agrees to pay $2.5 billion and make cancelling easy</span><br><span style=\"font:600 34px/1.8 M\">Source: US FTC</span></div>", 50, 56, 640, 32.083, 36.283],
+  ["<div class=\"s\"><span style=\"font:800 42px/1.2 M\">Cancel Prime on amazon.com:</span></div>", 50, 56, 0, 36.442, 44.792],
+  ["<div class=\"s\"><span style=\"font:800 60px/1.2 M\"><span style=\"color:#1F7A62\">1</span>&nbsp; Account &amp; Lists</span></div>", 50, 166, 0, 38.192, 44.792],
+  ["<div class=\"s\"><span style=\"font:800 60px/1.2 M\"><span style=\"color:#1F7A62\">2</span>&nbsp; Prime Membership</span></div>", 50, 286, 0, 39.892, 44.792],
+  ["<div class=\"s\"><span style=\"font:800 60px/1.2 M\"><span style=\"color:#1F7A62\">3</span>&nbsp; Manage Membership</span></div>", 50, 406, 0, 41.292, 44.792],
+  ["<div class=\"s\"><span style=\"font:800 60px/1.2 M\"><span style=\"color:#1F7A62\">4</span>&nbsp; End Membership</span></div>", 50, 526, 0, 41.792, 44.792],
+  ["<div class=\"s\">Then follow the prompts</div>", 50, 652, 0, 42.292, 44.792],
+  ["<div class=\"s\"><span style=\"font:800 56px/1.2 M\">The next free trial</span></div>", 60, 56, 0, 47.2, 50.25]
+ ],
+ "hits": [
+  [8.8, "boom", 0.55],
+  [19.967, "boom", 0.5],
+  [37.242, "clack", 0.4],
+  [38.192, "boom", 0.6],
+  [38.192, "thud", 0.35],
+  [39.892, "boom", 0.6],
+  [39.892, "thud", 0.35],
+  [41.292, "boom", 0.6],
+  [41.292, "thud", 0.35]
+ ],
+ "war": [
+  [0.0, 3.54],
+  [8.8, 10.57],
+  [21.5, 26.0]
+ ],
+ "walk": [
+  [11.017, 16.117],
+  [41.642, 44.792],
+  [47.1, 50.3],
+  [55.1, 58.6]
+ ],
+ "box": [
+  [11.567, 13.937],
+  [48.0, 50.2]
+ ],
  "music_level": 0.24,
  "bpm": 135.6
 }
