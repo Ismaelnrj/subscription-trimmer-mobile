@@ -88,10 +88,11 @@ tell: `references/screens.md`.
 | Card | `#FFFFFF` | No outline in light (`cardBorder`); dark keeps its outline |
 | Rule | `#E2E6E9` | Hairlines, dividers, control borders |
 | Slate | `#52616B` | Secondary text |
-| Soft Mint | `#55C6A3` | The button to press (navy label), and marks. Never type |
+| Warm Apricot | `#FFB56B` | The button to press (navy label), nothing else |
+| Soft Mint | `#55C6A3` | The logo and good news. Never type |
 | Deepened Mint | `#1F7A62` | When type must read as mint. 4.78:1 on the ground, 5.23:1 on a card |
-| Warm Amber | `#E6A34A` | Text version `#96631B` |
-| Muted Coral | `#D96B62` | Text version `#B8473D`, **not `#C4544A`** (4.12:1, 3.93:1 on `dangerLight`) |
+| Warm Amber | `#E6A34A` | Retired from the app and the site 2026-12-30: too close to the button |
+| Muted Coral | `#D96B62` | The one alarm. Text version `#B8473D`, **not `#C4544A`** (4.12:1, 3.93:1 on `dangerLight`) |
 
 One brand system everywhere: the site, videos and carousels use this palette
 too. The cream `#F7F6F1` is retired except on the launch screen of builds 40
@@ -100,15 +101,22 @@ and 41; `__tests__/landing-palette.test.js` keeps it off the website.
 Every measured pairing: `references/palette.md`. Why each colour rule exists:
 `references/colour.md`.
 
-## Mint
+## The button, the alarm and mint
 
-- **The bright 10 is the button to press** (the owner, 2026-12-27, 60-30-10):
-  ground and cards are the 60, Ink Navy the 30 (the stage, chosen states, text),
-  and `c.action` fills a screen's main button under a `c.onAction` navy label,
-  7.0:1, the same in both themes. Everything beside it is outlined or plain
-  text; a button that cannot be pressed yet is outlined too. Never for a chosen
-  state. `__tests__/one-main-action.test.js` holds it.
-- **Any other mint means good news and nothing else**: money a person keeps, or
+- **The bright 10 is the button to press, and it is Warm Apricot** (the owner,
+  2026-12-27, 60-30-10; apricot "exclusively for primary actions" since
+  2026-12-30, mint before): ground and cards are the 60, Ink Navy the 30 (the
+  stage, chosen states, text), and `c.action` fills a screen's main button under
+  a `c.onAction` navy label, 8.4:1, the same in both themes. Everything beside it
+  is outlined or plain text; a button that cannot be pressed yet is outlined too.
+  Never for a chosen state. `__tests__/one-main-action.test.js` holds it.
+- **One alarm colour, coral (`danger`), used rarely**: a trial with 3 days or
+  less, a budget from 80%, an error, a delete. There is no amber in the app: in
+  dark it was the button's colour (2.9 apart; coral is 15). A notice that is not
+  urgent (verify your email, the Premium label) is ink.
+- The website's install and sign up buttons are the app's button; a test reads
+  the colour from `lib/theme.ts`.
+- **Mint means good news and nothing else**: money a person keeps, or
   something done and fine. Emphasis (a switch that is on, a tick, a selected
   item, an icon) takes ink. `__tests__/mint-only-for-good-news.test.js` lists
   every allowed place with its reason. A flat design needs hierarchy and

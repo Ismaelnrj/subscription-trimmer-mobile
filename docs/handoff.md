@@ -1,7 +1,7 @@
 # Session handoff
 
-Written: 2026-12-28, late evening UTC, by the Claude session on `claude/tender-johnson-o9n236`.
-Read this right after CLAUDE.md. It can be stale: check `git log --since=2026-12-28`
+Written: 2026-12-30, afternoon UTC, by the Claude session on `claude/tender-johnson-o9n236`.
+Read this right after CLAUDE.md. It can be stale: check `git log --since=2026-12-30`
 before trusting it, and REWRITE it (do not append) before a session ends.
 `docs/history.md` stays the append only log; this file is only "where we are".
 
@@ -19,14 +19,16 @@ passes, stay on this model. Levers: `trimio-lean`, "The weekly budget".
 - THE AUDIT and THE DESIGN PASS (2026-12-27) are on master. The audit's backend half went
   out with the push, the app half with that update (history: THE DEEP AUDIT; THE DESIGN
   PASS IS APPROVED). The main button is
-  now Soft Mint with a navy label (`action`, `onAction`); chosen states stay navy.
+  Warm Apricot with a navy label since 2026-12-30 (`action`, `onAction`), coral the one alarm,
+  amber gone, the website the same (history: APRICOT IS THE BUTTON); chosen states stay navy.
   Also in that update: trials first and Add in the dashboard's header, from the owner's
   `Trimio_UI.md` (history: TRIALS FIRST, AND ADD IN THE HEADER).
   THE FOUR QUESTIONS with an offer that can be skipped are published and the save buttons
   too, BUT NEW INSTALLS DO NOT SEE THE QUESTIONS YET: their first launch runs build 44's own
   bundle (history: THE FOUR QUESTIONS PUBLISH LANDED).
-  BUILD 45 IS PREPARED on master (1.0.8, versionCode 45, runtime kept 1.0.6), with five fixes
-  from a recheck of the app (history: BUILD 45 IS PREPARED). Not built, not published.
+  BUILD 45 IS PREPARED on master (1.0.8, versionCode 45, runtime kept 1.0.6), with six fixes
+  from a recheck of the app (history: BUILD 45 IS PREPARED; A SCREEN OPEN AT LAUNCH) and the
+  new colours. Not built, not published.
 - SITE: the owner's website audit is applied (history: THE WEBSITE AUDIT IS APPLIED). Facts
   live in `tools/site-content.json`; null shows nothing. 24.99 a year and 3.99 a month are
   shown since 2026-12-28; lifetime waits for the owner. Real app screenshots, every Play button carries `utm_source=site`. Google Ads not
@@ -70,6 +72,9 @@ passes, stay on this model. Levers: `trimio-lean`, "The weekly budget".
 
 ## 4. Changes made
 
+2026-12-30: a screen open at launch no longer spins, `3fa5cbb7`; apricot buttons, coral
+alarms and the website to match.
+
 2026-12-28: website prices, `09d5fe33`; the four questions and the skippable offer, with
 the server keeping the 31st; the recheck's five fixes, `c13c771f` to `73775728`; build 45.
 
@@ -84,7 +89,8 @@ and trials first, `f148742e`, both merged at the owner's yes; the save buttons, 
 - Two of my own changes were wrong and the code review or the pictures caught them: a zero
   total leading the recommendations while loading, and a glow that ended in a visible edge
   (the web gradient ignores the end point's distance, Android does not).
-- Screens spinning in the preview were the API's 60 requests a minute limit, not a bug.
+- Screens spinning in the preview were first put down to the API's 60 requests a minute limit.
+  That only exposed it: a real bug, fixed 2026-12-30 (history: A SCREEN OPEN AT LAUNCH).
 - NOT CHECKED ON A PHONE, trials first: at 150% text a monthly total over 1,000 (Android
   should shrink it, the browser cut it) and the German tab labels, which touch.
 - `vidiq_instagram_publish_reel` is gone; the draft tool carries the AI label.

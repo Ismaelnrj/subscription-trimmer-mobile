@@ -11286,3 +11286,22 @@ FIX: `setUser(user, true)` from `restoreToken` does not clear when nobody was si
 because everything asked so far used that same session. A sign in still clears, so no account
 reads another's list (walked: A refused, B signs in, only B's rows). Eight launches of eight
 load after it, with one list request each; the saved offline copy still opens.
+
+## 2026-12-30: APRICOT IS THE BUTTON, CORAL IS THE ALARM
+
+- The owner asked for "Warm Apricot #FFB56B exclusively for primary actions" instead of the
+  mint. First answer: no, because the amber warnings were almost that colour in dark (2.9
+  apart, OKLab x100). Their answer: change the alarm "for a more alarming one without creating
+  fear". That removed the objection, and the pictures agreed. "Yes, do both and merge to
+  master, also change the website to match the app."
+- `action` is `#FFB56B` in both themes, navy label 8.4:1. The amber `warning` tokens are gone
+  from `lib/theme.ts`. Coral (`danger`; in dark `#F47878`, 15 from apricot, 12 for red green
+  colour blindness) is for a trial with 3 days or less (a pill on the dashboard), a budget from
+  80%, errors and deletes. Everything else that was amber is ink: 9 days left, the Premium
+  label, verify your email, stars, the free plan bar until it is full.
+- THE SITE: install, sign up and sign in buttons are apricot on the home pages, 12 guide pages
+  and 4 articles; the four app pictures in `backend/site/` were taken again from the real app
+  (they were from 16 December) and carry `?v=2`, because pictures are cached for a week.
+- NOT CHANGED: the Play listing's screenshots and older posts still show mint buttons; the
+  emails keep navy buttons. No evidence that either colour brings more payments: the bar stays
+  2 of the next 30 new accounts, who all see apricot from build 45 on.

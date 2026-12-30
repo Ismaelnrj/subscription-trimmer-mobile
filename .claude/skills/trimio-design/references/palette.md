@@ -16,7 +16,8 @@ suspect drift.
 | Soft Mint | `#55C6A3` | The logo, and good news only. Never text, never behind white |
 | Deepened Mint | `#1F7A62` | Good news that is text, on a light ground |
 | Dark ink | `#F2F1EC` | Dark theme text AND primary since 2026-11-12. Dark primary was `#2F8E71`, still the notification tint in app.json |
-| Warm Amber | `#E6A34A` | Ornament |
+| Warm Apricot | `#FFB56B` | The button to press, nothing else. Navy on it 8.41:1, 1.59:1 on the ground |
+| Warm Amber | `#E6A34A` | Retired 2026-12-30: too close to the button |
 | Amber text | `#96631B` | Amber that carries text on light |
 | Muted Coral | `#D96B62` | Ornament |
 | Coral text | `#B8473D` | Coral that carries text on light (`danger`). Not `#C4544A`, see below |

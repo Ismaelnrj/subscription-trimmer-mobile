@@ -24,6 +24,7 @@ PALETTE = {
     "Slate":          "#52616B",
     "Soft Mint":      "#55C6A3",
     "Deepened Mint":  "#1F7A62",
+    "Warm Apricot":   "#FFB56B",
     "Warm Amber":     "#E6A34A",
     "Amber text":     "#96631B",
     "Muted Coral":    "#D96B62",

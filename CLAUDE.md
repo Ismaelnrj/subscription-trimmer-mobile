@@ -338,8 +338,9 @@ Keep this short and current. As of 2026-12-28.
 
 - THE FOUR QUESTIONS before sign up and an offer that can be skipped are published, BUT a
   fresh install from Play still opens build 44's old onboarding [grep: A FRESH INSTALL OPENS THE BUNDLE BAKED INTO ITS BUILD].
-  BUILD 45 (1.0.8, runtimeVersion KEPT 1.0.6) is on master with five fixes from a recheck,
-  waiting for the owner's `eas update`, Codemagic and Play [grep: BUILD 45 IS PREPARED].
+  BUILD 45 (1.0.8, runtimeVersion KEPT 1.0.6) is on master with six fixes from a recheck
+  and the apricot buttons, waiting for the owner's `eas update`, Codemagic and Play
+  [grep: BUILD 45 IS PREPARED] [grep: APRICOT IS THE BUTTON, CORAL IS THE ALARM].
   AGREED (owner, 2026-12-28): if none of the next 30 new accounts (that saw the offer) pays,
   new accounts must subscribe after their 14 free days, no card at the start; existing accounts
   keep the free version; bar 2 of 30 paid [grep: THE FOUR QUESTIONS AND THE OFFER YOU CAN SKIP].
@@ -716,6 +717,8 @@ A rule a test can enforce lives in a test, not here (pstack's no-prose): see
 - Nothing puts text on or in `primary`; a RefreshControl sets
   `progressBackgroundColor`. [grep: No screen now puts text on or]
 - Montserrat through `type`; a bare fontWeight is Roboto. [grep: a fontWeight with no family]
+- Apricot `#FFB56B` is only the button to press, app and site; coral is the one alarm,
+  used rarely; no amber (owner, 2026-12-30). [grep: APRICOT IS THE BUTTON, CORAL IS THE ALARM]
 - The launch ground follows the build: grey from build 42, cream on 40 and 41,
   chosen by `nativeBuild()`. [grep: THE GROUND FOLLOWS THE BUILD]
 - While runtimeVersion is shared with older builds, a native module is loaded
