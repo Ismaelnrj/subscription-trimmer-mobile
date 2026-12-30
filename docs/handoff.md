@@ -97,6 +97,9 @@ and trials first, `f148742e`, both merged at the owner's yes; the save buttons, 
 
 One task per chat.
 
+0. THE PLAY SCREENSHOTS, third set (build 45's look, English and German), are in
+   `store-assets/screenshots/`, waiting for the owner's upload in Play Console. First they
+   write down the store listing conversion of the last 28 days; read it again 28 days after.
 1. BUILD 45 IS LIVE. Still open: whether the owner's own account queues its reminders on it
    (the screenshot said 0, right for an account with no subscriptions); a real reminder tapped
    on a phone; the test account's sign up time, so it is left out of the 30; then

@@ -343,6 +343,8 @@ Keep this short and current. As of 2026-12-30.
   AGREED (owner, 2026-12-28): if none of the next 30 new accounts (that saw the offer) pays,
   new accounts must subscribe after their 14 free days, no card at the start; existing accounts
   keep the free version; bar 2 of 30 paid [grep: THE FOUR QUESTIONS AND THE OFFER YOU CAN SKIP].
+- THE PLAY SCREENSHOTS, third set, in build 45's look, six per language, made 2026-12-30, same
+  captions; the owner uploads them [grep: THE THIRD PLAY SCREENSHOT SET].
 - THE WEBSITE AUDIT is applied (2026-12-27), the monthly and yearly price shown since
   2026-12-28; lifetime, testimonials, user count and founder
   photo are null in `tools/site-content.json` until the owner gives them, never invented

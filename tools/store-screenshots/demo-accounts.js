@@ -2,15 +2,16 @@
 // Netflix renews in exactly 3 days, the default reminder lead, so the first frame's
 // reminder ("renews in 3 days", sent today) agrees with the dashboard beside it.
 const base = 'http://127.0.0.1:3000/api';
-const [lang, out] = process.argv.slice(2);
-const day = (n) => new Date(Date.now() + n * 86400000).toISOString().slice(0, 10);
+// Usage: node demo-accounts.js <lang> <token file> <shot day, 2027-01-08>
+const [lang, out, shotDay] = process.argv.slice(2);
+const day = (n) => new Date(Date.parse(shotDay + 'T12:00:00Z') + n * 86400000).toISOString().slice(0, 10);
 const SETS = {
   de: { cur: 'EUR', name: 'Lena', rows: [
     ['Netflix Standard', 15.99, 'streaming', 3],
     ['Spotify Premium', 12.99, 'entertainment', 6],
     ['Amazon Prime', 8.99, 'streaming', 11],
     ['YouTube Premium', 14.99, 'entertainment', 17],
-    ['Xbox Game Pass Ultimate', 20.99, 'entertainment', 4, 4],
+    ['Xbox Game Pass Ultimate', 20.99, 'entertainment', 2, 2],
     ['Fitnessstudio', 29.90, 'fitness', 23],
   ] },
   en: { cur: 'USD', name: 'Sam', rows: [
@@ -18,7 +19,7 @@ const SETS = {
     ['Spotify Premium', 12.99, 'entertainment', 6],
     ['Amazon Prime', 14.99, 'streaming', 11],
     ['Microsoft 365 Personal', 6.99, 'software', 17],
-    ['Xbox Game Pass Ultimate', 22.99, 'entertainment', 4, 4],
+    ['Xbox Game Pass Ultimate', 22.99, 'entertainment', 2, 2],
     ['Gym', 39.00, 'fitness', 23],
   ] },
 };

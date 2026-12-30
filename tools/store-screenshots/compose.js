@@ -1,6 +1,6 @@
 // Composes the 1080x1920 Play Store frames in store-assets/screenshots from raw
 // app screenshots (see README.md beside this file for where those come from).
-// Usage: node compose.js <lang> <work dir holding raw-<lang>-light/ and raw-<lang>-dark/>
+// Usage: node compose.js <lang> <work dir holding raw-<lang>-light/ and raw-<lang>-dark/> <shot day, 2027-01-08>
 //
 // THE SECOND SET, 2026-11-26, in the look the app now opens with (the Brand
 // panel): the navy stage and its rings behind the phone, the mint lens behind
@@ -13,6 +13,7 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
 const lang = process.argv[2];
 const S = path.resolve(process.argv[3]);
+const shotDay = process.argv[4];
 const cfg = JSON.parse(fs.readFileSync(path.join(__dirname, 'captions.json'), 'utf8'))[lang];
 const url = (p) => `file://${path.join(ROOT, p)}`;
 const font = (w) => `url(${url(`assets/fonts/Montserrat-${w}.ttf`)})`;
@@ -66,7 +67,7 @@ p{text-wrap:pretty;margin:26px 0 0;font-weight:400;font-size:38px;line-height:1.
 .gesture{flex:1;background:${foot.color};display:flex;align-items:center;justify-content:center}
 .gesture span{width:120px;height:5px;border-radius:3px;background:${pill};opacity:.55}
 .note{position:absolute;left:${PHONE_LEFT + BEZEL + 10}px;width:${SCREEN_W - 20}px;box-sizing:border-box;top:${PHONE_TOP + BEZEL + 6}px;
- background:#FFFFFF;border-radius:28px;padding:14px 20px 16px;box-shadow:0 18px 50px rgba(6,13,18,.40)}
+ background:#FFFFFF;border-radius:28px;padding:20px 22px 24px;box-shadow:0 18px 50px rgba(6,13,18,.40)}
 .nhead{display:flex;align-items:center;gap:10px;color:${SLATE};font-size:17px;font-weight:600}
 .nicon{width:26px;height:26px;border-radius:50%;background:#142B3A;display:flex;align-items:center;justify-content:center}
 .nicon img{width:15px;height:16px}
@@ -116,7 +117,7 @@ ${note ? `<div class="note"><div class="nhead"><span class="nicon"><img src="${u
     // the dashboard shows, on the day the screens were shot.
     let note = null;
     if (withNote) {
-      const due = new Date(fs.statSync(shot).mtime.getTime() + 3 * 86400000);
+      const due = new Date(Date.parse(shotDay + 'T12:00:00Z') + 3 * 86400000);
       const n = cfg.notification;
       note = { ...n, body: n.body.replace('{date}', due.toLocaleDateString(n.locale)) };
     }

@@ -11324,3 +11324,20 @@ load after it, with one list request each; the saved offline copy still opens.
 - "Reminders queued: 0, next: none" is what an account with no subscriptions shows. The owner's
   own account showed 2 the same day on build 44. Which account the screenshot is from was asked.
 - The count of 30 new accounts that saw the offer starts here. versionCode 45 is spent.
+
+## 2026-12-30: THE THIRD PLAY SCREENSHOT SET, IN BUILD 45'S LOOK
+
+- The owner's yes to new Play Store screenshots, English and German. Six per language in
+  `store-assets/screenshots/`, 1080x1920, from the real app as in build 45: navy stage, apricot
+  buttons, the coral "2d left" on a trial. Captions, order and demo prices UNCHANGED on
+  purpose: only the look moves, so the store conversion before and after can be compared.
+- The shot day is now a setting (4 January 2027), not today: at the end of December the
+  calendar was empty ahead and Stats had weeks with no bar. The trial has 2 days left, which
+  is what the app draws in coral. Recipe: `tools/store-screenshots/README.md`.
+- Seen on the way: opening the add form from a cold link sends a Premium account with 5 or
+  more rows to the purchase screen, because the list can load before the account. No phone
+  does that (the account is restored before the launch screen lifts and every way in is a tap),
+  so the app was left alone and the script taps the button.
+- NOT UPLOADED: the owner does it in Play Console, after writing down the store listing
+  conversion of the last 28 days. Read it again 28 days later; at this traffic it is a
+  direction, not a proof.
