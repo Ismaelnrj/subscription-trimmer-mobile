@@ -117,4 +117,11 @@ describe("apricot is the button and nothing else", () => {
     expect(read("app/(tabs)/index.tsx")).toMatch(/days <= 3 && styles\.trialClose/);
     expect(read("app/(tabs)/subscriptions.tsx")).toMatch(/color: trialDaysLeft <= 3 \? c\.danger : c\.text,/);
   });
+
+  /* The code review's catch, 2026-12-30: the server calls such a trial
+     "medium", so Alerts drew it plain while the dashboard drew it coral. */
+  it("a trial about to charge is coral in Alerts too, whatever its severity", () => {
+    expect(read("app/alerts.tsx")).toMatch(/alert\.severity === "high" \|\| alert\.type === "trial_alert" \? c\.danger/);
+    expect(read("backend/server.js")).toMatch(/if \(trialDays >= 0 && trialDays <= 3\) \{\s*alerts\.push\(\{[\s\S]{0,60}?\s*type: 'trial_alert'/);
+  });
 });

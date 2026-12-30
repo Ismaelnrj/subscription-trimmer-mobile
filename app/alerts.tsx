@@ -50,8 +50,10 @@ export default function AlertsScreen() {
   /* From the theme, never fixed hex: low severity was Tailwind blue
      (#3B82F6 on a #DBEAFE badge), off palette in light and a pale block on
      the dark card. */
-  const toneOf = (severity: string) =>
-    severity === "high" ? c.danger : severity === "medium" ? c.text : c.textSecondary;
+  // The server sends trial_alert only at 3 days or less, as "medium" until the
+  // last day: coral here too, the same as on the dashboard.
+  const toneOf = (alert: { severity: string; type?: string }) =>
+    alert.severity === "high" || alert.type === "trial_alert" ? c.danger : alert.severity === "medium" ? c.text : c.textSecondary;
 
   return (
     <>
@@ -80,7 +82,7 @@ export default function AlertsScreen() {
                to the whole list. The title already names the service. */
             <View style={styles.card}>
               {alerts.map((alert: any, i: number) => {
-                const tone = toneOf(alert.severity);
+                const tone = toneOf(alert);
                 const body = (
                   <>
                     <MaterialCommunityIcons name={getAlertIcon(alert.type)} size={20} color={tone} style={styles.icon} />
