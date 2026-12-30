@@ -520,9 +520,9 @@ Keep this short and current. As of 2026-12-30.
   2026-12-22, 94 credits, on the review page [grep: ANIME EPISODES 5 TO 9 ARE MADE]. EPISODE 9
   (Chess.com) PUBLIC 2026-12-23 with the AI disclosure, `wVUz-eqvAyc`, bar 30 search views by
   2027-01-06 PASSED (175 by 26 December); EPISODE 7 (Adobe) PUBLIC 2026-12-28, `Llij_kYOlis`, same bar by 2027-01-11
-  [grep: THE ADOBE EPISODE IS PUBLIC]; 5, 6 and 8 REBUILT 2026-12-30 with open and closed loops, 0 credits,
-  wait for a yes each, in the order ChatGPT, CapCut, Canva, because each ends on the next
-  [grep: OPEN AND CLOSED LOOPS IN EVERY NEW VIDEO]. CHANNEL READ the same day: search carries it, the
+  [grep: THE ADOBE EPISODE IS PUBLIC]; 5, 6 and 8 REBUILT 2026-12-30 with open and closed loops, 0 credits
+  [grep: OPEN AND CLOSED LOOPS IN EVERY NEW VIDEO]; 5 (ChatGPT) PUBLIC the same day, `ViJ5ur7OY6w`, read 2027-01-06
+  [grep: ANIME EPISODE 5 IS PUBLIC ON YOUTUBE]; CapCut then Canva wait for a yes each, in that order: each ends on the next. CHANNEL READ the same day: search carries it, the
   Play link is not reached [grep: THE CHANNEL CHECK, SEARCH WORKS AND THE LINK IS NOT REACHED]. THE LONG 16:9 MIA VIDEO
   (six free trials, 0 credits), `TTWW1MIhsHQ`, PRIVATE since 2026-12-29 at the owner's word ("really bad")
   [grep: THE FIRST LONG VIDEO IS PRIVATE]; the new one, "The Wooden
@@ -775,6 +775,8 @@ A rule a test can enforce lives in a test, not here (pstack's no-prose): see
   first, premium only for the shot a video stands on. [grep: HIGGSFIELD AT THE HIGHEST QUALITY]
   The best AND the cheapest: Muse Video 2.0 (1 credit a second) is the default
   clip model (owner, 2026-12-21). [grep: MUSE VIDEO 2.0 IS THE DEFAULT]
+  Once Higgsfield is no longer available: the repo Anil-matcha/Open-Generative-AI (owner,
+  2026-12-30); the app is free, its cloud models are not. [grep: AFTER HIGGSFIELD, THE OPEN GENERATIVE AI REPO]
 - No TikTok: do not recommend or plan for it unless the owner raises it.
   [grep: NO TIKTOK, the owner]
 - Generated video never shows the app, a screen or a wordmark; real

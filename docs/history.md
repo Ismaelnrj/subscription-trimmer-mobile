@@ -11370,3 +11370,29 @@ load after it, with one list request each; the saved offline copy still opens.
   against 38% on Chess.com. Under 38%: the app goes back to the end.
 - READ THE SAME DAY: the dragon `--jGZdv6z5w` 8 views against its bar of over 50, missed;
   episode 1 `jsuWmnUPEig` 3 and episode 2 `_16T_IkzvN0` 9.
+
+## 2026-12-30: ANIME EPISODE 5 IS PUBLIC ON YOUTUBE
+
+- The owner's "Yes" to the ChatGPT Short on the Trimio channel, public with the AI label, and to
+  a force push of this chat's branch (one commit of its own, `8347aca1`, rebased to `6645982d`
+  with the lease pinned; master was never forced).
+- https://www.youtube.com/watch?v=ViJ5ur7OY6w, vidIQ post `25c9dcde-e9e4-4930-a918-cb062be6479e`,
+  stored copy read back by sha256, oEmbed 200, Howto & Style, 0 credits.
+- READ 2027-01-06: at least half still watching at 14 s, where the app appears (Chess.com: 38% at
+  its app card). It ends on "Next trap: CapCut", so CapCut comes next, about 1 January, on its own yes.
+
+## 2026-12-30: AFTER HIGGSFIELD, THE OPEN GENERATIVE AI REPO
+
+- The owner, with a screenshot of `Anil-matcha/Open-Generative-AI`: "use that repo to create the
+  video in the future , once the higgsfield is no longer available." Until then Higgsfield stays
+  (Plus plan, 420.55 credits that day). Nothing installed, no account made, no code run.
+- READ IN THE REPO (`d7c7de5`): the APP is free (MIT), the videos are not. Its cloud models go
+  through MuAPI with an `x-api-key` and prepaid credits. Free means a local engine, Wan2GP, on a
+  computer with a CUDA or ROCm card; its lightest video model is 480p and wants about 8 GB of
+  video memory. Neither runs in this cloud session today: `api.muapi.ai` is not an allowed host.
+- MUSE VIDEO 2.0, Mia's model, is NOT in its list (Muse images only). It has MiniMax H3, Seedance 2,
+  Kling and HappyHorse. MuAPI's own page asks $0.08 to $0.18 a second for MiniMax H3, so about
+  2 to 4 dollars for the 22 seconds of clips in one Short, vendor prices, to be read again.
+- WHEN THE DAY COMES: the owner's MuAPI account and key (saved as a credential, never in the
+  repo), the host allowed, then one 5 second Mia test from her character sheet against an old
+  clip before any episode. vidIQ also sells Muse Video 2.0, for its own credits: compare then.

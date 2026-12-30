@@ -39,13 +39,14 @@ passes, stay on this model. Levers: `trimio-lean`, "The weekly budget".
 - YOUTUBE is the anime chat's (Mia): episodes 1, 2, 3 and 9, the dragon
   and both Christmas Shorts are public. Titles stay until a video is 7 days old, and Chess.com
   took off in search (history: TITLES STAY, AND CHESS.COM TOOK OFF). Episode 7 (Adobe) is public since 28 December (`Llij_kYOlis`);
-  4 waits for a yes; 5, 6 and 8 were rebuilt 2026-12-30 with open and closed loops and wait for a yes each,
-  in that order (history: OPEN AND CLOSED LOOPS IN EVERY NEW VIDEO). The new long video, "The Wooden Horse" (58 s,
+  4 waits for a yes; 5, 6 and 8 were rebuilt 2026-12-30 with open and closed loops (history: OPEN AND
+  CLOSED LOOPS IN EVERY NEW VIDEO): 5 (ChatGPT) is public since that day, `ViJ5ur7OY6w`, read it 01-06
+  (half still watching at 14 s); 6 (CapCut) then 8 (Canva) wait for a yes each. The new long video, "The Wooden Horse" (58 s,
   `tools/reels/anime/make_wide.py`, `long02.json`), is public since 29 December (`k-BP3LAiTj8`); the first long video
   (`TTWW1MIhsHQ`) is private since the same day, at the owner's word. The German Short: "Not yet, maybe
   later" (owner), do not ask.
 - CREDITS: Higgsfield December 579.45 of 400, so nothing more this month without the
-  owner's word; 120 a month from January. vidIQ renews 2027-01-13.
+  owner's word; 120 a month from January. After Higgsfield: Open-Generative-AI (history: AFTER HIGGSFIELD). vidIQ renews 2027-01-13.
 - SCHEDULED TASKS: none live.
 
 ## 3. Active files
