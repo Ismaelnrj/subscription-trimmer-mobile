@@ -334,13 +334,12 @@ history. It had reached 505 KB, about 126,000 tokens read into every session.
 
 ## Current state
 
-Keep this short and current. As of 2026-12-28.
+Keep this short and current. As of 2026-12-30.
 
-- THE FOUR QUESTIONS before sign up and an offer that can be skipped are published, BUT a
-  fresh install from Play still opens build 44's old onboarding [grep: A FRESH INSTALL OPENS THE BUNDLE BAKED INTO ITS BUILD].
-  BUILD 45 (1.0.8, runtimeVersion KEPT 1.0.6) is on master with six fixes from a recheck
-  and the apricot buttons; the owner is building it on Codemagic since 2026-12-30, then Play
-  [grep: BUILD 45 IS PREPARED] [grep: APRICOT IS THE BUTTON, CORAL IS THE ALARM].
+- BUILD 45 IS IN PRODUCTION ON PLAY since 2026-12-30 (owner's report, internal test done;
+  versionCode 45 SPENT, next is 46): 1.0.8, runtimeVersion KEPT 1.0.6, the first build whose
+  fresh installs open the four questions and the offer that can be skipped, with the recheck's
+  fixes and the apricot buttons [grep: BUILD 45 IS IN PRODUCTION] [grep: APRICOT IS THE BUTTON, CORAL IS THE ALARM].
   AGREED (owner, 2026-12-28): if none of the next 30 new accounts (that saw the offer) pays,
   new accounts must subscribe after their 14 free days, no card at the start; existing accounts
   keep the free version; bar 2 of 30 paid [grep: THE FOUR QUESTIONS AND THE OFFER YOU CAN SKIP].
@@ -356,10 +355,9 @@ Keep this short and current. As of 2026-12-28.
   Builds 40 to 42 stay on the age check, `01a27a11-264f-7109-ba5e-faee8d035ff2` of
   2026-12-15T14:17:53.999Z, their last [grep: THE AGE CHECK PUBLISH LANDED].
   The owner reported setting `MIN_ANDROID_VERSION_CODE=42` in Railway (not
-  read from here), so builds 40 and 41 are asked to update; it goes to 44 on or
-  after 2026-12-30.
-- BUILD 44 IS LIVE ON PLAY at 100% since 2026-12-16 (owner's report; versionCode
-  44 SPENT, next is 45) [grep: BUILD 44 IS LIVE ON PLAY, AT 100%].
+  read from here), so builds 40 and 41 are asked to update; it goes straight to 45 a day
+  or two after build 45 is at 100%.
+- BUILD 44 IS LIVE ON PLAY at 100% since 2026-12-16 to 2026-12-30 (owner's report) [grep: BUILD 44 IS LIVE ON PLAY, AT 100%].
   BEFORE IT, BUILD 42 (owner's report 2026-11-26): 1.0.5, runtimeVersion KEPT at
   1.0.1, the launch screen on the light ground, the launch motion, Play Age
   Signals 0.0.6 in `modules/trimio-age-signals` with no prompt anywhere yet (see

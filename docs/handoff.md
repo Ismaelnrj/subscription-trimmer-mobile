@@ -14,8 +14,8 @@ passes, stay on this model. Levers: `trimio-lean`, "The weekly budget".
 
 ## 2. Current state
 
-- APP: build 44 (1.0.7, runtime 1.0.6) live on Play at 100% since 2026-12-16; phones on
-  update `01a2c6dc-...` (2026-12-30T12:11:02Z, from `d79ccc58`). Next versionCode 45.
+- APP: build 45 (1.0.8, runtime 1.0.6) in production since 2026-12-30, build 44 before it; build 44 phones on
+  update `01a2c6dc-...` (2026-12-30T12:11:02Z, from `d79ccc58`). Next versionCode 46.
 - THE AUDIT and THE DESIGN PASS (2026-12-27) are on master. The audit's backend half went
   out with the push, the app half with that update (history: THE DEEP AUDIT; THE DESIGN
   PASS IS APPROVED). The main button is
@@ -23,12 +23,8 @@ passes, stay on this model. Levers: `trimio-lean`, "The weekly budget".
   amber gone, the website the same (history: APRICOT IS THE BUTTON); chosen states stay navy.
   Also in that update: trials first and Add in the dashboard's header, from the owner's
   `Trimio_UI.md` (history: TRIALS FIRST, AND ADD IN THE HEADER).
-  THE FOUR QUESTIONS with an offer that can be skipped are published and the save buttons
-  too, BUT NEW INSTALLS DO NOT SEE THE QUESTIONS YET: their first launch runs build 44's own
-  bundle (history: THE FOUR QUESTIONS PUBLISH LANDED).
-  BUILD 45 IS PREPARED on master (1.0.8, versionCode 45, runtime kept 1.0.6), with six fixes
-  from a recheck of the app (history: BUILD 45 IS PREPARED; A SCREEN OPEN AT LAUNCH) and the
-  new colours. Published over the air 2026-12-30; the owner is building it on Codemagic.
+  THE FOUR QUESTIONS with an offer that can be skipped: seen by every fresh install since
+  build 45 (history: BUILD 45 IS IN PRODUCTION). The count of 30 new accounts starts there.
 - SITE: the owner's website audit is applied (history: THE WEBSITE AUDIT IS APPLIED). Facts
   live in `tools/site-content.json`; null shows nothing. 24.99 a year and 3.99 a month are
   shown since 2026-12-28; lifetime waits for the owner. Real app screenshots, every Play button carries `utm_source=site`. Google Ads not
@@ -101,12 +97,11 @@ and trials first, `f148742e`, both merged at the owner's yes; the save buttons, 
 
 One task per chat.
 
-1. BUILD 45 IS THE OWNER'S TO SHIP: the update landed 2026-12-30, Codemagic is running. Left:
-   a real reminder tapped on the phone (the next one is due 2027-01-13), Play's internal test (the
-   notification question, Google sign in, Play's prices), then production. Test accounts are
-   left out of the 30. It is also the first real run of Play's in-app update prompt on a
-   build 44 phone. Record that versionCode 45 is spent. Afterwards bump
-   axios to 1.22, in its own commit.
+1. BUILD 45 IS LIVE. Still open: whether the owner's own account queues its reminders on it
+   (the screenshot said 0, right for an account with no subscriptions); a real reminder tapped
+   on a phone; the test account's sign up time, so it is left out of the 30; then
+   `MIN_ANDROID_VERSION_CODE` 45 in Railway a day or two after 100%. Bump axios to 1.22, in its
+   own commit, with the next app work.
    THE PRICE: lifetime is 29.99 by the owner's word and 30.99 on Play; once they settle it,
    fill `lifetime` in `tools/site-content.json` and rebuild.
    THEN COUNT: 30 new accounts that saw the offer (`/api/admin/funnel`, PostHog
@@ -121,7 +116,7 @@ One task per chat.
    episode 3 was due 12-26 (211 views, skip under 50%); C02 to C06 at 7 days, 12-30 to
    01-02; Linktree 42 views and 5 clicks by 12-31; anime episode 3 by 01-05 and 9 by
    01-06, 30 search views each; The Wooden Horse 01-26 (100 views, half watched, 3 link taps); the Instagram strategy 01-30.
-5. Owner's items: `MIN_ANDROID_VERSION_CODE` 44 in Railway on or after 12-30; Linktree's
+5. Owner's items: Linktree's
    first button to the tagged Play link; the profile name and bio
    (`tools/reels/bio.txt`); Search Console; Bing Webmaster Tools;
    for the site: three real testimonials, a founder photo and link, the active user count.

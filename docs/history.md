@@ -11313,3 +11313,14 @@ load after it, with one list request each; the saved offline copy still opens.
   updates "up to date". From `d79ccc58`, master since 11:45:16Z. It carries the apricot
   buttons, the coral alarms, the six fixes of the recheck and the launch fix `3fa5cbb7`.
 - The owner started build 45 on Codemagic the same day.
+
+## 2026-12-30: BUILD 45 IS IN PRODUCTION
+
+- The owner's report ("in production! Internal, was done!"); the rollout percentage was not
+  said. Build Info screenshot: 1.0.8, native build 45, runtime 1.0.6, embedded launch true,
+  bundle `ee5b2ebe-8ed4-406e-be30-49ea721b9440` made `2026-12-30T12:19:30.061Z`, Play updates
+  "up to date", notifications allowed. Embedded is right: the bundle inside is newer than the
+  12:11Z publish, and both carry the same app code (`d79ccc58`).
+- "Reminders queued: 0, next: none" is what an account with no subscriptions shows. The owner's
+  own account showed 2 the same day on build 44. Which account the screenshot is from was asked.
+- The count of 30 new accounts that saw the offer starts here. versionCode 45 is spent.
