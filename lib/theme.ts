@@ -93,11 +93,20 @@ import { useThemeStore } from "./theme-store";
  *
  * ACTION, the 10 of 60-30-10 (the owner, 2026-12-27: "the call to action
  *   should be more clear", "a brighter colour", "keeping the branding intact").
- *   The ground and cards are the 60, Ink Navy the 30, and Soft Mint fills the
- *   button a screen wants pressed, the same in both themes. Its label, icon
- *   and spinner are `onAction`: navy on mint is 7.0:1, white on mint is 2.1:1.
- *   Never for a chosen state, a tick or type.
- *   __tests__/one-main-action.test.js keeps it to buttons. */
+ *   The ground and cards are the 60, Ink Navy the 30, and Warm Apricot fills
+ *   the button a screen wants pressed, the same in both themes. It was Soft
+ *   Mint until 2026-12-30, when the owner chose apricot "exclusively for
+ *   primary actions". Its label, icon and spinner are `onAction`: navy on
+ *   apricot is 8.4:1. Never for a chosen state, a tick or type.
+ *   __tests__/one-main-action.test.js keeps it to buttons.
+ *
+ * ONE ALARM COLOUR, `danger` (coral), the same day. The amber `warning` is
+ *   gone: in dark it was almost the button's own colour (2.9 apart, where
+ *   coral is 15), so a trial about to charge looked like something to press.
+ *   Coral is for what needs somebody soon: a trial with 3 days or less, a
+ *   budget from 80%, an error, a delete. Everything else that was amber (the
+ *   Premium label, "Verify your email", stars) is ink. Dark coral moved from
+ *   #F0857A to #F47878, a little further from apricot: 5.89:1 on the card. */
 export const LIGHT = {
   bg: "#F3F5F6",
   card: "#FFFFFF",
@@ -110,14 +119,11 @@ export const LIGHT = {
   primaryLight: "#E7EBEE",
   accent: "#55C6A3",
   accentLight: "#DDF4EC",
-  action: "#55C6A3",
+  action: "#FFB56B",
   onAction: "#142B3A",
   danger: "#B8473D",
   dangerLight: "#FBEEEC",
   dangerBorder: "#F0CFCA",
-  warning: "#96631B",
-  warningLight: "#FDF3E4",
-  warningBorder: "#F0DDBA",
   success: "#1F7A62",
   inputBg: "#FFFFFF",
   placeholder: "#67717A",
@@ -145,14 +151,11 @@ export const DARK = {
   primaryLight: "#22323C",
   accent: "#55C6A3",
   accentLight: "#16342C",
-  action: "#55C6A3",
+  action: "#FFB56B",
   onAction: "#142B3A",
-  danger: "#F0857A",
+  danger: "#F47878",
   dangerLight: "#3A201D",
   dangerBorder: "#5C302B",
-  warning: "#EFB264",
-  warningLight: "#3A2C14",
-  warningBorder: "#5C4520",
   success: "#55C6A3",
   inputBg: "#16242E",
   placeholder: "#8695A0",

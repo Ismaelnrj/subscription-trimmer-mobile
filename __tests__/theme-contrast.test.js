@@ -64,10 +64,11 @@ const PAIRS = [
   ["placeholder", "inputBg"],
   ["tabBarInactive", "tabBar"], ["tabBarActive", "tabBar"],
   ["success", "bg"], ["success", "card"],
-  // The label on the button a screen wants pressed: navy on mint, 7.0:1.
+  // The label on the button a screen wants pressed: navy on apricot, 8.4:1.
   ["onAction", "action"],
-  ["warning", "bg"], ["warning", "card"], ["warning", "warningLight"],
   ["danger", "bg"], ["danger", "card"], ["danger", "dangerLight"],
+  // The quiet notices that used to be amber (verify your email, blocked reminders).
+  ["text", "primaryLight"],
 ];
 
 for (const [name, palette] of [["LIGHT", LIGHT], ["DARK", DARK]]) {
@@ -77,6 +78,10 @@ for (const [name, palette] of [["LIGHT", LIGHT], ["DARK", DARK]]) {
     });
   });
 }
+
+it("the coral bell on the blocked reminders notice clears 3:1, the floor for an icon", () => {
+  for (const p of [LIGHT, DARK]) expect(ratio(p.danger, p.primaryLight)).toBeGreaterThanOrEqual(LARGE_TEXT);
+});
 
 describe("white on a primary fill, which no call site uses since 2026-11-08", () => {
   it("passes normal text in the light theme", () => {

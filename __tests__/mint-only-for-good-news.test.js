@@ -51,7 +51,7 @@ const ALLOWED = {
     "parsedPreviewText: {": "a pasted email was read: done",
   },
   "app/(tabs)/index.tsx": {
-    "budgetRaw >= 80 ? c.warning : c.success": "spending is well inside the budget",
+    "budgetRaw >= 80 ? c.danger : c.success": "spending is well inside the budget",
   },
   "app/notifications.tsx": {
     'case "payment_received": return c.success;': "a payment went through",
@@ -125,13 +125,12 @@ describe("mint is only used for good news", () => {
   });
 });
 
-// The 2026-11-28 audit: the bar went amber at 70% under "On track" and red at
-// 90% under "Getting close". Colour and words now change at the same points,
-// the 80% Account settings promises and 100%.
+// The 2026-11-28 audit: the bar changed colour at 70% under "On track". It
+// turns coral at the 80% Account settings promises, with the words.
 describe("the budget's colour and words change together", () => {
-  it("at 80% and at 100%", () => {
+  it("at 80%, and the words again at 100%", () => {
     const dash = require("fs").readFileSync(require("path").join(__dirname, "..", "app", "(tabs)", "index.tsx"), "utf8");
-    expect(dash).toMatch(/budgetColor = budgetRaw >= 100 \? c\.danger : budgetRaw >= 80 \? c\.warning : c\.success;/);
+    expect(dash).toMatch(/budgetColor = budgetRaw >= 80 \? c\.danger : c\.success;/);
     expect(dash).toMatch(/budgetStatus = budgetRaw >= 100 \? t\("dashboard\.overBudget"\) : budgetRaw >= 80 \? t\("dashboard\.gettingClose"\)/);
   });
 });

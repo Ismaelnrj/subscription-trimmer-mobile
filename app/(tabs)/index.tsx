@@ -215,10 +215,8 @@ export default function DashboardScreen() {
   const budgetRaw = budgetGoal ? (monthlyTotal / budgetGoal) * 100 : 0;
   const budgetPct = Math.min(budgetRaw, 100);
   /* The colour and the words change at the same points, the ones Account
-     settings promises ("a warning ... when you reach 80% of this limit"). They
-     used to differ: amber from 70% under "On track", red from 90% under
-     "Getting close". */
-  const budgetColor = budgetRaw >= 100 ? c.danger : budgetRaw >= 80 ? c.warning : c.success;
+     settings promises ("a warning ... when you reach 80% of this limit"). */
+  const budgetColor = budgetRaw >= 80 ? c.danger : c.success;
   const budgetStatus = budgetRaw >= 100 ? t("dashboard.overBudget") : budgetRaw >= 80 ? t("dashboard.gettingClose") : t("dashboard.onTrack");
 
   const activeSubIds = new Set((subscriptions as any[]).map((s) => s.id));
@@ -400,10 +398,10 @@ export default function DashboardScreen() {
   const isFirstRun = subscriptions.length === 0;
   const verifyBanner = user && !user.isVerified ? (
     <TouchableOpacity style={styles.verifyBanner} onPress={() => router.push("/verify-email")} accessibilityRole="button">
-      <MaterialCommunityIcons name="email-alert" size={20} color={c.warning} />
+      <MaterialCommunityIcons name="email-alert" size={20} color={c.text} />
       <Text style={styles.verifyBannerText}>{t("dashboard.verifyEmail")}</Text>
       <Text style={styles.verifyBannerLink}>{t("dashboard.verifyLink")}</Text>
-      <MaterialCommunityIcons name="chevron-right" size={18} color={c.warning} />
+      <MaterialCommunityIcons name="chevron-right" size={18} color={c.textSecondary} />
     </TouchableOpacity>
   ) : null;
 
@@ -473,7 +471,6 @@ export default function DashboardScreen() {
               {trialsSoon.map((sub: any, i: number) => {
                 // trialsSoon already filtered these to a readable date in range.
                 const days = daysUntil(sub.trialEndDate) ?? 0;
-                const urgency = days <= 3 ? c.danger : c.warning;
                 return (
                   <TouchableOpacity key={sub.id} style={[styles.row, i > 0 && styles.rowDivider]} onPress={() => router.push(`/subscription-details?id=${sub.id}`)} accessibilityRole="button">
                     <LogoImage name={sub.name} category={sub.category} size={36} />
@@ -483,7 +480,7 @@ export default function DashboardScreen() {
                         <Text style={styles.trialAmount}>
                           {t("dashboard.amountPerCycle", { amount: fmtC(sub.price, sub.currency), cycle: cycleLabel(sub.billingCycle) })}
                         </Text>
-                        <Text style={[styles.trialDeadline, { color: urgency }]}>
+                        <Text style={[styles.trialDeadline, days <= 3 && styles.trialClose]}>
                           {days === 0 ? t("dashboard.today") : t("dashboard.daysLeft", { count: days })}
                         </Text>
                       </View>
@@ -667,7 +664,9 @@ function makeStyles(c: AppColors) {
     trials: { marginBottom: space.l },
     trialFacts: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", columnGap: space.m, marginTop: space.xxs },
     trialAmount: { ...typeScale.heading, ...tabular, color: c.text },
-    trialDeadline: { ...typeScale.heading },
+    trialDeadline: { ...typeScale.heading, color: c.text },
+    // Coral once it is close, plain before: nine days left is not an alarm.
+    trialClose: { color: c.danger, backgroundColor: c.dangerLight, borderRadius: radius.pill, overflow: "hidden", paddingHorizontal: space.m, paddingVertical: space.xxs },
     rowLink: { ...typeScale.bodyStrong, color: c.text, flex: 1 },
     // 48 to press; the negative margin keeps the row the height it was.
     dismiss: { width: 48, height: 48, alignItems: "center", justifyContent: "center", marginVertical: -space.m, marginRight: -space.m },
@@ -688,11 +687,11 @@ function makeStyles(c: AppColors) {
     goalButtonText: { ...typeScale.label, color: c.text },
 
     verifyBanner: {
-      flexDirection: "row", alignItems: "center", gap: space.s, backgroundColor: c.warningLight,
+      flexDirection: "row", alignItems: "center", gap: space.s, backgroundColor: c.primaryLight,
       borderRadius: radius.m, padding: space.m, marginBottom: space.l,
     },
     verifyBannerText: { ...typeScale.caption, color: c.text, flex: 1 },
-    verifyBannerLink: { ...typeScale.label, color: c.warning },
+    verifyBannerLink: { ...typeScale.label, color: c.text },
 
     emptyStateText: { ...typeScale.body, color: c.textSecondary, textAlign: "center" },
     actionButton: { backgroundColor: c.action, borderRadius: radius.m, minHeight: 48, alignItems: "center", justifyContent: "center" },

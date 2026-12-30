@@ -478,7 +478,7 @@ function makeStyles(c: AppColors) {
       ...typeScale.body, ...tabular, color: c.text, backgroundColor: c.inputBg, minHeight: 48,
       borderWidth: 1, borderColor: c.border, borderRadius: radius.m, paddingHorizontal: space.m,
     },
-    needsPrice: { ...typeScale.caption, color: c.warning, marginTop: space.s },
+    needsPrice: { ...typeScale.caption, color: c.text, marginTop: space.s },
     footer: { paddingHorizontal: space.xl, paddingTop: space.m, paddingBottom: space.l },
     button: {
       backgroundColor: c.action, borderRadius: radius.m, minHeight: 56,

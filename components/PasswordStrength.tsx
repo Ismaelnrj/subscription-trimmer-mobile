@@ -23,7 +23,7 @@ export function getPasswordScore(password: string): PasswordScore {
 
 function scoreColor(score: number, c: AppColors): string {
   if (score >= 3) return c.success;
-  if (score === 2) return c.warning;
+  if (score === 2) return c.text;
   if (score === 1) return c.danger;
   return c.border;
 }

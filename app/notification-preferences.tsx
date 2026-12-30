@@ -141,7 +141,7 @@ export default function NotificationPreferencesScreen() {
           {blocked && prefs.pushEnabled !== false && (
             <View style={styles.blockedCard} accessibilityRole="alert">
               <View style={styles.blockedHead}>
-                <MaterialCommunityIcons name="bell-off-outline" size={20} color={c.warning} />
+                <MaterialCommunityIcons name="bell-off-outline" size={20} color={c.danger} />
                 <Text style={styles.blockedTitle}>{t("notifPrefs.blockedTitle")}</Text>
               </View>
               <Text style={styles.blockedBody}>{t("notifPrefs.blockedBody")}</Text>
@@ -294,11 +294,10 @@ function makeStyles(c: AppColors) {
     scrollContent: { paddingHorizontal: space.l, paddingTop: space.s, paddingBottom: space.xxl },
 
     sectionTitle: { ...typeScale.heading, color: c.text, marginTop: space.xl, marginBottom: space.s },
-    /* Warning, not mint: this is not good news. Ink button, the app's rule
-       for a primary action (never white on primary). */
+    /* Coral icon only: reminders that cannot arrive need fixing, not fear. */
     blockedCard: {
-      backgroundColor: c.warningLight, borderRadius: radius.m, borderWidth: StyleSheet.hairlineWidth,
-      borderColor: c.warningBorder, padding: space.l, gap: space.s, marginTop: space.l,
+      backgroundColor: c.primaryLight, borderRadius: radius.m, borderWidth: StyleSheet.hairlineWidth,
+      borderColor: c.border, padding: space.l, gap: space.s, marginTop: space.l,
     },
     blockedHead: { flexDirection: "row", alignItems: "center", gap: space.s },
     blockedTitle: { ...typeScale.bodyStrong, color: c.text, flex: 1 },

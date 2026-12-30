@@ -376,7 +376,7 @@ export default function InsightsScreen() {
      buildTips carries: those were fixed light-mode values, so a navy icon
      vanished on the dark card and coral badge text measured 4.12:1. */
   const toneOf = (tip: Tip) =>
-    tip.id === "all-good" ? c.success : tip.priority === "high" ? c.danger : tip.priority === "medium" ? c.warning : c.textSecondary;
+    tip.id === "all-good" ? c.success : tip.priority === "high" ? c.danger : tip.priority === "medium" ? c.text : c.textSecondary;
 
   return (
     <>

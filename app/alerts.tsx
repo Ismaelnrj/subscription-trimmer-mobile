@@ -51,7 +51,7 @@ export default function AlertsScreen() {
      (#3B82F6 on a #DBEAFE badge), off palette in light and a pale block on
      the dark card. */
   const toneOf = (severity: string) =>
-    severity === "high" ? c.danger : severity === "medium" ? c.warning : c.textSecondary;
+    severity === "high" ? c.danger : severity === "medium" ? c.text : c.textSecondary;
 
   return (
     <>

@@ -33,7 +33,7 @@ type RowProps = {
    label shrinks so a long one wraps instead of running under the chevron:
    "Refer a Friend, get up to 30 days free" did exactly that on a phone. */
 function Row({ icon, label, sub, onPress, first, tone, styles, c }: RowProps) {
-  const color = tone === "danger" ? c.danger : tone === "accent" ? c.warning : c.textSecondary;
+  const color = tone === "danger" ? c.danger : tone === "accent" ? c.text : c.textSecondary;
   return (
     <TouchableOpacity
       style={[styles.row, !first && styles.rowDivider]}

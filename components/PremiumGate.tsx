@@ -26,7 +26,7 @@ export function PremiumGate({ title, description, quiet = false }: Props) {
       accessibilityLabel={`${title}. ${t("profile.unlockPremium")}`}
     >
       <View style={styles.crownRow}>
-        <MaterialCommunityIcons name="crown" size={16} color={c.warning} />
+        <MaterialCommunityIcons name="crown" size={16} color={c.text} />
         <Text style={styles.premiumLabel}>Premium</Text>
       </View>
       <Text style={styles.title}>{title}</Text>
@@ -64,7 +64,7 @@ function makeStyles(c: AppColors) {
       borderWidth: StyleSheet.hairlineWidth, borderColor: c.cardBorder,
     },
     crownRow: { flexDirection: "row", alignItems: "center", gap: space.xs, marginBottom: space.s },
-    premiumLabel: { ...typeScale.label, color: c.warning },
+    premiumLabel: { ...typeScale.label, color: c.text },
     title: { ...typeScale.heading, color: c.text, marginBottom: space.xs },
     desc: { ...typeScale.caption, color: c.textSecondary, marginBottom: space.l },
     button: {

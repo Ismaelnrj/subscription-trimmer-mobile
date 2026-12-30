@@ -112,7 +112,7 @@ export default function ReferAFriendScreen() {
             <>
               {bonusActive && (
                 <View style={styles.bonusCard}>
-                  <MaterialCommunityIcons name="crown" size={20} color={c.warning} />
+                  <MaterialCommunityIcons name="crown" size={20} color={c.text} />
                   <Text style={styles.bonusText}>
                     {t("referFriend.bonusActive", { date: fmtD(new Date(bonusPremiumUntil!), "PP") })}
                   </Text>

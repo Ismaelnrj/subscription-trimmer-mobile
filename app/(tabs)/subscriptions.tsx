@@ -303,7 +303,7 @@ export default function SubscriptionsScreen() {
   const freeLimit = Number.isFinite(serverLimit) && serverLimit >= 1 ? serverLimit : FREE_LIMIT_FALLBACK;
   const atLimit = !isPremium && total >= freeLimit;
   const limitPct = isPremium ? 0 : Math.min((total / freeLimit) * 100, 100);
-  const limitColor = limitPct >= 100 ? c.danger : limitPct >= 60 ? c.warning : c.primary;
+  const limitColor = limitPct >= 100 ? c.danger : c.primary;
 
   const filtered = useMemo(() => {
     const q = debouncedSearch.toLowerCase();
@@ -1095,7 +1095,7 @@ export default function SubscriptionsScreen() {
                         text: trialDaysLeft === 0
                           ? t("subscriptions.trialEndsSoon_today")
                           : t("subscriptions.trialEndsSoon_days", { count: trialDaysLeft }),
-                        color: c.warning,
+                        color: trialDaysLeft <= 3 ? c.danger : c.text,
                       }
                     : {
                         text: nextDate ? t("subscriptions.next", { date: fmtD(nextDate, "PP") }) : t("subscriptions.noDate"),
@@ -1290,10 +1290,7 @@ export default function SubscriptionsScreen() {
                   onPress={handleStarTap}
                   hitSlop={{ top: 8, bottom: 8, left: 6, right: 6 }}
                 >
-                  {/* c.warning, not #FCD34D: that pale amber measured 1.39:1 on the
-                      light card, and a star is a control, so it needs 3:1. c.warning
-                      is 4.95:1 light and 8.46:1 dark. */}
-                  <MaterialCommunityIcons name="star-outline" size={38} color={c.warning} />
+                  <MaterialCommunityIcons name="star-outline" size={38} color={c.text} />
                 </TouchableOpacity>
               ))}
             </View>
@@ -1426,7 +1423,7 @@ export default function SubscriptionsScreen() {
                         />
                         {currencyNotice && (
                           <View style={styles.currencyNotice}>
-                            <MaterialCommunityIcons name="information-outline" size={16} color={c.warning} />
+                            <MaterialCommunityIcons name="information-outline" size={16} color={c.text} />
                             <Text style={styles.currencyNoticeText}>
                               {t("subscriptions.currencyMismatch", {
                                 receipt: currencyNotice.receipt,
@@ -1814,7 +1811,7 @@ function makeStyles(c: AppColors) {
       padding: space.m, minHeight: 112, ...typeScale.body, color: c.text,
     },
     currencyNotice: { flexDirection: "row", gap: space.s, alignItems: "flex-start", marginTop: space.s },
-    currencyNoticeText: { flex: 1, ...typeScale.caption, color: c.warning },
+    currencyNoticeText: { flex: 1, ...typeScale.caption, color: c.text },
     parsedPreview: { flexDirection: "row", gap: space.s, alignItems: "center", marginTop: space.s },
     parsedPreviewText: { flex: 1, ...typeScale.label, color: c.success },
     sortRow: { flexDirection: "row", gap: space.s, marginBottom: space.m },

@@ -27,14 +27,14 @@ describe("the review prompt", () => {
   const modal = CODE.slice(CODE.indexOf("styles.reviewOverlay"), CODE.indexOf("</Modal>", CODE.indexOf("styles.reviewOverlay")));
 
   it("draws its stars in a theme colour, not a fixed hex", () => {
-    expect(modal).toMatch(/name="star-outline" size=\{38\} color=\{c\.warning\}/);
+    expect(modal).toMatch(/name="star-outline" size=\{38\} color=\{c\.text\}/);
     expect(modal).not.toMatch(/#[0-9A-Fa-f]{6}/);
   });
 
   for (const theme of ["LIGHT", "DARK"]) {
     it(`${theme}: the star outline clears 3:1 on the card it sits on`, () => {
       const c = tokens(theme);
-      expect(ratio(c.warning, c.card)).toBeGreaterThanOrEqual(3);
+      expect(ratio(c.text, c.card)).toBeGreaterThanOrEqual(3);
     });
   }
 

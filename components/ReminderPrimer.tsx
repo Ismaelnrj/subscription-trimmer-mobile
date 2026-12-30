@@ -10,10 +10,7 @@ import { ModalFrame } from "./KeyboardSafe";
    show its own dialog (lib/reminder-primer.ts decides). It names the thing that
    was just added, so "allow notifications" stops being an abstract request and
    becomes "remind me before Netflix renews", which is the promise the app is
-   built on.
-
-   The amber bell is the theme's warning on warningLight: 4.67:1 in light and
-   7.24:1 in dark, measured with trimio-design check_contrast.py. */
+   built on. */
 
 type Props = {
   name: string | null;
@@ -32,7 +29,7 @@ export function ReminderPrimer({ name, onAccept, onDecline }: Props) {
       <View style={styles.overlay}>
         <View style={styles.sheet}>
           <View style={styles.iconCircle}>
-            <MaterialCommunityIcons name="bell-ring-outline" size={34} color={c.warning} />
+            <MaterialCommunityIcons name="bell-ring-outline" size={34} color={c.text} />
           </View>
           <Text style={styles.title}>{t("reminderPrimer.title", { name: name ?? "" })}</Text>
           <Text style={styles.body}>{t("reminderPrimer.body")}</Text>
@@ -49,14 +46,13 @@ export function ReminderPrimer({ name, onAccept, onDecline }: Props) {
   );
 }
 
-/* Every number below comes from the scale in lib/theme.ts. The button is ink:
-   white on dark primary is 4.02:1, under the text floor. */
+/* Every number below comes from the scale in lib/theme.ts. */
 function makeStyles(c: AppColors) {
   return StyleSheet.create({
     overlay: { flex: 1, backgroundColor: c.overlay, justifyContent: "center", padding: space.xl },
     sheet: { backgroundColor: c.card, borderRadius: radius.l, padding: space.xl, alignItems: "center" },
     iconCircle: {
-      width: 64, height: 64, borderRadius: radius.pill, backgroundColor: c.warningLight,
+      width: 64, height: 64, borderRadius: radius.pill, backgroundColor: c.primaryLight,
       justifyContent: "center", alignItems: "center", marginBottom: space.l,
     },
     title: { ...typeScale.title, color: c.text, textAlign: "center", marginBottom: space.s },

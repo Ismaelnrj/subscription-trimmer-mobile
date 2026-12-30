@@ -54,7 +54,7 @@ export default function NotificationsScreen() {
 
   const getIconColor = (type: string) => {
     switch (type) {
-      case "renewal_alert": return c.warning;
+      case "renewal_alert": return c.text;
       case "expensive_alert": return c.danger;
       case "payment_received": return c.success;
       default: return c.textSecondary;

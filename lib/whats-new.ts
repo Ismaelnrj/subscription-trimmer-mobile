@@ -33,6 +33,7 @@ export const ANNOUNCEMENTS: Announcement[] = [
     id: "2026-12-30-reminder-tap",
     date: "2026-12-30T23:00:00Z",
     items: [
+      { icon: "gesture-tap-button", key: "whatsNew.apricot" },
       { icon: "bell-ring-outline", key: "whatsNew.reminderTap" },
       { icon: "calendar-refresh-outline", key: "whatsNew.freshDay" },
     ],
