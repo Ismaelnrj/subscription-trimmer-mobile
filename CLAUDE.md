@@ -357,7 +357,7 @@ Keep this short and current. As of 2026-12-30.
   The owner reported setting `MIN_ANDROID_VERSION_CODE=42` in Railway (not
   read from here), so builds 40 and 41 are asked to update; it goes straight to 45 a day
   or two after build 45 is at 100%.
-- BUILD 44 IS LIVE ON PLAY at 100% since 2026-12-16 to 2026-12-30 (owner's report) [grep: BUILD 44 IS LIVE ON PLAY, AT 100%].
+- BEFORE IT, BUILD 44 was at 100% on Play from 2026-12-16 to 2026-12-30 (owner's report) [grep: BUILD 44 IS LIVE ON PLAY, AT 100%].
   BEFORE IT, BUILD 42 (owner's report 2026-11-26): 1.0.5, runtimeVersion KEPT at
   1.0.1, the launch screen on the light ground, the launch motion, Play Age
   Signals 0.0.6 in `modules/trimio-age-signals` with no prompt anywhere yet (see
