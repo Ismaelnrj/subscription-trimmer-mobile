@@ -339,7 +339,7 @@ Keep this short and current. As of 2026-12-28.
 - THE FOUR QUESTIONS before sign up and an offer that can be skipped are published, BUT a
   fresh install from Play still opens build 44's old onboarding [grep: A FRESH INSTALL OPENS THE BUNDLE BAKED INTO ITS BUILD].
   BUILD 45 (1.0.8, runtimeVersion KEPT 1.0.6) is on master with six fixes from a recheck
-  and the apricot buttons, waiting for the owner's `eas update`, Codemagic and Play
+  and the apricot buttons; the owner is building it on Codemagic since 2026-12-30, then Play
   [grep: BUILD 45 IS PREPARED] [grep: APRICOT IS THE BUTTON, CORAL IS THE ALARM].
   AGREED (owner, 2026-12-28): if none of the next 30 new accounts (that saw the offer) pays,
   new accounts must subscribe after their 14 free days, no card at the start; existing accounts
@@ -348,11 +348,11 @@ Keep this short and current. As of 2026-12-28.
   2026-12-28; lifetime, testimonials, user count and founder
   photo are null in `tools/site-content.json` until the owner gives them, never invented
   [grep: THE WEBSITE AUDIT IS APPLIED].
-- PHONES run the update published `2026-12-28T20:22:19.580Z`, `Update ID:
-  01a2be51-76bc-7ad5-adfb-513a15893572`, read off the owner's build 44 screenshot
-  2026-12-28 (1.0.7, runtime 1.0.6, not embedded), from `c818131d`: the four questions, the
-  offer, the bright save buttons [grep: THE FOUR QUESTIONS PUBLISH LANDED]. The one before it was
-  `01a2b9ad-03ac-7bee-ac28-61036764a50e` [grep: THE DESIGN AND AUDIT PUBLISH LANDED].
+- PHONES run the update published `2026-12-30T12:11:02.517Z`, `Update ID:
+  01a2c6dc-65f5-791e-8518-b94703409073`, read off the owner's build 44 screenshot
+  2026-12-30 (1.0.7, runtime 1.0.6, not embedded), from `d79ccc58`: apricot buttons, coral
+  alarms, the recheck's fixes [grep: THE APRICOT PUBLISH LANDED]. The one before it was
+  `01a2be51-76bc-7ad5-adfb-513a15893572` [grep: THE FOUR QUESTIONS PUBLISH LANDED].
   Builds 40 to 42 stay on the age check, `01a27a11-264f-7109-ba5e-faee8d035ff2` of
   2026-12-15T14:17:53.999Z, their last [grep: THE AGE CHECK PUBLISH LANDED].
   The owner reported setting `MIN_ANDROID_VERSION_CODE=42` in Railway (not

@@ -11305,3 +11305,11 @@ load after it, with one list request each; the saved offline copy still opens.
 - NOT CHANGED: the Play listing's screenshots and older posts still show mint buttons; the
   emails keep navy buttons. No evidence that either colour brings more payments: the bar stays
   2 of the next 30 new accounts, who all see apricot from build 45 on.
+
+## 2026-12-30: THE APRICOT PUBLISH LANDED
+
+- Read off the owner's Build Info screenshot: `01a2c6dc-65f5-791e-8518-b94703409073`,
+  published `2026-12-30T12:11:02.517Z`, build 44, 1.0.7, runtime 1.0.6, not embedded, Play
+  updates "up to date". From `d79ccc58`, master since 11:45:16Z. It carries the apricot
+  buttons, the coral alarms, the six fixes of the recheck and the launch fix `3fa5cbb7`.
+- The owner started build 45 on Codemagic the same day.

@@ -15,7 +15,7 @@ passes, stay on this model. Levers: `trimio-lean`, "The weekly budget".
 ## 2. Current state
 
 - APP: build 44 (1.0.7, runtime 1.0.6) live on Play at 100% since 2026-12-16; phones on
-  update `01a2be51-...` (2026-12-28T20:22:19Z, from `c818131d`). Next versionCode 45.
+  update `01a2c6dc-...` (2026-12-30T12:11:02Z, from `d79ccc58`). Next versionCode 45.
 - THE AUDIT and THE DESIGN PASS (2026-12-27) are on master. The audit's backend half went
   out with the push, the app half with that update (history: THE DEEP AUDIT; THE DESIGN
   PASS IS APPROVED). The main button is
@@ -28,7 +28,7 @@ passes, stay on this model. Levers: `trimio-lean`, "The weekly budget".
   bundle (history: THE FOUR QUESTIONS PUBLISH LANDED).
   BUILD 45 IS PREPARED on master (1.0.8, versionCode 45, runtime kept 1.0.6), with six fixes
   from a recheck of the app (history: BUILD 45 IS PREPARED; A SCREEN OPEN AT LAUNCH) and the
-  new colours. Not built, not published.
+  new colours. Published over the air 2026-12-30; the owner is building it on Codemagic.
 - SITE: the owner's website audit is applied (history: THE WEBSITE AUDIT IS APPLIED). Facts
   live in `tools/site-content.json`; null shows nothing. 24.99 a year and 3.99 a month are
   shown since 2026-12-28; lifetime waits for the owner. Real app screenshots, every Play button carries `utm_source=site`. Google Ads not
@@ -101,11 +101,11 @@ and trials first, `f148742e`, both merged at the owner's yes; the save buttons, 
 
 One task per chat.
 
-1. BUILD 45 IS THE OWNER'S TO SHIP: `eas update` from master, a look at the phone (tap a
-   real reminder, the Build Info panel), Codemagic from master, Play's internal test (the
+1. BUILD 45 IS THE OWNER'S TO SHIP: the update landed 2026-12-30, Codemagic is running. Left:
+   a real reminder tapped on the phone (the next one is due 2027-01-13), Play's internal test (the
    notification question, Google sign in, Play's prices), then production. Test accounts are
    left out of the 30. It is also the first real run of Play's in-app update prompt on a
-   build 44 phone. Record the Update ID and that versionCode 45 is spent. Afterwards bump
+   build 44 phone. Record that versionCode 45 is spent. Afterwards bump
    axios to 1.22, in its own commit.
    THE PRICE: lifetime is 29.99 by the owner's word and 30.99 on Play; once they settle it,
    fill `lifetime` in `tools/site-content.json` and rebuild.
