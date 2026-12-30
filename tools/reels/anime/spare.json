@@ -1,0 +1,124 @@
+{
+ "_about": "Five spare Mia stories that name no service, made 2026-12-30 (Muse Video 2.0, 720x1280, a = 7 s, b = 10 s), 85 credits of clips. The files are on the review page 'Mia: five new Shorts and five spare stories' as spare-1.mp4 to spare-5.mp4, a and b joined: b starts at 7.02 s. To build one: copy the shape of e10.json. Lines are seconds inside each clip (faster-whisper). hits_heard are the loud onsets in b between 2.3 and 7 s: the three cancel steps, check them by eye.",
+ "stories": [
+  {
+   "n": 1,
+   "name": "The box",
+   "for": "any free trial",
+   "jobs": [
+    "4bdea033",
+    "91647858"
+   ],
+   "a": [
+    ["Just one week?", 0.0, 1.46],
+    ["One week.", 2.6, 3.08],
+    ["Month six already!", 4.24, 5.38]
+   ],
+   "b": [
+    ["Moving day.", 0.9, 2.3],
+    ["Same time next month?", 6.2, 7.54],
+    ["Never.", 8.06, 8.36]
+   ],
+   "hits_heard": [
+    3.4,
+    4.6,
+    5.81
+   ]
+  },
+  {
+   "n": 2,
+   "name": "The doughnut",
+   "for": "any app that baits with something free",
+   "jobs": [
+    "1d693e90",
+    "0dd49b7c"
+   ],
+   "a": [
+    ["Free doughnut?", 0.3, 1.6],
+    ["Welcome aboard!", 3.9, 5.48]
+   ],
+   "b": [
+    ["My turn.", 0.9, 1.92],
+    ["How do I get out?", 5.8, 7.06],
+    ["Read the terms.", 7.96, 8.8]
+   ],
+   "hits_heard": [
+    2.75,
+    3.69,
+    4.7
+   ]
+  },
+  {
+   "n": 3,
+   "name": "The treadmill",
+   "for": "fitness apps",
+   "jobs": [
+    "ed1dec67",
+    "d02d0144"
+   ],
+   "a": [
+    ["How does it stop?", 0.0, 1.22],
+    ["It doesn't.", 1.6, 2.4],
+    ["Only eleven more months!", 3.4, 5.42]
+   ],
+   "b": [
+    ["Finish line.", 1.04, 2.0],
+    ["One more mile?", 6.5, 7.56],
+    ["Walk it off.", 7.9, 8.86]
+   ],
+   "hits_heard": [
+    2.55,
+    3.87,
+    4.96
+   ]
+  },
+  {
+   "n": 4,
+   "name": "Karaoke",
+   "for": "music and audiobook apps",
+   "jobs": [
+    "6e848583",
+    "6078702f"
+   ],
+   "a": [
+    ["Never, never let me go!", 0.64, 3.12],
+    ["How many more songs?", 3.48, 4.48],
+    ["All of them.", 5.28, 5.84]
+   ],
+   "b": [
+    ["Last song.", 2.16, 2.96],
+    ["Encore?", 7.14, 7.6],
+    ["Unplugged.", 8.4, 9.32]
+   ],
+   "hits_heard": [
+    2.64,
+    3.82,
+    5.76
+   ]
+  },
+  {
+   "n": 5,
+   "name": "The restaurant",
+   "for": "food and delivery apps",
+   "jobs": [
+    "62f2f278",
+    "b72677ef"
+   ],
+   "a": [
+    ["A little free taste!", 0.2, 1.68],
+    ["I ordered water.", 2.1, 2.9],
+    ["Every week!", 4.76, 5.54]
+   ],
+   "b": [
+    ["I'm full.", 1.24, 1.88],
+    ["Dessert?", 6.6, 7.2],
+    ["The bill. The last one.", 7.7, 9.66]
+   ],
+   "hits_heard": [
+    3.22,
+    4.28,
+    5.36
+   ]
+  }
+ ]
+}

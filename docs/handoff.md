@@ -1,6 +1,7 @@
 # Session handoff
 
-Written: 2026-12-30, afternoon UTC, by the Claude session on `claude/tender-johnson-o9n236`.
+Written: 2026-12-30, by the Claude session on `claude/tender-johnson-o9n236`; the YouTube and credits
+lines updated late that evening by the anime chat (`claude/eloquent-hopper-db5j6k`).
 Read this right after CLAUDE.md. It can be stale: check `git log --since=2026-12-30`
 before trusting it, and REWRITE it (do not append) before a session ends.
 `docs/history.md` stays the append only log; this file is only "where we are".
@@ -45,9 +46,12 @@ passes, stay on this model. Levers: `trimio-lean`, "The weekly budget".
   `tools/reels/anime/make_wide.py`, `long02.json`), is public since 29 December (`k-BP3LAiTj8`); the first long video
   (`TTWW1MIhsHQ`) is private since the same day, at the owner's word. The German Short: "Not yet, maybe
   later" (owner), do not ask.
-- CREDITS: Higgsfield December 579.45 of 400, so nothing more this month without the
-  owner's word; 120 a month from January. The plan renews 2027-01-14 and wipes the leftover; the plan for
-  up to 210 credits waits for a yes (history: HIGGSFIELD RENEWS ON 14 JANUARY). After Higgsfield: Open-Generative-AI (history: AFTER HIGGSFIELD). vidIQ renews 2027-01-13.
+- CREDITS: Higgsfield December 579.45 of 400 plus 182 at the owner's yes of 2026-12-30; 238.55 left, wiped
+  2027-01-14 about 06:23 UTC (history: HIGGSFIELD RENEWS ON 14 JANUARY); about 46 are for Instagram's January.
+  MADE with the 182, not posted: Mia episodes 10 to 14 and five spare stories (history: FIVE MORE MIA
+  SHORTS), on https://claude.ai/artifact/F99ozryy4gt6ogsq73HuJV. After CapCut and Canva they wait for a yes each:
+  ElevenLabs, LinkedIn, Apple TV, Claude, Crunchyroll, about 5 to 13 January. Whether to use the rest is
+  decided after the read of ChatGPT on 01-06. After Higgsfield: Open-Generative-AI. vidIQ renews 2027-01-13.
 - SCHEDULED TASKS: none live.
 
 ## 3. Active files
@@ -67,7 +71,7 @@ passes, stay on this model. Levers: `trimio-lean`, "The weekly budget".
   `tools/reels/README.md`, `tools/reels/committee/`, `tools/reels/countdown/README.md`
   (keywords and DM replies), `tools/reels/carousel/`, `store-assets/social/`.
   Review page: https://claude.ai/artifact/R5vegjSzPLfYxZRsy4u6QW.
-- Anime: `tools/reels/anime/`; finals on the review page only (`v/e05.mp4` to `e09.mp4`).
+- Anime: `tools/reels/anime/`; finals on the review pages only (`v/e05.mp4` to `e09.mp4`; `e10` to `e14` and `spare-1` to `5` on the new one).
 
 ## 4. Changes made
 

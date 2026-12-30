@@ -538,9 +538,11 @@ Keep this short and current. As of 2026-12-30.
   as they are until a video is 7 days old [grep: TITLES STAY, AND CHESS.COM TOOK OFF].
   At the same age Mia gets about a quarter of the older Shorts on the same service; a how-to
   goes in Howto & Style, not Film & Animation [grep: MIA AGAINST THE OLDER SHORTS AT THE SAME AGE]. DECEMBER'S 400 HIGGSFIELD CREDITS ARE SPENT,
-  579.45 over all chats: nothing more is generated this month without the owner's yes. The plan renews 2027-01-14
-  and wipes the leftover; up to 210 credits before then (five Shorts, a scene library) wait for a yes
-  [grep: HIGGSFIELD RENEWS ON 14 JANUARY AND THE LEFTOVER IS WIPED].
+  579.45 over all chats; the plan renews 2027-01-14 and wipes the leftover
+  [grep: HIGGSFIELD RENEWS ON 14 JANUARY AND THE LEFTOVER IS WIPED]. At the owner's yes (up to 210) 182 were spent
+  2026-12-30, 238.55 left: EPISODES 10 TO 14 (ElevenLabs, LinkedIn, Apple TV, Claude, Crunchyroll) and five spare
+  stories without a service, MADE, not posted; a yes each, in that order, after CapCut and Canva
+  [grep: FIVE MORE MIA SHORTS AND FIVE SPARE STORIES ARE MADE].
 - THE FOUNDER VIDEO, planned 2026-12-17, not made: 3 minutes on YouTube for people
   with the problem, the owner's reason as text on screen, a vidIQ narrator for the
   tips, the first minute tested on Instagram first; plan in `tools/reels/README.md`

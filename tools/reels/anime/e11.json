@@ -1,0 +1,180 @@
+{
+ "_about": "Episode 11, 'Congratulations.' (LinkedIn Premium). He celebrates her toast. Clips: Muse jobs b4d31d17 and fe344004 (a green tint in his hair greyed, and the second shot zoomed 1.14 to lose a flat band across its top). Steps and 'at least one day before': LinkedIn's own help center (a545578; a cancelled trial ends at once), read through search 2026-12-30. LOOPS: step 3 is held back until his last line is answered; the app closes the trap while that line hangs. Post order: ElevenLabs, LinkedIn, Apple TV, Claude, Crunchyroll; each ends on the next, the last one on Chess.com, which is live.",
+ "clips": [
+  [
+   "e11-a.mp4",
+   0.0,
+   6.97
+  ],
+  [
+   "e11-b.mp4",
+   0.0,
+   7.88
+  ],
+  [
+   "@app",
+   0,
+   2.6
+  ],
+  [
+   "e11-b.mp4",
+   7.88,
+   9.95
+  ],
+  [
+   "e12-a.mp4",
+   4.15,
+   6.25
+  ]
+ ],
+ "top": [
+  [
+   "<span style='font-size:50px'>Cancel LinkedIn Premium:</span><br>3 steps. 1 trap.",
+   0.0,
+   3.05,
+   58,
+   316
+  ],
+  [
+   "Which day is<br>already too late?",
+   3.25,
+   6.9,
+   58,
+   316
+  ],
+  [
+   "<span style='color:#1F7A62'>LinkedIn free trial</span><br>ends tomorrow",
+   7.27,
+   9.27,
+   54,
+   300
+  ],
+  [
+   "<div style='width:640px'><span style='font-weight:600'>Cancel on linkedin.com:</span><br><span style='color:#1F7A62'>1</span>&nbsp; Me, Premium features</div>",
+   10.08,
+   11.24,
+   44,
+   300
+  ],
+  [
+   "<div style='width:640px'><span style='font-weight:600'>Cancel on linkedin.com:</span><br><span style='color:#1F7A62'>1</span>&nbsp; Me, Premium features<br><span style='color:#1F7A62'>2</span>&nbsp; Manage subscription</div>",
+   11.24,
+   12.31,
+   44,
+   300
+  ],
+  [
+   "<div style='width:640px'><span style='font-weight:600'>Cancel on linkedin.com:</span><br><span style='color:#1F7A62'>1</span>&nbsp; Me, Premium features<br><span style='color:#1F7A62'>2</span>&nbsp; Manage subscription<br><span style='color:#1F7A62'>3</span>&nbsp; Wait. The trap first.</div>",
+   12.31,
+   13.56,
+   44,
+   300
+  ],
+  [
+   "<span style='color:#B8473D'>The trap:</span> the last day.<br>Cancel 1 day before.",
+   13.56,
+   17.37,
+   54,
+   300
+  ],
+  [
+   "<div style='width:640px'><span style='font-weight:600'>Cancel on linkedin.com:</span><br><span style='color:#1F7A62'>1</span>&nbsp; Me, Premium features<br><span style='color:#1F7A62'>2</span>&nbsp; Manage subscription<br><span style='color:#1F7A62'>3</span>&nbsp; Cancel subscription</div>",
+   17.47,
+   19.52,
+   44,
+   300
+  ],
+  [
+   "<span style='color:#B8473D'>Next trap:</span> Apple TV<br><span style='font:600 38px/1.5 M'>Subscribe to catch it.</span>",
+   19.54,
+   21.62,
+   58,
+   316
+  ]
+ ],
+ "subs": [
+  [
+   "Congratulations on your toast!",
+   0.3,
+   2.12
+  ],
+  [
+   "It's toast.",
+   2.2,
+   3.0
+  ],
+  [
+   "Here's what toast taught me",
+   3.3,
+   5.0
+  ],
+  [
+   "about leadership.",
+   5.0,
+   6.3
+  ],
+  [
+   "I resign.",
+   8.27,
+   9.17
+  ],
+  [
+   "I'm thrilled to announce…",
+   13.52,
+   14.83
+  ],
+  [
+   "…nothing.",
+   17.49,
+   18.17
+  ],
+  [
+   "Stay! There's a sequel.",
+   19.57,
+   21.52
+  ]
+ ],
+ "hits": [
+  [
+   10.08,
+   "clack",
+   0.3
+  ],
+  [
+   11.24,
+   "clack",
+   0.3
+  ],
+  [
+   12.31,
+   "thud",
+   0.4
+  ],
+  [
+   13.56,
+   "thud",
+   0.35
+  ],
+  [
+   19.52,
+   "thud",
+   0.45
+  ]
+ ],
+ "music_off": [
+  [
+   17.44,
+   18.34
+  ]
+ ],
+ "card_line": "Trimio reminds you the day before.",
+ "ask": "Free on Google Play.<br>Link on the channel.",
+ "card_shot": "app-dashboard-en.webp",
+ "music_level": 0.12,
+ "close": [
+  "Congratulations.<br>$0.00 charged.",
+  18.3,
+  19.52
+ ],
+ "bpm": 120
+}

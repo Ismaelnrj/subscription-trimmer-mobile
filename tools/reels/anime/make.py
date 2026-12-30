@@ -44,8 +44,8 @@ def top(text, px=64, y=300, x=72):
     return BASE + f'<div class="box" style="left:{x}px;top:{y}px;max-width:780px;padding:26px 40px;' \
                   f'color:{NAVY};font:800 {px}px/1.1 M">{text}</div>'
 
-def subtitle(text):
-    return BASE + f'<div class="box" style="left:96px;width:760px;bottom:{1920-1216}px;padding:22px 30px;text-align:center;' \
+def subtitle(text, bottom=1216):          # a fourth value in "subs" lifts the line off a face
+    return BASE + f'<div class="box" style="left:96px;width:760px;bottom:{1920-bottom}px;padding:22px 30px;text-align:center;' \
                   f'color:{NAVY};font:600 46px/1.22 M">{text}</div>'
 
 def card(line, ask):
@@ -92,8 +92,8 @@ else:
     pages = {"card": app_beat(spec["card_line"]), "close": close(spec["close"][0], spec["ask"])}
 for i, (text, a, b, *px) in enumerate(spec["top"]):        # [text, from, to], then optionally font px, y and x
     pages[f"top{i}"] = top(text, *px)
-for i, (text, a, b) in enumerate(spec["subs"]):
-    pages[f"sub{i}"] = subtitle(text)
+for i, (text, a, b, *y) in enumerate(spec["subs"]):
+    pages[f"sub{i}"] = subtitle(text, *y)
 # written as files and opened by file:// URL: a setContent page may not load file:// fonts or images
 for k, h in pages.items():
     (W / f"{k}.html").write_text("<!DOCTYPE html><meta charset=utf-8>" + h)
@@ -151,7 +151,7 @@ if APP is not None: mus[:3 * SR] += mus[len(t):]          # what still rings at 
 mus = mus[:len(t)] if APP is None else np.concatenate([mus[:len(t)], np.zeros(3 * SR)])
 for d, f in ((0, 1046.5), (.09, 1318.5), (.18, 1568.0)): pluck(card_at + .15 + d, f, .5, 2.2)
 gain = np.full_like(t, spec["music_level"])
-for _, a, b in spec["subs"]:                              # duck about 10 dB under each line, 150 ms ramps
+for _, a, b, *_y in spec["subs"]:                              # duck about 10 dB under each line, 150 ms ramps
     gain[(t > a - .15) & (t < b + .15)] *= .32
 for a, b in spec.get("music_off", []):
     gain[(t >= a) & (t < b)] = 0
@@ -180,7 +180,7 @@ if APP is None:
 chains.append("".join(f"[v{i}]" for i in range(ci + 1)) + f"concat=n={ci + 1}:v=1:a=0[base]")
 last, n = "base", ci + 1
 overlays = [(f"top{i}", a, b) for i, (_, a, b, *_) in enumerate(spec["top"])] + \
-           [(f"sub{i}", a, b) for i, (_, a, b) in enumerate(spec["subs"])] + \
+           [(f"sub{i}", a, b) for i, (_, a, b, *_y) in enumerate(spec["subs"])] + \
            ([("close", *spec["close"][1:])] if APP is not None else [])
 for j, (name, a, b) in enumerate(overlays):
     inputs += ["-i", str(W / f"{name}.png")]

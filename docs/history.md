@@ -11415,3 +11415,32 @@ load after it, with one list request each; the saved offline copy still opens.
   Mia's two on Amazon Prime 28 and 25. The service decides, not the drawing.
 - THE RENEWAL ITSELF is the owner's to decide by 12 January, after the reads of 5, 6 and 11
   January: the cap uses 120 of the 1000 credits a month pays for. No reminder was set.
+
+## 2026-12-30: FIVE MORE MIA SHORTS AND FIVE SPARE STORIES ARE MADE
+
+- The owner: "yes, spend up to 210 credits on the Shorts and scenes , you can spend every credit
+  from higgsfield if that makes the videos viral, and if noty at least that the videos are catchy
+  and the people likes them." SPENT 182 (20 frames and 4 redraws 12, 20 clips 170; one failed clip
+  was refunded), 238.55 left. Not more on purpose: nothing shows that more clips bring views.
+- THE FIVE, `tools/reels/anime/e10.json` to `e14.json`, 21.6 s each, texts and scripts in
+  `store-assets/social/2026-12-30-five-mia-shorts/`: ElevenLabs (her voice in a jar), LinkedIn
+  Premium (he celebrates her toast), Apple TV (he is behind every door), Claude (he thinks for four
+  seasons), Crunchyroll (who is the thief?). NOT POSTED. Order after CapCut and Canva, about one
+  every two days from 5 to 13 January, each on its own yes: each one ends on the next, the last one
+  on Chess.com, which is live.
+- NEW IN THE SHAPE: step 3 reads "Wait. The trap first." until his last line is answered, so the
+  last step is never given before the app is seen. `make.py`: a fourth value in "subs" lifts a line.
+- THE FIVE SPARE STORIES (`tools/reels/anime/spare.json`: lines, hits, job ids) name no service: the
+  box, the doughnut, the treadmill, karaoke, the restaurant. Five whole stories, not 16 loose
+  scenes, because clips from different places look stitched. A Short from one costs 0 credits.
+- SOURCES, read through search that day: ElevenLabs help center (unused credits are lost when the plan ends);
+  LinkedIn a545578 (at least one day before; a cancelled trial ends at once); Apple Support 118398
+  (cancel with whoever bills you); support.claude.com 8325617 (24 hours before); Crunchyroll's help
+  center (signed up elsewhere, cancel there). Its "a cancelled trial ends at once" stands only in old
+  forum posts, and Apple's "24 hours" was not confirmed: neither is said.
+- FAULTS FOUND BY LOOKING, not by a checker: a green tint in his hair (greyed) and a flat band
+  across the top of one LinkedIn shot that cut his hair (zoomed out of the frame). Look at the top
+  of every shot at full width before a clip is used.
+- THE REVIEW PAGE is a new one, https://claude.ai/artifact/F99ozryy4gt6ogsq73HuJV: the old page is
+  at the 256 MB limit of one version. A bar for each, 7 days after its post: half of the viewers
+  still there when the app appears (about 14 s).

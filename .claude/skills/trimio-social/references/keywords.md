@@ -159,3 +159,8 @@ Mia: 26 and 15. So a crowded phrase beats a good title, and a Short in search ca
 two days: do not judge or retitle one before it is 7 days old. vidIQ's title score is about
 clicks, not search: four of its five suggestions drop "How to cancel" from the front
 and all add three hashtags.
+
+2026-12-30, titles chosen for Mia's episodes 10 to 14: "How to cancel ElevenLabs subscription before
+it renews", "How to cancel LinkedIn Premium free trial before it charges you", "How to cancel Apple TV
+free trial before it charges you", "How to cancel Claude subscription before it renews", "How to cancel
+Crunchyroll free trial before it charges you". Each names one service and starts with "How to cancel".

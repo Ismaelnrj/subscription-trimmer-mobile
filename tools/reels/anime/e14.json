@@ -1,0 +1,182 @@
+{
+ "_about": "Episode 14, 'You.' (Crunchyroll). A mystery that always stops before the answer. Clips: Muse jobs c34f3268 and 1b3e0edc. 'Cancel through the third party you signed up with': help.crunchyroll.com, read through search 2026-12-30. That a cancelled trial ends at once was NOT confirmed, so it is not said. LOOPS: step 3 is held back until his last line is answered; the app closes the trap while that line hangs. Post order: ElevenLabs, LinkedIn, Apple TV, Claude, Crunchyroll; each ends on the next, the last one on Chess.com, which is live.",
+ "clips": [
+  [
+   "e14-a.mp4",
+   0.0,
+   6.97
+  ],
+  [
+   "e14-b.mp4",
+   0.0,
+   7.9
+  ],
+  [
+   "@app",
+   0,
+   2.6
+  ],
+  [
+   "e14-b.mp4",
+   7.9,
+   9.95
+  ],
+  [
+   "e09-a.mp4",
+   4.6,
+   6.7
+  ]
+ ],
+ "top": [
+  [
+   "Cancel Crunchyroll:<br>3 steps. 1 trap.",
+   0.0,
+   3.05,
+   58,
+   316
+  ],
+  [
+   "And who is<br>the thief?",
+   3.25,
+   6.9,
+   58,
+   316
+  ],
+  [
+   "<span style='color:#1F7A62'>Crunchyroll trial</span><br>ends tomorrow",
+   7.27,
+   9.27,
+   54,
+   300
+  ],
+  [
+   "<div style='width:640px'><span style='font-weight:600'>On crunchyroll.com:</span><br><span style='color:#1F7A62'>1</span>&nbsp; Your profile</div>",
+   10.27,
+   11.54,
+   44,
+   300
+  ],
+  [
+   "<div style='width:640px'><span style='font-weight:600'>On crunchyroll.com:</span><br><span style='color:#1F7A62'>1</span>&nbsp; Your profile<br><span style='color:#1F7A62'>2</span>&nbsp; Premium Membership</div>",
+   11.54,
+   12.76,
+   44,
+   300
+  ],
+  [
+   "<div style='width:640px'><span style='font-weight:600'>On crunchyroll.com:</span><br><span style='color:#1F7A62'>1</span>&nbsp; Your profile<br><span style='color:#1F7A62'>2</span>&nbsp; Premium Membership<br><span style='color:#1F7A62'>3</span>&nbsp; Wait. The trap first.</div>",
+   12.76,
+   13.87,
+   44,
+   300
+  ],
+  [
+   "<span style='color:#B8473D'>The trap:</span> signed up in an<br>app? Cancel it there.",
+   13.87,
+   17.39,
+   54,
+   300
+  ],
+  [
+   "<div style='width:640px'><span style='font-weight:600'>On crunchyroll.com:</span><br><span style='color:#1F7A62'>1</span>&nbsp; Your profile<br><span style='color:#1F7A62'>2</span>&nbsp; Premium Membership<br><span style='color:#1F7A62'>3</span>&nbsp; Cancel</div>",
+   17.49,
+   19.52,
+   44,
+   300
+  ],
+  [
+   "<span style='color:#B8473D'>Next trap:</span> Chess.com<br><span style='font:600 38px/1.5 M'>It's already on the channel.</span>",
+   19.54,
+   21.62,
+   58,
+   316
+  ]
+ ],
+ "subs": [
+  [
+   "And the thief is…",
+   0.2,
+   1.5
+  ],
+  [
+   "…in the next episode!",
+   1.95,
+   3.15
+  ],
+  [
+   "The thief is…",
+   3.5,
+   4.6
+  ],
+  [
+   "One more.",
+   5.4,
+   6.4
+  ],
+  [
+   "Found the thief.",
+   8.17,
+   9.37
+  ],
+  [
+   "So who is the thief?",
+   13.37,
+   14.77,
+   690
+  ],
+  [
+   "You.",
+   17.62,
+   18.37,
+   690
+  ],
+  [
+   "No rush. I always renew.",
+   19.57,
+   21.52
+  ]
+ ],
+ "hits": [
+  [
+   10.27,
+   "clack",
+   0.3
+  ],
+  [
+   11.54,
+   "clack",
+   0.3
+  ],
+  [
+   12.76,
+   "thud",
+   0.4
+  ],
+  [
+   13.87,
+   "thud",
+   0.35
+  ],
+  [
+   19.52,
+   "thud",
+   0.45
+  ]
+ ],
+ "music_off": [
+  [
+   17.56,
+   18.46
+  ]
+ ],
+ "card_line": "Trimio reminds you before it bills.",
+ "ask": "Free on Google Play.<br>Link on the channel.",
+ "card_shot": "app-dashboard-en.webp",
+ "music_level": 0.12,
+ "close": [
+  "$0.00 charged.",
+  18.46,
+  19.52
+ ],
+ "bpm": 108
+}

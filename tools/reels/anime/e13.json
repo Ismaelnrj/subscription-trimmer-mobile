@@ -1,0 +1,175 @@
+{
+ "_about": "Episode 13, 'You're absolutely right!' (Claude). He thinks about her question for four seasons. Clips: Muse jobs 50e4cd6c and 1d868887. Steps and '24 hours before': support.claude.com 8325617, read through search 2026-12-30. Claude is made by Anthropic, whose model wrote this file: the joke is on it. LOOPS: step 3 is held back until his last line is answered; the app closes the trap while that line hangs. Post order: ElevenLabs, LinkedIn, Apple TV, Claude, Crunchyroll; each ends on the next, the last one on Chess.com, which is live.",
+ "clips": [
+  [
+   "e13-a.mp4",
+   0.0,
+   6.97
+  ],
+  [
+   "e13-b.mp4",
+   0.0,
+   8.1
+  ],
+  [
+   "@app",
+   0,
+   2.6
+  ],
+  [
+   "e13-b.mp4",
+   8.1,
+   9.95
+  ],
+  [
+   "e14-a.mp4",
+   0.1,
+   2.2
+  ]
+ ],
+ "top": [
+  [
+   "Cancel Claude Pro:<br>3 steps. 1 trap.",
+   0.0,
+   3.05,
+   58,
+   316
+  ],
+  [
+   "How long can you<br>think about it?",
+   3.25,
+   6.9,
+   58,
+   316
+  ],
+  [
+   "<span style='color:#1F7A62'>Claude Pro</span><br>renews in 3 days",
+   7.27,
+   9.27,
+   54,
+   300
+  ],
+  [
+   "<div style='width:640px'><span style='font-weight:600'>Cancel on claude.ai:</span><br><span style='color:#1F7A62'>1</span>&nbsp; Settings</div>",
+   10.18,
+   11.16,
+   44,
+   314
+  ],
+  [
+   "<div style='width:640px'><span style='font-weight:600'>Cancel on claude.ai:</span><br><span style='color:#1F7A62'>1</span>&nbsp; Settings<br><span style='color:#1F7A62'>2</span>&nbsp; Billing</div>",
+   11.16,
+   12.22,
+   44,
+   314
+  ],
+  [
+   "<div style='width:640px'><span style='font-weight:600'>Cancel on claude.ai:</span><br><span style='color:#1F7A62'>1</span>&nbsp; Settings<br><span style='color:#1F7A62'>2</span>&nbsp; Billing<br><span style='color:#1F7A62'>3</span>&nbsp; Wait. The trap first.</div>",
+   12.22,
+   13.47,
+   44,
+   314
+  ],
+  [
+   "<span style='color:#B8473D'>The trap:</span> stop thinking 24<br>hours before it bills.",
+   13.47,
+   17.59,
+   54,
+   314
+  ],
+  [
+   "<div style='width:640px'><span style='font-weight:600'>Cancel on claude.ai:</span><br><span style='color:#1F7A62'>1</span>&nbsp; Settings<br><span style='color:#1F7A62'>2</span>&nbsp; Billing<br><span style='color:#1F7A62'>3</span>&nbsp; Cancel</div>",
+   17.69,
+   19.52,
+   44,
+   314
+  ],
+  [
+   "<span style='color:#B8473D'>Next trap:</span> Crunchyroll<br><span style='font:600 38px/1.5 M'>Subscribe to catch it.</span>",
+   19.54,
+   21.62,
+   58,
+   316
+  ]
+ ],
+ "subs": [
+  [
+   "How do I cancel?",
+   0.15,
+   1.25
+  ],
+  [
+   "Let me think about that.",
+   1.7,
+   3.0
+  ],
+  [
+   "Hmm. On the other hand…",
+   5.3,
+   6.9
+  ],
+  [
+   "Time's up.",
+   8.07,
+   9.07
+  ],
+  [
+   "You're absolutely right!",
+   13.57,
+   14.97
+  ],
+  [
+   "I know.",
+   17.99,
+   18.77
+  ],
+  [
+   "And the thief is…",
+   19.57,
+   20.87
+  ]
+ ],
+ "hits": [
+  [
+   10.18,
+   "clack",
+   0.3
+  ],
+  [
+   11.16,
+   "clack",
+   0.3
+  ],
+  [
+   12.22,
+   "thud",
+   0.4
+  ],
+  [
+   13.47,
+   "thud",
+   0.35
+  ],
+  [
+   19.52,
+   "thud",
+   0.45
+  ]
+ ],
+ "music_off": [
+  [
+   17.91,
+   18.81
+  ]
+ ],
+ "card_line": "Trimio reminds you a few days before.",
+ "ask": "Free on Google Play.<br>Link on the channel.",
+ "card_shot": "app-dashboard-en.webp",
+ "music_level": 0.12,
+ "close": [
+  "No bill next month.",
+  18.81,
+  19.52
+ ],
+ "bpm": 88
+}

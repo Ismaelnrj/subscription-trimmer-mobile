@@ -1,0 +1,175 @@
+{
+ "_about": "Episode 12, 'I'll read the book.' (Apple TV). The same man behind every wrong door. Clips: Muse jobs e1d9af88 and 5f00e709. 'Billed by Apple, Google Play or Amazon: cancel there': Apple Support 118398, read through search 2026-12-30. LOOPS: step 3 is held back until his last line is answered; the app closes the trap while that line hangs. Post order: ElevenLabs, LinkedIn, Apple TV, Claude, Crunchyroll; each ends on the next, the last one on Chess.com, which is live.",
+ "clips": [
+  [
+   "e12-a.mp4",
+   0.0,
+   6.97
+  ],
+  [
+   "e12-b.mp4",
+   0.0,
+   7.8
+  ],
+  [
+   "@app",
+   0,
+   2.6
+  ],
+  [
+   "e12-b.mp4",
+   7.8,
+   9.95
+  ],
+  [
+   "e13-a.mp4",
+   1.7,
+   3.8
+  ]
+ ],
+ "top": [
+  [
+   "Cancel Apple TV:<br>3 doors. 1 is yours.",
+   0.0,
+   3.05,
+   58,
+   316
+  ],
+  [
+   "Which door<br>stops the bill?",
+   3.25,
+   6.9,
+   58,
+   316
+  ],
+  [
+   "<span style='color:#1F7A62'>Apple TV trial</span><br>ends tomorrow",
+   7.27,
+   9.27,
+   54,
+   300
+  ],
+  [
+   "<div style='width:640px'><span style='font-weight:600'>Who bills you?</span><br><span style='color:#1F7A62'>1</span>&nbsp; Apple</div>",
+   9.57,
+   11.37,
+   44,
+   300
+  ],
+  [
+   "<div style='width:640px'><span style='font-weight:600'>Who bills you?</span><br><span style='color:#1F7A62'>1</span>&nbsp; Apple<br><span style='color:#1F7A62'>2</span>&nbsp; Google Play</div>",
+   11.37,
+   12.97,
+   44,
+   300
+  ],
+  [
+   "<div style='width:640px'><span style='font-weight:600'>Who bills you?</span><br><span style='color:#1F7A62'>1</span>&nbsp; Apple<br><span style='color:#1F7A62'>2</span>&nbsp; Google Play<br><span style='color:#1F7A62'>3</span>&nbsp; Amazon</div>",
+   12.97,
+   13.77,
+   44,
+   300
+  ],
+  [
+   "<span style='color:#B8473D'>The trap:</span> only the one that<br>bills you can stop it.",
+   13.77,
+   17.29,
+   54,
+   300
+  ],
+  [
+   "<div style='width:700px'><span style='font-weight:600'>Cancel where you pay:</span><br><span style='color:#1F7A62'>1</span>&nbsp; Apple: tv.apple.com<br><span style='color:#1F7A62'>2</span>&nbsp; Google Play: Subscriptions<br><span style='color:#1F7A62'>3</span>&nbsp; Amazon: Memberships</div>",
+   17.39,
+   19.52,
+   44,
+   300
+  ],
+  [
+   "<span style='color:#B8473D'>Next trap:</span> Claude<br><span style='font:600 38px/1.5 M'>Subscribe to catch it.</span>",
+   19.54,
+   21.62,
+   58,
+   316
+  ]
+ ],
+ "subs": [
+  [
+   "The first one is free!",
+   0.1,
+   1.4
+  ],
+  [
+   "Free? Deal.",
+   1.5,
+   2.9
+  ],
+  [
+   "Stay! There's a sequel.",
+   4.2,
+   6.3
+  ],
+  [
+   "Which way out?",
+   7.97,
+   8.97
+  ],
+  [
+   "But the sequel!",
+   13.77,
+   14.67
+  ],
+  [
+   "I'll read the book.",
+   17.62,
+   18.67
+  ],
+  [
+   "Let me think about that.",
+   19.57,
+   21.02
+  ]
+ ],
+ "hits": [
+  [
+   9.57,
+   "clack",
+   0.3
+  ],
+  [
+   11.37,
+   "clack",
+   0.3
+  ],
+  [
+   12.97,
+   "thud",
+   0.4
+  ],
+  [
+   13.77,
+   "thud",
+   0.35
+  ],
+  [
+   19.52,
+   "thud",
+   0.45
+  ]
+ ],
+ "music_off": [
+  [
+   17.54,
+   18.44
+  ]
+ ],
+ "card_line": "Trimio reminds you before it bills.",
+ "ask": "Free on Google Play.<br>Link on the channel.",
+ "card_shot": "app-dashboard-en.webp",
+ "music_level": 0.12,
+ "close": [
+  "$0.00 charged.",
+  18.44,
+  19.52
+ ],
+ "bpm": 96
+}

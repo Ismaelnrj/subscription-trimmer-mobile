@@ -1,0 +1,165 @@
+{
+ "_about": "Episode 10, 'Much better.' (ElevenLabs). He keeps her voice in a jar. Clips: Muse jobs 795d7c02 and 31fd2da9. Steps and 'you will lose any unused credits': ElevenLabs' own help center, read through search 2026-12-30. LOOPS: step 3 is held back until his last line is answered; the app closes the trap while that line hangs. Post order: ElevenLabs, LinkedIn, Apple TV, Claude, Crunchyroll; each ends on the next, the last one on Chess.com, which is live.",
+ "clips": [
+  [
+   "e10-a.mp4",
+   0.0,
+   6.97
+  ],
+  [
+   "e10-b.mp4",
+   0.0,
+   7.55
+  ],
+  [
+   "@app",
+   0,
+   2.6
+  ],
+  [
+   "e10-b.mp4",
+   7.55,
+   9.95
+  ],
+  [
+   "e11-a.mp4",
+   0.05,
+   2.15
+  ]
+ ],
+ "top": [
+  [
+   "Cancel ElevenLabs:<br>3 steps. 1 trap.",
+   0.0,
+   3.05,
+   58,
+   316
+  ],
+  [
+   "Which trap eats<br>what you paid for?",
+   3.25,
+   6.9,
+   58,
+   316
+  ],
+  [
+   "<span style='color:#1F7A62'>ElevenLabs</span><br>renews in 3 days",
+   7.27,
+   9.27,
+   54,
+   300
+  ],
+  [
+   "<div style='width:640px'><span style='font-weight:600'>Cancel on elevenlabs.io:</span><br><span style='color:#1F7A62'>1</span>&nbsp; Profile, Subscription</div>",
+   9.91,
+   11.05,
+   44,
+   300
+  ],
+  [
+   "<div style='width:640px'><span style='font-weight:600'>Cancel on elevenlabs.io:</span><br><span style='color:#1F7A62'>1</span>&nbsp; Profile, Subscription<br><span style='color:#1F7A62'>2</span>&nbsp; Cancel Plan</div>",
+   11.05,
+   12.08,
+   44,
+   300
+  ],
+  [
+   "<div style='width:640px'><span style='font-weight:600'>Cancel on elevenlabs.io:</span><br><span style='color:#1F7A62'>1</span>&nbsp; Profile, Subscription<br><span style='color:#1F7A62'>2</span>&nbsp; Cancel Plan<br><span style='color:#1F7A62'>3</span>&nbsp; Wait. The trap first.</div>",
+   12.08,
+   13.33,
+   44,
+   300
+  ],
+  [
+   "<span style='color:#B8473D'>The trap:</span> the credits you<br>don't use are gone.",
+   13.33,
+   17.04,
+   54,
+   300
+  ],
+  [
+   "<div style='width:640px'><span style='font-weight:600'>Cancel on elevenlabs.io:</span><br><span style='color:#1F7A62'>1</span>&nbsp; Profile, Subscription<br><span style='color:#1F7A62'>2</span>&nbsp; Cancel Plan<br><span style='color:#1F7A62'>3</span>&nbsp; Cancel Subscription</div>",
+   17.14,
+   19.52,
+   44,
+   300
+  ],
+  [
+   "<span style='color:#B8473D'>Next trap:</span> LinkedIn<br><span style='font:600 38px/1.5 M'>Subscribe to catch it.</span>",
+   19.54,
+   21.62,
+   58,
+   316
+  ]
+ ],
+ "subs": [
+  [
+   "I love subscriptions!",
+   1.0,
+   2.6
+  ],
+  [
+   "I keep it safe. Monthly.",
+   3.6,
+   6.0
+  ],
+  [
+   "*squeak*",
+   13.77,
+   14.47
+  ],
+  [
+   "Much better.",
+   17.39,
+   18.27
+  ],
+  [
+   "Congratulations on your toast!",
+   19.82,
+   21.62
+  ]
+ ],
+ "hits": [
+  [
+   9.91,
+   "clack",
+   0.3
+  ],
+  [
+   11.05,
+   "clack",
+   0.3
+  ],
+  [
+   12.08,
+   "thud",
+   0.4
+  ],
+  [
+   13.33,
+   "thud",
+   0.35
+  ],
+  [
+   19.52,
+   "thud",
+   0.45
+  ]
+ ],
+ "music_off": [
+  [
+   17.32,
+   18.22
+  ]
+ ],
+ "card_line": "Trimio reminds you a few days before.",
+ "ask": "Free on Google Play.<br>Link on the channel.",
+ "card_shot": "app-dashboard-en.webp",
+ "music_level": 0.12,
+ "close": [
+  "No bill next month.",
+  18.22,
+  19.52
+ ],
+ "bpm": 104
+}
