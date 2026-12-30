@@ -650,12 +650,14 @@ s = s.replace("</style>", PALETTE_PASS + "</style>", 1)
 #     middle dots, and the cards stop reserving height they do not use. Copy is
 #     untouched: every word was measured before (hero fits, lead length,
 #     keywords). Done as asserted replacements, like pass 19.
+# A picture is cached for a week, so a new one needs a new `?v=`. Last taken
+#     2026-12-30, with the apricot buttons.
 hero = re.compile(r'<div class="hero-visual"[^>]*>.*?</div>\s*</section>', re.S)
 assert len(hero.findall(s)) == 1, "hero visual block not found exactly once"
 HERO_NEW = """<div class="hero-visual">
           <div class="device">
             <div class="device-status"><span>9:41</span><i></i></div>
-            <img class="device-screen" src="/site/app-dashboard-en.webp" width="390" height="844" alt="Trimio dashboard showing this month's subscription total and upcoming renewals" fetchpriority="high" decoding="async" />
+            <img class="device-screen" src="/site/app-dashboard-en.webp?v=2" width="390" height="844" alt="Trimio dashboard showing this month's subscription total and upcoming renewals" fetchpriority="high" decoding="async" />
           </div>
           <div class="notification-card floating-card">
             <img src="/mark.svg" alt="" />
@@ -673,7 +675,7 @@ for skeleton in ['<div class="mini-visual list-visual"><i></i><i></i><i></i></di
 
 chart = re.compile(r'<div class="chart">\s*(?:<span style="height:\d+%"></span>)+\s*</div>')
 assert len(chart.findall(s)) == 1, "made up bar chart not found exactly once"
-s = chart.sub('<img class="feature-shot" src="/site/app-stats-en.webp" width="390" height="310" '
+s = chart.sub('<img class="feature-shot" src="/site/app-stats-en.webp?v=2" width="390" height="384" '
               'alt="Stats in Trimio: this month\'s total and spending by category" loading="lazy" decoding="async" />', s, count=1)
 
 def icon(paths):
@@ -751,10 +753,12 @@ s = s.replace("</style>", REAL_APP_CSS + "</style>", 1)
 #     disagree. A fact that is null there renders nothing: no invented proof.
 CONTENT = json.loads(pathlib.Path("tools/site-content.json").read_text(encoding="utf-8"))
 AUDIT_CSS = """
-/* 22. the website audit, tools/build-landing.py, 2026-12-27. Bright mint is the
-   button to press, as in the app: here that is always the install. */
-.button-action { background: var(--mint); color: var(--navy); box-shadow: 0 10px 28px rgba(20,43,58,.14); }
-.button-action:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+/* 22. the website audit, tools/build-landing.py, 2026-12-27. Warm Apricot is the
+   button to press, as in the app (the owner, 2026-12-30; mint before that): the
+   install, and the one button of the sign up and sign in window. */
+:root { --action: #FFB56B; }
+.button-action, .auth-submit { background: var(--action); color: var(--navy); box-shadow: 0 10px 28px rgba(20,43,58,.14); }
+.button-action:focus-visible, .auth-submit:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
 .final-cta .button-action:focus-visible { outline-color: #FFFFFF; }
 .hero h1 { font-size: clamp(50px, 5.2vw, 78px); line-height: 1; text-wrap: balance; }
 .hero-actions { gap: 14px; }

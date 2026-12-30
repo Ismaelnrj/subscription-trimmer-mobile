@@ -147,7 +147,7 @@ h1 { font-size: clamp(34px, 7vw, 52px); line-height: 1.05; letter-spacing: -.035
 .steps li::before { content: counter(step); position: absolute; left: 16px; top: 16px; width: 34px; height: 34px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 15px; }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border-radius: 999px; font-weight: 700; text-decoration: none; text-align: center; }
 .button-dark { background: var(--navy); color: #fff; }
-.button-light { background: var(--mint); color: var(--navy); }
+.button-light { background: #FFB56B; color: var(--navy); }
 .button-ghost { border: 1px solid rgba(255,255,255,.35); color: #fff; }
 .note { margin: 28px 0 0; padding: 18px 20px; border-left: 4px solid var(--slate); background: var(--paper); border-radius: 0 16px 16px 0; }
 .note h2 { font-size: 15px; margin: 0 0 6px; }

@@ -30,10 +30,10 @@ describe("the site shows the real app", () => {
   });
 
   test("the hero is a real screenshot in an Android frame, in the page's language", () => {
-    expect(en).toMatch(/<div class="device">[\s\S]*?<img class="device-screen" src="\/site\/app-dashboard-en\.webp" width="390" height="844"/);
-    expect(de).toMatch(/<img class="device-screen" src="\/site\/app-dashboard-de\.webp"/);
-    expect(en).toContain('src="/site/app-stats-en.webp"');
-    expect(de).toContain('src="/site/app-stats-de.webp"');
+    expect(en).toMatch(/<div class="device">[\s\S]*?<img class="device-screen" src="\/site\/app-dashboard-en\.webp\?v=\d+" width="390" height="844"/);
+    expect(de).toMatch(/<img class="device-screen" src="\/site\/app-dashboard-de\.webp\?v=\d+"/);
+    expect(en).toMatch(/src="\/site\/app-stats-en\.webp\?v=\d+"/);
+    expect(de).toMatch(/src="\/site\/app-stats-de\.webp\?v=\d+"/);
     expect(de).not.toMatch(/app-(dashboard|stats)-en\.webp/);
   });
 
