@@ -39,7 +39,8 @@ passes, stay on this model. Levers: `trimio-lean`, "The weekly budget".
 - YOUTUBE is the anime chat's (Mia): episodes 1, 2, 3 and 9, the dragon
   and both Christmas Shorts are public. Titles stay until a video is 7 days old, and Chess.com
   took off in search (history: TITLES STAY, AND CHESS.COM TOOK OFF). Episode 7 (Adobe) is public since 28 December (`Llij_kYOlis`);
-  4, 5, 6 and 8 wait for a yes each. The new long video, "The Wooden Horse" (58 s,
+  4 waits for a yes; 5, 6 and 8 were rebuilt 2026-12-30 with open and closed loops and wait for a yes each,
+  in that order (history: OPEN AND CLOSED LOOPS IN EVERY NEW VIDEO). The new long video, "The Wooden Horse" (58 s,
   `tools/reels/anime/make_wide.py`, `long02.json`), is public since 29 December (`k-BP3LAiTj8`); the first long video
   (`TTWW1MIhsHQ`) is private since the same day, at the owner's word. The German Short: "Not yet, maybe
   later" (owner), do not ask.
@@ -115,7 +116,7 @@ One task per chat.
 3. Episode 6 for Friday 15 January (the Gym's LAST VISIT answers) and C08 for Tuesday 26
    January from January's Higgsfield credits, quoted first.
 4. READS (5 vidIQ credits a call, one call covers every reel): 12-28 after 15:00 UTC the
-   couple, bar 66 views; 12-29 C01, anime episodes 1 and 2, the dragon (bar 50); Committee
+   couple, bar 66 views; 12-29 C01 (the anime three were read 12-30: 3, 9 and 8 views); Committee
    episode 3 was due 12-26 (211 views, skip under 50%); C02 to C06 at 7 days, 12-30 to
    01-02; Linktree 42 views and 5 clicks by 12-31; anime episode 3 by 01-05 and 9 by
    01-06, 30 search views each; The Wooden Horse 01-26 (100 views, half watched, 3 link taps); the Instagram strategy 01-30.

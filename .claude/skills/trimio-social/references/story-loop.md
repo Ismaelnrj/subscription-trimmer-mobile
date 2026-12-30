@@ -38,3 +38,34 @@ nine words, a question without "?", Trimio named before the payoff, and a dash
 used as punctuation. It warns on a head fake with no turn word and on a running
 time outside 10 to 30 seconds (two fifths of a second a word, make-cut's hold
 rule, plus a beat of air each). A warning is judgement, a failure is not.
+
+## Open and closed loops, inside the four beats
+
+The owner's rule, 2026-12-30: "Create the new videos with a close and open
+loop!", and the same day "It should be catchy and make the people want to have
+more !" What it is for, read off our own best anime Short that day (Chess.com,
+`wVUz-eqvAyc`, 308 views): 74% were still watching when the last cancel step
+appeared, 38% when the app card started, 19% at the end. People leave the moment
+their question is answered, and the app came after the answer.
+
+1. A question is always open. Open the next one BEFORE you close the last.
+2. The app closes a question in the middle, while another one still hangs. It is
+   never what comes after the last answer. It still names Trimio in PAYOFF only.
+3. The last step, the last joke and the result land together, at the end.
+4. The last two seconds open the next video (NEXT): a flash of its best moment
+   and its name. Only promise a video that exists, and post them in that order.
+5. The last frame runs into the first: the music wraps, nothing fades out.
+
+```
+STAKES: Cancel Canva Pro: 3 steps. 1 trap. [open steps]
+QUESTION: Which trap still bills your free trial? [open trap]
+FAKE: She paints a lake, but he didn't come from her brush.
+REHOOK: May I keep the frame? [open frame]
+PAYOFF: The trap: the last day can be too late. Trimio reminds you the day before. [close trap]
+PAYOFF: No. Cancel plan. $0.00 charged. [close frame] [close steps]
+NEXT: Next trap: Amazon Prime. [open prime]
+```
+
+The checker fails a loop that never closes, a line before the last payoff with
+nothing open, and fewer than two loops. It only warns when no loop is marked,
+because older scripts have none.

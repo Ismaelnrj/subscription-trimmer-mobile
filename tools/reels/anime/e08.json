@@ -1,5 +1,5 @@
 {
- "_about": "Episode 8, 'I didn't paint him' (Canva Pro). Clips: e08-a.mp4 is Muse job d3a172cb, e08-b.mp4 is job 57145132, drawn from the lake frame (1b2d78e7) and the canvas frame (fef24723). Each step lands on a stroke of white paint. Steps and 'at least one day before your trial ends': canva.com, read through search 2026-12-22. No trial length or price on screen: Canva's pages give none.",
+ "_about": "Episode 8, 'I didn't paint him' (Canva Pro). Clips: e08-a.mp4 is Muse job d3a172cb, e08-b.mp4 is job 57145132, drawn from the lake frame (1b2d78e7) and the canvas frame (fef24723). Each step lands on a stroke of white paint. Steps and 'at least one day before your trial ends': canva.com, read through search 2026-12-22. No trial length or price on screen: Canva's pages give none. LOOPS: rebuilt 2026-12-30 from the same clips. The app comes while 'May I keep the frame?' hangs, 'No.' closes it and answers the first line again. One day before: Canva's help center, read again 2026-12-30. Ends on a flash of the next one, so post them in this order: ChatGPT, CapCut, Canva; Canva points at the long video that is live. next-horse.mp4 is The Wooden Horse's scene 2 clip (Muse job 33955d2c), 0.95 to 3.1 s, cropped 860x720 at x 220 over a blurred copy of itself, its voice muffled as in make_wide.py's `box`.",
  "clips": [
   [
    "e08-a.mp4",
@@ -9,16 +9,44 @@
   [
    "e08-b.mp4",
    0.0,
-   9.96
+   7.88
+  ],
+  [
+   "@app",
+   0,
+   2.5
+  ],
+  [
+   "e08-b.mp4",
+   7.88,
+   8.9
+  ],
+  [
+   "e08-b.mp4",
+   8.9,
+   9.96,
+   1.8
+  ],
+  [
+   "next-horse.mp4",
+   0,
+   2.1
   ]
  ],
  "top": [
   [
-   "Canva Pro trial: cancel<br>1 day late and you pay.",
+   "Cancel Canva Pro:<br>3 steps. 1 trap.",
    0.0,
-   3.2,
-   48,
-   306
+   3.12,
+   58,
+   316
+  ],
+  [
+   "Which trap still<br>bills your free trial?",
+   3.3,
+   6.75,
+   58,
+   316
   ],
   [
    "<span style='color:#1F7A62'>Canva Pro</span> trial<br>ends tomorrow",
@@ -42,19 +70,25 @@
    300
   ],
   [
-   "<div style='width:600px'><span style='font-weight:600'>Cancel on canva.com:</span><br><span style='color:#1F7A62'>1</span>&nbsp; Settings<br><span style='color:#1F7A62'>2</span>&nbsp; Billing<br><span style='color:#1F7A62'>3</span>&nbsp; Cancel plan</div>",
+   "<span style='color:#B8473D'>The trap:</span> the trial's<br>last day can be too late.",
    11.85,
-   13.05,
+   17.1,
+   54,
+   300
+  ],
+  [
+   "<div style='width:600px'><span style='font-weight:600'>Cancel on canva.com:</span><br><span style='color:#1F7A62'>1</span>&nbsp; Settings<br><span style='color:#1F7A62'>2</span>&nbsp; Billing<br><span style='color:#1F7A62'>3</span>&nbsp; Cancel plan</div>",
+   17.5,
+   20.11,
    44,
    300
   ],
   [
-   "$0.00 charged.",
-   15.6,
-   16.72,
-   56,
-   800,
-   310
+   "<span style='color:#B8473D'>Next trap:</span> Amazon Prime<br><span style='font:600 38px/1.5 M'>The full story is on the channel.</span>",
+   20.13,
+   22.21,
+   58,
+   316
   ]
  ],
  "subs": [
@@ -80,20 +114,41 @@
   ],
   [
    "No.",
-   15.0,
-   15.52
+   17.5,
+   18.05
+  ],
+  [
+   "It's free for thirty days!",
+   20.18,
+   22.16
   ]
  ],
  "music_off": [
   [
-   13.05,
-   16.0
+   17.18,
+   18.15
   ]
  ],
- "card_line": "Get reminded the day before your trial ends.",
- "bpm": 108,
+ "card_line": "Trimio reminds you the day before.",
  "ask": "Free on Google Play.<br>Link on the channel.",
  "card_shot": "app-dashboard-en.webp",
- "card_len": 3.3,
- "music_level": 0.12
+ "music_level": 0.12,
+ "hits": [
+  [
+   11.85,
+   "thud",
+   0.5
+  ],
+  [
+   20.11,
+   "thud",
+   0.45
+  ]
+ ],
+ "close": [
+  "$0.00 charged.",
+  18.2,
+  20.11
+ ],
+ "bpm": 108
 }

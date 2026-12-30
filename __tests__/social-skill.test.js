@@ -121,6 +121,27 @@ describe("trimio-social: provenance and the posting gate", () => {
     expect(kw).toMatch(/## Searched and winnable/);
   });
 
+  it("fails a script that leaves a moment with no open question", () => {
+    // The owner, 2026-12-30: "Create the new videos with a close and open loop!"
+    const { spawnSync } = require("child_process");
+    const file = path.join(require("os").tmpdir(), `story-loop-${process.pid}.txt`);
+    const run = (text) => {
+      fs.writeFileSync(file, text);
+      return spawnSync("python3", [path.join(SKILL, "scripts", "story_loop.py"), file], { encoding: "utf8" });
+    };
+    const good = read("references/story-loop.md").match(/```\n(STAKES: Cancel Canva[\s\S]*?)```/)[1];
+    try {
+      expect(run(good).stdout).toMatch(/PASS\s+LOOPS\s+3 loops/);
+      expect(run(good).status).toBe(0);
+      expect(run(good.replace(" [close steps]", "")).stdout).toMatch(/FAIL\s+LOOPS\s+never closed: steps/);
+      const gap = good.replace(" [open frame]", "").replace(" [close frame] [close steps]", "").replace("[close trap]", "[close trap] [close steps]");
+      expect(run(gap).stdout).toMatch(/no question is open/);
+      expect(run(gap).status).toBe(1);
+    } finally {
+      fs.rmSync(file, { force: true });
+    }
+  });
+
   it("is listed in CLAUDE.md's skill table", () => {
     const claude = fs.readFileSync(path.join(__dirname, "..", "CLAUDE.md"), "utf8");
     expect(claude).toMatch(/\| `trimio-social` \|/);

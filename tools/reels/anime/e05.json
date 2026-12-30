@@ -1,5 +1,5 @@
 {
- "_about": "Episode 5, 'Great question!' (ChatGPT). Clips: e05-a.mp4 is Muse job acf1a521, e05-b.mp4 is job 5645045b, drawn from the study frame (4df5f0bf) and the switches frame (b52187dc). Each step lands on a light switch. Steps and the $20 a month: OpenAI's help center, read through search 2026-12-22.",
+ "_about": "Episode 5, 'Great question!' (ChatGPT). Clips: e05-a.mp4 is Muse job acf1a521, e05-b.mp4 is job 5645045b, drawn from the study frame (4df5f0bf) and the switches frame (b52187dc). Each step lands on a light switch. Steps and the $20 a month: OpenAI's help center, read through search 2026-12-22. LOOPS: rebuilt 2026-12-30 from the same clips. The app comes while his question hangs, the third switch closes everything. 24 hours: OpenAI's help center, read again 2026-12-30. Ends on a flash of the next one, so post them in this order: ChatGPT, CapCut, Canva; Canva points at the long video that is live.",
  "clips": [
   [
    "e05-a.mp4",
@@ -9,16 +9,38 @@
   [
    "e05-b.mp4",
    0.0,
-   9.3
+   6.77
+  ],
+  [
+   "@app",
+   0,
+   2.6
+  ],
+  [
+   "e05-b.mp4",
+   6.77,
+   9.95
+  ],
+  [
+   "e06-a.mp4",
+   4.4,
+   6.4
   ]
  ],
  "top": [
   [
-   "Still paying ChatGPT<br>$20 a month?",
+   "Cancel ChatGPT Plus:<br>3 steps. 1 trap.",
    0.0,
-   2.92,
-   48,
-   306
+   3.12,
+   58,
+   316
+  ],
+  [
+   "Which trap still<br>costs you $20?",
+   3.3,
+   6.9,
+   58,
+   316
   ],
   [
    "<span style='color:#1F7A62'>ChatGPT Plus</span><br>renews in 3 days",
@@ -37,23 +59,30 @@
   [
    "<div style='width:600px'><span style='font-weight:600'>Cancel on chatgpt.com:</span><br><span style='color:#1F7A62'>1</span>&nbsp; Settings<br><span style='color:#1F7A62'>2</span>&nbsp; Billing</div>",
    10.7,
-   13.76,
+   11.65,
    44,
+   300
+  ],
+  [
+   "<span style='color:#B8473D'>The trap:</span> the last<br>24 hours can be too late.",
+   11.65,
+   16.3,
+   54,
    300
   ],
   [
    "<div style='width:600px'><span style='font-weight:600'>Cancel on chatgpt.com:</span><br><span style='color:#1F7A62'>1</span>&nbsp; Settings<br><span style='color:#1F7A62'>2</span>&nbsp; Billing<br><span style='color:#1F7A62'>3</span>&nbsp; Cancel plan</div>",
-   13.76,
-   14.57,
+   16.42,
+   19.52,
    44,
    300
   ],
   [
-   "No $20 next month.",
-   14.67,
-   16.23,
-   56,
-   1090
+   "<span style='color:#B8473D'>Next trap:</span> CapCut<br><span style='font:600 38px/1.5 M'>Subscribe to catch it.</span>",
+   19.54,
+   21.52,
+   58,
+   316
   ]
  ],
  "subs": [
@@ -85,7 +114,12 @@
   [
    "I can help you with…",
    12.92,
-   13.76
+   13.72
+  ],
+  [
+   "Why is he in every shot?",
+   19.62,
+   21.42
   ]
  ],
  "hits": [
@@ -100,21 +134,35 @@
    0.5
   ],
   [
-   13.76,
+   16.36,
    "clack",
    0.75
+  ],
+  [
+   11.65,
+   "thud",
+   0.5
+  ],
+  [
+   19.52,
+   "thud",
+   0.45
   ]
  ],
  "music_off": [
   [
-   13.74,
-   15.57
+   16.34,
+   17.2
   ]
  ],
- "card_line": "Get reminded days before it renews.",
- "bpm": 112,
+ "card_line": "Trimio reminds you a few days before.",
  "ask": "Free on Google Play.<br>Link on the channel.",
  "card_shot": "app-dashboard-en.webp",
- "card_len": 3.3,
- "music_level": 0.12
+ "music_level": 0.12,
+ "close": [
+  "No $20 next month.",
+  17.35,
+  19.52
+ ],
+ "bpm": 112
 }

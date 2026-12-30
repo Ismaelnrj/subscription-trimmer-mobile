@@ -11341,3 +11341,32 @@ load after it, with one list request each; the saved offline copy still opens.
 - NOT UPLOADED: the owner does it in Play Console, after writing down the store listing
   conversion of the last 28 days. Read it again 28 days later; at this traffic it is a
   direction, not a proof.
+
+## 2026-12-30: OPEN AND CLOSED LOOPS IN EVERY NEW VIDEO
+
+- The owner, in the anime YouTube chat: "Create the new videos with a close and open loop!",
+  then "It should be catchy and make the people want to have more !" Read as story loops
+  (a question opened, closed, and the next one opened before that); the owner has not said
+  whether they also meant a Short whose end runs into its start, so the three do both.
+- WHY, read the same day (10 vidIQ credits). Chess.com `wVUz-eqvAyc`, 308 views, 20 s: 74%
+  still watching when the last cancel step appeared (12 s), 56% at 70% of the video, 38% when
+  the app card started, 19% at the end. The app came after the answer, so few saw it.
+- THE SHAPE: 0 s "3 steps. 1 trap." opens two questions; his last question opens a third;
+  the app closes the trap in the MIDDLE, on the frozen shot; step 3, the joke and the result
+  land together at about 17 s; the last 2 s open the next video by name ("Next trap: CapCut.
+  Subscribe to catch it."). The music wraps, nothing fades. Rules in
+  `.claude/skills/trimio-social/references/story-loop.md`; `story_loop.py` checks
+  `[open name]` and `[close name]` marks, tested in `social-skill.test.js`.
+- MADE: episodes 5 (ChatGPT), 6 (CapCut) and 8 (Canva) cut again from the clips they had,
+  0 Higgsfield credits, `tools/reels/anime/make.py` with an `@app` clip and `close`. They are on
+  the review page in place of the old cuts, NOT POSTED, each waits for a yes. THE ORDER IS FIXED by the teasers:
+  ChatGPT, CapCut, Canva; Canva ends on The Wooden Horse, which is live. Text files in
+  `store-assets/social/2026-12-30-three-loops/`.
+- THE TRAPS, read again that day through a search tool: OpenAI help, cancel at least 24 hours
+  before the next billing date; Google Play help, uninstalling an app does not cancel its
+  subscription; Canva help, cancel at least one day before the trial ends. On screen it is
+  "can be too late", because the pages say when to cancel, not what always happens after.
+- BAR, 7 days after each post: at least half still watching when the app appears (14 s),
+  against 38% on Chess.com. Under 38%: the app goes back to the end.
+- READ THE SAME DAY: the dragon `--jGZdv6z5w` 8 views against its bar of over 50, missed;
+  episode 1 `jsuWmnUPEig` 3 and episode 2 `_16T_IkzvN0` 9.

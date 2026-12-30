@@ -520,7 +520,9 @@ Keep this short and current. As of 2026-12-30.
   2026-12-22, 94 credits, on the review page [grep: ANIME EPISODES 5 TO 9 ARE MADE]. EPISODE 9
   (Chess.com) PUBLIC 2026-12-23 with the AI disclosure, `wVUz-eqvAyc`, bar 30 search views by
   2027-01-06 PASSED (175 by 26 December); EPISODE 7 (Adobe) PUBLIC 2026-12-28, `Llij_kYOlis`, same bar by 2027-01-11
-  [grep: THE ADOBE EPISODE IS PUBLIC]; 5, 6 and 8 wait for a yes each. CHANNEL READ the same day: search carries it, the
+  [grep: THE ADOBE EPISODE IS PUBLIC]; 5, 6 and 8 REBUILT 2026-12-30 with open and closed loops, 0 credits,
+  wait for a yes each, in the order ChatGPT, CapCut, Canva, because each ends on the next
+  [grep: OPEN AND CLOSED LOOPS IN EVERY NEW VIDEO]. CHANNEL READ the same day: search carries it, the
   Play link is not reached [grep: THE CHANNEL CHECK, SEARCH WORKS AND THE LINK IS NOT REACHED]. THE LONG 16:9 MIA VIDEO
   (six free trials, 0 credits), `TTWW1MIhsHQ`, PRIVATE since 2026-12-29 at the owner's word ("really bad")
   [grep: THE FIRST LONG VIDEO IS PRIVATE]; the new one, "The Wooden
@@ -762,6 +764,8 @@ A rule a test can enforce lives in a test, not here (pstack's no-prose): see
   never list it as an owner's item. [grep: WHAT IS NOT PUBLIC IS NOT PUBLIC ON PURPOSE]
 - Every video script follows the story loop (stakes, question, head fake, re-hook,
   payoff) and passes `story_loop.py`. [grep: THE STORY LOOP IS THE RULE FOR EVERY VIDEO]
+- New videos keep a question open to the end: open the next before closing the last, the app
+  in the middle, the next video in the last 2 seconds (owner, 2026-12-30). [grep: OPEN AND CLOSED LOOPS IN EVERY NEW VIDEO]
 - Every video and reel has music or audio, checked with `has_audio.py`; made in
   code when there is no track. [grep: EVERY VIDEO AND POST HAS MUSIC OR AUDIO]
   Still posts and carousels need none (owner, 2026-12-15). [grep: MUSIC IS FOR REELS]
