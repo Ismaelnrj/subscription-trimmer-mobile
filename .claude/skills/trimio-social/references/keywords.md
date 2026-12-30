@@ -63,6 +63,13 @@ youtube premium 35,044 (57); spotify premium 29,432 (50); amazon prime 26,817
 (58); discord nitro 19,541 (47); netflix subscription 17,773 (64); apple tv free
 trial 12,250 (19 to 34). Not made yet: ElevenLabs, Suno, Discord Nitro, Apple TV.
 
+Read 2026-12-30, for the next five, the least crowded first: linkedin free trial cancel
+9,418 (7), linkedin premium free trial cancel 7,205 (19); how to cancel crunchyroll free trial
+on phone 5,074 (19), iphone 4,912 (16); how to cancel subscription elevenlabs 84,763 (16, up
+40%); how to cancel free trial apple tv 12,192 (19), on android 4,995 (19); how to cancel claude
+subscription 64,769 (27, up 81%). Held back: gemini 24,197 (24), nitro 9,555 (28, up 105%), hulu
+free trial 7,221 (21), surfshark free trial 9,855 (23), suno 28,342 (27, down 44%).
+
 ## Searched but crowded or off topic
 
 `subscriptions` (~35,000, competition 70), `cancel subscription` (~5,500,

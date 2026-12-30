@@ -11396,3 +11396,22 @@ load after it, with one list request each; the saved offline copy still opens.
 - WHEN THE DAY COMES: the owner's MuAPI account and key (saved as a credential, never in the
   repo), the host allowed, then one 5 second Mia test from her character sheet against an old
   clip before any episode. vidIQ also sells Muse Video 2.0, for its own credits: compare then.
+
+## 2026-12-30: HIGGSFIELD RENEWS ON 14 JANUARY AND THE LEFTOVER IS WIPED
+
+- The owner: "It will renew on 14.01.2027", and yes to making the best scenes before that day if the
+  credits expire. They do: Higgsfield's help pages say plan credits do not roll over, and the account's
+  own log shows it on 2026-12-14 06:23:43Z, "Subscription Credits Reset" -0.59 and 1000 granted in the
+  same second. So the 420.55 left that day are worth nothing from about 06:23 UTC on 14 January.
+- THE PLAN, waiting for the owner's yes on the number (it passes the 120 a month cap): up to 210
+  credits by 13 January. Five Mia Shorts, one service each (about 115), and a library of 16 Mia
+  scenes that name no service (about 92), so later Shorts cost 0 and she stays the same even where
+  Muse Video 2.0 is missing (AFTER HIGGSFIELD). About 46 stay for the Instagram chat. A second long video (about 66) only
+  if The Wooden Horse looks good by about 8 January. No filler made to empty the balance.
+- THE FIVE, by competition, read in vidIQ the same day: LinkedIn Premium, Crunchyroll, ElevenLabs,
+  Apple TV, Claude. Numbers in `trimio-social`'s `references/keywords.md`. Each service's cancel
+  steps are still to be checked at the source before its script.
+- VIEWS THAT DAY: Chess.com (competition 8 to 12) 371, Adobe 32 at two days, the couple 72 at four,
+  Mia's two on Amazon Prime 28 and 25. The service decides, not the drawing.
+- THE RENEWAL ITSELF is the owner's to decide by 12 January, after the reads of 5, 6 and 11
+  January: the cap uses 120 of the 1000 credits a month pays for. No reminder was set.

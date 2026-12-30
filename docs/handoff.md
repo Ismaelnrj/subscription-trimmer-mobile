@@ -46,7 +46,8 @@ passes, stay on this model. Levers: `trimio-lean`, "The weekly budget".
   (`TTWW1MIhsHQ`) is private since the same day, at the owner's word. The German Short: "Not yet, maybe
   later" (owner), do not ask.
 - CREDITS: Higgsfield December 579.45 of 400, so nothing more this month without the
-  owner's word; 120 a month from January. After Higgsfield: Open-Generative-AI (history: AFTER HIGGSFIELD). vidIQ renews 2027-01-13.
+  owner's word; 120 a month from January. The plan renews 2027-01-14 and wipes the leftover; the plan for
+  up to 210 credits waits for a yes (history: HIGGSFIELD RENEWS ON 14 JANUARY). After Higgsfield: Open-Generative-AI (history: AFTER HIGGSFIELD). vidIQ renews 2027-01-13.
 - SCHEDULED TASKS: none live.
 
 ## 3. Active files
