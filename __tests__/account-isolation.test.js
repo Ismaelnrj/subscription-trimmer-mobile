@@ -51,13 +51,13 @@ describe("signing out clears the cache", () => {
 
 describe("switching accounts clears the cache", () => {
   it("setUser resets when the user id changes", () => {
-    const setUser = AUTH.slice(AUTH.indexOf("setUser: (user)"), AUTH.indexOf("setLoading:"));
+    const setUser = AUTH.slice(AUTH.indexOf("setUser: (user,"), AUTH.indexOf("setLoading:"));
     expect(setUser).toMatch(/previousId !== nextId/);
     expect(setUser).toMatch(/resetQueryCache\(\)/);
   });
 
   it("does not clear for the same user, so a profile refresh keeps the cache", () => {
-    const setUser = AUTH.slice(AUTH.indexOf("setUser: (user)"), AUTH.indexOf("setLoading:"));
+    const setUser = AUTH.slice(AUTH.indexOf("setUser: (user,"), AUTH.indexOf("setLoading:"));
     // Identity compared with null counted as an identity, so A -> null -> B
     // resets on both legs while A -> A still keeps the warm cache.
     expect(setUser).toMatch(/previousId = get\(\)\.user\?\.id \?\? null/);

@@ -11272,3 +11272,17 @@ notification question in the questions; Google sign in; Play's prices on the off
   Horse" takes its place there and on the Amazon Shorts. Only YouTube Studio can set it.
 - What it taught: a list of six services from old clips held people for 38 of 129 seconds. One service
   and one story is the shape from here.
+
+## 2026-12-30: A SCREEN OPEN AT LAUNCH COULD SPIN FOR GOOD
+
+Found while photographing colours for the owner. At launch the account's answer cleared the
+shared data (`resetQueryCache` in `setUser`, null to id), which cancelled the request of a
+screen already open and dropped its data; without a later render that screen never asked again.
+MEASURED in the browser on the real backend: details and calendar spun past 14 seconds whenever
+the list answered after the account, or was refused once; the dashboard and the list recovered
+only because something else redrew them, and every launch asked for the list twice.
+On a phone it is rare: a launch opens the dashboard, and a tapped reminder waits for the account.
+FIX: `setUser(user, true)` from `restoreToken` does not clear when nobody was signed in yet,
+because everything asked so far used that same session. A sign in still clears, so no account
+reads another's list (walked: A refused, B signs in, only B's rows). Eight launches of eight
+load after it, with one list request each; the saved offline copy still opens.

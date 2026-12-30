@@ -43,7 +43,7 @@ interface AuthState {
   user: User | null;
   isLoading: boolean;
   isAuthenticated: boolean;
-  setUser: (user: User | null) => void;
+  setUser: (user: User | null, restoring?: boolean) => void;
   setLoading: (loading: boolean) => void;
   logout: () => Promise<void>;
   restoreToken: () => Promise<void>;
@@ -56,7 +56,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   isLoading: true,
   isAuthenticated: false,
 
-  setUser: (user) => {
+  setUser: (user, restoring = false) => {
     /* Switching to a DIFFERENT user wipes the cache before anything renders.
        Logging out and back in as somebody else is the obvious route, but the
        401 refresh path can also swap the session without a logout in between,
@@ -93,7 +93,10 @@ export const useAuthStore = create<AuthState>((set, get) => ({
         // So does the currency: the next account starts from its own.
         useCurrencyStore.getState().clearCurrencyChoice();
       }
-      resetQueryCache();
+      /* Not when a launch restores its own session (2026-12-30): everything asked
+         so far used that same session, and clearing under a screen already open
+         left it waiting for a list that never came. A sign in still clears. */
+      if (!(restoring && previousId === null)) resetQueryCache();
       // Reminders belong to the session that scheduled them, so an identity
       // change has to clear the OS queue as well as the in-memory cache.
       import("./notification-scheduler")
@@ -185,7 +188,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     // Through setUser, not a bare set(), so restoring a session runs the same
     // identity check and analytics identify as every other path.
     const openWith = async (user: User) => {
-      get().setUser(user);
+      get().setUser(user, true);
       /* Before the splash lifts, so the first screen paints from the saved copy
          while its own fetch is still in flight. */
       if (user?.id != null) {

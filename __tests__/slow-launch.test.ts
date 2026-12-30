@@ -8,6 +8,7 @@ import * as ts from "typescript";
 const storage = new Map<string, string>();
 let ask: () => Promise<any>;
 const quiet = async () => {};
+let clears = 0;
 const modules: Record<string, any> = {
   zustand: jest.requireActual("zustand"),
   "expo-secure-store": {
@@ -17,7 +18,7 @@ const modules: Record<string, any> = {
   },
   "./api": { __esModule: true, default: { get: () => ask(), post: quiet } },
   "./analytics": { identifyUser: () => {}, resetAnalytics: () => {} },
-  "./query-client": { resetQueryCache: quiet },
+  "./query-client": { resetQueryCache: async () => void clears++ },
   "./offline-cache": { forgetOfflineCache: quiet, restoreOfflineCache: quiet },
   "./pending-subscriptions": { forgetPending: quiet, loadPending: quiet },
   "./currency-store": { useCurrencyStore: { getState: () => ({ clearCurrencyChoice: quiet }) } },
@@ -46,6 +47,7 @@ let refuse: (error: any) => void;
 beforeEach(() => {
   jest.useFakeTimers();
   storage.clear();
+  clears = 0;
   storage.set("auth_token", "a");
   storage.set("refresh_token", "r");
   storage.set("auth_user", JSON.stringify(saved));
@@ -174,4 +176,29 @@ describe("asking for the account again when somebody comes back", () => {
     await state().refreshUser();
     expect(ask).not.toHaveBeenCalled();
   });
+});
+
+/* 2026-12-30: a screen already open when the account answered had its request
+   cancelled and its data dropped, and spun for good (measured in the browser:
+   details and calendar, whenever the list came after the account). */
+it("restoring a session leaves what it already asked for alone", async () => {
+  state().restoreToken();
+  await tick(300);
+  answer(fresh);
+  await tick(0);
+  expect(state().user).toMatchObject({ id: 7 });
+  expect(clears).toBe(0);
+});
+
+it("a sign in after a refused launch still clears, so no account reads another's list", async () => {
+  state().restoreToken();
+  await tick(300);
+  refuse({ response: { status: 401, data: { error: "Invalid token" } } });
+  await tick(0);
+  expect(state()).toMatchObject({ user: null, isLoading: false });
+  state().setUser({ id: 8, name: "other" });
+  expect(clears).toBe(1);
+  state().setUser(null);
+  state().setUser({ id: 9, name: "third" });
+  expect(clears).toBe(3);
 });

@@ -39,7 +39,7 @@ describe("an unreachable server does not end a session", () => {
     expect(AUTH).toMatch(/setItemAsync\(CACHED_USER_KEY/);
     const logout = AUTH.slice(AUTH.indexOf("logout: async"), AUTH.indexOf("restoreToken: async"));
     expect(logout).toContain("deleteItemAsync(CACHED_USER_KEY)");
-    const setUser = AUTH.slice(AUTH.indexOf("setUser: (user)"), AUTH.indexOf("setLoading: (isLoading)"));
+    const setUser = AUTH.slice(AUTH.indexOf("setUser: (user,"), AUTH.indexOf("setLoading: (isLoading)"));
     expect(setUser).toContain("deleteItemAsync(CACHED_USER_KEY)");
   });
 });
