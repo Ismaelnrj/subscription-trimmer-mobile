@@ -522,7 +522,9 @@ Keep this short and current. As of 2026-12-30.
   2027-01-06 PASSED (175 by 26 December); EPISODE 7 (Adobe) PUBLIC 2026-12-28, `Llij_kYOlis`, same bar by 2027-01-11
   [grep: THE ADOBE EPISODE IS PUBLIC]; 5, 6 and 8 REBUILT 2026-12-30 with open and closed loops, 0 credits
   [grep: OPEN AND CLOSED LOOPS IN EVERY NEW VIDEO]; 5 (ChatGPT) PUBLIC the same day, `ViJ5ur7OY6w`, read 2027-01-06
-  [grep: ANIME EPISODE 5 IS PUBLIC ON YOUTUBE]; CapCut then Canva wait for a yes each, in that order: each ends on the next. CHANNEL READ the same day: search carries it, the
+  [grep: ANIME EPISODE 5 IS PUBLIC ON YOUTUBE]; 6 (CapCut), `9OHsZrOUotc`,
+  SCHEDULED at the owner's yes, public by itself 2027-01-01 15:00 UTC, read 01-08 [grep: THE CAPCUT SHORT IS SCHEDULED];
+  Canva next, about 3 January, on its own yes: each ends on the next. CHANNEL READ the same day: search carries it, the
   Play link is not reached [grep: THE CHANNEL CHECK, SEARCH WORKS AND THE LINK IS NOT REACHED]. THE LONG 16:9 MIA VIDEO
   (six free trials, 0 credits), `TTWW1MIhsHQ`, PRIVATE since 2026-12-29 at the owner's word ("really bad")
   [grep: THE FIRST LONG VIDEO IS PRIVATE]; the new one, "The Wooden
@@ -541,7 +543,7 @@ Keep this short and current. As of 2026-12-30.
   579.45 over all chats; the plan renews 2027-01-14 and wipes the leftover
   [grep: HIGGSFIELD RENEWS ON 14 JANUARY AND THE LEFTOVER IS WIPED]. At the owner's yes (up to 210) 182 were spent
   2026-12-30, 238.55 left: EPISODES 10 TO 14 (ElevenLabs, LinkedIn, Apple TV, Claude, Crunchyroll) and five spare
-  stories without a service, MADE, not posted; a yes each, in that order, after CapCut and Canva
+  stories without a service, MADE, not posted; a yes each, in that order, after Canva
   [grep: FIVE MORE MIA SHORTS AND FIVE SPARE STORIES ARE MADE].
 - THE FOUNDER VIDEO, planned 2026-12-17, not made: 3 minutes on YouTube for people
   with the problem, the owner's reason as text on screen, a vidIQ narrator for the

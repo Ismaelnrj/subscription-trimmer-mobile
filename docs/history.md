@@ -11444,3 +11444,17 @@ load after it, with one list request each; the saved offline copy still opens.
 - THE REVIEW PAGE is a new one, https://claude.ai/artifact/F99ozryy4gt6ogsq73HuJV: the old page is
   at the 256 MB limit of one version. A bar for each, 7 days after its post: half of the viewers
   still there when the app appears (about 14 s).
+
+## 2026-12-31: THE CAPCUT SHORT IS SCHEDULED ON YOUTUBE FOR 1 JANUARY
+
+- Asked whether to schedule the CapCut Short on the Trimio YouTube channel for 1 January at 15:00
+  UTC, public, with the AI label, the owner: "Yes please, schedule it for 01.01.2027".
+- `9OHsZrOUotc`, @gettrimio, vidIQ post `881b0096-b19e-4999-acac-0525bbe4aae0`, upload
+  `3e520237-2533-4484-a40f-4bd51ea39a1b` (sha256 c5e0a739... read back and matching), category 26,
+  containsSyntheticMedia true, eight tags. Text: `store-assets/social/2026-12-30-three-loops/2-capcut.md`.
+- READ BACK from `vidiq_user_videos`: private, `scheduledPublishAt` 2027-01-01T15:00:00Z, a Short of
+  22 s; oEmbed 403, as a private video should. YouTube opens it at that hour; nothing here wakes. To
+  move or stop it: `vidiq_social_post_draft_update` with `replaceScheduled`, or Studio.
+- The first try met YouTube's request limit again; vidIQ tried a second time by itself and it went up once.
+- READ 2027-01-08: half still watching at about 13 s, where the app appears. It ends on "Next trap: Canva", so
+  Canva comes next, about 3 January, on its own yes. 5 vidIQ credits.
