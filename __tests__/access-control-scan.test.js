@@ -106,7 +106,7 @@ function routes() {
 
 function queries(body) {
   const out = [];
-  const re = /\b(?:pool|client)\.query\(\s*/g;
+  const re = /\b(?:pool|client|db)\.query\(\s*/g; // `db` is the client inside withSubscriptionLimitLock
   let m;
   while ((m = re.exec(body))) {
     let i = m.index + m[0].length;
