@@ -11605,5 +11605,9 @@ load after it, with one list request each; the saved offline copy still opens.
   uncommitted files, a rebase in progress.
 - WHAT IT CANNOT AVOID: master moving in the two or three minutes between the push and green Checks. Then the
   branch needs a force push, and each one still needs the owner's yes.
-- `docs/handoff.md` rewritten: "Start here, at any moment", who does what, "When something goes wrong", and a
-  calendar to 30 January with what goes out by itself and what needs a yes. `__tests__/handoff.test.js` pins the two fixes.
+- ONE HANDOFF FOR EACH CHAT. The first version rewrote the shared `docs/handoff.md`; the owner stopped it ("not
+  replace") and then: "it should be one for you the one that you will use and the other one for the other chat. both
+  must live in harmonie and help each other and not overwrite you". So `docs/handoff.md` stays the app chat's, with
+  only the lines about the videos and credits turned into pointers, and `docs/handoff-videos.md` is the video chat's: start here, who
+  does what, a word for the other chat, what to do when something goes wrong, and a calendar to 30 January.
+  `__tests__/handoff.test.js` checks both files and the two fixes.

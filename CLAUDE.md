@@ -319,11 +319,12 @@ record) is in `docs/history.md`, moved there word for word on
 2026-11-23. Grep it, never read it whole. A "see the X entry" anywhere in this
 file means grep that file for X.
 
-SESSION HANDOFF, the owner's ask 2026-12-05: `docs/handoff.md` holds six
-sections (the goal, current state, active files, changes made, what failed and
-why, next step). Read it right after this file, check `git log` since its date
-before trusting it, and REWRITE it before a session ends. The history stays the
-append log; the handoff is only where the work stands.
+SESSION HANDOFF, ONE FOR EACH CHAT (owner, 2026-12-05 and 2027-01-01: "both must live in harmonie and
+help each other"): `docs/handoff.md` is the app chat's (app, backend, website), `docs/handoff-videos.md` the
+video chat's (YouTube, posts). Each holds six sections (the goal, current state, active files, changes made,
+what failed and why, next step). Read BOTH right after this file, check `git log` since their dates, and before
+a session ends REWRITE ONLY YOUR OWN, never the other's. What the other chat should know goes under "For the other
+chat" in your own. The history stays the append log.
 
 THE RULE THAT KEEPS THIS FILE SMALL: a new dated entry goes at the end of
 `docs/history.md`, a few lines. This file changes only when "Current state"
