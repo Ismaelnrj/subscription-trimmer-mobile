@@ -11555,3 +11555,15 @@ load after it, with one list request each; the saved offline copy still opens.
 - "Reminders queued: 0" a second time on build 45; the owner's own account showed 2 on build 44 on
   2026-12-30. The scheduler was read again: 0 is right for an account without active subscriptions, or with
   push or renewal alerts off, and wrong for any other. Which account it is was asked again.
+
+## 2027-01-01: THE 0 REMINDERS EXPLAINED, AND AN EMPTY ACCOUNT'S REMINDER FIXED
+
+- The owner: the build 45 phone is on the test account, no subscriptions in it, and `/health` is ok after the
+  security deploy. So 0 renewal reminders is right.
+- NOT THE WHOLE STORY: an account on its 14 free days should still have one queued, "Your free Premium ends in 2
+  days". When the list answered before the preferences, `onSuccess` had no preferences and the dashboard's
+  effect skipped every empty list, so that launch queued nothing; the next refetch usually repaired it. Now an
+  empty list counts once it has loaded, on the dashboard and after a language change. The test runs the real
+  effect body and fails on the old code. Whether the test account was inside its free days is not known.
+- APP ONLY: goes out with the next `eas update`, by 9 January at the latest, because the first accounts of the
+  30 (from 30 December) are due that reminder on 11 January. That publish needs its What's new entry.

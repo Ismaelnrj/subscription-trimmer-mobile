@@ -114,9 +114,8 @@ and trials first, `f148742e`, both merged at the owner's yes; the save buttons, 
 
 One task per chat.
 
-0. AFTER THE SECURITY PASS, with the owner: `/health` after the deploy; whether the build 45 phone,
-   0 reminders queued twice, has active subscriptions (if it does, that is a bug and comes first);
-   paid accounts against RevenueCat's active customers, the
+0. AFTER THE SECURITY PASS, with the owner: an `eas update` by 9 January for the empty account's
+   reminder (history: THE 0 REMINDERS EXPLAINED), with a What's new entry; paid accounts against RevenueCat's active customers, the
    restore test, and the leftover Railway environment (history: A LEFTOVER RAILWAY ENVIRONMENT).
    THE PLAY SCREENSHOTS, third set (build 45's look, English and German), are in
    `store-assets/screenshots/`, waiting for the owner's upload in Play Console. First they
