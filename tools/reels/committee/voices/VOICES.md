@@ -45,7 +45,11 @@ voiceover `66462bd3-ee55-47ce-9e22-5b3d3776ce6a`, 4 credits), cut the same way i
 `n11-yearly-charge.wav` and `n12-someone-remembers.wav`; it reuses `n7-know-before.wav`. The Wallet's
 opening line with its pauses held to 0.18 s, then 1.15x. THE ANNUAL IS BILL, `pqHfZKP75CvOlQylNhV4`,
 "wise, mature", American like the Gym: the list's British men are George (the narrator) and Daniel
-(the Streamer), so a third British man would repeat one of them. Total: 56 vidIQ credits.
+(the Streamer), so a third British man would repeat one of them. Episode 6, "Profile Two": one dialogue (Lily, Daniel,
+Brian, George; job `job_0d70f6e0-e8d8-4fa8-bc87-2e4ffc826d20`, voiceover
+`d1931b86-4cea-450f-b864-bbcd8ca58dc6`, 3 credits), cut the same way into `e6-*.wav` and
+`n13-ex-call.wav`; it reuses `n8-reminds.wav` and `n7-know-before.wav`. The Wallet's opening line with
+its pauses held to 0.18 s, nothing stretched. Total: 59 vidIQ credits.
 
 | File | Words | Stretch |
 |---|---|---|
@@ -83,6 +87,13 @@ opening line with its pauses held to 0.18 s, then 1.15x. THE ANNUAL IS BILL, `pq
 | e5-annual-tomorrow.wav | [cheerfully] I renew tomorrow. All of it. | none |
 | n11-yearly-charge.wav | Trimio reminds you before the yearly charge. | none |
 | n12-someone-remembers.wav | So someone remembers. The rest is your call. | none |
+| e6-wallet-stakes.wav | [deadpan] One hundred and fifty-five euros eighty-eight a year. For your ex. | none |
+| e6-wallet-profile-two.wav | [suspicious] Who's watching on profile two? | none |
+| e6-streamer-loyal.wav | [smugly] A very loyal viewer. Every night. | none |
+| e6-gym-march.wav | [tired] They moved out in March. | none |
+| e6-streamer-season-three.wav | [proudly] They just started season three. | none |
+| e6-wallet-who-tells.wav | [sighs] So, who tells them? | none |
+| n13-ex-call.wav | Then the ex is your call. | none |
 | b1-only-seven.wav | [whispers] It was only seven days. | none |
 | b2-where-start.wav | [whispers] So where did it start? | none |
 | b3-just-free.wav | [softly] Just a free trial. | none |

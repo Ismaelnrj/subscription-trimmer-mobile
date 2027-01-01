@@ -11471,3 +11471,28 @@ load after it, with one list request each; the saved offline copy still opens.
   Prime", which is live (The Wooden Horse). Next in the order: ElevenLabs, on its own yes.
 - READ THE SAME DAY from vidIQ: the year-end posts went out on Instagram (`DhilySBFL_H`, `DhlKn8AlqyO`,
   `DhnGLFEIWl1`), and 2, 4, 6, 8 and 12 January still read `scheduled`.
+
+## 2027-01-01: COMMITTEE EPISODE 6 IS MADE, "PROFILE TWO", A DRAFT
+
+- The owner, asked whether to make it as a draft without posting: "Yes please, make episode 6 as a draft !"
+- `tools/reels/committee/e006-profile-two.*`, 24.0 s: €155.88 a year for your ex, who still watches on
+  profile 2 every night. BUILT: `makeStreamer({ profiles: true })` in `cast.js`, two paper profiles on the
+  Streamer's front: YOU, asleep, and profile 2 with popcorn, named "?" until the Gym says "They moved out in
+  March", then "EX". No Higgsfield; one vidIQ dialogue, 3 credits (39 left).
+- OPEN AND CLOSED LOOPS, the owner's rule of 2026-12-30: a line was added to the plan, the Wallet's "So, who
+  tells them?", asked before the bell and answered after the app; the card opens episode 7 ("Next Friday:
+  €311.76 for one sofa."). story_loop READY, 2 loops. SO EPISODE 7 MUST BE MADE BY 22 JANUARY, or this card
+  and caption promise something that does not come.
+- DIRECTOR'S PASS: the subtitle covered the Wallet's pupils in two shots (the camera looks lower now); the
+  close shot cut profile 1 in half (both are in frame, and the Streamer looks down at them); SEASON 2 on the
+  card showed through "season three" (gone from this version); the cover's headline hid ADMIT ONE (the card
+  sits lower). has_audio PASS; safe_zone flags only prop prints (ADMIT, LAST VISIT: MARCH, No. 0007, NEXT
+  EPISODE IN 5), as before. Caption READY (follow, one ask), check_copy clean. The voices were checked by
+  their waveform, not by ear.
+- `render.js` takes `JOBS=4`: four browsers side by side, 288 frames in about a minute and a half instead of
+  about 15. Without it, it runs as before.
+- A DRAFT, NOT SCHEDULED: vidIQ post `efc5c4af-837a-4ac7-8a00-eb3b3f5db856`, revision `c0218676`, publication
+  `5573dd91-0e0a-417a-a333-430bf502eff3`, planned 2027-01-15 17:15 UTC, Instagram only, AI label on (echoed),
+  upload `d282df35-74bb-4c9a-84bd-9d94f1c6362f` read back by sha256 (ecd679d6...).
+- REVIEW PAGE: a new one, https://claude.ai/artifact/C32F2FRMjeTuY6WDyNKoXE, with January's schedule; the old
+  reels page is near 256 MB and now points to it.

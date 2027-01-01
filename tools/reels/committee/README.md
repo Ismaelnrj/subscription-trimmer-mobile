@@ -28,7 +28,7 @@ What changed from it, and why, is at the bottom.
 | Character | Look | Voice (an instrument, `sound.py`) | Device |
 |---|---|---|---|
 | The Trial | Ivory ticket, red double border, dog ear, red "7 DAYS" stamp, a red FREE label over its printed price | clarinet, high and quick, polite; voiced by Alice (British) | Peels FREE off: €19.99 PER MONTH was printed underneath all along. The fine print shows below the label the whole time |
-| The Streamer | Slim burgundy cinema ticket, ADMIT ONE, SEASON 2, half lidded | cello, smooth glides; voiced by Daniel (British) | Always one more season |
+| The Streamer | Slim burgundy cinema ticket, ADMIT ONE, SEASON 2, half lidded | cello, smooth glides; voiced by Daniel (British) | Always one more season. `makeStreamer({ profiles: true })` puts two profiles on its front (episode 6): YOU, asleep, and profile 2, awake with popcorn, "?" until the room names it |
 | The Gym | Charcoal membership card, yellow stripe, stooped, eye bags, "LAST VISIT: MARCH" | tuba, low, sagging; voiced by Brian (American) | Has not seen the owner in months |
 | The Wallet | Cognac leather coin purse, brass kiss lock (its knobs part on each syllable), stitched seam | bassoon, tired; voiced by Lily (British) | Chairs the meeting, knows what left the account. "Of course you did." |
 | The Reminder | Brass desk bell on walnut, teal light ring, dusty, a cobweb | its own ring | The room freezes when it rings |
@@ -105,10 +105,14 @@ generated imagery is in the frame, post with the AI label on.
 4. Render, sound, mux:
 
 ```bash
-FPS=12 node tools/reels/motion/render.js tools/reels/committee/e001-seven-days.html <three dir> assets/icon.png picture.mp4
+JOBS=4 FPS=12 node tools/reels/motion/render.js tools/reels/committee/e001-seven-days.html <three dir> assets/icon.png picture.mp4
 python3 tools/reels/committee/sound.py tools/reels/committee/e001-seven-days.json sound.wav
 ffmpeg -i picture.mp4 -i sound.wav -c:v copy -c:a aac -b:a 192k -af loudnorm=I=-16:TP=-1.5:LRA=11 -shortest e001.mp4
 ```
+
+`JOBS=4` renders with four browsers side by side: 24 s in about a minute and a half, where one
+browser needed about 15 minutes. So a shot sets every eye value it changes back: `browL` is the one
+`committeeIdle` does not reset. Encode the file to post at `-crf 23` (about 18 MB).
 
 `<three dir>` is three@0.170.0 installed outside the app, as for the motion
 scenes. The cover is the same scene with `?cover` (render.js's fifth argument).
@@ -176,5 +180,6 @@ Scripts in `tools/reels/scripts/2026-12-25-committee-e00{4,5,6,7}.txt`; why and
 when in `tools/reels/INSTAGRAM-STRATEGY.md`. Each ends on the follow card:
 `mountSignature({ ask: ['Episode N next Friday.', 'Follow so you see it.'] })`,
 in place of the Play line, for these four only. Episode 5 builds the Annual
-(the gilt edged card, from the ivory plate); 6 needs a second profile on the
-Streamer's screen; 7 a second Streamer. No new Higgsfield plate.
+(the gilt edged card, from the ivory plate); 6 has a second profile on the
+Streamer's front (made 2027-01-01); 7 needs a second Streamer. From 6 on the card's ask opens the
+next episode's question ("Next Friday: €311.76 for one sofa."), the owner's open loops rule. No new Higgsfield plate.

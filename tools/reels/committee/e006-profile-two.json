@@ -1,0 +1,198 @@
+{
+ "id": "E006",
+ "series": "The Renewal Committee",
+ "title": "Profile Two",
+ "duration": 24.0,
+ "fps": 12,
+ "note": "Episode 6 of the January series (tools/reels/INSTAGRAM-STRATEGY.md): the Streamer has a second profile that watches every night, and it is the ex. Fictional example: illustrative €12.99 a month, €155.88 a year (arithmetic only), no service named. Script: tools/reels/scripts/2026-12-25-committee-e006.txt (story_loop READY, loops marked). The bell warns, the ledger is stamped REMINDED, nothing is cancelled. Ends on the follow card, which opens episode 7.",
+ "caption_file": "e006-caption.txt",
+ "score": "committee",
+ "score_thin": [
+  0.0,
+  16.4
+ ],
+ "score_hold": [
+  0,
+  0
+ ],
+ "score_hits": [
+  19.75
+ ],
+ "score_resolve": 16.95,
+ "shots": [
+  {
+   "id": "W1",
+   "start": 0,
+   "end": 3.1
+  },
+  {
+   "id": "P",
+   "start": 3.1,
+   "end": 4.5
+  },
+  {
+   "id": "Q",
+   "start": 4.5,
+   "end": 6.85
+  },
+  {
+   "id": "St",
+   "start": 6.85,
+   "end": 9.85
+  },
+  {
+   "id": "Gy",
+   "start": 9.85,
+   "end": 11.6
+  },
+  {
+   "id": "S2",
+   "start": 11.6,
+   "end": 13.7
+  },
+  {
+   "id": "Wf",
+   "start": 13.7,
+   "end": 16.4
+  },
+  {
+   "id": "R",
+   "start": 16.4,
+   "end": 16.9
+  },
+  {
+   "id": "F1",
+   "start": 16.9,
+   "end": 19.4
+  },
+  {
+   "id": "F2",
+   "start": 19.4,
+   "end": 21.6
+  },
+  {
+   "id": "S9",
+   "start": 21.6,
+   "end": 24.0
+  }
+ ],
+ "lines": [
+  {
+   "who": "wallet",
+   "start": 0.0,
+   "end": 4.45,
+   "syllables": 17,
+   "text": "€155.88 a year.\nFor your ex.",
+   "voice": "e6-wallet-stakes.wav",
+   "voice_len": 4.32,
+   "hi": "your ex"
+  },
+  {
+   "who": "wallet",
+   "start": 4.6,
+   "end": 6.8,
+   "syllables": 7,
+   "text": "Who's watching\non profile two?",
+   "voice": "e6-wallet-profile-two.wav",
+   "voice_len": 2.21,
+   "hi": "profile two"
+  },
+  {
+   "who": "streamer",
+   "start": 6.95,
+   "end": 9.82,
+   "syllables": 9,
+   "text": "A very loyal viewer.\nEvery night.",
+   "voice": "e6-streamer-loyal.wav",
+   "voice_len": 2.89,
+   "hi": "Every night"
+  },
+  {
+   "who": "gym",
+   "start": 9.95,
+   "end": 11.55,
+   "syllables": 6,
+   "text": "They moved out\nin March.",
+   "voice": "e6-gym-march.wav",
+   "voice_len": 1.63,
+   "hi": "in March"
+  },
+  {
+   "who": "streamer",
+   "start": 11.7,
+   "end": 13.65,
+   "syllables": 7,
+   "text": "They just started\nseason three.",
+   "voice": "e6-streamer-season-three.wav",
+   "voice_len": 1.93,
+   "hi": "season three"
+  },
+  {
+   "who": "wallet",
+   "start": 13.75,
+   "end": 16.35,
+   "syllables": 4,
+   "text": "So, who tells them?",
+   "voice": "e6-wallet-who-tells.wav",
+   "voice_len": 2.59,
+   "hi": "who tells them"
+  }
+ ],
+ "murmurs": [],
+ "labels": [
+  {
+   "start": 0.0,
+   "end": 3.1,
+   "text": "€12.99 a month",
+   "small": "FICTIONAL EXAMPLE"
+  }
+ ],
+ "events": [
+  {
+   "t": 3.1,
+   "kind": "pop"
+  },
+  {
+   "t": 4.52,
+   "kind": "flip"
+  },
+  {
+   "t": 16.45,
+   "kind": "bell",
+   "gain": 0.3
+  },
+  {
+   "t": 19.45,
+   "kind": "rustle"
+  },
+  {
+   "t": 19.75,
+   "kind": "stamp"
+  },
+  {
+   "t": 21.6,
+   "kind": "end"
+  }
+ ],
+ "voiceovers": [
+  {
+   "t": 16.95,
+   "voice": "n8-reminds.wav",
+   "text": "Trimio reminds you\nbefore it renews.",
+   "hi": "before it renews",
+   "sub": 2.4
+  },
+  {
+   "t": 19.5,
+   "voice": "n13-ex-call.wav",
+   "text": "Then the ex is your call.",
+   "hi": "your call",
+   "sub": 2.05
+  },
+  {
+   "t": 21.85,
+   "voice": "n7-know-before.wav",
+   "text": "Know before you pay."
+  }
+ ]
+}

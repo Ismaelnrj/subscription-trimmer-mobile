@@ -34,7 +34,9 @@ passes, stay on this model. Levers: `trimio-lean`, "The weekly budget".
   (29, 30 and 31 December went out, read 2027-01-01) 2 Jan 17:15
   Committee episode 4 `300c9bd1`; 4 Jan S01 `877c3d8f`; 6 Jan the January check
   `2f0ab5ea`; 8 Jan episode 5 `5687df4d`; 12 Jan countdown C07 `61660452` (the last four
-  17:15, all UTC).
+  17:15, all UTC). EPISODE 6 "Profile Two" is MADE 2027-01-01, a vidIQ draft `efc5c4af` for 15 Jan 17:15,
+  NOT scheduled: it waits for the owner's yes. New drafts are on https://claude.ai/artifact/C32F2FRMjeTuY6WDyNKoXE
+  (history: COMMITTEE EPISODE 6 IS MADE).
   The Play screen post is live since 28 December (`DhgA_iACS1Y`). C01 to C06 were scheduled
   for 22 to 26 December. 9 followers on 2026-12-25.
 - YOUTUBE is the anime chat's (Mia): episodes 1, 2, 3 and 9, the dragon
@@ -120,8 +122,9 @@ One task per chat.
    keep it. None: the hard step agreed in the history.
 2. THE FOUNDER VIDEO, first minute only: needs a screenshot of the owner's own Stats
    screen (`tools/reels/README.md`, "The founder video").
-3. Episode 6 for Friday 15 January (the Gym's LAST VISIT answers) and C08 for Tuesday 26
-   January from January's Higgsfield credits, quoted first.
+3. Schedule episode 6 on a yes. Then episode 7, "One Sofa", for Friday 22 January (episode 6's card and
+   caption announce it, so it must exist by then) and C08 for Tuesday 26 January from January's Higgsfield
+   credits, quoted first.
 4. READS (5 vidIQ credits a call, one call covers every reel): 12-28 after 15:00 UTC the
    couple, bar 66 views; 12-29 C01 (the anime three were read 12-30: 3, 9 and 8 views); Committee
    episode 3 was due 12-26 (211 views, skip under 50%); C02 to C06 at 7 days, 12-30 to

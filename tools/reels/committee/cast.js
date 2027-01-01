@@ -57,17 +57,62 @@ function trialFaceMini(ctx, w, h) {
 }
 
 // THE STREAMER: burgundy cinema ticket, slim, dry and suave. Always one more season.
-export function streamerFace(ctx, w, h) {
+export function streamerFace(ctx, w, h, season = 'SEASON 2') {
   ground(ctx, images.burgundy, w, h);
   ctx.strokeStyle = 'rgba(217,192,139,.85)'; ctx.lineWidth = 4; ctx.strokeRect(18, 18, w - 36, h - 36); ctx.lineWidth = 2; ctx.strokeRect(30, 30, w - 60, h - 60);
   inkText(ctx, 'ADMIT', w / 2, 96, { size: 74, color: '#E3CC98', spacing: 10 });
   inkText(ctx, 'ONE', w / 2, 168, { size: 74, color: '#E3CC98', spacing: 10 });
   dots(ctx, h * 0.8, w, 'rgba(23,29,27,.45)');
-  inkText(ctx, 'SEASON 2', w / 2, h * 0.86, { size: 44, color: '#E3CC98', spacing: 8 });
+  if (season) inkText(ctx, season, w / 2, h * 0.86, { size: 44, color: '#E3CC98', spacing: 8 });
   inkText(ctx, 'NEXT EPISODE IN 5', w / 2, h * 0.915, { size: 24, color: '#E3CC98', spacing: 4, alpha: 0.75, weight: 400 });
 }
-export const makeStreamer = () => makeCard({ name: 'streamer', w: 1.9, h: 4.6, face: streamerFace, back: cardTex('burgundy'), edge: '#5E1F28',
-  eyes: { y: 0.64, lid: '#6A2430', spacing: 0.26, browColor: '#E3CC98' } });
+// Its two profiles (episode 6): paper tickets in a brass frame on the Streamer's own front. Profile 1, the
+// owner's, is asleep; profile 2 is wide awake with popcorn, and named "?" until the room says who it is.
+const PROFILE = { name: '?', open: 1, lookX: 0, lookY: 0, puff: -1 };
+function profilesFace(ctx, w, h, st = PROFILE) {
+  const tw = w / 2 - 12;
+  for (const i of [0, 1]) {
+    const x = 6 + i * (tw + 12), cx = x + tw / 2, ey = h * 0.42;
+    ctx.save(); roundRect(ctx, x, 6, tw, h - 12, 22); ctx.clip();
+    ctx.translate(x, 0); ground(ctx, images.paper, tw, h, i ? 'rgba(255,214,150,.18)' : 'rgba(23,29,27,.42)'); ctx.restore();
+    ctx.strokeStyle = i ? '#E3CC98' : 'rgba(227,204,152,.55)'; ctx.lineWidth = 7; roundRect(ctx, x, 6, tw, h - 12, 22); ctx.stroke();
+    inkText(ctx, `PROFILE ${i + 1}`, cx, 50, { size: 42, spacing: 2, alpha: i ? 0.95 : 0.7 });
+    for (const s of [-1, 1]) {
+      const ex = cx + s * 54;
+      if (!i) { // asleep: two closed lids
+        ctx.strokeStyle = INK; ctx.globalAlpha = 0.75; ctx.lineWidth = 8; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(ex - 34, ey); ctx.quadraticCurveTo(ex, ey + 26, ex + 34, ey); ctx.stroke(); ctx.globalAlpha = 1; continue;
+      }
+      const ry = Math.max(5, 50 * st.open);
+      ctx.beginPath(); ctx.ellipse(ex, ey, 44, ry, 0, 0, 7); ctx.fillStyle = '#FBF5E6'; ctx.fill();
+      ctx.save(); ctx.clip(); ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(ex + st.lookX * 18, ey + st.lookY * 18, 21, 0, 7); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.beginPath(); ctx.arc(ex + st.lookX * 18 - 7, ey + st.lookY * 18 - 8, 6, 0, 7); ctx.fill(); ctx.restore();
+      ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.ellipse(ex, ey, 44, ry, 0, 0, 7); ctx.stroke();
+    }
+    if (!i) { inkText(ctx, 'YOU', cx, h * 0.8, { size: 66, spacing: 6, alpha: 0.75 }); inkText(ctx, 'z', x + tw - 50, h * 0.27, { size: 46, alpha: 0.6, rot: -0.2 }); inkText(ctx, 'z', x + tw - 26, h * 0.2, { size: 32, alpha: 0.5, rot: -0.2 }); continue; }
+    inkText(ctx, st.name, x + tw * 0.33, h * 0.8, { size: st.name.length > 2 ? 54 : 92, spacing: 4, color: RED });
+    const bx = x + tw * 0.76, by = h * 0.66, bw = 78, bh = h * 0.26; // the popcorn
+    ctx.fillStyle = '#F7E7B8'; ctx.strokeStyle = 'rgba(90,60,20,.55)'; ctx.lineWidth = 2.5;
+    for (const [dx, dy, r] of [[-26, 0, 17], [0, -8, 20], [26, 0, 17], [-13, -20, 15], [14, -20, 15]]) { ctx.beginPath(); ctx.arc(bx + dx, by + dy, r, 0, 7); ctx.fill(); ctx.stroke(); }
+    for (let k = 0; k < 5; k++) { ctx.fillStyle = k % 2 ? '#F4EBD8' : RED; ctx.beginPath(); ctx.moveTo(bx - bw / 2 + k * bw / 5, by + 4); ctx.lineTo(bx - bw / 2 + (k + 1) * bw / 5, by + 4);
+      ctx.lineTo(bx - bw * 0.38 + (k + 1) * bw * 0.76 / 5, by + bh); ctx.lineTo(bx - bw * 0.38 + k * bw * 0.76 / 5, by + bh); ctx.fill(); }
+    if (st.puff >= 0) { const u = st.puff, px = bx + (cx - bx) * u, py = by - 24 + (ey + 66 - by + 24) * u - 26 * 4 * u * (1 - u); // one piece on its way up
+      ctx.fillStyle = '#F7E7B8'; ctx.strokeStyle = 'rgba(90,60,20,.7)'; ctx.beginPath(); ctx.arc(px, py, 14, 0, 7); ctx.fill(); ctx.stroke(); }
+  }
+}
+export function makeStreamer({ profiles = false } = {}) {
+  const w = 1.9, h = 4.6, pw = w * 0.88, ph = pw * 0.72, attach = [];
+  let ct = null; const st = { ...PROFILE };
+  if (profiles) { // no SEASON 2 under them: the words would show through the subtitle that says season three
+    ct = canvasTex(620, Math.round(620 * 0.72), (ctx, a, b) => profilesFace(ctx, a, b, st));
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(pw, ph), new THREE.MeshStandardMaterial({ map: ct.tex, transparent: true, roughness: 0.85 }));
+    attach.push({ obj: mesh, y: 0.385, z: 0.016, ext: ph / 2 });
+  }
+  const c = makeCard({ name: 'streamer', w, h, face: (ctx, a, b) => streamerFace(ctx, a, b, profiles ? '' : undefined), back: cardTex('burgundy'), edge: '#5E1F28',
+    eyes: { y: 0.64, lid: '#6A2430', spacing: 0.26, browColor: '#E3CC98' }, attach });
+  if (profiles) c.profiles = { set(o) { Object.assign(st, PROFILE, o); ct.redraw(); } };
+  return c;
+}
 
 // THE GYM: unused charcoal membership card, yellow stripe, stooped and weary. Has not seen the owner in months.
 export function gymFace(ctx, w, h, last = 'LAST VISIT: MARCH') { // episode 4 passes January: the resolution got it visited

@@ -1,12 +1,16 @@
 # The Renewal Committee, episode 6, "Profile Two" (planned 2026-12-25, for Friday 15 January 2027).
 # The best performing story on the account was a relationship one (Part 7, 235 views; Part 8, the
-# ex's Netflix). The Streamer has a second profile that watches every night; the Gym, whose card
-# says LAST VISIT: MARCH, knows the month. Nobody is shamed: the joke is the ex. Sendable to a
-# friend. Fictional example, illustrative €12.99 a month.
-STAKES: €155.88 a year. For your ex.
+# ex's Netflix). The Streamer has a second profile that watches every night; the Gym knows the
+# month. Nobody is shamed: the joke is the ex. Sendable to a friend. Fictional example,
+# illustrative €12.99 a month.
+# LOOPS, 2027-01-01 (the owner's rule of 2026-12-30): "So, who tells them?" is asked before the
+# bell and answered after the app, and the card opens episode 7.
+STAKES: €155.88 a year. For your ex. [open who]
 QUESTION: The Wallet: Who's watching on profile two?
 FAKE: The Streamer: A very loyal viewer. Every night.
 FAKE: The Gym: They moved out in March.
 REHOOK: The Streamer: They just started season three.
+REHOOK: The Wallet: So, who tells them? [open tell] [close who]
 PAYOFF: Trimio reminds you before it renews.
-PAYOFF: Then the ex is your call.
+PAYOFF: Then the ex is your call. [close tell]
+NEXT: Next Friday: €311.76 for one sofa. [open sofa]

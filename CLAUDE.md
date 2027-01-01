@@ -449,7 +449,9 @@ Keep this short and current. As of 2027-01-01.
   [grep: COMMITTEE EPISODE 4 IS SCHEDULED]; EPISODE 5 "The Annual" and COUNTDOWN C07
   MADE 2026-12-25 [grep: COMMITTEE EPISODE 5 AND C07 ARE MADE], SCHEDULED in vidIQ for
   Instagram 8 and 12 January 17:15 UTC, posts `5687df4d` and `61660452`
-  [grep: COMMITTEE EPISODE 5 AND C07 ARE SCHEDULED]; still posts and carousels are back, a
+  [grep: COMMITTEE EPISODE 5 AND C07 ARE SCHEDULED]; EPISODE 6 "Profile Two" MADE 2027-01-01, a vidIQ
+  draft `efc5c4af` for 15 January, waits for the owner's yes, and announces episode 7 for 22 January
+  [grep: COMMITTEE EPISODE 6 IS MADE]; still posts and carousels are back, a
   carousel each Wednesday: the January check and Journal S01 are SCHEDULED in vidIQ for
   Instagram 6 and 4 January [grep: THE JANUARY CHECK AND S01 ARE SCHEDULED, THREE YEAR-END POSTS ARE DRAFTS],
   the Play screen post LIVE since 2026-12-28 17:15 UTC (`DhgA_iACS1Y`) [grep: THE PLAY SCREEN POST went out], three year-end posts LIVE 29, 30, 31 December [grep: THE THREE YEAR-END POSTS ARE SCHEDULED]; the clay countdowns stay, every other
