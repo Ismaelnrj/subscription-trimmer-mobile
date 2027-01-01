@@ -102,9 +102,11 @@ export default function DashboardScreen() {
   /* Reschedule when the preferences themselves change, not only when the
      subscription list refetches. Without this, turning renewal alerts off left
      the existing queue in place until something unrelated happened to refetch
-     subscriptions. */
+     subscriptions. An EMPTY list still counts once it has loaded: the "free
+     Premium ends" reminder needs no subscription, and a new account whose list
+     answered before its preferences used to get none. */
   useEffect(() => {
-    if (!notifPrefs || !subscriptions.length) return;
+    if (!notifPrefs || (!subsLoaded && !subscriptions.length)) return;
     scheduleRenewalReminders(subscriptions as any[], currency.symbol, notifPrefs);
   }, [notifPrefs?.pushEnabled, notifPrefs?.renewalAlerts, notifPrefs?.renewalAlertDays]);
 

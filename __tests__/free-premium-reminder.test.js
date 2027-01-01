@@ -138,3 +138,37 @@ describe("the copy", () => {
     expect(de.freePremiumTitle_other).not.toBe(en.freePremiumTitle_other);
   });
 });
+
+/* An account without subscriptions (2027-01-01). Its list and its preferences
+   load side by side. When the list came first its onSuccess had no preferences
+   yet and did nothing, and the effect below skipped every empty list, so that
+   launch queued no reminder that the free days end. Runs the real effect body. */
+describe("the dashboard with an empty list", () => {
+  const fs = require("fs");
+  const path = require("path");
+  const DASH = fs.readFileSync(path.join(__dirname, "..", "app/(tabs)/index.tsx"), "utf8");
+  const end = DASH.indexOf("}, [notifPrefs?.pushEnabled");
+  const start = DASH.lastIndexOf("useEffect(() => {", end) + "useEffect(() => {".length;
+  const body = DASH.slice(start, end).replace(" as any[]", "");
+  const scheduled = (notifPrefs, subsLoaded, subscriptions) => {
+    const calls = [];
+    new Function("notifPrefs", "subsLoaded", "subscriptions", "currency", "scheduleRenewalReminders", body)(
+      notifPrefs, subsLoaded, subscriptions, { symbol: "€" }, (...args) => calls.push(args)
+    );
+    return calls.length;
+  };
+  const prefs = { pushEnabled: true };
+
+  it("schedules once the preferences arrive after an empty list", () => {
+    expect(scheduled(prefs, true, [])).toBe(1);
+  });
+
+  it("does nothing while either one is still loading", () => {
+    expect(scheduled(prefs, false, [])).toBe(0);
+    expect(scheduled(undefined, true, [])).toBe(0);
+  });
+
+  it("still schedules the list it has when a refetch failed", () => {
+    expect(scheduled(prefs, false, [{ id: 1 }])).toBe(1);
+  });
+});

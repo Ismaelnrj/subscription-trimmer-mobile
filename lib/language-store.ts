@@ -24,7 +24,8 @@ function rescheduleReminders() {
         import("./notification-scheduler"),
       ]);
       const subs = queryClient.getQueryData<any[]>(["subscriptions", "list"]);
-      if (!Array.isArray(subs) || subs.length === 0) return;
+      // An empty list goes on: the "free Premium ends" reminder needs no subscription.
+      if (!Array.isArray(subs)) return;
       /* Preferences must come along. Calling without them falls back to the
          scheduler's `{}` default, which means push on, renewal alerts on and a
          three day lead, so switching language RE-ENABLED reminders somebody had
