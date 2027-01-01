@@ -1613,6 +1613,8 @@ async function initDB() {
   // When RevenueCat gave the answer is_paid was written from; an older answer never
   // overwrites a newer one (see syncPremiumFromRevenueCat).
   await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS premium_checked_at TIMESTAMPTZ`);
+  // The end of the paid period it was written from; empty for a lifetime purchase.
+  await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS premium_ends_at TIMESTAMPTZ`);
   await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS referral_code TEXT UNIQUE`);
   await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS referred_by INTEGER REFERENCES users(id)`);
   /* referred_by was created with no ON DELETE action, so Postgres defaults to
@@ -2032,7 +2034,7 @@ async function fetchPremiumEntitlementFromRevenueCat(openId) {
     .find(([id]) => bare(id) === bare(productId))?.[1];
   const stopped = subscription ? !!(subscription.unsubscribe_detected_at || subscription.refunded_at) : undefined;
   const active = endsAt > now;
-  return { active, pending: !active && stopped === false && now - endsAt < RENEWAL_PENDING_MS, stopped, productId, asOf };
+  return { active, pending: !active && stopped === false && now - endsAt < RENEWAL_PENDING_MS, stopped, productId, asOf, endsAt: new Date(endsAt) };
 }
 
 /* THE ONLY PLACE is_paid IS WRITTEN. It asks RevenueCat and stores the answer, so
@@ -2067,13 +2069,24 @@ async function syncPremiumFromRevenueCat(openId, eventType) {
        cancelled_at = CASE WHEN $2 THEN COALESCE(cancelled_at, NOW()) ELSE NULL END,
        win_back_sent_at = CASE WHEN $2 THEN win_back_sent_at ELSE NULL END,
        last_plan = CASE WHEN $2 THEN COALESCE($3, last_plan) ELSE last_plan END,
-       premium_checked_at = $4
+       premium_checked_at = $4, premium_ends_at = $6
      WHERE open_id = $5 AND (premium_checked_at IS NULL OR premium_checked_at <= $4)
      RETURNING id`,
-    [rc.active, stopped, rc.productId ? getPlanTierFromProductId(rc.productId) : null, rc.asOf, openId]
+    [rc.active, stopped, rc.productId ? getPlanTierFromProductId(rc.productId) : null, rc.asOf, openId, rc.endsAt || null]
   );
   if (written.rowCount === 0) return 'a newer answer is already stored, left as it was';
   return rc.active ? 'premium active' : 'premium not active';
+}
+
+/* AN EXPIRATION THAT NEVER ARRIVED LEFT PREMIUM ON FOR GOOD. RevenueCat gives up on a
+   delivery after about 80 minutes, so an outage here longer than that lost it, and
+   nothing else ever looked. Every renewal moves premium_ends_at forward, so a paid
+   period that ended hours ago with no word since is exactly that case, and the next
+   app launch asks. Never for a purchase without an end, nor for an account with no
+   date on file (one from before this, or Premium given by hand). */
+function premiumOverdue(u) {
+  return !!(REVENUECAT_SECRET_API_KEY && u.is_paid && u.premium_ends_at
+    && Date.now() - new Date(u.premium_ends_at).getTime() > RENEWAL_PENDING_MS);
 }
 
 /* Syncs every account named by a webhook event. TRANSFER names several, and says who
@@ -3145,7 +3158,16 @@ app.get('/api/auth/me', authMiddleware, async (req, res) => {
        with a session, which makes this the one place that backfills everybody
        on their next open. recordLanguage only writes when the value changed. */
     recordLanguage(req.userId, req);
-    res.json(formatUser(result.rows[0]));
+    const user = result.rows[0];
+    /* Not awaited: a slow RevenueCat must not hold the launch, and an outage changes
+       nothing and is asked again at the next one. */
+    if (premiumOverdue(user)) {
+      syncPremiumFromRevenueCat(user.open_id).then(
+        (outcome) => console.log(`[revenuecat] paid period over with no event for ${user.open_id}: ${outcome}`),
+        (e) => console.error(`[revenuecat] overdue check failed for ${user.open_id}:`, e.message)
+      );
+    }
+    res.json(formatUser(user));
   } catch (err) {
     handleError(err, res);
   }

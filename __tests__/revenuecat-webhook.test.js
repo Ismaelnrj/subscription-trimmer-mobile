@@ -56,7 +56,7 @@ const pool = {
       return { rows: users.filter((u) => u.id === params[0]) };
     }
     if (/^UPDATE users SET is_paid = \$1/.test(sql)) {
-      const [isPaid, stopped, plan, asOf, openId] = params;
+      const [isPaid, stopped, plan, asOf, openId, endsAt] = params;
       const u = users.find((x) => x.open_id === openId && (!x.premium_checked_at || x.premium_checked_at <= asOf));
       if (!u) return { rows: [], rowCount: 0 };
       dbWrites++;
@@ -68,6 +68,7 @@ const pool = {
         win_back_sent_at: stopped ? u.win_back_sent_at : null,
         last_plan: stopped ? (plan || u.last_plan) : u.last_plan,
         premium_checked_at: asOf,
+        premium_ends_at: endsAt,
       });
       return { rows: [{ id: u.id }], rowCount: 1 };
     }
@@ -77,8 +78,10 @@ const pool = {
 
 function handleError(err, res) { res.status(500).json({ error: "Internal server error", detail: err.message }); }
 const authMiddleware = () => {};
+const recordLanguage = () => {};
 const routes = {};
-const app = { post: (route, ...fns) => { routes[route] = fns[fns.length - 1]; } };
+const register = (route, ...fns) => { routes[route] = fns[fns.length - 1]; };
+const app = { post: register, get: register };
 
 /* eslint-disable no-eval */
 eval([
@@ -88,7 +91,9 @@ eval([
   "const REVENUECAT_PREMIUM_ENTITLEMENT = 'Trimio Premium';",
   slice("const RENEWAL_PENDING_MS", "\n}\n"),
   slice("async function syncPremiumFromRevenueCat", "\n}\n"),
+  slice("function premiumOverdue", "\n}\n"),
   slice("async function reconcileEntitlementsFromRevenueCat", "\n}\n"),
+  slice("app.get('/api/auth/me'", "\n});\n"),
   slice("app.post('/api/auth/verify-premium'", "\n});\n"),
   slice("app.post('/api/webhooks/revenuecat'", "\n});\n"),
 ].join("\n"));
@@ -412,6 +417,62 @@ describe("the app's own question", () => {
     revenuecat["user-A"] = ACTIVE();
     const yes = await verifyPremium({ isPremium: false });
     expect(yes.payload.user).toMatchObject({ isPaid: true, hasPaidPlan: true });
+  });
+});
+
+describe("an EXPIRATION that never arrived", () => {
+  /* RevenueCat stops retrying after about 80 minutes. A longer outage here lost the
+     event, and Premium stayed on for good. */
+  const launch = async () => {
+    const r = await call("/api/auth/me", { userId: 1, headers: {} });
+    for (let i = 0; i < 20; i++) await Promise.resolve();   // the check is not awaited
+    return { ...r, lookups };
+  };
+  const paidUntil = async (ends) => {
+    users = [userA()];
+    revenuecat["user-A"] = monthly(ends);
+    await post(event("INITIAL_PURCHASE"));
+  };
+
+  it("is noticed at a launch after the paid period, and not before", async () => {
+    await paidUntil(DAY);
+    jest.setSystemTime(NOW + DAY + 5 * HOUR);
+    expect((await launch()).lookups).toEqual([]);
+    jest.setSystemTime(NOW + DAY + 7 * HOUR);
+    const r = await launch();
+    expect(r.payload.isPaid).toBe(true);      // answered at once, settled behind it
+    expect(A().is_paid).toBe(false);
+    expect((await launch()).lookups).toEqual([]);   // and asked once
+  });
+
+  it("a renewal whose event was lost is found the same way, and Premium stays", async () => {
+    await paidUntil(DAY);
+    jest.setSystemTime(NOW + 2 * DAY);
+    revenuecat["user-A"] = monthly(31 * DAY);
+    await launch();
+    expect(A().is_paid).toBe(true);
+    expect((await launch()).lookups).toEqual([]);
+  });
+
+  it("an outage at that moment answers the launch and takes nothing away", async () => {
+    await paidUntil(DAY);
+    jest.setSystemTime(NOW + 2 * DAY);
+    revenuecat["user-A"] = "DOWN";
+    expect((await launch()).status).toBe(200);
+    expect(A().is_paid).toBe(true);
+  });
+
+  it("never asks about a lifetime purchase, free days, or Premium given by hand", async () => {
+    users = [userA()];
+    revenuecat["user-A"] = LIFETIME;
+    await post(event("NON_RENEWING_PURCHASE"));
+    jest.setSystemTime(NOW + 800 * DAY);
+    expect((await launch()).lookups).toEqual([]);
+    for (const extra of [{ is_paid: true }, { bonus_premium_until: new Date(NOW) }]) {
+      users = [userA(extra)];
+      expect((await launch()).lookups).toEqual([]);
+      expect(A().is_paid).toBe(!!extra.is_paid);
+    }
   });
 });
 
