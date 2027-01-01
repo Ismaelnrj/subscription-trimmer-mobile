@@ -443,15 +443,15 @@ Keep this short and current. As of 2027-01-01.
   2026-12-14 about 17:35Z, oEmbed 200), Instagram LIVE since 2026-12-15 17:04Z
   (`Dg-haYryp9i`, read from vidIQ) [grep: WEEK 1 IS ON INSTAGRAM].
   THE STRATEGY FOR FOLLOWERS (2026-12-25, 9 followers, 13 profile visits in 30
-  days): the Committee on Fridays 17:15 UTC, episode 4 Saturday 2 January, 5 to 7
-  on 8, 15 and 22 January, ending on a follow card; EPISODE 4 "Resolution" MADE and
+  days): the Committee on Fridays 17:15 UTC, episode 4 Saturday 2 January, 5 and 6
+  on 8 and 15 January, ending on a follow card; EPISODE 4 "Resolution" MADE and
   SCHEDULED in vidIQ for Instagram 2027-01-02 17:15 UTC, post `300c9bd1`
   [grep: COMMITTEE EPISODE 4 IS SCHEDULED]; EPISODE 5 "The Annual" and COUNTDOWN C07
   MADE 2026-12-25 [grep: COMMITTEE EPISODE 5 AND C07 ARE MADE], SCHEDULED in vidIQ for
   Instagram 8 and 12 January 17:15 UTC, posts `5687df4d` and `61660452`
-  [grep: COMMITTEE EPISODE 5 AND C07 ARE SCHEDULED]; EPISODE 6 "Profile Two" MADE 2027-01-01, a vidIQ
-  draft `efc5c4af` for 15 January, waits for the owner's yes, and announces episode 7 for 22 January
-  [grep: COMMITTEE EPISODE 6 IS MADE]; still posts and carousels are back, a
+  [grep: COMMITTEE EPISODE 5 AND C07 ARE SCHEDULED]; an extra without a number, "Profile Two",
+  SCHEDULED at the owner's yes for Instagram 2027-01-03 17:15 UTC, post `efc5c4af`, so "One Sofa" (script only)
+  is now episode 6, due 15 January [grep: PROFILE TWO IS SCHEDULED FOR 3 JANUARY]; still posts and carousels are back, a
   carousel each Wednesday: the January check and Journal S01 are SCHEDULED in vidIQ for
   Instagram 6 and 4 January [grep: THE JANUARY CHECK AND S01 ARE SCHEDULED, THREE YEAR-END POSTS ARE DRAFTS],
   the Play screen post LIVE since 2026-12-28 17:15 UTC (`DhgA_iACS1Y`) [grep: THE PLAY SCREEN POST went out], three year-end posts LIVE 29, 30, 31 December [grep: THE THREE YEAR-END POSTS ARE SCHEDULED]; the clay countdowns stay, every other
@@ -525,7 +525,7 @@ Keep this short and current. As of 2027-01-01.
   [grep: THE ADOBE EPISODE IS PUBLIC]; 5, 6 and 8 REBUILT 2026-12-30 with open and closed loops, 0 credits
   [grep: OPEN AND CLOSED LOOPS IN EVERY NEW VIDEO]; 5 (ChatGPT) PUBLIC the same day, `ViJ5ur7OY6w`, read 2027-01-06
   [grep: ANIME EPISODE 5 IS PUBLIC ON YOUTUBE]; 6 (CapCut), `9OHsZrOUotc`,
-  SCHEDULED at the owner's yes, public by itself 2027-01-01 15:00 UTC, read 01-08 [grep: THE CAPCUT SHORT IS SCHEDULED];
+  PUBLIC since 2027-01-01, read 01-08 [grep: THE CAPCUT SHORT IS SCHEDULED];
   8 (Canva), `lK9RPR-LHGE`, SCHEDULED the same way for 2027-01-03 15:00 UTC, read 01-10 [grep: THE CANVA SHORT IS SCHEDULED];
   each ends on the next. CHANNEL READ the same day: search carries it, the
   Play link is not reached [grep: THE CHANNEL CHECK, SEARCH WORKS AND THE LINK IS NOT REACHED]. THE LONG 16:9 MIA VIDEO

@@ -110,7 +110,7 @@ python3 tools/reels/committee/sound.py tools/reels/committee/e001-seven-days.jso
 ffmpeg -i picture.mp4 -i sound.wav -c:v copy -c:a aac -b:a 192k -af loudnorm=I=-16:TP=-1.5:LRA=11 -shortest e001.mp4
 ```
 
-`JOBS=4` renders with four browsers side by side: 24 s in about a minute and a half, where one
+`JOBS=4` renders with four browsers side by side: 24 s in two to four minutes, where one
 browser needed about 15 minutes. So a shot sets every eye value it changes back: `browL` is the one
 `committeeIdle` does not reset. Encode the file to post at `-crf 23` (about 18 MB).
 
@@ -181,5 +181,7 @@ when in `tools/reels/INSTAGRAM-STRATEGY.md`. Each ends on the follow card:
 `mountSignature({ ask: ['Episode N next Friday.', 'Follow so you see it.'] })`,
 in place of the Play line, for these four only. Episode 5 builds the Annual
 (the gilt edged card, from the ivory plate); 6 has a second profile on the
-Streamer's front (made 2027-01-01); 7 needs a second Streamer. From 6 on the card's ask opens the
-next episode's question ("Next Friday: €311.76 for one sofa."), the owner's open loops rule. No new Higgsfield plate.
+Streamer's front (made 2027-01-01); "One Sofa" (script e007, posted as episode 6 on 15
+January) needs a second Streamer. "Profile Two" went out early, on 3 January and without a number, so its
+card opens the next question with no day in it ("Soon: €311.76 for one sofa."). A card that says "next
+Friday" ties the reel to its date: moving one means rendering it again. No new Higgsfield plate.

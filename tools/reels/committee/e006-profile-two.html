@@ -2,7 +2,7 @@
 <!-- THE RENEWAL COMMITTEE, episode 6, "Profile Two", built from episode 5's file (the room, the cast, the
      subtitles and the card are unchanged; the shots are its own). The Streamer's second profile watches every
      night: it is the ex, with popcorn, and nobody has told them. The profiles are makeStreamer({ profiles: true })
-     in cast.js. Ends on the follow card, which opens episode 7. Timing lives in e006-profile-two.json, shared
+     in cast.js. Ends on the follow card, which opens "One Sofa". Posted without a number, as an extra on 3 January 2027. Timing lives in e006-profile-two.json, shared
      with sound.py. ?cover renders the cover. -->
 <style>
 @font-face { font-family: "EB Garamond"; src: url(type/EBGaramond-400.woff2); font-weight: 400; }
@@ -46,7 +46,7 @@ window.DURATION = EP.duration;
 await loadAssets(['backdrop', 'walnut', 'paper', 'burgundy', 'charcoal', 'leather', 'ledger']);
 await document.fonts.load('700 80px "EB Garamond"'); await document.fonts.load('400 40px "EB Garamond"');
 await document.fonts.load('600 40px M'); await document.fonts.load('700 40px M');
-const sig = mountSignature({ ask: ['Next Friday: €311.76 for one sofa.', 'Follow so you see it.'] }); await sig.ready; // the follow ask opens episode 7's question
+const sig = mountSignature({ ask: ['Soon: €311.76 for one sofa.', 'Follow so you see it.'] }); await sig.ready; // the follow ask opens One Sofa's question; no day, this one runs between episodes 4 and 5
 
 const world = createWorld(document.getElementById('stage'));
 const { scene } = world;
@@ -62,7 +62,7 @@ coins.position.set(-5.2, 0, 10.0);
 // The committee's minutes, already full when the episode starts (pause and read them).
 const L = ledger.st;
 L.lines = [
-  { side: -1, row: 1, text: 'Meeting no. 415' },
+  { side: -1, row: 1, text: 'Extraordinary meeting' },
   { side: -1, row: 2, text: 'Present: Gym, Streamer,' },
   { side: -1, row: 3, text: '   Cloud, Wallet (chair)' },
   { side: -1, row: 4, text: 'Also watching: profile 2' },

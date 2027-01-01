@@ -4,7 +4,8 @@
 # month. Nobody is shamed: the joke is the ex. Sendable to a friend. Fictional example,
 # illustrative €12.99 a month.
 # LOOPS, 2027-01-01 (the owner's rule of 2026-12-30): "So, who tells them?" is asked before the
-# bell and answered after the app, and the card opens episode 7.
+# bell and answered after the app, and the card opens "One Sofa".
+# MOVED by the owner to Sunday 3 January, so posted as an extra, without a number.
 STAKES: €155.88 a year. For your ex. [open who]
 QUESTION: The Wallet: Who's watching on profile two?
 FAKE: The Streamer: A very loyal viewer. Every night.
@@ -13,4 +14,4 @@ REHOOK: The Streamer: They just started season three.
 REHOOK: The Wallet: So, who tells them? [open tell] [close who]
 PAYOFF: Trimio reminds you before it renews.
 PAYOFF: Then the ex is your call. [close tell]
-NEXT: Next Friday: €311.76 for one sofa. [open sofa]
+NEXT: Soon: €311.76 for one sofa. [open sofa]

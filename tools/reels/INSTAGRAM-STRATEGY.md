@@ -108,8 +108,12 @@ so the loop replays.
 |---|---|---|---|---|
 | Sat 2 Jan | 4, "Resolution" | €359.88 a year. For a resolution. | the friend who joined a gym in January | none: the Gym leads |
 | Fri 8 Jan | 5, "The Annual" | €89.99 at once. From someone nobody remembers. | anyone with a forgotten yearly charge | the Annual, a gilt edged card from the ivory plate |
-| Fri 15 Jan | 6, "Profile Two" | €155.88 a year. For your ex. | a friend | a second profile on the Streamer's screen |
-| Fri 22 Jan | 7, "One Sofa" | €311.76 a year. For one sofa. | a partner | a second Streamer (the same model, a cushion between) |
+| Sun 3 Jan | an extra, no number, "Profile Two" | €155.88 a year. For your ex. | a friend | two profiles on the Streamer's front |
+| Fri 15 Jan | 6, "One Sofa" | €311.76 a year. For one sofa. | a partner | a second Streamer (the same model, a cushion between) |
+
+The owner moved "Profile Two" from 15 to 3 January on 2027-01-01, so it goes out without a
+number: episode 5 (8 January) ends on "Episode 6 next Friday", which is now "One Sofa" (script
+`e007`). 22 January is free.
 
 Every price is fictional and says so on the slip; no real brand; the payoff is
 always a reminder, never a cancellation: the call stays the viewer's.

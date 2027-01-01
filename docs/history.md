@@ -11569,3 +11569,22 @@ load after it, with one list request each; the saved offline copy still opens.
   30 (from 30 December) are due that reminder on 11 January. That publish needs its What's new entry.
 - THE OWNER ASKED FOR IT AT ONCE, the same day: the What's new entry `2027-01-01-free-premium-reminder` is in,
   one line in both languages, dated 2 January 23:00Z so phones that install meanwhile still see it.
+## 2027-01-01: PROFILE TWO IS SCHEDULED FOR 3 JANUARY, WITHOUT A NUMBER
+
+- Asked whether to schedule episode 6 on Instagram for Friday 15 January 17:15 UTC with the AI label, the
+  owner: "Yes please, schedule episode 6 but,  for 3.01. we don't any reel , post or carroussel there !"
+  The 3rd was empty, read from vidIQ.
+- WHAT THE DATE BROKE, and what was changed for it: the card said "Next Friday", and episode 5, scheduled for
+  8 January, ends on "Episode 6 next Friday". So "Profile Two" goes out as an extra: card "Soon: €311.76 for
+  one sofa.", caption "an extra meeting" and "Soon: two Streamers, one sofa.", the minutes read
+  "Extraordinary meeting" instead of no. 415. Nothing else changed. "One Sofa" becomes episode 6 on 15
+  January, which keeps episode 5's promise; 22 January is free.
+- SCHEDULED, not posted: vidIQ post `efc5c4af-837a-4ac7-8a00-eb3b3f5db856`, revision `de13b308`, publication
+  `5573dd91-0e0a-417a-a333-430bf502eff3`, 2027-01-03 17:15 UTC, Instagram only, AI label echoed, upload
+  `d6dcb200-fab2-4482-b208-ee1f1f101e15` read back by sha256 (de7e7370...). To move or stop it:
+  `vidiq_social_post_draft_update` with `replaceScheduled`. 0 credits.
+- A TRAP: `ffmpeg` failed on a picture that was still being written, and the checks after it ran on the old
+  file and passed. The contact sheet showed "Next Friday" and caught it. Write to a new name and stop on a
+  failed encode. The render took about 4 minutes this time, not one and a half.
+- READ 2027-01-10: over 211 views, the committee's median, and a skip rate under 50%.
+- READ THE SAME DAY: the CapCut Short `9OHsZrOUotc` is public (oEmbed 200 at 21:40 UTC).
