@@ -113,7 +113,7 @@ if (!process.env.REVENUECAT_WEBHOOK_SECRET) {
   console.warn('WARNING: REVENUECAT_WEBHOOK_SECRET is not set. The RevenueCat webhook endpoint will reject all requests.');
 }
 if (!process.env.REVENUECAT_SECRET_API_KEY) {
-  console.warn('WARNING: REVENUECAT_SECRET_API_KEY is not set. /api/auth/verify-premium will REFUSE every request with 503 rather than trust the client, so no purchase can be confirmed through it until this is set. The RevenueCat webhook remains the other path in.');
+  console.warn('WARNING: REVENUECAT_SECRET_API_KEY is not set. /api/auth/verify-premium will REFUSE every request with 503 rather than trust the client, and so will the RevenueCat webhook, so no purchase can be confirmed until this is set.');
 }
 if (!process.env.GOOGLE_CLIENT_IDS) {
   console.warn('WARNING: GOOGLE_CLIENT_IDS is not set. /api/auth/google will reject all requests until it is set to a comma-separated list of your Android/iOS/Web Google OAuth client IDs.');
@@ -1610,6 +1610,9 @@ async function initDB() {
   await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS cancelled_at TIMESTAMPTZ`);
   await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS last_plan TEXT`);
   await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS win_back_sent_at TIMESTAMPTZ`);
+  // When RevenueCat gave the answer is_paid was written from; an older answer never
+  // overwrites a newer one (see syncPremiumFromRevenueCat).
+  await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS premium_checked_at TIMESTAMPTZ`);
   await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS referral_code TEXT UNIQUE`);
   await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS referred_by INTEGER REFERENCES users(id)`);
   /* referred_by was created with no ON DELETE action, so Postgres defaults to
@@ -1989,7 +1992,22 @@ const REVENUECAT_PREMIUM_ENTITLEMENT = 'Trimio Premium';
    subscriber" and the caller would write is_paid = false, cancelling a paying
    customer because a third party had a bad afternoon. Throwing reaches the
    handler's catch, which answers 500 and writes nothing, so a transient failure
-   leaves an existing entitlement exactly as it was. */
+   leaves an existing entitlement exactly as it was. An answer without a
+   subscriber or with an unreadable date throws too: it says nothing.
+
+   WHAT COMES BACK, beyond yes or no:
+   active   a lifetime purchase (no end date), or a period OR GRACE PERIOD that has
+            not ended. RevenueCat reports the grace period in its own field, and
+            reading expires_date alone called a paying customer expired while
+            Google was still retrying their card.
+   pending  the period ended under six hours ago and the renewal is still on. Google
+            can take minutes to hours to report a renewal, and RevenueCat says to
+            treat that as "renewal pending", not as the end.
+   stopped  the renewal was switched off or the purchase refunded; undefined when
+            the answer does not say.
+   asOf     when RevenueCat answered, never later than now, so a wrong clock there
+            cannot shut out every later answer. */
+const RENEWAL_PENDING_MS = 6 * 60 * 60 * 1000;
 async function fetchPremiumEntitlementFromRevenueCat(openId) {
   const res = await fetch(`https://api.revenuecat.com/v1/subscribers/${encodeURIComponent(openId)}`, {
     headers: { Authorization: `Bearer ${REVENUECAT_SECRET_API_KEY}` },
@@ -1997,45 +2015,81 @@ async function fetchPremiumEntitlementFromRevenueCat(openId) {
   });
   if (!res.ok) throw new Error(`RevenueCat lookup failed with status ${res.status}`);
   const data = await res.json();
-  const entitlement = data.subscriber?.entitlements?.[REVENUECAT_PREMIUM_ENTITLEMENT];
-  if (!entitlement) return false;
-  return !entitlement.expires_date || new Date(entitlement.expires_date) > new Date();
+  if (!data?.subscriber) throw new Error('RevenueCat lookup answered without a subscriber');
+  const now = Date.now();
+  const asOf = new Date(Math.min(Number(data.request_date_ms) || now, now));
+  const entitlement = data.subscriber.entitlements?.[REVENUECAT_PREMIUM_ENTITLEMENT];
+  if (!entitlement) return { active: false, pending: false, asOf };
+  const productId = entitlement.product_identifier;
+  if (!entitlement.expires_date) return { active: true, pending: false, stopped: false, productId, asOf };
+
+  const endsAt = Math.max(...[entitlement.expires_date, entitlement.grace_period_expires_date]
+    .filter(Boolean).map((d) => new Date(d).getTime()));
+  if (Number.isNaN(endsAt)) throw new Error('RevenueCat lookup answered with an unreadable end date');
+  // Play's product ids come with and without their base plan (":yearly").
+  const bare = (id) => String(id || '').split(':')[0];
+  const subscription = Object.entries(data.subscriber.subscriptions || {})
+    .find(([id]) => bare(id) === bare(productId))?.[1];
+  const stopped = subscription ? !!(subscription.unsubscribe_detected_at || subscription.refunded_at) : undefined;
+  const active = endsAt > now;
+  return { active, pending: !active && stopped === false && now - endsAt < RENEWAL_PENDING_MS, stopped, productId, asOf };
 }
 
-/* Writes the VERIFIED entitlement for a set of RevenueCat appUserIDs.
+/* THE ONLY PLACE is_paid IS WRITTEN. It asks RevenueCat and stores the answer, so
+   what an account ends up with depends on what RevenueCat says and never on which
+   event arrived, how often, or in what order. The webhook, a transfer and the app
+   after a purchase all come through here.
 
-   This exists for TRANSFER, whose payload says who was involved in a transfer
-   and nothing at all about who ends up entitled. Deciding that from the
-   direction of transferred_from/transferred_to would mean writing is_paid from
-   a guess about an array whose order RevenueCat explicitly does not guarantee,
-   and the wrong guess cancels somebody who is paying. So each id is looked up
-   instead, through the same authoritative read verify-premium uses.
+   A RENEWAL DELIVERED LATE USED TO GIVE PREMIUM BACK (found in review, fixed 2027-01-01):
+   purchase events wrote is_paid = true without asking, so a renewal that RevenueCat
+   retried after the EXPIRATION restored an ended subscription, and nothing later
+   ever took it away.
 
-   Ids we do not know are skipped without an API call. That is the normal case
-   rather than an error: a transfer routinely involves RevenueCat's own
-   anonymous ids ($RCAnonymousID:...), created before a user signs in, which
-   name no account here.
+   premium_checked_at ORDERS THE ANSWERS: two lookups can overlap, and the one that
+   was asked first can be stored last. An answer older than the stored one changes
+   nothing.
 
-   It THROWS on a RevenueCat failure, for the same reason the lookup does: the
-   handler's catch answers 500, RevenueCat retries the delivery, and nothing is
-   written in the meantime. Swallowing it would write nothing AND report
-   success, which is the shape of a bug nobody ever finds. */
-async function reconcileEntitlementsFromRevenueCat(openIds) {
-  const known = await pool.query(
-    'SELECT open_id, email FROM users WHERE open_id = ANY($1::text[])',
-    [openIds]
+   cancelled_at FOLLOWS `stopped`, not the event's name: a CANCELLATION retried after
+   the person switched the renewal back on used to mark them as leaving, and the win
+   back email went to somebody who had not left. With no word from RevenueCat the
+   event's own name decides, as before.
+
+   The free days (trial, referral bonus) live in bonus_premium_until, which this
+   never touches. */
+async function syncPremiumFromRevenueCat(openId, eventType) {
+  const rc = await fetchPremiumEntitlementFromRevenueCat(openId);
+  // EXPIRATION is the store confirming the end, so there is nothing left to wait for.
+  if (rc.pending && eventType !== 'EXPIRATION') return 'renewal pending, left as it was';
+  const stopped = rc.stopped ?? eventType === 'CANCELLATION';
+  const written = await pool.query(
+    `UPDATE users SET is_paid = $1,
+       paid_at = CASE WHEN $1 THEN COALESCE(paid_at, NOW()) ELSE paid_at END,
+       cancelled_at = CASE WHEN $2 THEN COALESCE(cancelled_at, NOW()) ELSE NULL END,
+       win_back_sent_at = CASE WHEN $2 THEN win_back_sent_at ELSE NULL END,
+       last_plan = CASE WHEN $2 THEN COALESCE($3, last_plan) ELSE last_plan END,
+       premium_checked_at = $4
+     WHERE open_id = $5 AND (premium_checked_at IS NULL OR premium_checked_at <= $4)
+     RETURNING id`,
+    [rc.active, stopped, rc.productId ? getPlanTierFromProductId(rc.productId) : null, rc.asOf, openId]
   );
+  if (written.rowCount === 0) return 'a newer answer is already stored, left as it was';
+  return rc.active ? 'premium active' : 'premium not active';
+}
+
+/* Syncs every account named by a webhook event. TRANSFER names several, and says who
+   was involved but not who ends up entitled, in arrays whose order RevenueCat does
+   not guarantee, so each is looked up instead of guessed.
+
+   Ids we do not know are skipped WITHOUT asking. RevenueCat's own anonymous ids are
+   the normal case, and the lookup CREATES a customer it does not know, which would
+   bring back one we had erased with its account.
+
+   It THROWS on a RevenueCat failure: the handler answers 500, RevenueCat retries the
+   delivery, and nothing was written for that account. */
+async function reconcileEntitlementsFromRevenueCat(openIds, eventType) {
+  const known = await pool.query('SELECT open_id FROM users WHERE open_id = ANY($1::text[])', [openIds]);
   for (const row of known.rows) {
-    const isPremium = await fetchPremiumEntitlementFromRevenueCat(row.open_id);
-    await pool.query(
-      `UPDATE users SET is_paid = $1,
-         paid_at = CASE WHEN $1 AND paid_at IS NULL THEN NOW() ELSE paid_at END,
-         cancelled_at = CASE WHEN $1 THEN NULL ELSE cancelled_at END,
-         win_back_sent_at = CASE WHEN $1 THEN NULL ELSE win_back_sent_at END
-       WHERE open_id = $2`,
-      [isPremium, row.open_id]
-    );
-    console.log(`[revenuecat] TRANSFER reconciled ${row.open_id}: is_paid=${isPremium}`);
+    console.log(`[revenuecat] ${eventType} for ${row.open_id}: ${await syncPremiumFromRevenueCat(row.open_id, eventType)}`);
   }
   return { checked: known.rows.length, skipped: openIds.length - known.rows.length };
 }
@@ -3557,7 +3611,7 @@ app.delete('/api/auth/account', authMiddleware, async (req, res) => {
 // Called by the app after a successful RevenueCat purchase to sync premium status
 app.post('/api/auth/verify-premium', authMiddleware, async (req, res) => {
   try {
-    const userResult = await pool.query('SELECT open_id, email FROM users WHERE id = $1', [req.userId]);
+    const userResult = await pool.query('SELECT open_id FROM users WHERE id = $1', [req.userId]);
     const user = userResult.rows[0];
     if (!user) return res.status(404).json({ error: 'User not found' });
 
@@ -3570,24 +3624,12 @@ app.post('/api/auth/verify-premium', authMiddleware, async (req, res) => {
        rather than believed: 503, and nothing is written. The client already
        treats a failed sync as "not yet confirmed" and retries through
        retryPendingPremiumSync, and the RevenueCat webhook is the other path in,
-       so a real purchase still lands once the key is configured. */
+       so a real purchase still lands once the key is configured (both need it). */
     if (!REVENUECAT_SECRET_API_KEY) {
       console.error('verify-premium called with no REVENUECAT_SECRET_API_KEY: refusing to change entitlement');
       return res.status(503).json({ error: 'PREMIUM_VERIFICATION_UNAVAILABLE' });
     }
-    const isPremium = await fetchPremiumEntitlementFromRevenueCat(user.open_id);
-
-    // Clearing cancelled_at/win_back_sent_at here too (not just in the webhook's
-    // GRANT branch) matters because this endpoint can confirm a resubscribe
-    // before RevenueCat's webhook arrives — without this, the win-back cron
-    // could still email someone who already bought back in.
-    await pool.query(
-      `UPDATE users SET is_paid = $1, paid_at = CASE WHEN $1 AND paid_at IS NULL THEN NOW() ELSE paid_at END,
-       cancelled_at = CASE WHEN $1 THEN NULL ELSE cancelled_at END,
-       win_back_sent_at = CASE WHEN $1 THEN NULL ELSE win_back_sent_at END
-       WHERE id = $2`,
-      [isPremium, req.userId]
-    );
+    await syncPremiumFromRevenueCat(user.open_id);
     const result = await pool.query('SELECT * FROM users WHERE id = $1', [req.userId]);
     res.json({ success: true, user: formatUser(result.rows[0]) });
   } catch (err) {
@@ -3625,161 +3667,61 @@ app.post('/api/webhooks/revenuecat', async (req, res) => {
       return res.json({ success: true });
     }
 
-    const GRANT_EVENTS = ['INITIAL_PURCHASE', 'RENEWAL', 'PRODUCT_CHANGE', 'UNCANCELLATION', 'NON_RENEWING_PURCHASE'];
-    // CANCELLATION only means auto-renew was turned off — RevenueCat's own semantics
-    // keep the entitlement active until the paid period actually ends (EXPIRATION).
-    // Revoking access immediately on CANCELLATION would cut off users who already
-    // paid for the current period.
-    const REVOKE_EVENTS = ['EXPIRATION'];
-    const PREMIUM_ENTITLEMENT = 'Trimio Premium';
+    /* THE EVENT IS A PROMPT TO ASK, never the answer. Each of these makes the server
+       read the entitlement from RevenueCat and store what it says, so a duplicate, a
+       late delivery or a pair out of order all end in the same place:
+       - a RENEWAL after the EXPIRATION gives nothing back;
+       - an EXPIRATION after a new purchase takes nothing away;
+       - a CANCELLATION is an unsubscribe (access runs to the end of the paid period)
+         or a refund (access ends now), and the lookup tells them apart without
+         reading cancel_reason, which can gain values.
+       No list of event ids already seen, on purpose: asking twice is harmless, and a
+       ledger would make the dashboard's own Retry button do nothing.
+       SUBSCRIPTION_PAUSED AND BILLING_ISSUE ARE ABSENT ON PURPOSE. A pause starts at
+       the end of the paid period and a billing issue opens a grace period; the
+       EXPIRATION that follows either one is what ends access. */
+    const PREMIUM_EVENTS = ['INITIAL_PURCHASE', 'RENEWAL', 'PRODUCT_CHANGE', 'UNCANCELLATION',
+      'NON_RENEWING_PURCHASE', 'SUBSCRIPTION_EXTENDED', 'CANCELLATION', 'EXPIRATION'];
 
-    /* TRANSFER IS SHAPED UNLIKE EVERY OTHER EVENT and has to be handled before
-       the app_user_id guard below. Its payload carries NO app_user_id, no
-       entitlement_ids and no product_id: identity lives in transferred_from and
-       transferred_to. It used to be listed in GRANT_EVENTS, which could never
-       fire, because the guard answered 400 and returned first.
-
-       WHAT THAT COST: a transfer is what happens when the entitlement moves to
-       a different account on the same device, so the person who ends up owning
-       the purchase was never granted premium here, and the person who no longer
-       owns it kept it. RevenueCat also saw a 400 and retried a delivery that
-       could never succeed. */
+    /* TRANSFER IS SHAPED UNLIKE EVERY OTHER EVENT: no app_user_id, no entitlement_ids
+       and no product_id, only transferred_from and transferred_to. */
+    let accounts;
     if (event.type === 'TRANSFER') {
-      const affected = [
-        ...(Array.isArray(event.transferred_from) ? event.transferred_from : []),
-        ...(Array.isArray(event.transferred_to) ? event.transferred_to : []),
-      ].filter((id) => typeof id === 'string' && id.length > 0);
-
-      if (affected.length === 0) {
+      accounts = [event.transferred_from, event.transferred_to].filter(Array.isArray).flat()
+        .filter((id) => typeof id === 'string' && id.length > 0);
+      if (accounts.length === 0) {
         console.warn('[revenuecat] TRANSFER carried no transferred_from/transferred_to: nothing to reconcile');
         return res.json({ success: true });
       }
-      /* Refusing rather than guessing, and 503 rather than 200 so the failure
-         shows up red in RevenueCat's own delivery list. An unset key is not a
-         transient condition, and answering success here would drop transfers
-         silently while every dashboard said it was fine. */
-      if (!REVENUECAT_SECRET_API_KEY) {
-        console.error('[revenuecat] TRANSFER received with no REVENUECAT_SECRET_API_KEY: cannot verify, refusing to guess');
-        return res.status(503).json({ error: 'PREMIUM_VERIFICATION_UNAVAILABLE' });
+    } else {
+      if (!event.app_user_id || typeof event.app_user_id !== 'string') {
+        return res.status(400).json({ error: 'Missing event.app_user_id' });
       }
-      const { checked, skipped } = await reconcileEntitlementsFromRevenueCat(affected);
-      console.log(`[revenuecat] TRANSFER: ${checked} known account(s) reconciled, ${skipped} unknown id(s) skipped`);
-      return res.json({ success: true });
-    }
-
-    const appUserId = event.app_user_id;
-    if (!appUserId) {
-      return res.status(400).json({ error: 'Missing event.app_user_id' });
-    }
-
-    // Only act on events for the Premium entitlement specifically — RevenueCat
-    // sends EXPIRATION/etc. events per-entitlement, and other entitlements
-    // (e.g. tip products) expiring must not revoke Premium access.
-    const entitlementIds = event.entitlement_ids || [];
-    const affectsPremium = entitlementIds.includes(PREMIUM_ENTITLEMENT);
-
-    /* EVERY BRANCH BELOW SAYS WHAT IT DID, and that is not decoration. A grant
-       whose UPDATE matches no row is the single worst thing this endpoint can
-       do: somebody has paid, nothing was written, and a 200 tells RevenueCat it
-       went fine. Silent, that is unfindable. It is also the only way to answer
-       "is RevenueCat calling us at all", since the handler used to log nothing
-       on any successful path. */
-    if (affectsPremium && GRANT_EVENTS.includes(event.type)) {
-      // Resubscribing (e.g. UNCANCELLATION) clears any pending win-back state.
-      const result = await pool.query(
-        "UPDATE users SET is_paid = true, paid_at = CASE WHEN paid_at IS NULL THEN NOW() ELSE paid_at END, cancelled_at = NULL, win_back_sent_at = NULL WHERE open_id = $1 RETURNING email",
-        [appUserId]
-      );
-      if (result.rowCount === 0) {
-        console.error(`[revenuecat] ${event.type} matched NO user for app_user_id ${appUserId}: premium was NOT granted`);
-      } else {
-        console.log(`[revenuecat] ${event.type} granted premium to ${appUserId}`);
-      }
-    } else if (affectsPremium && event.type === 'CANCELLATION') {
-      /* CANCELLATION IS TWO DIFFERENT EVENTS WEARING ONE NAME, and the
-         difference is worth money in both directions.
-         `cancel_reason: UNSUBSCRIBE` (or PRICE_INCREASE) means auto-renew was
-         switched off and the entitlement RUNS TO THE END of the period already
-         paid for, so revoking would cut off somebody who has paid.
-         `cancel_reason: CUSTOMER_SUPPORT` is a REFUND, and RevenueCat revokes
-         the entitlement AT ONCE, so keeping is_paid true hands the product to
-         somebody who has their money back. This branch used to assume the first
-         reading for both, because its comment described an unsubscribe.
-         IT DOES NOT BRANCH ON cancel_reason, deliberately. Enumerating the
-         reasons is the same guess the TRANSFER branch refuses to make, and a
-         reason RevenueCat adds later would land in whichever half the last
-         reader assumed. It ASKS instead: the entitlement is still active for an
-         unsubscribe and already revoked for a refund, so ONE authoritative read
-         answers every reason, including the ones that do not exist yet.
-         AN ORDINARY UNSUBSCRIBE IS THEREFORE UNCHANGED, which is the property
-         that makes this safe: the lookup returns true, is_paid stays true, and
-         cancelled_at still feeds the win-back cron exactly as before. */
-      // Don't overwrite cancelled_at if already set, so duplicate webhook
-      // deliveries don't keep pushing the win-back email out.
-      const lastPlan = getPlanTierFromProductId(event.product_id);
-      const result = await pool.query(
-        "UPDATE users SET cancelled_at = COALESCE(cancelled_at, NOW()), last_plan = $1 WHERE open_id = $2 RETURNING email",
-        [lastPlan, appUserId]
-      );
-      const reason = event.cancel_reason || 'no reason given';
-      if (result.rowCount === 0) {
-        console.error(`[revenuecat] CANCELLATION matched NO user for app_user_id ${appUserId}`);
-      } else if (!REVENUECAT_SECRET_API_KEY) {
-        /* Nothing here can tell a refund from an unsubscribe, so keep the
-           older behaviour, which errs towards the customer. Same as this
-           branch always did, so an unset key is no worse than before. */
-        console.error(`[revenuecat] CANCELLATION (${reason}) for ${appUserId} with no REVENUECAT_SECRET_API_KEY: cannot tell a refund from an unsubscribe, leaving access in place`);
-      } else {
-        const stillEntitled = await fetchPremiumEntitlementFromRevenueCat(appUserId);
-        if (!stillEntitled) {
-          /* cancelled_at is deliberately LEFT SET rather than cleared: they did
-             cancel, and the win-back cron is gated on `is_paid = TRUE`, so
-             clearing is_paid alone already excludes them. That matters here,
-             because the win-back email says "You'll keep Premium access until
-             your current period ends", which is flatly untrue for somebody who
-             has just been refunded. */
-          await pool.query("UPDATE users SET is_paid = false WHERE open_id = $1", [appUserId]);
-        }
-        console.log(`[revenuecat] CANCELLATION (${reason}) for ${appUserId}: entitlement ${stillEntitled ? 'still active, access kept to period end' : 'ALREADY REVOKED, premium removed'}`);
-      }
-    } else if (affectsPremium && REVOKE_EVENTS.includes(event.type)) {
-      /* A LATE EXPIRATION MUST NOT CANCEL A CUSTOMER WHO HAS RESUBSCRIBED.
-         RevenueCat retries a failed delivery for hours, and every push to
-         master restarts this service, so an EXPIRATION can arrive AFTER the
-         INITIAL_PURCHASE of a new subscription. Applied blindly it writes
-         is_paid = false over somebody who is paying. So the event is treated
-         as a prompt and RevenueCat is asked, the same discipline as
-         CANCELLATION and TRANSFER: still entitled means the event is stale and
-         nothing is written. A failed lookup throws, answers 500 and is
-         retried. With no key there is nothing to ask, so it revokes as it
-         always did. */
-      if (REVENUECAT_SECRET_API_KEY && await fetchPremiumEntitlementFromRevenueCat(appUserId)) {
-        console.log(`[revenuecat] ${event.type} for ${appUserId} ignored: RevenueCat says the entitlement is active (stale or out of order delivery)`);
+      // Another entitlement (a tip, say) must not touch Premium.
+      const affectsPremium = Array.isArray(event.entitlement_ids) && event.entitlement_ids.includes(REVENUECAT_PREMIUM_ENTITLEMENT);
+      if (!affectsPremium || !PREMIUM_EVENTS.includes(event.type)) {
+        // Named in the log, so an event type that SHOULD have acted is visible.
+        console.log(`[revenuecat] ${event.type} ignored (affectsPremium=${affectsPremium})`);
         return res.json({ success: true });
       }
-      const result = await pool.query(
-        "UPDATE users SET is_paid = false, cancelled_at = NULL, win_back_sent_at = NULL WHERE open_id = $1 RETURNING email",
-        [appUserId]
-      );
-      if (result.rowCount === 0) {
-        console.error(`[revenuecat] ${event.type} matched NO user for app_user_id ${appUserId}`);
-      } else {
-        console.log(`[revenuecat] ${event.type} revoked premium for ${appUserId}`);
-      }
-    } else {
-      /* Deliberately no action, and deliberately logged. BILLING_ISSUE is a
-         grace period rather than a loss of access, and an event carrying a
-         different entitlement is none of our business. Naming it is what makes
-         an event type that SHOULD have acted visible instead of invisible.
-         SUBSCRIPTION_PAUSED BELONGS HERE AND IS NOT AN OVERSIGHT: a Play pause
-         takes effect at the END of the period already paid for, and RevenueCat
-         states plainly that you should not revoke on it, but on the EXPIRATION
-         that follows carrying `expiration_reason: SUBSCRIPTION_PAUSED`. That
-         EXPIRATION is handled by REVOKE_EVENTS above. Revoking here would cut
-         off somebody mid-period who has paid for it. */
-      console.log(`[revenuecat] ${event.type} ignored (affectsPremium=${affectsPremium})`);
+      accounts = [event.app_user_id];
     }
 
+    /* Refusing rather than guessing, and 503 rather than 200 so the failure shows up
+       red in RevenueCat's own delivery list and is retried. */
+    if (!REVENUECAT_SECRET_API_KEY) {
+      console.error(`[revenuecat] ${event.type} received with no REVENUECAT_SECRET_API_KEY: cannot verify, refusing to guess`);
+      return res.status(503).json({ error: 'PREMIUM_VERIFICATION_UNAVAILABLE' });
+    }
+    const { checked, skipped } = await reconcileEntitlementsFromRevenueCat(accounts, event.type);
+    if (checked === 0) {
+      /* Loud, because the worst case is somebody who paid and got nothing, and the 200
+         tells RevenueCat it went fine. A deleted account whose subscription Google
+         still bills lands here too. */
+      console.error(`[revenuecat] ${event.type} matched NO user (${skipped} id(s) skipped): premium was NOT changed`);
+    } else if (skipped) {
+      console.log(`[revenuecat] ${event.type}: ${skipped} unknown id(s) skipped`);
+    }
     res.json({ success: true });
   } catch (err) {
     handleError(err, res);

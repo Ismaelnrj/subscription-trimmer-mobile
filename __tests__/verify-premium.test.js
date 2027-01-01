@@ -45,7 +45,7 @@ describe("verify-premium never grants on a client claim", () => {
 
   it("returns before any write when it cannot verify", () => {
     const guard = src.indexOf("PREMIUM_VERIFICATION_UNAVAILABLE");
-    const write = src.indexOf("UPDATE users SET is_paid");
+    const write = src.indexOf("syncPremiumFromRevenueCat(");   // the lookup and the one write
     expect(guard).toBeGreaterThan(-1);
     expect(write).toBeGreaterThan(-1);
     // The refusal has to come first, or entitlement changes before the check.
@@ -53,7 +53,9 @@ describe("verify-premium never grants on a client claim", () => {
   });
 
   it("gets its verdict from RevenueCat", () => {
-    expect(src).toMatch(/fetchPremiumEntitlementFromRevenueCat/);
+    expect(src).toMatch(/await syncPremiumFromRevenueCat\(user\.open_id\)/);
+    const sync = SERVER.slice(SERVER.indexOf("async function syncPremiumFromRevenueCat"));
+    expect(sync.indexOf("await fetchPremiumEntitlementFromRevenueCat(openId)")).toBeLessThan(sync.indexOf("UPDATE users SET is_paid"));
   });
 });
 
