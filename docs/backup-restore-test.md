@@ -61,3 +61,20 @@ somebody signed up in the minute between). A `pg_restore` error, or a count of
    user's email and data.
 2. In Railway: `restore-test`, **Settings**, delete the service. It costs money
    while it exists.
+
+## If it is ever real
+
+Written 2027-01-01, after a rehearsal on a local PostgreSQL 16 in which the
+restored database had the same 82 columns, 22 constraints, 22 indexes and user
+rows, and the server started on it.
+
+1. Restore into a NEW database, as above, and compare the counts. Keep the
+   damaged one until everything below is done.
+2. Point the backend's `DATABASE_URL` at the new one. Change no other variable:
+   the same `JWT_SECRET` keeps people signed in.
+3. ACCOUNTS DELETED AFTER THE BACKUP COME BACK with it, and the privacy policy
+   promises they are gone within 30 days. Railway's log of the backend names each
+   one ("PostHog person erased for user 123"): delete those ids again first.
+4. Premium corrects itself where the paid period's end is stored: the next launch
+   asks RevenueCat. Somebody who bought after the backup taps Restore Purchases.
+5. People who signed up after the backup have no account. They register again.

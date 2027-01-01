@@ -101,7 +101,7 @@ resets between sessions and can lose detail even within one long session
   package.json), lockfile `pnpm-lock.yaml`. The stray root `package-lock.json`
   was deleted 2026-10-18 [grep: DONE 2026-10-18 in `1ce1ff48`].
   `backend/package-lock.json` is different: the backend's own lockfile, which
-  its Dockerfile's `npm install` honours. Keep it.
+  its Dockerfile's `npm ci` needs. Keep it.
 - Backend: `backend/server.js`, Express + PostgreSQL, deployed on Railway at
   `subscription-trimmer-mobile-production.up.railway.app`. Transactional
   email via Brevo/Sendinblue.
@@ -649,8 +649,9 @@ A rule a test can enforce lives in a test, not here (pstack's no-prose): see
   outage never cancels a customer. [grep: THROWS on a non-ok response]
 - verify-premium never trusts the posted `isPremium`; it answers 503 without
   the key. [grep: THE FAIL-OPEN ON ENTITLEMENT IS CLOSED]
-- TRANSFER, CANCELLATION and a late EXPIRATION are settled by asking
-  RevenueCat, never by array order or `cancel_reason`. [grep: THE FIX DOES NOT BRANCH ON]
+- Every RevenueCat event, purchases included, is settled by asking RevenueCat, never by its
+  name, order or `cancel_reason`; `syncPremiumFromRevenueCat` alone writes `is_paid`.
+  [grep: THE FIX DOES NOT BRANCH ON] [grep: EVERY REVENUECAT EVENT IS A PROMPT TO ASK]
 - SUBSCRIPTION_PAUSED falls through on purpose. [grep: IS SETTLED AND THE FALL-THROUGH IS CORRECT]
 - A failed restore lookup never posts false to the server. [grep: THE ERROR PATH IS THE ONLY ONE THAT DOES NOT SYNC]
 - Only the purchase screen names a price, and only Play's own string

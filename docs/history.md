@@ -11496,3 +11496,35 @@ load after it, with one list request each; the saved offline copy still opens.
   upload `d282df35-74bb-4c9a-84bd-9d94f1c6362f` read back by sha256 (ecd679d6...).
 - REVIEW PAGE: a new one, https://claude.ai/artifact/C32F2FRMjeTuY6WDyNKoXE, with January's schedule; the old
   reels page is near 256 MB and now points to it.
+
+## 2027-01-01: THE SECURITY HARDENING PASS, LOCAL UNTIL THE OWNER'S YES
+
+- The owner asked for a defensive pass, RevenueCat first, then twelve areas against OWASP ASVS and MASVS,
+  and: "Do not deploy, publish or push changes until I have reviewed the report." So commits `4e171b15` to
+  the one carrying this entry were local when it was written. Skills used: trimio-verify, security-review
+  and code-review, all inline.
+- EVERY REVENUECAT EVENT IS A PROMPT TO ASK (`4e171b15`, `155b4531`). Purchase events wrote `is_paid = true`
+  without asking, so a RENEWAL retried after the EXPIRATION gave Premium back for good. Now one function
+  writes `is_paid`, `syncPremiumFromRevenueCat`, from RevenueCat's answer, and an answer older than the
+  stored one changes nothing (`premium_checked_at`). Grace periods count as paid; a renewal Google has not
+  reported yet (under 6 hours) changes nothing. An EXPIRATION that never arrived is settled at the next
+  launch (`premium_ends_at`). No ledger of event ids on purpose: RevenueCat's manual Retry reuses the id.
+  Without the secret key every event answers 503. Old server against PostgreSQL: 5 of 14 scenarios wrong;
+  new: 15 of 15, on a fresh database and on one the old code had created.
+- ACCOUNTS THE OLD BUG MAY HAVE RESTORED are not touched: no end date is on file for them, and taking Premium
+  away in bulk would also take what was given by hand. The owner compares the number of paid accounts with
+  RevenueCat's active customers.
+- FOUND BY ATTACKING THE REAL SERVER (two accounts, forged tokens, 1,052 malformed requests, bursts): no way
+  into another account, nor to Premium. Fixed: 29 malformed requests answered 500 (`467ef13d`, now 0); me,
+  profile and logout had no rate limit, and error pages carried the stack when NODE_ENV was not production
+  (`a7ef24fb`); the log printed a failed insert's whole row (`47be0c7b`); the access scan skipped the queries
+  under the per user lock (`d3a31dee`); the container ran as root (`57d5e534`).
+- PACKAGES: backend inside its ranges, 5 moderate advisories to 3, all in a Sentry build tool (`6d07c4ae`);
+  app, axios 1.20.0 to 1.22.0 and build tools, 65 to 18 (`0615b8cd`, goes out with an `eas update`).
+  CORRECTS 2026-12-15: a deep link no longer reaches decode-uri-component. Expo Router 58 reads links with its
+  own code (`getStateFromPath-forks.js`, URL.searchParams); read, not tried on a phone.
+- LEFT AS DECIDED EARLIER: an access token lives up to an hour after logout; no CSP; database TLS without
+  verification; no certificate pinning.
+- OWNER'S SIDE: the restore test, never done on the real data (`docs/backup-restore-test.md` has a new last
+  part: deleted accounts come back with a backup); RevenueCat's sandbox access to "Allowed App User IDs
+  only"; which Dockerfile Railway builds.

@@ -1,8 +1,8 @@
 # Session handoff
 
-Written: 2026-12-30, by the Claude session on `claude/tender-johnson-o9n236`; the YouTube and credits
-lines updated late that evening by the anime chat (`claude/eloquent-hopper-db5j6k`).
-Read this right after CLAUDE.md. It can be stale: check `git log --since=2026-12-30`
+Written: 2026-12-30, by the Claude session on `claude/tender-johnson-o9n236`, which added the security
+pass on 2027-01-01; the YouTube and credits lines by the anime chat (`claude/eloquent-hopper-db5j6k`).
+Read this right after CLAUDE.md. It can be stale: check `git log --since=2027-01-01`
 before trusting it, and REWRITE it (do not append) before a session ends.
 `docs/history.md` stays the append only log; this file is only "where we are".
 
@@ -26,6 +26,9 @@ passes, stay on this model. Levers: `trimio-lean`, "The weekly budget".
   `Trimio_UI.md` (history: TRIALS FIRST, AND ADD IN THE HEADER).
   THE FOUR QUESTIONS with an offer that can be skipped: seen by every fresh install since
   build 45 (history: BUILD 45 IS IN PRODUCTION). The count of 30 new accounts starts there.
+- THE SECURITY PASS (2027-01-01) is done, held back until the owner has read its report
+  (history: THE SECURITY HARDENING PASS). Once merged, the backend half deploys with the push
+  and axios 1.22.0 waits for an `eas update`.
 - SITE: the owner's website audit is applied (history: THE WEBSITE AUDIT IS APPLIED). Facts
   live in `tools/site-content.json`; null shows nothing. 24.99 a year and 3.99 a month are
   shown since 2026-12-28; lifetime waits for the owner. Real app screenshots, every Play button carries `utm_source=site`. Google Ads not
@@ -76,7 +79,12 @@ passes, stay on this model. Levers: `trimio-lean`, "The weekly budget".
   Review page: https://claude.ai/artifact/R5vegjSzPLfYxZRsy4u6QW.
 - Anime: `tools/reels/anime/`; finals on the review pages only (`v/e05.mp4` to `e09.mp4`; `e10` to `e14` and `spare-1` to `5` on the new one).
 
+- Security: `backend/server.js` (`syncPremiumFromRevenueCat`, `logSafe`, `accountLimiter`, the last
+  error handler); tests `revenuecat-webhook`, `malformed-input`, `every-route-limited`, `server-log-privacy`.
+
 ## 4. Changes made
+
+2027-01-01: the security pass, `4e171b15` to `0615b8cd`.
 
 2026-12-30: a screen open at launch no longer spins, `3fa5cbb7`; apricot buttons, coral
 alarms and the website to match.
@@ -107,14 +115,16 @@ and trials first, `f148742e`, both merged at the owner's yes; the save buttons, 
 
 One task per chat.
 
-0. THE PLAY SCREENSHOTS, third set (build 45's look, English and German), are in
+0. THE SECURITY PASS: on the owner's yes, push, CI green, merge (it deploys the backend and adds
+   two columns), then `eas update` for axios. After it: paid accounts against RevenueCat's active
+   customers, and the restore test.
+   THE PLAY SCREENSHOTS, third set (build 45's look, English and German), are in
    `store-assets/screenshots/`, waiting for the owner's upload in Play Console. First they
    write down the store listing conversion of the last 28 days; read it again 28 days after.
 1. BUILD 45 IS LIVE. Still open: whether the owner's own account queues its reminders on it
    (the screenshot said 0, right for an account with no subscriptions); a real reminder tapped
    on a phone; the test account's sign up time, so it is left out of the 30; then
-   `MIN_ANDROID_VERSION_CODE` 45 in Railway a day or two after 100%. Bump axios to 1.22, in its
-   own commit, with the next app work.
+   `MIN_ANDROID_VERSION_CODE` 45 in Railway a day or two after 100%.
    THE PRICE: lifetime is 29.99 by the owner's word and 30.99 on Play; once they settle it,
    fill `lifetime` in `tools/site-content.json` and rebuild.
    THEN COUNT: 30 new accounts that saw the offer (`/api/admin/funnel`, PostHog
