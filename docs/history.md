@@ -11531,3 +11531,17 @@ load after it, with one list request each; the saved offline copy still opens.
 - THE OWNER'S YES, the same day, after the report: "Yes, push and merge to master, then send me the eas
   update". The push deploys the backend and adds the two columns. The update carries axios and its helpers
   only: nothing people can see, so no What's new entry.
+
+## 2027-01-01: THE SECURITY PASS IS ON MASTER, AND A LEFTOVER RAILWAY ENVIRONMENT
+
+- `be0d3cec`, Checks green on that SHA, fast forward. Railway's production deployment: success at 19:19:37Z,
+  still success minutes later. `/health` itself cannot be read from a sandbox; the owner opens it.
+- EVERY PUSH ALSO DEPLOYS A SECOND RAILWAY ENVIRONMENT NAMED "JWT_SECRET", read from GitHub's deployment
+  list: 919 deployments since 2026-04-27 17:53Z, in the project's first hour, as many as production. It has
+  its own public address. Each one sampled since November but one starts and fails 6 to 40 seconds later, which
+  fits a missing variable (not confirmed: its log and variables are the owner's). So the red "Deployment failed"
+  on a commit is this one: both share one status line, and the last to answer wins. Read the deployment whose
+  environment is "Substrimmer / production".
+- DO NOT DELETE THE JWT_SECRET ENVIRONMENT BEFORE FINDING THE DATABASE. Deleting an environment deletes
+  what is in it, and the 2026-10-24 entry already suspected that the backend and Postgres sit in different
+  environments or projects. First see, in Railway, which environment shows the Postgres service.
