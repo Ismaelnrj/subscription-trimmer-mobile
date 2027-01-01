@@ -107,7 +107,7 @@ generated imagery is in the frame, post with the AI label on.
 ```bash
 JOBS=4 FPS=12 node tools/reels/motion/render.js tools/reels/committee/e001-seven-days.html <three dir> assets/icon.png picture.mp4
 python3 tools/reels/committee/sound.py tools/reels/committee/e001-seven-days.json sound.wav
-ffmpeg -i picture.mp4 -i sound.wav -c:v copy -c:a aac -b:a 192k -af loudnorm=I=-16:TP=-1.5:LRA=11 -shortest e001.mp4
+ffmpeg -i picture.mp4 -i sound.wav -c:v copy -c:a aac -b:a 192k -af loudnorm=I=-16:TP=-1.5:LRA=11 -shortest new.mp4 && mv new.mp4 e001.mp4   # a failed mux must not leave the old file for the checks
 ```
 
 `JOBS=4` renders with four browsers side by side: 24 s in two to four minutes, where one

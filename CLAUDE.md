@@ -613,6 +613,8 @@ A rule a test can enforce lives in a test, not here (pstack's no-prose): see
   their table trigger fires; the reply says which and why. [grep: FOUR SKILLS ARE USED, NOT OFFERED]
 - Before telling the owner something is ok, fine or plausible, rethink it once
   and say if the answer changed (owner, 2026-12-18). [grep: RETHINK BEFORE SAYING OK]
+- Finished work lands with `bash tools/land.sh`, never by hand: it rebases before it pushes and stops at the
+  first failure, so two chats need no force push. [grep: TWO CHATS, ONE HISTORY FILE]
 
 ### Release and over the air
 

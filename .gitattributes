@@ -1,1 +1,3 @@
 *.sh text eol=lf
+# Two chats append to this log on the same day: keep both entries, never a conflict.
+docs/history.md merge=union

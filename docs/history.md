@@ -11588,3 +11588,22 @@ load after it, with one list request each; the saved offline copy still opens.
   failed encode. The render took about 4 minutes this time, not one and a half.
 - READ 2027-01-10: over 211 views, the committee's median, and a skip rate under 50%.
 - READ THE SAME DAY: the CapCut Short `9OHsZrOUotc` is public (oEmbed 200 at 21:40 UTC).
+
+## 2027-01-01: TWO CHATS, ONE HISTORY FILE: A FORCE PUSH, AND HOW THE NEXT ONE IS AVOIDED
+
+- WHAT HAPPENED: this chat and the app's chat each added an entry at the end of this file within the same ten
+  minutes. This chat committed, rebased onto master, and the rebase stopped on the conflict; the same command
+  line went on and pushed the commit from before the rebase. From then on the branch could not move without force.
+- The owner: "yes, force push this chat's branch and create a handoff in order to avoid this kind of mistakes and
+  situations and so you know where you are and how to proceed in any moment!"
+- `.gitattributes`: `docs/history.md merge=union`, so git keeps both entries by itself. Tried on that very
+  conflict: both whole, nothing lost. Only for this file: in a file that is edited in the middle it would
+  keep two versions of one line.
+- `tools/land.sh` lands finished work: rebase first, push second, green Checks on that exact commit, master only
+  forward, read back. It never forces and stops with what to do. Eight cases tried in a throwaway repository with a fake
+  GitHub: clean, both appended, a real conflict, the conflict solved, red Checks, pushed and master moved,
+  uncommitted files, a rebase in progress.
+- WHAT IT CANNOT AVOID: master moving in the two or three minutes between the push and green Checks. Then the
+  branch needs a force push, and each one still needs the owner's yes.
+- `docs/handoff.md` rewritten: "Start here, at any moment", who does what, "When something goes wrong", and a
+  calendar to 30 January with what goes out by itself and what needs a yes. `__tests__/handoff.test.js` pins the two fixes.
