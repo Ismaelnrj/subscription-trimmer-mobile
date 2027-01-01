@@ -994,7 +994,7 @@ const pool = new Pool({
 // to one actively running a query) has no listener and crashes the whole
 // process instead of just failing the query that eventually hits it.
 pool.on('error', (err) => {
-  console.error('Unexpected error on idle Postgres client:', err);
+  console.error('Unexpected error on idle Postgres client:', logSafe(err));
 });
 
 const BREVO_API_KEY = process.env.BREVO_API_KEY;
@@ -1055,7 +1055,8 @@ function emailFooter(unsubscribeUrl, lang = 'en', reason = 'reminders') {
 async function sendEmail(to, subject, html, opts = {}) {
   const { retries = 3, unsubscribeUrl = null } = opts;
   if (!BREVO_API_KEY) {
-    console.log(`[DEV] Email to ${to} | ${subject}`);
+    // Who it was for helps on a laptop and has no place in a live server's log.
+    console.log(`[DEV] Email to ${process.env.NODE_ENV === 'production' ? '[email]' : to} | ${subject}`);
     return;
   }
   for (let attempt = 0; attempt < retries; attempt++) {
@@ -1083,7 +1084,7 @@ async function sendEmail(to, subject, html, opts = {}) {
       return;
     } catch (e) {
       const isLastAttempt = attempt === retries - 1;
-      console.error(`Email send attempt ${attempt + 1}/${retries} failed:`, e.message);
+      console.error(`Email send attempt ${attempt + 1}/${retries} failed:`, e.message.replace(EMAIL_IN_TEXT, '[email]'));
       if (isLastAttempt) {
         // A fresh error on purpose: Brevo's own message can quote the address.
         reportServerError(new Error(`Email send failed after ${retries} attempts`), 'sendEmail');
@@ -2134,11 +2135,23 @@ async function reconcileEntitlementsFromRevenueCat(openIds, eventType) {
   return { checked: known.rows.length, skipped: openIds.length - known.rows.length };
 }
 
-// Logs the full error server-side but never leaks internals (DB schema, stack
+/* What an error may say in the server's log: its stack and where it happened,
+   never who it happened to. Printing the error object printed every field of a
+   database error, and `detail` quotes the row: "Key (email)=(somebody@...) already
+   exists", or for a failed insert the whole new account, password hash included.
+   Brevo's refusals quote the address too. */
+const EMAIL_IN_TEXT = /[\w.%+-]+@[\w-]+(\.[\w-]+)+/g;
+function logSafe(err) {
+  const text = String((err && (err.stack || err.message)) || err).replace(EMAIL_IN_TEXT, '[email]');
+  const about = ['code', 'table', 'column', 'constraint'].filter((k) => err && err[k]).map((k) => `${k}=${err[k]}`);
+  return about.length ? `${text}\n    ${about.join(' ')}` : text;
+}
+
+// Logs the error server-side but never leaks internals (DB schema, stack
 // traces, etc.) to the client — callers should still send specific 400s for
 // validation failures before reaching this.
 function handleError(err, res) {
-  console.error(err);
+  console.error(logSafe(err));
   // Method and path only: never the query string or the body.
   const req = res && res.req;
   reportServerError(err, req ? `${req.method} ${req.path}` : undefined);
@@ -2651,7 +2664,7 @@ async function rewardReferral(referrerId, referredId) {
        and "you earned 0 days of Premium" is a worse message than silence. */
     for (const r of results) {
       if (r.grantedDays > 0 && r.email) {
-        sendReferralRewardEmail(r).catch((e) => console.error('Referral reward email failed:', e.message));
+        sendReferralRewardEmail(r).catch((e) => console.error('Referral reward email failed:', logSafe(e)));
       }
     }
     return results;
@@ -2895,7 +2908,7 @@ app.post('/api/auth/register', async (req, res) => {
     await pool.query('UPDATE users SET verification_token = $1, verification_expires = $2, verification_attempts = 0 WHERE id = $3', [hashToken(code), expires, user.id]);
     recordLanguage(user.id, req);
     if (takeCodeEmail(email) && takeVerificationEmailBudget()) {
-      await sendVerificationEmail(email, code, languageOf(req)).catch(e => console.error('Email send failed:', e));
+      await sendVerificationEmail(email, code, languageOf(req)).catch(e => console.error('Email send failed:', logSafe(e)));
     }
 
     const { accessToken, refreshToken } = await issueTokens(user.id);
@@ -3515,7 +3528,7 @@ app.post('/api/auth/resend-verification', authMiddleware, async (req, res) => {
     // A fresh code starts its guess count again (see verify-email).
     await pool.query('UPDATE users SET verification_token = $1, verification_expires = $2, verification_attempts = 0 WHERE id = $3', [hashToken(code), expires, user.id]);
     recordLanguage(user.id, req);
-    await sendVerificationEmail(user.email, code, languageOf(req)).catch(e => console.error('Email send failed:', e));
+    await sendVerificationEmail(user.email, code, languageOf(req)).catch(e => console.error('Email send failed:', logSafe(e)));
     res.json({ success: true });
   } catch (err) {
     handleError(err, res);
@@ -3658,7 +3671,7 @@ app.delete('/api/auth/account', authMiddleware, async (req, res) => {
        courtesy message, on a request that has already succeeded irreversibly. */
     if (deletedEmail) {
       sendAccountDeletedEmail(deletedEmail, wantsGerman)
-        .catch(e => console.error(`Account deleted email failed for user ${req.userId}:`, e.message));
+        .catch(e => console.error(`Account deleted email failed for user ${req.userId}:`, logSafe(e)));
     }
     res.json({ success: true });
   } catch (err) {
@@ -4794,7 +4807,7 @@ app.post('/api/trpc/reminders.sendEmailReminders', async (req, res) => {
           ${emailFooter(unsubscribeUrlFor(user.id), lang, 'reminders')}
         </div>`,
         { unsubscribeUrl: unsubscribeUrlFor(user.id) }
-      ).then(() => true).catch(e => { console.error(`Email failed for user ${user.id}:`, e); return false; });
+      ).then(() => true).catch(e => { console.error(`Email failed for user ${user.id}:`, logSafe(e)); return false; });
 
       /* Mark ONLY after the send actually succeeded, so a Brevo outage means a
          retry on the next run rather than a renewal that silently never gets
@@ -4855,7 +4868,7 @@ app.post('/api/trpc/reminders.sendWinBackEmails', async (req, res) => {
           ${emailFooter(unsubscribeUrlFor(user.id), lang, 'premium')}
         </div>`,
         { unsubscribeUrl: unsubscribeUrlFor(user.id) }
-      ).then(() => true).catch(e => { console.error(`Win-back email failed for user ${user.id}:`, e); return false; });
+      ).then(() => true).catch(e => { console.error(`Win-back email failed for user ${user.id}:`, logSafe(e)); return false; });
 
       /* Mark ONLY after the send succeeded, the same rule the renewal reminder
          above already follows and for the same reason. This used to mark the
@@ -5145,4 +5158,4 @@ async function initDBWithRetry() {
 
 initDBWithRetry()
   .then(() => app.listen(PORT, () => console.log(`Trimio backend running on port ${PORT}`)))
-  .catch(err => { console.error('DB init failed:', err); process.exit(1); });
+  .catch(err => { console.error('DB init failed:', logSafe(err)); process.exit(1); });

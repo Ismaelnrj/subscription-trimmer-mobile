@@ -166,7 +166,7 @@ function jobs({ failTo = [] } = {}) {
     static now() { return FROZEN; }
   }
   new Function('app', 'pool', 'crypto', 'sendEmail', 'unsubscribeUrlFor', 'handleError', 'Date',
-    [fn('function secretMatches('), fn('function escapeHtml('),
+    [src.slice(src.indexOf('const EMAIL_IN_TEXT = '), src.indexOf('function logSafe(')), fn('function logSafe('), fn('function secretMatches('), fn('function escapeHtml('),
      fn('function addMonthsUTC('), fn('function advanceBillingDate('), fn('function startOfUtcDay('),
      konst('const EMAIL_FOOTER = {'), fn('function emailFooter('),
      konst('const REMINDER_EMAIL = {'), konst('const WIN_BACK_EMAIL = {'), konst('const CYCLE_NOUN = {'),
