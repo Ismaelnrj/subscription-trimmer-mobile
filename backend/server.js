@@ -881,6 +881,22 @@ const loginLimiter = rateLimit({
   legacyHeaders: false,
 });
 
+/* The signed in account routes, which had no ceiling at all: one account in a
+   loop could hold the database. As loose as tokenLimiter and for its reason
+   (CGNAT): every launch asks /me once. A 429 there reads as "try again later" in
+   the app, which opens on its saved user and stays signed in. */
+const accountLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 600,
+  message: { error: 'Too many requests. Please try again shortly.' },
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+
+/* Answers under /api are about one person, so nothing between here and the phone
+   may keep a copy. catalogue.prices, the same for everyone, sets its own. */
+app.use('/api', (req, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
+
 app.use('/api/auth/register', authLimiter);
 app.use('/api/auth/register', signupLimiter);
 app.use('/api/auth/login', loginLimiter);
@@ -895,6 +911,9 @@ app.use('/api/auth/resend-verification', emailLimiter);
 app.use('/api/auth/verify-email', codeLimiter);
 app.use('/api/auth/reset-password', codeLimiter);
 app.use('/api/auth/account', authLimiter);
+app.use('/api/auth/me', accountLimiter);
+app.use('/api/auth/profile', accountLimiter);
+app.use('/api/auth/logout', accountLimiter);
 app.use('/api/trpc', apiLimiter);
 
 /* Its own instance rather than a reused one, because express-rate-limit keeps a
@@ -5086,6 +5105,17 @@ function probeDatabase() {
 app.get('/health', async (_, res) => {
   if (await probeDatabase()) return res.json({ status: 'ok' });
   res.status(503).json({ status: 'error', database: 'unreachable' });
+});
+
+/* The last stop for a request that never reached its handler: broken JSON, a body
+   over the 100 KB limit, a path that does not decode. Express's own page answers
+   HTML, and with the stack in it whenever NODE_ENV is not "production", so this
+   does not rest on that one variable. Must stay after every route. */
+app.use((err, req, res, next) => {
+  if (res.headersSent) return next(err);
+  const status = err.status || err.statusCode;
+  if (status >= 400 && status < 500) return res.status(status).json({ error: 'Invalid request' });
+  return handleError(err, res);
 });
 
 // Railway's private network can come up a moment after the container does, so
