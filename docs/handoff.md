@@ -17,7 +17,7 @@ passes, stay on this model. Levers: `trimio-lean`, "The weekly budget".
 ## 2. Current state
 
 - APP: build 45 (1.0.8, runtime 1.0.6) in production since 2026-12-30, build 44 before it; both on
-  update `01a2d330-...` (2027-01-01T21:38:34Z, from `2dfc233e`). Next versionCode 46.
+  update `01a2d34d-...` (2027-01-01T22:09:39Z, from `f18dc78c`). Next versionCode 46.
 - THE AUDIT and THE DESIGN PASS (2026-12-27) are on master. The audit's backend half went
   out with the push, the app half with that update (history: THE DEEP AUDIT; THE DESIGN
   PASS IS APPROVED). The main button is
@@ -99,9 +99,8 @@ and trials first, `f148742e`, both merged at the owner's yes; the save buttons, 
 
 One task per chat.
 
-0. AFTER THE SECURITY PASS, with the owner: the `eas update` for the empty account's
-   reminder (history: THE 0 REMINDERS EXPLAINED), ready on master with its What's new entry; paid accounts against RevenueCat's active customers, the
-   restore test, and the leftover Railway environment (history: A LEFTOVER RAILWAY ENVIRONMENT).
+0. AFTER THE SECURITY PASS, with the owner (the reminder update landed, `/health` is ok):
+   paid accounts against RevenueCat's active customers, the restore test, and the leftover Railway environment (history: A LEFTOVER RAILWAY ENVIRONMENT).
    THE PLAY SCREENSHOTS, third set (build 45's look, English and German), are in
    `store-assets/screenshots/`, waiting for the owner's upload in Play Console. First they
    write down the store listing conversion of the last 28 days; read it again 28 days after.

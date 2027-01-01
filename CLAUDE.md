@@ -350,11 +350,11 @@ Keep this short and current. As of 2027-01-01.
   2026-12-28; lifetime, testimonials, user count and founder
   photo are null in `tools/site-content.json` until the owner gives them, never invented
   [grep: THE WEBSITE AUDIT IS APPLIED].
-- PHONES run the update published `2027-01-01T21:38:34.792Z`, `Update ID:
-  01a2d330-b6a8-7089-b7df-32c5e84e63df`, read off the owner's build 45 screenshot
-  2027-01-01 (1.0.8, runtime 1.0.6, not embedded), from `2dfc233e`: axios 1.22.0, nothing
-  visible [grep: THE AXIOS PUBLISH LANDED]. The one before it was
-  `01a2c6dc-65f5-791e-8518-b94703409073`, from `d79ccc58` [grep: THE APRICOT PUBLISH LANDED].
+- PHONES run the update published `2027-01-01T22:09:39.480Z`, `Update ID:
+  01a2d34d-2a98-736c-9549-0c36bd495762`, read off the owner's build 45 screenshot
+  2027-01-01 (1.0.8, runtime 1.0.6, not embedded), from `f18dc78c`: the free Premium reminder
+  with an empty list [grep: THE EMPTY LIST REMINDER PUBLISH LANDED]. The one before it was
+  `01a2d330-b6a8-7089-b7df-32c5e84e63df`, from `2dfc233e` [grep: THE AXIOS PUBLISH LANDED].
   Builds 40 to 42 stay on the age check, `01a27a11-264f-7109-ba5e-faee8d035ff2` of
   2026-12-15T14:17:53.999Z, their last [grep: THE AGE CHECK PUBLISH LANDED].
   The owner reported setting `MIN_ANDROID_VERSION_CODE=42` in Railway (not

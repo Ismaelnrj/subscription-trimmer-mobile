@@ -11611,3 +11611,20 @@ load after it, with one list request each; the saved offline copy still opens.
   only the lines about the videos and credits turned into pointers, and `docs/handoff-videos.md` is the video chat's: start here, who
   does what, a word for the other chat, what to do when something goes wrong, and a calendar to 30 January.
   `__tests__/handoff.test.js` checks both files and the two fixes.
+
+## 2027-01-01: THE EMPTY LIST REMINDER PUBLISH LANDED
+
+- The owner's build 45 screenshot: Update ID `01a2d34d-2a98-736c-9549-0c36bd495762`, published
+  2027-01-01T22:09:39.480Z, not embedded, runtime 1.0.6. NEW against the record. The app code is that of
+  `f18dc78c`; the three commits after it up to `55ad2416` touch no app file.
+- STILL 0 REMINDERS, AND THAT IS RIGHT. The owner does not remember when the test account was made and calls it
+  irrelevant. Checked instead by running the real sign in and scheduler modules in the order of a launch: 13, 5
+  and 3.5 free days left queue one reminder, 0.2 and less queue none. So this account has no free days left to
+  warn about, or has a plan or Trimio's own push switch off. If its free days are over it was made before the
+  30 began on 30 December.
+- A SMALL GAP SEEN, NOT FIXED: when the end date moves while the app is open (a referral bonus), the old
+  reminder is withdrawn and the new one waits for the next load of the list. The new end is a month away, so it
+  has many launches to come back; not worth a publish of its own.
+- A TRAP: jest cannot run `import()` here ("without --experimental-vm-modules"), and `lib/auth-store.ts`
+  swallows it, so a test that goes through setUser silently never sets the free Premium date. The first probe
+  read as a real bug for that reason. Translate `import()` to a require in the test's transform.
