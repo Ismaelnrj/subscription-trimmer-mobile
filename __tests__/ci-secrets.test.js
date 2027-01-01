@@ -167,7 +167,16 @@ describe("CI uses the package manager and runtime the repo declares", () => {
   });
 
   it("neither image installs dev dependencies", () => {
-    for (const f of IMAGES) expect(read(f)).toMatch(/npm install --omit=dev/);
+    for (const f of IMAGES) expect(read(f)).toMatch(/npm ci --omit=dev/);
+  });
+
+  it("the server does not run as root, and its packages are installed before that", () => {
+    for (const f of IMAGES) {
+      const text = read(f);
+      expect(text).toMatch(/\nUSER node\n/);
+      expect(text.indexOf("\nRUN npm ci")).toBeLessThan(text.indexOf("\nUSER node"));
+      expect(text.indexOf("\nUSER node")).toBeLessThan(text.indexOf("\nCMD "));
+    }
   });
 });
 

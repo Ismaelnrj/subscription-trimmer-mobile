@@ -20,11 +20,15 @@ WORKDIR /app
 
 COPY package*.json ./
 # --omit=dev is the current spelling of the deprecated --production.
-RUN npm install --omit=dev
+# ci: exactly the lockfile, or the build fails
+RUN npm ci --omit=dev
 
 COPY . .
 
 ENV PORT=8080
 EXPOSE 8080
+
+# Nothing here writes to disk, so the server has no need to be root
+USER node
 
 CMD ["node", "server.js"]

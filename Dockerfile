@@ -17,11 +17,15 @@ WORKDIR /app
 
 COPY backend/package*.json ./
 # Every backend dependency is pure JavaScript, so no build tools are needed.
-RUN npm install --omit=dev
+# ci: exactly the lockfile, or the build fails
+RUN npm ci --omit=dev
 
 COPY backend/ .
 
 ENV PORT=8080
 EXPOSE 8080
+
+# Nothing here writes to disk, so the server has no need to be root
+USER node
 
 CMD ["node", "server.js"]
