@@ -11545,3 +11545,13 @@ load after it, with one list request each; the saved offline copy still opens.
 - DO NOT DELETE THE JWT_SECRET ENVIRONMENT BEFORE FINDING THE DATABASE. Deleting an environment deletes
   what is in it, and the 2026-10-24 entry already suspected that the backend and Postgres sit in different
   environments or projects. First see, in Railway, which environment shows the Postgres service.
+
+## 2027-01-01: THE AXIOS PUBLISH LANDED, THE FIRST ON BUILD 45
+
+- READ off the owner's screenshot of the panel: 1.0.8, native build 45, runtime 1.0.6, channel production,
+  embedded launch false, Update ID `01a2d330-b6a8-7089-b7df-32c5e84e63df`, published
+  2027-01-01T21:38:34.792Z. New against `01a2c6dc-...`. Master stood at `2dfc233e` since 19:24Z, so it carries
+  axios 1.22.0 and nothing people can see. The next publish is compared with `2dfc233e`.
+- "Reminders queued: 0" a second time on build 45; the owner's own account showed 2 on build 44 on
+  2026-12-30. The scheduler was read again: 0 is right for an account without active subscriptions, or with
+  push or renewal alerts off, and wrong for any other. Which account it is was asked again.

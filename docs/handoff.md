@@ -15,8 +15,8 @@ passes, stay on this model. Levers: `trimio-lean`, "The weekly budget".
 
 ## 2. Current state
 
-- APP: build 45 (1.0.8, runtime 1.0.6) in production since 2026-12-30, build 44 before it; build 44 phones on
-  update `01a2c6dc-...` (2026-12-30T12:11:02Z, from `d79ccc58`). Next versionCode 46.
+- APP: build 45 (1.0.8, runtime 1.0.6) in production since 2026-12-30, build 44 before it; both on
+  update `01a2d330-...` (2027-01-01T21:38:34Z, from `2dfc233e`). Next versionCode 46.
 - THE AUDIT and THE DESIGN PASS (2026-12-27) are on master. The audit's backend half went
   out with the push, the app half with that update (history: THE DEEP AUDIT; THE DESIGN
   PASS IS APPROVED). The main button is
@@ -26,9 +26,8 @@ passes, stay on this model. Levers: `trimio-lean`, "The weekly budget".
   `Trimio_UI.md` (history: TRIALS FIRST, AND ADD IN THE HEADER).
   THE FOUR QUESTIONS with an offer that can be skipped: seen by every fresh install since
   build 45 (history: BUILD 45 IS IN PRODUCTION). The count of 30 new accounts starts there.
-- THE SECURITY PASS (2027-01-01) is done and goes to master at the owner's yes, the same day
-  (history: THE SECURITY HARDENING PASS). The backend half deploys with that
-  push; axios 1.22.0 waits for the owner's `eas update`, confirmed by the Build Info panel.
+- THE SECURITY PASS (2027-01-01) is on master and deployed, and its axios update is on the
+  phone (history: THE SECURITY HARDENING PASS; THE AXIOS PUBLISH LANDED).
 - SITE: the owner's website audit is applied (history: THE WEBSITE AUDIT IS APPLIED). Facts
   live in `tools/site-content.json`; null shows nothing. 24.99 a year and 3.99 a month are
   shown since 2026-12-28; lifetime waits for the owner. Real app screenshots, every Play button carries `utm_source=site`. Google Ads not
@@ -115,8 +114,9 @@ and trials first, `f148742e`, both merged at the owner's yes; the save buttons, 
 
 One task per chat.
 
-0. THE SECURITY PASS: merged; the owner looks at Railway's deploy and `/health`, then runs the
-   `eas update` for axios. After it: paid accounts against RevenueCat's active customers, the
+0. AFTER THE SECURITY PASS, with the owner: `/health` after the deploy; whether the build 45 phone,
+   0 reminders queued twice, has active subscriptions (if it does, that is a bug and comes first);
+   paid accounts against RevenueCat's active customers, the
    restore test, and the leftover Railway environment (history: A LEFTOVER RAILWAY ENVIRONMENT).
    THE PLAY SCREENSHOTS, third set (build 45's look, English and German), are in
    `store-assets/screenshots/`, waiting for the owner's upload in Play Console. First they
