@@ -11458,3 +11458,16 @@ load after it, with one list request each; the saved offline copy still opens.
 - The first try met YouTube's request limit again; vidIQ tried a second time by itself and it went up once.
 - READ 2027-01-08: half still watching at about 13 s, where the app appears. It ends on "Next trap: Canva", so
   Canva comes next, about 3 January, on its own yes. 5 vidIQ credits.
+
+## 2027-01-01: THE CANVA SHORT IS SCHEDULED ON YOUTUBE FOR 3 JANUARY
+
+- Asked whether to schedule the Canva Short on the Trimio YouTube channel for 3 January at 15:00 UTC,
+  public, with the AI label, the owner: "Yes please, schedule the Canva one for 03.01.2027".
+- `lK9RPR-LHGE`, @gettrimio, vidIQ post `6546007e-2bc7-4558-9f07-a272c889c3dd`, upload
+  `5fec55dd-9fd8-49cd-a124-555edeabc5fd` (sha256 13f4038e... read back and matching), category 26,
+  containsSyntheticMedia true, eight tags. Text: `store-assets/social/2026-12-30-three-loops/3-canva.md`.
+  Up on the first try. YouTube opens it at that hour; nothing here wakes.
+- READ 2027-01-10: half still watching at about 15 s, where the app appears. It ends on "Next trap: Amazon
+  Prime", which is live (The Wooden Horse). Next in the order: ElevenLabs, on its own yes.
+- READ THE SAME DAY from vidIQ: the year-end posts went out on Instagram (`DhilySBFL_H`, `DhlKn8AlqyO`,
+  `DhnGLFEIWl1`), and 2, 4, 6, 8 and 12 January still read `scheduled`.

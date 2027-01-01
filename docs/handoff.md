@@ -31,7 +31,7 @@ passes, stay on this model. Levers: `trimio-lean`, "The weekly budget".
   shown since 2026-12-28; lifetime waits for the owner. Real app screenshots, every Play button carries `utm_source=site`. Google Ads not
   yet. Search Console never read; Bing Webmaster Tools never set up.
 - INSTAGRAM, run by this chat (not YouTube). SCHEDULED in vidIQ, all with the owner's yes:
-  29 Dec 17:15 `675ad873`; 30 Dec 17:15 `eb459eae`; 31 Dec 11:15 `756cb188`; 2 Jan 17:15
+  (29, 30 and 31 December went out, read 2027-01-01) 2 Jan 17:15
   Committee episode 4 `300c9bd1`; 4 Jan S01 `877c3d8f`; 6 Jan the January check
   `2f0ab5ea`; 8 Jan episode 5 `5687df4d`; 12 Jan countdown C07 `61660452` (the last four
   17:15, all UTC).
@@ -43,14 +43,14 @@ passes, stay on this model. Levers: `trimio-lean`, "The weekly budget".
   4 waits for a yes; 5, 6 and 8 were rebuilt 2026-12-30 with open and closed loops (history: OPEN AND
   CLOSED LOOPS IN EVERY NEW VIDEO): 5 (ChatGPT) is public since that day, `ViJ5ur7OY6w`, read it 01-06
   (half still watching at 14 s); 6 (CapCut), `9OHsZrOUotc`, is scheduled for 1 January 15:00 UTC, read it 01-08;
-  then 8 (Canva), about 3 January, waits for a yes. The new long video, "The Wooden Horse" (58 s,
+  8 (Canva), `lK9RPR-LHGE`, for 3 January 15:00 UTC, read it 01-10. The new long video, "The Wooden Horse" (58 s,
   `tools/reels/anime/make_wide.py`, `long02.json`), is public since 29 December (`k-BP3LAiTj8`); the first long video
   (`TTWW1MIhsHQ`) is private since the same day, at the owner's word. The German Short: "Not yet, maybe
   later" (owner), do not ask.
 - CREDITS: Higgsfield December 579.45 of 400 plus 182 at the owner's yes of 2026-12-30; 238.55 left, wiped
   2027-01-14 about 06:23 UTC (history: HIGGSFIELD RENEWS ON 14 JANUARY); about 46 are for Instagram's January.
   MADE with the 182, not posted: Mia episodes 10 to 14 and five spare stories (history: FIVE MORE MIA
-  SHORTS), on https://claude.ai/artifact/F99ozryy4gt6ogsq73HuJV. After Canva they wait for a yes each:
+  SHORTS), on https://claude.ai/artifact/F99ozryy4gt6ogsq73HuJV. They wait for a yes each:
   ElevenLabs, LinkedIn, Apple TV, Claude, Crunchyroll, about 5 to 13 January. Whether to use the rest is
   decided after the read of ChatGPT on 01-06. After Higgsfield: Open-Generative-AI. vidIQ renews 2027-01-13.
 - SCHEDULED TASKS: none live.
