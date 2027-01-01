@@ -721,6 +721,7 @@
   },
   "whatsNew": {
     "title": "What's new in Trimio",
+    "freePremiumReminder": "Trimio now reminds you before your free Premium ends, even if your list is still empty",
     "apricot": "The main button is now a warm apricot, and coral shows what needs you soon",
     "reminderTap": "Tap a reminder and Trimio opens the subscription it is about",
     "freshDay": "Come back the next day and your dates and totals are already up to date",

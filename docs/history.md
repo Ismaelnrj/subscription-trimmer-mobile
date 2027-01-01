@@ -11567,3 +11567,5 @@ load after it, with one list request each; the saved offline copy still opens.
   effect body and fails on the old code. Whether the test account was inside its free days is not known.
 - APP ONLY: goes out with the next `eas update`, by 9 January at the latest, because the first accounts of the
   30 (from 30 December) are due that reminder on 11 January. That publish needs its What's new entry.
+- THE OWNER ASKED FOR IT AT ONCE, the same day: the What's new entry `2027-01-01-free-premium-reminder` is in,
+  one line in both languages, dated 2 January 23:00Z so phones that install meanwhile still see it.
