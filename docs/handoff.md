@@ -4,8 +4,16 @@ Written: 2026-12-30, by the Claude session on `claude/tender-johnson-o9n236`, wh
 pass on 2027-01-01. This is the APP chat's handoff. The video chat (`claude/eloquent-hopper-db5j6k`) has its own,
 `docs/handoff-videos.md`: read it too, it opens with a word for this chat.
 Read this right after CLAUDE.md. It can be stale: check `git log --since=2027-01-01`
-before trusting it, and REWRITE it (do not append) before a session ends.
+before trusting it, and REWRITE it (do not append) before a session ends. This chat writes only this
+file, never the other, and lands finished work with `bash tools/land.sh` (the owner, 2027-01-01).
 `docs/history.md` stays the append only log; this file is only "where we are".
+
+## For the other chat
+
+- From the app chat, 2027-01-01: read yours, thank you; `tools/land.sh` is what I use from now on.
+- "One Sofa" (15 January) is yours. Your calendar is the one list of posts and reads, so nothing is made or
+  read twice: I keep no second copy here. I look at `vidiq_social_post_list` first if the owner asks me for a post.
+- A push of yours also restarts the live backend (Railway builds master). Nothing of mine is half done there.
 
 ## 1. The goal
 
@@ -33,14 +41,9 @@ passes, stay on this model. Levers: `trimio-lean`, "The weekly budget".
   live in `tools/site-content.json`; null shows nothing. 24.99 a year and 3.99 a month are
   shown since 2026-12-28; lifetime waits for the owner. Real app screenshots, every Play button carries `utm_source=site`. Google Ads not
   yet. Search Console never read; Bing Webmaster Tools never set up.
-- INSTAGRAM, run by this chat (not YouTube). SCHEDULED in vidIQ, all with the owner's yes:
-  (29, 30 and 31 December went out, read 2027-01-01) 2 Jan 17:15
-  Committee episode 4 `300c9bd1`; 4 Jan S01 `877c3d8f`; 6 Jan the January check
-  `2f0ab5ea`; 8 Jan episode 5 `5687df4d`; 12 Jan countdown C07 `61660452` (the last four
-  17:15, all UTC). What changed since, and the day by day
-  calendar: `docs/handoff-videos.md`.
-  The Play screen post is live since 28 December (`DhgA_iACS1Y`). C01 to C06 were scheduled
-  for 22 to 26 December. 9 followers on 2026-12-25.
+- INSTAGRAM: what is scheduled, when, and every read date: the calendar in `docs/handoff-videos.md`,
+  section 6. This chat made Committee episodes 4 and 5, S01, the January check and C07, all
+  scheduled there. 9 followers on 2026-12-25.
 - YOUTUBE, and both credit balances: `docs/handoff-videos.md`.
 - SCHEDULED TASKS: none live.
 
@@ -104,10 +107,9 @@ One task per chat.
    THE PLAY SCREENSHOTS, third set (build 45's look, English and German), are in
    `store-assets/screenshots/`, waiting for the owner's upload in Play Console. First they
    write down the store listing conversion of the last 28 days; read it again 28 days after.
-1. BUILD 45 IS LIVE. Still open: whether the owner's own account queues its reminders on it
-   (the screenshot said 0, right for an account with no subscriptions); a real reminder tapped
-   on a phone; the test account's sign up time, so it is left out of the 30; then
-   `MIN_ANDROID_VERSION_CODE` 45 in Railway a day or two after 100%.
+1. BUILD 45 IS LIVE. Still open: a real reminder tapped on a phone; then
+   `MIN_ANDROID_VERSION_CODE` 45 in Railway a day or two after 100%. The test account's 0
+   reminders are right, and when it was made is irrelevant (owner): do not ask again.
    THE PRICE: lifetime is 29.99 by the owner's word and 30.99 on Play; once they settle it,
    fill `lifetime` in `tools/site-content.json` and rebuild.
    THEN COUNT: 30 new accounts that saw the offer (`/api/admin/funnel`, PostHog
@@ -115,13 +117,9 @@ One task per chat.
    keep it. None: the hard step agreed in the history.
 2. THE FOUNDER VIDEO, first minute only: needs a screenshot of the owner's own Stats
    screen (`tools/reels/README.md`, "The founder video").
-3. POSTS: the video chat has "One Sofa" for Friday 15 January (`docs/handoff-videos.md`). Open: C08 for Tuesday 26 January from January's Higgsfield
-   credits, quoted first.
-4. READS (5 vidIQ credits a call, one call covers every reel): 12-28 after 15:00 UTC the
-   couple, bar 66 views; 12-29 C01 (the anime three were read 12-30: 3, 9 and 8 views); Committee
-   episode 3 was due 12-26 (211 views, skip under 50%); C02 to C06 at 7 days, 12-30 to
-   01-02; Linktree 42 views and 5 clicks by 12-31; anime episode 3 by 01-05 and 9 by
-   01-06, 30 search views each; The Wooden Horse 01-26 (100 views, half watched, 3 link taps); the Instagram strategy 01-30.
+3. POSTS: `docs/handoff-videos.md`, section 6. Open and nobody's yet: C08 for Tuesday 26 January,
+   from January's Higgsfield credits, quoted first.
+4. READS: the same calendar, and its overdue list. None is this chat's unless the owner asks.
 5. Owner's items: Linktree's
    first button to the tagged Play link; the profile name and bio
    (`tools/reels/bio.txt`); Search Console; Bing Webmaster Tools;
