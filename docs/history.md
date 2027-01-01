@@ -11528,3 +11528,6 @@ load after it, with one list request each; the saved offline copy still opens.
 - OWNER'S SIDE: the restore test, never done on the real data (`docs/backup-restore-test.md` has a new last
   part: deleted accounts come back with a backup); RevenueCat's sandbox access to "Allowed App User IDs
   only"; which Dockerfile Railway builds.
+- THE OWNER'S YES, the same day, after the report: "Yes, push and merge to master, then send me the eas
+  update". The push deploys the backend and adds the two columns. The update carries axios and its helpers
+  only: nothing people can see, so no What's new entry.

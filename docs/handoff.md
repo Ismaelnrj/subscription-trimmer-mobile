@@ -26,9 +26,9 @@ passes, stay on this model. Levers: `trimio-lean`, "The weekly budget".
   `Trimio_UI.md` (history: TRIALS FIRST, AND ADD IN THE HEADER).
   THE FOUR QUESTIONS with an offer that can be skipped: seen by every fresh install since
   build 45 (history: BUILD 45 IS IN PRODUCTION). The count of 30 new accounts starts there.
-- THE SECURITY PASS (2027-01-01) is done, held back until the owner has read its report
-  (history: THE SECURITY HARDENING PASS). Once merged, the backend half deploys with the push
-  and axios 1.22.0 waits for an `eas update`.
+- THE SECURITY PASS (2027-01-01) is done and goes to master at the owner's yes, the same day
+  (history: THE SECURITY HARDENING PASS). The backend half deploys with that
+  push; axios 1.22.0 waits for the owner's `eas update`, confirmed by the Build Info panel.
 - SITE: the owner's website audit is applied (history: THE WEBSITE AUDIT IS APPLIED). Facts
   live in `tools/site-content.json`; null shows nothing. 24.99 a year and 3.99 a month are
   shown since 2026-12-28; lifetime waits for the owner. Real app screenshots, every Play button carries `utm_source=site`. Google Ads not
@@ -115,9 +115,9 @@ and trials first, `f148742e`, both merged at the owner's yes; the save buttons, 
 
 One task per chat.
 
-0. THE SECURITY PASS: on the owner's yes, push, CI green, merge (it deploys the backend and adds
-   two columns), then `eas update` for axios. After it: paid accounts against RevenueCat's active
-   customers, and the restore test.
+0. THE SECURITY PASS: merged; the owner looks at Railway's deploy and `/health`, then runs the
+   `eas update` for axios. After it: paid accounts against RevenueCat's active customers, and the
+   restore test.
    THE PLAY SCREENSHOTS, third set (build 45's look, English and German), are in
    `store-assets/screenshots/`, waiting for the owner's upload in Play Console. First they
    write down the store listing conversion of the last 28 days; read it again 28 days after.
