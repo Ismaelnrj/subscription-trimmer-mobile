@@ -113,7 +113,7 @@ describe('what the dictionary may and may not hold', () => {
     const firstLimiter = src.search(/app\.use\('\/api\/[^']+', \w+Limiter\)/);
     expect(firstLimiter).toBeGreaterThan(-1);
     expect(mwStart).toBeLessThan(firstLimiter);
-    expect(mwStart).toBeGreaterThan(src.indexOf('app.use(express.json());'));
+    expect(mwStart).toBeGreaterThan(src.indexOf('app.use(express.json('));
   });
 });
 

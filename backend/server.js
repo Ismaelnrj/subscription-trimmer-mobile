@@ -694,7 +694,15 @@ app.get('/de/nutzungsbedingungen', (req, res) => {
     toSections(LEGAL_DE.terms), 'de'));
 });
 
-app.use(express.json());
+/* A NUL character is valid JSON and PostgreSQL cannot store one in text, so it
+   answered 500 and sent a Sentry event wherever a string reached a query,
+   sign in included (2026-12-31 review). Refused while parsing, for every route. */
+app.use(express.json({
+  reviver: (_key, value) => {
+    if (typeof value === 'string' && value.includes('\u0000')) throw new SyntaxError('NUL character in the body');
+    return value;
+  },
+}));
 
 /* Error text a person reads, in German. The app shows `err.response.data.error`
    verbatim on login, signup, verification and password reset, so every one of
@@ -2237,8 +2245,12 @@ function validateSubscriptionFields(category, trialEndDate) {
 }
 
 function parseCalendarDateStrict(input) {
+  // Only text: `new Date(true)` and `new Date(-1)` are dates in 1970 and 1969.
+  if (typeof input !== 'string') return null;
   const parsed = new Date(input);
   if (isNaN(parsed.getTime())) return null;
+  // JavaScript reads years PostgreSQL refuses, which answered 500 instead of 400.
+  if (parsed.getUTCFullYear() < 1900 || parsed.getUTCFullYear() > 9999) return null;
   const m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(String(input).trim());
   if (m) {
     const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
@@ -2870,6 +2882,11 @@ app.post('/api/auth/register', async (req, res) => {
     const { accessToken, refreshToken } = await issueTokens(user.id);
     res.json({ token: accessToken, refreshToken, user: formatUser(user) });
   } catch (err) {
+    // Two sign ups for one address at the same moment: the check above passed for
+    // both and the UNIQUE column refused the second, which is this same answer.
+    if (err.code === '23505' && err.constraint === 'users_email_key') {
+      return res.status(400).json({ error: 'Email already registered' });
+    }
     handleError(err, res);
   }
 });
@@ -3186,7 +3203,7 @@ app.patch('/api/auth/profile', authMiddleware, async (req, res) => {
     if (!user) return res.status(404).json({ error: 'User not found' });
 
     if (newPassword) {
-      if (!currentPassword) return res.status(400).json({ error: 'Current password required' });
+      if (typeof currentPassword !== 'string' || !currentPassword) return res.status(400).json({ error: 'Current password required' });
       /* THE SAME GUESS LIMIT AS LOGIN, on the same counter. This is the same
          secret, and it had no limit at all: somebody holding a stolen access
          token, good for an hour, could try current passwords as fast as bcrypt
@@ -3939,7 +3956,8 @@ app.post('/api/trpc/subscriptions.create', authMiddleware, async (req, res) => {
 
 app.post('/api/trpc/subscriptions.update', authMiddleware, async (req, res) => {
   try {
-    const { id, name, billingCycle, category, trialEndDate, nextBillingDate: nextBillingDateInput } = req.body;
+    const { name, billingCycle, category, trialEndDate, nextBillingDate: nextBillingDateInput } = req.body;
+    const id = requestId(req.body.id);
     const price = roundToCents(parseFloat(req.body.price));
     if (!id) return res.status(400).json({ error: 'Subscription id required' });
     if (!name || req.body.price == null) return res.status(400).json({ error: 'Name and price required' });
@@ -4548,7 +4566,7 @@ app.get('/api/trpc/alerts.list', authMiddleware, async (req, res) => {
 
 app.get('/api/trpc/notifications.getHistory', authMiddleware, async (req, res) => {
   try {
-    const limit = Math.min(parseInt(req.query.limit) || 50, 100);
+    const limit = Math.min(Math.max(parseInt(req.query.limit) || 50, 1), 100);
     const result = await pool.query(
       'SELECT * FROM notifications WHERE user_id = $1 ORDER BY created_at DESC LIMIT $2',
       [req.userId, limit]
