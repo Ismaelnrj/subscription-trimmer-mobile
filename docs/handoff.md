@@ -103,7 +103,7 @@ and trials first, `f148742e`, both merged at the owner's yes; the save buttons, 
 One task per chat.
 
 0. AFTER THE SECURITY PASS, with the owner (the reminder update landed, `/health` is ok):
-   paid accounts against RevenueCat's active customers, the restore test, and the leftover Railway environment (history: A LEFTOVER RAILWAY ENVIRONMENT).
+   paid accounts against RevenueCat's active customers, and the restore test. The leftover Railway environment is deleted.
    THE PLAY SCREENSHOTS, third set (build 45's look, English and German), are in
    `store-assets/screenshots/`, waiting for the owner's upload in Play Console. First they
    write down the store listing conversion of the last 28 days; read it again 28 days after.

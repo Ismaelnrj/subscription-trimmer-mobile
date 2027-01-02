@@ -578,9 +578,8 @@ Keep this short and current. As of 2027-01-01.
   11:21Z publish. Sentry "United States" and export "regardless of tier" were left on
   purpose [grep: TWO OF THE FIVE WERE NOT ISSUES]. Done: RevenueCat erasure 2026-11-23, one refresh
   token per session 2026-11-24 (rolling the backend back signs people out once).
-- OWNER'S DASHBOARD ITEMS, open: a leftover Railway environment named JWT_SECRET fails on every
-  push, never deleted before the database is found [grep: DO NOT DELETE THE JWT_SECRET ENVIRONMENT];
-  which Dockerfile Railway builds and its
+- OWNER'S DASHBOARD ITEMS, open (the leftover Railway environment is deleted
+  [grep: THE LEFTOVER RAILWAY ENVIRONMENT IS DELETED]): which Dockerfile Railway builds and its
   `/health` healthcheck; a backup restore test (steps in
   `docs/backup-restore-test.md`, the owner wants help); PostHog "Discard client IP
   data"; (2FA IS ON everywhere, owner's report 2026-11-29: Expo, ChatGPT,

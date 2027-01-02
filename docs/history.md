@@ -11628,3 +11628,14 @@ load after it, with one list request each; the saved offline copy still opens.
 - A TRAP: jest cannot run `import()` here ("without --experimental-vm-modules"), and `lib/auth-store.ts`
   swallows it, so a test that goes through setUser silently never sets the free Premium date. The first probe
   read as a real bug for that reason. Translate `import()` to a require in the test's transform.
+
+## 2027-01-02: THE LEFTOVER RAILWAY ENVIRONMENT IS DELETED
+
+- The owner's screenshot of the environment named JWT_SECRET: one box, the crashed copy of the server, no Postgres
+  and no volume. By the owner's word Postgres is only in `production`. Nothing in the repository used its address.
+  The owner deleted it on 2 January (Project settings, Environments) and reports `/health` ok.
+- It is the ENVIRONMENT that went. The VARIABLE of the same name in `production` stays: the server does not
+  start without it.
+- So the backend and Postgres are in the same environment, which the 2026-10-24 entry had doubted. Why the
+  private address never resolved is open again. Nothing to do: the rule not to try it stands.
+- From here on a red "Deployment failed" on a commit is production itself. Read it as real.
